@@ -234,8 +234,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .drop.hot{border-color:var(--accent)}
 .drop img{max-height:220px;max-width:100%;border-radius:8px}
 .rv td input,.rv td select{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 8px;font-size:15px;width:100%;color:var(--ink)}
+.rv td select{min-width:160px}.rv td input[data-f=title]{min-width:170px}
 .rv td.c{width:36px}.rv input[type=checkbox]{width:20px;height:20px;accent-color:var(--cover)}
 .warn{color:#d9480f;font-size:12px;font-weight:700}
+.allchk{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--cover) 10%,transparent);font-size:13px;font-weight:650;cursor:pointer;width:max-content;max-width:100%;min-height:36px}
+.allchk input{width:18px!important;height:18px!important;accent-color:var(--cover)}
+.newlab{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 12px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);font-size:14px}
+.newlab i{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+.newlab input.nm,.newlab input.rt{height:40px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 10px;font-size:16px;color:var(--ink)}
+.newlab input.nm{flex:1;min-width:160px}.newlab input.rt{width:110px}
 .steps{margin:0 0 12px;padding-left:20px;color:var(--soft);font-size:14px}
 .steps li{margin:3px 0}
 .status{font-size:14px;font-weight:600;color:var(--soft);min-height:20px}
@@ -451,6 +458,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div class="card" id="review" hidden style="margin-top:16px">
           <h2 id="rvTitle">Check before adding</h2>
           <p class="sub" id="rvSub"></p>
+          <div class="newlab" id="rvNew" hidden></div>
           <div class="scroll"><table class="rv"><thead><tr><th></th><th>Title</th><th>Date</th><th>Start</th><th>End</th><th>Label</th></tr></thead><tbody id="rvBody"></tbody></table></div>
           <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn pri" id="rvAdd">Add to calendar</button><button class="btn" id="rvCancel">Discard</button></div>
         </div>
@@ -947,16 +955,43 @@ $('#goal').onchange=e=>{S.settings.goal=+e.target.value||0;save();renderMoney()}
 let pending=[];
 function labFor(kind){const re={work:/work|job|shift/i,clin:/clinic(al)?s?$|clinical/i,vol:/volunt/i,canvas:/due|canvas/i}[kind];return(S.labels.find(l=>re&&re.test(l.name))||S.labels[0]).id}
 function conflicts(it){const s=pd(it.date+'T'+it.start),e=pd(it.date+'T'+it.end);if(e<=s)e.setDate(e.getDate()+1);return occ(s,e,true).filter(o=>timed(o)&&o.ev.label!==it.label)}
+// A screenshot of a job with no label yet: suggest one named after the workplace ("Work · LifeCafe").
+let newLab=null,bulk=null;
+const JOBW={work:'Work',clin:'Clinicals',vol:'Volunteering'};
+function guessPlace(titles){const stop=/^(shift|shifts|the|and|for|with|city|team|member|crew|staff|work|lead|clinical|volunteer|front|back|desk)$/i,cnt={};
+  titles.forEach(t=>new Set((t.match(/[A-Za-z][A-Za-z&'’.-]{2,}/g)||[]).filter(w=>!stop.test(w)&&/^[A-Z]/.test(w))).forEach(w=>cnt[w]=(cnt[w]||0)+1));
+  const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];return best&&(best[1]>=2||titles.length===1)?best[0]:''}
+function suggestLabel(items,kind){newLab=null;if(!JOBW[kind])return;const rows=items.filter(x=>!x.due&&x.src!=='canvas');if(!rows.length)return;
+  const place=guessPlace(rows.map(x=>x.title||'')),re={work:/work|job|shift/i,clin:/clinic/i,vol:/volunt/i}[kind];
+  let l=place&&S.labels.find(l=>l.name.toLowerCase().includes(place.toLowerCase()));
+  if(!l&&!place)l=S.labels.find(l=>re.test(l.name));
+  if(l){rows.forEach(x=>x.label=l.id);return}
+  const used=new Set(S.labels.map(l=>l.color));
+  newLab={on:true,name:JOBW[kind]+(place?' · '+place:''),color:SW.find(c=>!used.has(c))||SW[2],rate:''};rows.forEach(x=>x.label='__new')}
 function showReview(items,title,sub){
+  if(items.some(x=>x.src==='shot'||x.src==='text'))suggestLabel(items,$('#shotKind').value);else newLab=null;bulk=null;$('#rvNew').innerHTML='';
   pending=items.map(x=>({on:true,...x}));$('#review').hidden=false;$('#rvTitle').textContent=title;$('#rvSub').textContent=sub;renderReview();$('#review').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderReview(){
-  $('#rvBody').innerHTML=pending.map((p,i)=>{const cf=p.due?[]:conflicts(p);return `<tr><td class="c"><input type="checkbox" data-ri="${i}" data-f="on" ${p.on?'checked':''} aria-label="Include"></td><td><input data-ri="${i}" data-f="title" value="${esc(p.title)}" aria-label="Title">${cf.length?`<div class="warn">Overlaps ${esc(cf[0].ev.title)} ${fT(cf[0].s)}</div>`:''}</td><td><input type="date" data-ri="${i}" data-f="date" value="${esc(p.date)}"></td><td><input type="time" data-ri="${i}" data-f="start" value="${esc(p.start)}"></td><td><input type="time" data-ri="${i}" data-f="end" value="${esc(p.end)}" ${p.due?'disabled':''}></td><td><select data-ri="${i}" data-f="label">${labOpts(p.label)}</select></td></tr>`}).join('');
+  $('#rvNew').hidden=!newLab;
+  if(newLab&&!$('#rvNew').innerHTML)$('#rvNew').innerHTML=`<label class="chk" style="margin:0"><input type="checkbox" id="nlOn" checked>New label for this job</label><i style="background:${esc(newLab.color)}"></i><input class="nm" id="nlName" value="${esc(newLab.name)}" aria-label="New label name"><input class="rt" id="nlRate" inputmode="decimal" placeholder="$ per hour" value="${esc(newLab.rate)}" aria-label="Pay per hour (optional)">`;
+  const opts=sel=>(newLab&&newLab.on?`<option value="__new" ${sel==='__new'?'selected':''}>${esc(newLab.name||'New label')} (new)</option>`:'')+labOpts(sel);
+  const n=pending.filter(p=>p.on).length;
+  const all=(i,f)=>bulk&&bulk.i===i&&bulk.f===f&&n>1?`<label class="allchk"><input type="checkbox" data-all="1">Change for all shifts?</label>`:'';
+  $('#rvBody').innerHTML=pending.map((p,i)=>{const cf=p.due?[]:conflicts(p);return `<tr><td class="c"><input type="checkbox" data-ri="${i}" data-f="on" ${p.on?'checked':''} aria-label="Include"></td><td><input data-ri="${i}" data-f="title" value="${esc(p.title)}" aria-label="Title">${all(i,'title')}${cf.length?`<div class="warn">Overlaps ${esc(cf[0].ev.title)} ${fT(cf[0].s)}</div>`:''}</td><td><input type="date" data-ri="${i}" data-f="date" value="${esc(p.date)}"></td><td><input type="time" data-ri="${i}" data-f="start" value="${esc(p.start)}">${all(i,'start')}</td><td><input type="time" data-ri="${i}" data-f="end" value="${esc(p.end)}" ${p.due?'disabled':''}>${all(i,'end')}</td><td><select data-ri="${i}" data-f="label">${opts(p.label)}</select>${all(i,'label')}</td></tr>`}).join('');
   $('#rvAdd').textContent=`Add ${pending.filter(p=>p.on).length} to calendar`;
 }
-$('#rvBody').addEventListener('change',e=>{const t=e.target,i=t.dataset.ri;if(i==null)return;pending[+i][t.dataset.f]=t.type==='checkbox'?t.checked:t.value;renderReview()});
+$('#rvBody').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.all){if(t.checked&&bulk){const{f,v}=bulk;pending.forEach(p=>{if(p.on&&!(p.due&&f==='end'))p[f]=v});const n=pending.filter(p=>p.on).length;bulk=null;renderReview();toast(`Changed for all ${n}`)}return}
+  const i=t.dataset.ri;if(i==null)return;const f=t.dataset.f,v=t.type==='checkbox'?t.checked:t.value;pending[+i][f]=v;
+  bulk=['title','start','end','label'].includes(f)&&pending.some((p,j)=>j!==+i&&p.on&&p[f]!==v)?{i:+i,f,v}:null;renderReview()});
+$('#rvNew').addEventListener('input',e=>{if(!newLab)return;if(e.target.id==='nlName'){newLab.name=e.target.value;document.querySelectorAll('#rvBody option[value="__new"]').forEach(o=>o.textContent=(newLab.name||'New label')+' (new)')}if(e.target.id==='nlRate')newLab.rate=e.target.value});
+$('#rvNew').addEventListener('change',e=>{if(e.target.id!=='nlOn'||!newLab)return;newLab.on=e.target.checked;const fb=(S.labels.find(l=>/work|job|shift/i.test(l.name))||S.labels[0]).id;
+  pending.forEach(p=>{if(!newLab.on&&p.label==='__new'){p.label=fb;p.wasNew=1}else if(newLab.on&&p.wasNew){p.label='__new';delete p.wasNew}});renderReview()});
 $('#rvCancel').onclick=()=>{pending=[];$('#review').hidden=true};
 $('#rvAdd').onclick=()=>{const add=pending.filter(p=>p.on&&p.date&&p.start);const ids=[];let upd=0;
+  if(add.some(p=>p.label==='__new')){const nm=(newLab&&newLab.name.trim())||'Work';let l=S.labels.find(x=>x.name.toLowerCase()===nm.toLowerCase());
+    if(!l){l={id:uid(),name:nm,color:newLab.color,rate:parseFloat(String(newLab.rate).replace(/[^\d.]/g,''))||0,track:true};S.labels.push(l)}add.forEach(p=>{if(p.label==='__new')p.label=l.id})}newLab=null;
   for(const p of add){const s=pd(p.date+'T'+p.start);let e=pd(p.date+'T'+(p.end||p.start));if(e<=s&&!p.due)e=addD(e,1);
     const o={title:p.title||'Shift',label:p.label,start:iso(s),end:p.due?iso(s):iso(e),due:p.due||undefined,loc:p.loc||undefined,notes:p.notes||undefined,src:p.src,uid:p.uid};
     const ex=p.uid&&S.events.find(x=>x.uid===p.uid);if(ex){Object.assign(ex,o);upd++}else{const id=uid();S.events.push({id,...o});ids.push(id)}}

@@ -327,7 +327,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hjump button:hover{background:var(--line2);color:var(--ink)}
 .hbar .acts{display:flex;gap:8px;margin-left:auto}
 .hbar .acts .btn{height:40px}
-.hero{background:var(--cover);color:#fff;padding:72px 24px 84px;text-align:center;position:relative;overflow:hidden}
+.hero{background:var(--cover);color:#fff;padding:64px 24px 56px;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 20%,rgba(255,255,255,.10),transparent 40%),radial-gradient(circle at 85% 80%,rgba(255,90,60,.22),transparent 45%);pointer-events:none}
 .hero>*{position:relative}
 .hero .abrand{justify-content:center;font-size:44px;color:#fff}.hero .abrand svg{width:62px;height:62px}
@@ -339,7 +339,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hero .btn{height:50px;padding:0 22px;font-size:16.5px;border-radius:12px}
 .hero .btn.out{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 .hero .btn.out:hover{background:rgba(255,255,255,.1)}
-.hcue{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-top:40px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:650;font-size:14.5px;min-height:44px}
+.hdev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px;margin:34px auto 0;text-align:left}
+.hdev>div{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;padding:16px;border-radius:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18)}
+.hdev svg{grid-row:span 2;margin-top:2px}
+.hdev b{font-size:16px;font-weight:800}
+.hdev p{font-size:14px;line-height:1.4;margin:0;color:rgba(255,255,255,.8)}
+.hdev .here{position:absolute;top:-10px;right:12px;height:22px;padding:0 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;letter-spacing:.02em}
+.hdev .on-ph{display:none}
+@media(max-width:599px),(max-height:499px) and (max-width:999px){.hdev .on-ph{display:inline-flex}.hdev .on-big{display:none}.hdev .dph{order:-1}}
+@media(max-width:480px){.hdev{grid-template-columns:minmax(0,1fr);margin-top:26px}.hero{padding:34px 18px 40px}.hero .abrand{font-size:32px}.hero .abrand svg{width:44px;height:44px}.hero h1{margin:16px auto 10px;font-size:32px}.hero p{font-size:16px}.hero .row{margin-top:22px;flex-wrap:nowrap}.hero .btn{height:48px;padding:0 14px;font-size:15.5px}}
+@media(max-width:380px){.hero .row{flex-wrap:wrap}.hero .row .btn{flex:1 1 100%;justify-content:center}}
+.hdev .ph-tip{display:none;color:#fff;font-weight:650}
+@media(max-width:599px),(max-height:499px) and (max-width:999px){.hdev .ph-tip{display:inline}}
+.hcue{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-top:28px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:650;font-size:14.5px;min-height:44px}
 .hcue svg{animation:hbob 1.8s ease-in-out infinite}
 @keyframes hbob{50%{transform:translateY(5px)}}
 .hsec{max-width:1120px;margin:0 auto;padding:84px 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;scroll-margin-top:64px}
@@ -764,6 +776,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <h1>Lectures, clinicals, shifts, life. <i>Maximize every hour.</i></h1>
     <p>One planner to manage your <em>part-time</em> responsibilities, full-time. Your classes, your job, and your study time finally live in the same week.</p>
     <div class="row"><button type="button" class="btn pri" data-auth="up">Create an account</button><button type="button" class="btn out" data-auth="in">I already have one</button></div>
+    <div class="hdev">
+      <div class="dbig"><span class="here on-big">You're on this one</span><svg aria-hidden="true" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="30" height="22" rx="3.5"/><path d="M14 24v2h6v-2" stroke-linecap="round"/></svg><b>iPad &amp; laptop</b><p>The full planner. Day and week spreads, Apple Pencil handwriting, Study, Money and Import. <span class="ph-tip">Open this link there to get it.</span></p></div>
+      <div class="dph"><span class="here on-ph">You're on this one</span><svg aria-hidden="true" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#fff" stroke-width="2"><rect x="10" y="1" width="14" height="26" rx="3.5"/><path d="M15 4.5h4" stroke-linecap="round"/></svg><b>iPhone</b><p>The pocket version. Today at a glance, quick add, Snap shifts and a focus timer. Same account, always in sync.</p></div>
+    </div>
     <button type="button" class="hcue" data-to="hPlanner">See how it works<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
   </section>
 
@@ -774,7 +790,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <p>Lectures, clinicals, work shifts and volunteering sit side by side, each in its own color, so you can see where your time really goes.</p>
       <ul class="hlist">
         <li><span><b>Day, week and month</b> spreads that look like a paper planner.</span></li>
-        <li><span><b>Write right on the page</b> with Apple Pencil. Your finger still scrolls and taps.</span></li>
+        <li><span><b>Write right on the page</b> with Apple Pencil on iPad. Your finger still scrolls and taps.</span></li>
         <li><span><b>To-dos, notes and what's due soon</b> next to every day.</span></li>
         <li><span><b>Weekly repeats</b> for classes, so you add them once.</span></li>
       </ul>

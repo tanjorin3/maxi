@@ -971,10 +971,17 @@ $('#rvAdd').onclick=()=>{const add=pending.filter(p=>p.on&&p.date&&p.start);cons
 let sampleFn=null,imgOK=false,shotBlob=null;
 function setShotStatus(t,busy){$('#shotStatus').innerHTML=(busy?'<span class="spin"></span>':'')+esc(t)}
 async function shrink(file){const url=URL.createObjectURL(file);const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url});const k=Math.min(1,2000/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);$('#shotImg').src=url;$('#shotImg').hidden=false;return new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.9))}
+// On the website, screenshots go to maxi's own server (api/read-shot.js), which asks Claude. Only signed-in people can use it.
+async function readWeb(blob,kind,name,today){
+  const b64=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(blob)});
+  const{data}=await sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;if(!tok)throw{code:'sign_in'};
+  const r=await fetch(/\.vercel\.app$/.test(location.hostname)?'/api/read-shot':'https://maxi-smoky.vercel.app/api/read-shot',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({kind,name,today,media_type:blob.type||'image/jpeg',image:b64})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||'failed'};return j}
 async function readShot(file){
   if(!file||!/^image\//.test(file.type)){setShotStatus('That file is not an image.');return}
   shotBlob=await shrink(file).catch(()=>file);$('#dropTxt').textContent='Screenshot loaded';
-  if(!sampleFn||!imgOK){setShotStatus('Reading screenshots needs Claude, which is not available in this view. Paste the schedule text below instead.');$('#pasteBox').open=true;return}
+  const web=!(sampleFn&&imgOK);
+  if(web&&!(sb&&dbUser)){setShotStatus('Sign in to maxi to read screenshots. You can paste the schedule text below instead.');$('#pasteBox').open=true;return}
   const kind=$('#shotKind').value,name=$('#shotName').value.trim(),t=new Date();
   const what={work:'a work schedule',clin:'a clinical rotation schedule for a nursing student',vol:'a volunteer shift schedule',canvas:'a Canvas LMS calendar, assignment list or course syllabus'}[kind];
   const prompt=`You are reading a screenshot of ${what}. Today is ${DOWL[t.getDay()]} ${dk(t)}. Extract every ${kind==='canvas'?'assignment, quiz, exam and class meeting':'shift'} shown.${name?` The schedule may list several people: only include rows for "${name}" (match loosely on first name or initials).`:''}
@@ -984,12 +991,13 @@ Reply with JSON only, no prose: {"items":[{"date":"YYYY-MM-DD","start":"HH:MM","
   setShotStatus('Reading your screenshot…',true);
   try{
     let r;
-    if(typeof sampleFn.json==='function')r=await sampleFn.json(prompt,{images:[shotBlob]});
+    if(web)r=await readWeb(shotBlob,kind,name,dk(t));
+    else if(typeof sampleFn.json==='function')r=await sampleFn.json(prompt,{images:[shotBlob]});
     else{const a=await sampleFn(prompt,{images:[shotBlob]});const m=String(a.text||'').match(/\{[\s\S]*\}/);r=m?JSON.parse(m[0]):{items:[]}}
     const items=(r&&Array.isArray(r.items)?r.items:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&/^\d{1,2}:\d\d$/.test(x.start)).map(x=>({title:String(x.title||'Shift').slice(0,80),date:x.date,start:x.start.padStart(5,'0'),end:String(x.end||x.start).padStart(5,'0'),loc:String(x.location||'').slice(0,80),due:!!x.due,label:x.due?labFor('canvas'):labFor(kind),src:'shot'}));
     if(!items.length){setShotStatus('No shifts found. Try a tighter crop, or check the name filter.');return}
     setShotStatus(`Found ${items.length}. Check them below.`);showReview(items,`${items.length} found in your screenshot`,'Untick anything that is wrong, fix times, then add. Overlaps with your other plans are flagged.');
-  }catch(e){setShotStatus(e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_granted'?'Claude access was declined. Paste the schedule text below instead.':'Could not read that screenshot. Try again or paste the text below.');if(e&&e.code==='not_granted')$('#pasteBox').open=true}
+  }catch(e){setShotStatus(e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_set_up'?'Screenshot reading isn\'t switched on for this site yet. Paste the schedule text below instead.':e&&e.code==='sign_in'?'Your sign-in expired. Reload maxi, sign in again, and try once more.':e&&e.code==='bad_image'?'That image couldn\'t be read. Try a PNG or JPG screenshot.':e&&e.code==='not_granted'?'Claude access was declined. Paste the schedule text below instead.':'Could not read that screenshot. Try again or paste the text below.');if(e&&e.code==='not_granted')$('#pasteBox').open=true}
 }
 $('#pick').onclick=()=>$('#file').click();
 $('#file').onchange=e=>{readShot(e.target.files[0]);e.target.value=''};

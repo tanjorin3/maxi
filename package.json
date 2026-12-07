@@ -1,0 +1,8 @@
+{
+  "name": "maxi",
+  "private": true,
+  "description": "maxi planner. The app is index.html; api/ holds the small Vercel functions it uses.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

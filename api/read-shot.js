@@ -1,0 +1,105 @@
+// Reads a schedule screenshot with Claude for maxi on the website (inside Claude, maxi uses Claude directly).
+// Only signed-in maxi users can call it: the request must carry their Supabase sign-in token.
+// Needs ANTHROPIC_API_KEY set in the Vercel project's environment variables.
+const Anthropic = require('@anthropic-ai/sdk');
+const AnthropicClient = Anthropic.default || Anthropic;
+
+const SB_URL = 'https://bhuiqfgqppynxzcxmskz.supabase.co';
+const SB_KEY = 'sb_publishable_NlvW_u9Ot91Pb71HV7K0aA_9h3h7GVT'; // public key, same as in index.html
+const MAX_IMG = 6 * 1024 * 1024; // base64 characters
+const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const KINDS = {
+  work: ['a work schedule', 'shift', 'Barista shift'],
+  clin: ['a clinical rotation schedule for a nursing student', 'shift', 'Med-Surg clinical'],
+  vol: ['a volunteer shift schedule', 'shift', 'Clinic volunteer'],
+  canvas: ['a Canvas LMS calendar, assignment list or course syllabus', 'assignment, quiz, exam and class meeting', 'Care plan #4'],
+};
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+const SCHEMA = {
+  type: 'object',
+  properties: {
+    items: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          date: { type: 'string', description: 'YYYY-MM-DD' },
+          start: { type: 'string', description: 'HH:MM, 24-hour' },
+          end: { type: 'string', description: 'HH:MM, 24-hour' },
+          title: { type: 'string' },
+          location: { type: 'string' },
+          due: { type: 'boolean' },
+        },
+        required: ['date', 'start', 'end', 'title', 'location', 'due'],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ['items'],
+  additionalProperties: false,
+};
+
+function prompt(kind, name, today) {
+  const [what, things, example] = KINDS[kind];
+  const d = new Date(today + 'T12:00:00');
+  return `You are reading a screenshot of ${what}. Today is ${DAYS[d.getDay()]} ${today}. Extract every ${things} shown.${name ? ` The schedule may list several people: only include rows for "${name}" (match loosely on first name or initials).` : ''}
+Rules: infer the year from today's date (dates within about 6 months of today). Use 24-hour HH:MM. If an end time is earlier than the start, the shift runs past midnight; keep the times as shown. ${kind === 'canvas' ? 'For assignments, quizzes and anything that is due, set "due" to true and make end equal to start; if no time is shown use 23:59. For exams with a time, set "due" to true too.' : 'Ignore days off, "OFF", "PTO" and blank cells. Set "due" to false.'}
+Title: short, e.g. "${example}"; include the role or unit or course code if shown. Put the store, unit or room in "location" (empty string if none).
+If nothing is readable, return an empty items list.`;
+}
+
+async function signedInUser(req) {
+  const auth = String(req.headers.authorization || '');
+  if (!/^Bearer \S+$/.test(auth)) return null;
+  const r = await fetch(SB_URL + '/auth/v1/user', { headers: { apikey: SB_KEY, Authorization: auth } });
+  if (!r.ok) return null;
+  const u = await r.json();
+  return u && u.id ? u : null;
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
+  if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'not_set_up' });
+  let user = null;
+  try { user = await signedInUser(req); } catch (e) {}
+  if (!user) return res.status(401).json({ error: 'sign_in' });
+
+  const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
+  const kind = KINDS[b.kind] ? b.kind : 'work';
+  const name = String(b.name || '').slice(0, 60);
+  const today = /^\d{4}-\d\d-\d\d$/.test(b.today) ? b.today : new Date().toISOString().slice(0, 10);
+  const img = String(b.image || '');
+  if (!TYPES.includes(b.media_type) || !img || img.length > MAX_IMG || !/^[A-Za-z0-9+/=]+$/.test(img)) {
+    return res.status(400).json({ error: 'bad_image' });
+  }
+
+  const client = new AnthropicClient();
+  try {
+    const msg = await client.beta.messages.create({
+      model: 'claude-opus-5-5',
+      max_tokens: 16000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
+      messages: [{
+        role: 'user',
+        content: [
+          { type: 'image', source: { type: 'base64', media_type: b.media_type, data: img } },
+          { type: 'text', text: prompt(kind, name, today) },
+        ],
+      }],
+    });
+    if (msg.stop_reason === 'refusal') return res.status(422).json({ error: 'refused' });
+    const text = msg.content.filter((c) => c.type === 'text').map((c) => c.text).join('');
+    let out;
+    try { out = JSON.parse(text); } catch (e) { return res.status(502).json({ error: 'unreadable' }); }
+    return res.status(200).json({ items: Array.isArray(out.items) ? out.items : [] });
+  } catch (e) {
+    if (e instanceof AnthropicClient.RateLimitError) return res.status(429).json({ error: 'rate_limited' });
+    if (e instanceof AnthropicClient.AuthenticationError) return res.status(503).json({ error: 'not_set_up' });
+    if (e instanceof AnthropicClient.BadRequestError) return res.status(400).json({ error: 'bad_image' });
+    return res.status(502).json({ error: 'failed' });
+  }
+};

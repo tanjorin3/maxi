@@ -89,6 +89,12 @@ button{cursor:pointer}
 .mnav a.on{background:var(--cover);color:#fff;border-color:var(--cover)}
 .top{grid-row:1}.mnav{grid-row:2}.content{grid-row:3;overflow:auto;min-height:0;padding:0 max(18px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) 18px;position:relative}
 .view{display:none}.view.on{display:block}
+.sampnote{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(600px,calc(100vw - 190px));padding:10px 10px 10px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 34px -14px rgba(0,0,0,.35);font-size:14px;line-height:1.35}
+.sampnote[hidden]{display:none}
+.sampnote b{font-weight:750}.sampnote .btn{flex:none;height:40px;white-space:nowrap}
+.sampnote .x{flex:none;width:40px;height:40px;border:0;background:none;color:var(--soft);font-size:20px;border-radius:10px}
+@media(max-width:900px){.sampnote{left:18px;transform:none;max-width:calc(100vw - 110px)}}
+.phone .sampnote{left:12px;transform:none;bottom:calc(74px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);width:calc(100vw - 24px);font-size:13.5px}
 #v-planner.on{display:flex;flex-direction:column;height:100%;gap:10px}
 .spread{position:relative;flex:1;min-height:600px;background:var(--paper);border-radius:16px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(20,30,80,.35);overflow:hidden}
 #pages{position:absolute;inset:0;display:grid}
@@ -585,6 +591,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <button class="btn pri" id="snap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Snap shifts</button>
     </div>
     <nav class="mnav" id="mnav"><a href="#day" data-v="planner">Planner</a><a href="#study" data-v="study">Study</a><a href="#money" data-v="money">Money</a><a href="#import" data-v="import">Import</a><a href="#prefs" data-v="prefs">Settings</a></nav>
+    <div class="sampnote" id="sampNote" hidden role="note"><div><b>This is sample data.</b> <span id="sampHow">When you're ready, tap Settings, then Erase everything, to start with a clean planner.</span></div><button class="btn" id="sampGo">Settings</button><button class="x" id="sampX" aria-label="Hide this note">×</button></div>
     <div class="content">
       <section class="view" id="v-planner">
         <div class="spread" id="spread"><div id="pages"></div><canvas class="ink" id="ink"></canvas></div>
@@ -1060,6 +1067,7 @@ function render(){
   $('#newEv').hidden=$('#snap').hidden=view!=='planner';
   $$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   $('#clearSample').hidden=!S.sample;
+  sampNote();
   renderSide();
   if(view==='planner')renderPlanner();
   if(view==='study')renderStudy();
@@ -1068,6 +1076,13 @@ function render(){
   if(view==='prefs')renderPrefs();
   if(PH)renderPhone();
 }
+
+// Signed-in people still looking at the sample planner: tell them how to clear it (hidden once they tap ×).
+function sampNote(){let off=false;try{off=localStorage.getItem('maxi.sampnote')==='off'}catch(e){}
+  const show=!!(S.sample&&dbUser&&!off&&view!=='prefs');$('#sampNote').hidden=!show;
+}
+$('#sampGo').onclick=()=>{go('prefs');setTimeout(()=>{const b=$('#prefErase');if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.focus({preventScroll:true})}},80)};
+$('#sampX').onclick=()=>{try{localStorage.setItem('maxi.sampnote','off')}catch(e){}$('#sampNote').hidden=true};
 
 /* ---------- sidebar ---------- */
 function renderSide(){
@@ -1771,7 +1786,7 @@ setInterval(()=>{if(view==='planner'&&mode!=='month'&&!stroke&&!document.activeE
 // Pull the saved planner down; the newest copy wins.
 async function syncDown(){
   try{const snap=await db.collection('data/users/'+dbUser).doc('state').get();const v=snap&&(snap.data?snap.data():snap);if(v&&v.v){const r=JSON.parse(v.v);if(fresh||r.saved>S.saved||S.sample&&!r.sample){S=r;fresh=false;try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}applyTheme();render()}else if(r.saved<S.saved)pushDb()}else pushDb()}catch(e){syncFail()}
-  flushInk();inkLoaded.clear();loadInk(inkKey());
+  flushInk();inkLoaded.clear();loadInk(inkKey());sampNote();
 }
 
 /* ---------- accounts (outside Claude: Supabase logins + cloud saving) ---------- */

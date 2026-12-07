@@ -265,8 +265,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .abrand .i{color:var(--accent)}
 .acard h2{margin:2px 0 0;font-size:22px}
 .acard .sub{margin:-6px 0 0}
-.acard .sub.q{font-size:17px;font-weight:650;color:var(--ink);line-height:1.4}
-.mx{font-weight:850;color:light-dark(var(--cover),#9fb0ff)}.mx i{font-style:normal;color:var(--accent)}
+.aquote{margin:-4px 0 4px;font-size:14px;font-weight:400;line-height:1.45;color:var(--soft)}.aquote[hidden]{display:none}
+.mx{font-weight:700;color:light-dark(var(--cover),#9fb0ff)}.mx i{font-style:normal;color:var(--accent)}
 .acard .btn.pri{height:46px;justify-content:center;font-size:16px}
 .alinks{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .alinks button{border:0;background:none;padding:8px 0;min-height:40px;color:var(--cover);font-weight:650;font-size:14px}
@@ -461,8 +461,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <div class="auth" id="auth" hidden><form class="acard" id="authForm" novalidate>
   <div class="abrand"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#2443c9"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<span class="i">i</span></span></div>
+  <p class="aquote" id="aQuote">Lectures, clinicals, shifts, life.<br><span class="mx">Max<i>i</i></span>mize every hour.</p>
   <h2 id="aTitle">Sign in</h2>
-  <p class="sub q" id="aSub">Lectures, clinicals, shifts, life.<br><span class="mx">Max<i>i</i></span>mize every hour.</p>
+  <p class="sub" id="aSub" hidden></p>
   <label class="fld" for="aEmail" id="aEmailWrap">Email<input type="email" id="aEmail" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
   <label class="fld" for="aPw" id="aPwWrap">Password<input type="password" id="aPw" autocomplete="current-password"></label>
   <p class="amsg" id="aMsg" role="status"></p>
@@ -1109,12 +1110,12 @@ function sbDb(uid){return{collection:()=>({doc:k=>({
   get:async()=>{const{data,error}=await sb.from('planner_docs').select('v').eq('key',k).maybeSingle();if(error)throw error;return data},
   set:async d=>{const{error}=await sb.from('planner_docs').upsert({user_id:uid,key:k,v:d.v,updated_at:new Date().toISOString()});if(error)throw error}})})}}
 const AUTH={
-  in:{t:'Sign in',h:'Lectures, clinicals, shifts, life.<br><span class="mx">Max<i>i</i></span>mize every hour.',b:'Sign in',sw:'New here? Create an account',pw:true,f:true},
+  in:{t:'Sign in',s:'',q:true,b:'Sign in',sw:'New here? Create an account',pw:true,f:true},
   up:{t:'Create your account',s:'Use any email. You\'ll sign in with it on each device.',b:'Create account',sw:'Have an account? Sign in',pw:true,f:false},
   forgot:{t:'Reset your password',s:'We\'ll email you a link to choose a new one.',b:'Send reset link',sw:'Back to sign in',pw:false,f:false},
   reset:{t:'Choose a new password',s:'At least 6 characters.',b:'Save password',sw:'',pw:true,f:false}};
 function showAuth(m,msg,err){aMode=m;const a=AUTH[m];$('#auth').hidden=false;$('#app').inert=true;
-  $('#aTitle').textContent=a.t;if(a.h)$('#aSub').innerHTML=a.h;else $('#aSub').textContent=a.s;$('#aSub').classList.toggle('q',!!a.h);$('#aGo').textContent=a.b;$('#aSwap').textContent=a.sw;$('#aSwap').hidden=!a.sw;
+  $('#aTitle').textContent=a.t;$('#aSub').textContent=a.s;$('#aSub').hidden=!a.s;$('#aQuote').hidden=!a.q;$('#aGo').textContent=a.b;$('#aSwap').textContent=a.sw;$('#aSwap').hidden=!a.sw;
   $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;
   $('#aPw').value='';$('#aPw').autocomplete=m==='in'?'current-password':'new-password';$('#aPwWrap').firstChild.textContent=m==='reset'?'New password':'Password';
   aMsg(msg||'',err)}

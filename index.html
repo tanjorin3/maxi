@@ -554,7 +554,9 @@ try{ink=JSON.parse(localStorage.getItem('rounds.ink'))||{}}catch(e){ink={}}
 let saveT=null;
 function save(){fresh=false;S.saved=Date.now();try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,800)}
 function saveInk(k){try{localStorage.setItem('rounds.ink',JSON.stringify(ink))}catch(e){}if(db&&dbUser)db.collection('data/users/'+dbUser).doc('ink_'+k.replace(':','_')).set({v:JSON.stringify(ink[k]||[])}).catch(()=>{})}
-function pushDb(){if(db&&dbUser)db.collection('data/users/'+dbUser).doc('state').set({v:JSON.stringify(S)}).catch(()=>{})}
+function pushDb(){if(db&&dbUser)db.collection('data/users/'+dbUser).doc('state').set({v:JSON.stringify(S)}).then(syncOK,syncFail)}
+let syncMsg='';function syncOK(){if(syncMsg)$('#syncNote').textContent=syncMsg}
+function syncFail(){$('#syncNote').textContent='Couldn\'t reach your account just now. Changes are safe on this device and will upload with your next change.'}
 const inkLoaded=new Set();
 function loadInk(k){if(!db||!dbUser||inkLoaded.has(k))return;inkLoaded.add(k);db.collection('data/users/'+dbUser).doc('ink_'+k.replace(':','_')).get().then(s=>{const d=s&&(s.data?s.data():s);if(d&&d.v){const a=JSON.parse(d.v);if(a.length>=(ink[k]||[]).length){ink[k]=a;try{localStorage.setItem('rounds.ink',JSON.stringify(ink))}catch(e){}if(inkKey()===k)drawInk()}}}).catch(()=>{})}
 
@@ -1073,7 +1075,7 @@ window.addEventListener('resize',()=>{if(view==='planner'&&mode==='week')render(
 setInterval(()=>{if(view==='planner'&&mode!=='month'&&!stroke&&!document.activeElement?.closest('#pages'))renderPlanner()},60000);
 // Pull the saved planner down; the newest copy wins.
 async function syncDown(){
-  try{const snap=await db.collection('data/users/'+dbUser).doc('state').get();const v=snap&&(snap.data?snap.data():snap);if(v&&v.v){const r=JSON.parse(v.v);if(fresh||r.saved>S.saved||S.sample&&!r.sample){S=r;fresh=false;try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}applyTheme();render()}else pushDb()}else pushDb()}catch(e){}
+  try{const snap=await db.collection('data/users/'+dbUser).doc('state').get();const v=snap&&(snap.data?snap.data():snap);if(v&&v.v){const r=JSON.parse(v.v);if(fresh||r.saved>S.saved||S.sample&&!r.sample){S=r;fresh=false;try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}applyTheme();render()}else if(r.saved<S.saved)pushDb()}else pushDb()}catch(e){syncFail()}
   inkLoaded.clear();loadInk(inkKey());
 }
 
@@ -1128,7 +1130,7 @@ async function startCloud(u){
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
   db=sbDb(u.id);dbUser=u.id;
   $('#acctRow').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';
-  $('#syncNote').textContent='Saved to your maxi account.';
+  syncMsg='Saved to your maxi account. Changes from your other devices show up within a minute, or when you switch back to maxi.';$('#syncNote').textContent=syncMsg;
   await syncDown();
 }
 function cloudBoot(){
@@ -1145,11 +1147,16 @@ function cloudBoot(){
     else aMsg('Can\'t reach maxi right now. Check your internet connection and reload.',1)};
   document.head.appendChild(sc);
 }
+// Pick up changes made on other devices: when maxi comes back to the front, and every 30 seconds while it's open.
+let pulling=false;
+async function pullCloud(){if(pulling||!db||!dbUser||document.hidden||stroke||document.querySelector('.scrim.on')||!$('#auth').hidden||document.activeElement?.matches('input,textarea,select'))return;
+  pulling=true;try{await syncDown()}finally{pulling=false}}
+document.addEventListener('visibilitychange',pullCloud);window.addEventListener('focus',pullCloud);setInterval(pullCloud,30000);
 const C=window.claude;
 if(C&&C.use){
   C.use('sample').then(async s=>{if(!s)return;sampleFn=s;try{const l=s.limits?await s.limits():{images:true};imgOK=!!(l&&l.images)}catch(e){imgOK=true}}).catch(()=>{});
   Promise.all([C.use('db'),C.use('user')]).then(async([d,u])=>{if(!d||!u)return;try{dbUser=await u.id()}catch(e){return}if(!dbUser)return;db=d;
-    $('#syncNote').textContent='Synced to your Claude account.';
+    syncMsg='Synced to your Claude account.';$('#syncNote').textContent=syncMsg;
     await syncDown();
   }).catch(()=>{});
 }else cloudBoot();

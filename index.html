@@ -1417,8 +1417,8 @@ function renderPomo(){
   const today=dk(new Date()),lg=S.pomo.log.filter(x=>x.d===today);$('#pdots').innerHTML=Array.from({length:Math.max(4,lg.length)},(_,i)=>`<i class="${i<lg.length?'f':''}"></i>`).join('');
   $('#plog').textContent=lg.length?`${lg.length} focus session${lg.length>1?'s':''} today · ${lg.reduce((n,x)=>n+x.min,0)} min`:'No focus sessions yet today';
   const c=$('#pchip');c.classList.toggle('on',P.run);c.textContent=`${t} ${PM[P.m][1]}`;const pc=$('#pPomo');if(pc){pc.classList.toggle('on',P.run&&!tmr);pc.textContent=t}
-  // browser tab shows only the countdown while the timer runs
-  const dt=P.run?t:'Maxi';if(document.title!==dt)document.title=dt;
+  // browser tab shows "Maxi | 24:13" while the timer runs
+  const dt=P.run?'Maxi | '+t:'Maxi';if(document.title!==dt)document.title=dt;
 }
 function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.4);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.45)})}catch(e){}}
 function setMode(m){P={...P,m,left:PM[m][0]*60,run:false};renderPomo()}

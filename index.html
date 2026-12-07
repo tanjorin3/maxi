@@ -291,7 +291,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .toast button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:6px 12px;font-weight:700}
 .note{font-size:12.5px;color:var(--soft)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.auth{position:fixed;inset:0;z-index:80;background:var(--cover);display:grid;place-items:center;padding:20px;overflow:auto}
+.auth{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--cover) 45%,transparent);-webkit-backdrop-filter:blur(6px) saturate(1.1);backdrop-filter:blur(6px) saturate(1.1);display:grid;place-items:center;padding:20px;overflow:auto}
+/* behind the sign-in card: the sample week, blurred, so people see what maxi looks like */
 .auth[hidden]{display:none}
 .acard{background:var(--paper);border-radius:22px;width:min(420px,100%);padding:28px 26px 22px;display:grid;gap:14px;box-shadow:0 30px 70px -24px rgba(0,0,0,.55)}
 .abrand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:-.02em}
@@ -1284,7 +1285,7 @@ const AUTH={
   up:{t:'Create your account',s:'Use any email. You\'ll sign in with it on each device.',b:'Create account',sw:'Have an account? Sign in',pw:true,f:false},
   forgot:{t:'Reset your password',s:'We\'ll email you a link to choose a new one.',b:'Send reset link',sw:'Back to sign in',pw:false,f:false},
   reset:{t:'Choose a new password',s:'At least 6 characters.',b:'Save password',sw:'',pw:true,f:false}};
-function showAuth(m,msg,err){aMode=m;const a=AUTH[m];$('#auth').hidden=false;$('#app').inert=true;
+function showAuth(m,msg,err){aMode=m;const a=AUTH[m];$('#auth').hidden=false;$('#app').inert=true;if(S.sample&&!(view==='planner'&&mode==='week'))go('week');
   $('#aTitle').textContent=a.t;$('#aSub').textContent=a.s;$('#aSub').hidden=!a.s;$('#aQuote').hidden=!a.q;$('#aGo').textContent=a.b;$('#aSwap').textContent=a.sw;$('#aSwap').hidden=!a.sw;
   $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;
   $('#aPw').value='';$('#aPw').autocomplete=m==='in'?'current-password':'new-password';$('#aPwWrap').firstChild.textContent=m==='reset'?'New password':'Password';

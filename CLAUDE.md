@@ -7,7 +7,7 @@ Everything a future session needs to keep building maxi.
 maxi ("maximizing") is a planner for students who also work, do clinicals or volunteer. The owner is a nursing student. It brings lectures, studying, clinicals, shifts, volunteering and life into one calendar, and aims to beat Apple Calendar, Google Calendar and Notion for this kind of student.
 
 - **iPad version (current build):** the full digital planner, with Apple Pencil handwriting on day and week spreads, plus Study, Money and Import.
-- **iPhone version (not started):** a lighter companion, not a copy. See [ROADMAP.md](ROADMAP.md).
+- **iPhone version (built Dec 7 2026, same `index.html`):** a lighter companion, not a copy. It turns on by screen size, so the same link and account work on both. Bottom tabs: Today, Calendar (Week/Month), a coral + (event, Snap shifts, to-do, study time), Timer, More (Study, Money, Import, labels, Settings). No spreads or handwriting on the phone.
 
 ## Where it lives
 
@@ -24,7 +24,7 @@ The live artifact and `index.html` in this repo must stay identical.
 ## How to make an update
 
 1. Edit `index.html` in this repo.
-2. Test it in a headless browser (Playwright) at iPad sizes: landscape 1366×1024 and 1180×820, portrait 1024×1366 and 820×1180. Check light and dark mode. The previous session took screenshots and looked at them before every publish.
+2. Test it in a headless browser (Playwright) at iPad sizes: landscape 1366×1024 and 1180×820, portrait 1024×1366 and 820×1180, and at iPhone sizes (Playwright's `iPhone 15 Pro`, `iPhone SE` and `iPhone 15 Pro landscape`). Check light and dark mode. Outside Claude the sign-in screen covers the app, so tests hide `#home,#auth` and clear `#app.inert`. The previous session took screenshots and looked at them before every publish.
 3. Publish to the artifact with `publish_files` (slug above, `as: index.html`). Get `base_version` from `get_artifact` first. The artifact's capabilities (`db`, `sample` with images, `user`) are already declared and carry forward, so don't re-declare them unless you add a new one.
 4. Commit and push to `main` here, so GitHub matches the live page. This also redeploys the Vercel site.
 5. Tell the owner what changed in plain language, with the artifact link.
@@ -52,6 +52,7 @@ If the artifact was changed outside this repo, pull it back first with `read_fil
   - `pullCloud()` runs `syncDown()` when maxi comes back to the front and every 30 seconds, skipping while a modal, input or Pencil stroke is active. `syncDown()` only pushes when the local copy is newer. Sync failures show in Settings via `syncFail()`.
   - The `authenticated` role needs table grants (`select, insert, update, delete`) on `planner_docs`; this Supabase project doesn't grant them by default, and without them every save silently fails.
   - `fresh` is true while the planner is unsaved sample data, so a cloud copy always beats it.
+  - Phone layout: `phq` (`max-width:599px`, or `max-height:499px` and `max-width:999px`, so iPhones in both orientations but never iPads) sets `PH` and `body.phone`. All phone CSS is under `.phone` at the end of `<style>`. `renderPlanner()` hands off to `pDay` (week strip, Now/Next card, schedule with free gaps, due soon, to-do), `pWeek` (agenda by day) and `pMonth` (dot grid plus the chosen day's list). `renderPhone()` runs at the end of `render()` and sets the header (`#ptop`: back, title, timer chip `#pPomo`, Today pill, Snap button) and the tabs (`#tabs`). Extra hashes: `#timer` (Study tab showing only the Pomodoro, `tmr`) and `#more` (`#v-more`; on iPad these fall back to Study and Settings). The + sheet is `#addScrim`. Swiping left or right on the page moves a day, week or month. Modals become bottom sheets. The home-screen icon is a base64 PNG `apple-touch-icon`.
   - Boot: `window.claude.use('sample' | 'db' | 'user')`. When signed in, state syncs to `db` at `data/users/<userId>/state` (`{v: JSON}`), with ink in `ink_<key>`. The newest `saved` wins.
 
 ## Data model (`S`)

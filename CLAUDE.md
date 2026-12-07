@@ -14,7 +14,7 @@ maxi ("maximizing") is a planner for students who also work, do clinicals or vol
 | What | Where |
 |---|---|
 | Live app | Claude artifact "Maxi", slug `8faee1e9-a716-40b6-885e-02005a3af6a0`, https://claude.ai/artifact/Jk58M4yPD6BpfxTG8hGrpX |
-| Source | `index.html` in this repo, a single self-contained file of about 1,060 lines |
+| Source | `index.html` in this repo, a single self-contained file of about 1,170 lines, plus `api/canvas.js` (Canvas feed fetcher on Vercel) |
 | Plans | `ROADMAP.md` |
 | Public website | Vercel project `maxi` (team `maxi-28ce`), https://maxi-smoky.vercel.app. It deploys `index.html` from `main` automatically on every push. |
 | Accounts and cloud saving | Supabase project `bhuiqfgqppynxzcxmskz` ("tanjorin3's Project"), table `public.planner_docs` |
@@ -46,7 +46,7 @@ If the artifact was changed outside this repo, pull it back first with `read_fil
   - Events: `openEv`, plus the label editor (`renderLabList`).
   - Study: `EXAMY`/`BIGY` regexes choose suggestions. `trueCourse()` strips codes and sections from course labels. `freeBlocks()` finds free time (it respects commitments, 30 min buffer around shift/clinical/volunteer, 10 min otherwise, lighter on heavy days). `planGoal()` spreads a goal's hours into sessions, and `renderStudy()` draws the tab. Then the Pomodoro (`P`, `renderPomo`).
   - Money: `renderMoney()` uses `hoursBy()` and each label's `rate`. The income goal is optional (`S.settings.goalOn`).
-  - Import: `readShot()` sends a screenshot to Claude via the `sample` capability and gets JSON back. `parseText()` is the paste fallback. `showReview()` lets the user confirm before adding. `parseICS`, `prepICS` and `runICS` import Canvas `.ics`, with one label per course by default (`courseLabel`, `shortCourse`). Canvas feed links (`getFeed`, `quietSync`) are saved, but web pages are usually blocked by CORS, so the `.ics` file is the fallback.
+  - Import: `readShot()` sends a screenshot to Claude via the `sample` capability and gets JSON back. `parseText()` is the paste fallback. `showReview()` lets the user confirm before adding. `parseICS`, `prepICS` and `runICS` import Canvas `.ics`, with one label per course by default (`courseLabel`, `shortCourse`). Canvas feed links (`getFeed`, `quietSync`) are fetched through `api/canvas.js`, a Vercel serverless function (POST the feed URL as the body; it only accepts `https://<host>/feeds/calendars/<id>.ics` and only returns VCALENDAR text, so it isn't an open proxy). Outside the Vercel site, `getFeed` calls `https://maxi-smoky.vercel.app/api/canvas`. `quietSync` re-checks the feed hourly while maxi is open.
   - Accounts (on Vercel, or anywhere outside Claude): `cloudBoot()` loads supabase-js from jsDelivr and shows the `#auth` sign-in screen (sign in, create account, forgot password, choose new password). Email and password, PKCE flow. `sbDb(uid)` wraps the `planner_docs` table in the same `collection().doc().get()/set()` shape as Claude's `db`, so `save`, `saveInk` and `loadInk` work unchanged. `startCloud(user)` wipes local data if a different person used the device before (`maxi.owner` key), then `syncDown()`. Sign out clears local data and reloads. The publishable key in the file is meant to be public; row-level security keeps every person to their own rows.
   - `pullCloud()` runs `syncDown()` when maxi comes back to the front and every 30 seconds, skipping while a modal, input or Pencil stroke is active. `syncDown()` only pushes when the local copy is newer. Sync failures show in Settings via `syncFail()`.
   - The `authenticated` role needs table grants (`select, insert, update, delete`) on `planner_docs`; this Supabase project doesn't grant them by default, and without them every save silently fails.
@@ -88,7 +88,7 @@ In Supabase, `planner_docs` has one row per user and key: `state` holds the JSON
 
 ## Known limits
 
-- Canvas feed links can't be fetched from a web page because of CORS, so the `.ics` file import is the fallback. Auto-sync is planned for the native app.
+- Canvas feed links only work through `api/canvas.js` on Vercel (Canvas blocks web pages with CORS). Inside the Claude artifact the call may be blocked, so the `.ics` file stays as the fallback.
 - Apple Pencil double-tap or squeeze to switch to the eraser isn't possible on the web. It's planned for the native app.
 - Supabase's built-in email sender only delivers to the project's own team members, a few emails an hour. Before others sign up, add custom SMTP (Supabase > Authentication > Emails) or turn off "Confirm email".
 - Screenshot import needs the Claude `sample` capability, so on the Vercel site it isn't available yet. Outside Claude, users paste the schedule text instead.

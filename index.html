@@ -436,7 +436,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="card">
             <h2>Canvas calendar</h2>
             <p class="sub">Bring in every assignment, quiz and class event from Canvas. Importing again updates items rather than duplicating them.</p>
-            <ol class="steps"><li><b>Canvas app on iPad or iPhone:</b> Settings, then <b>Subscribe to Calendar Feed</b>. When it offers to add it to Apple Calendar, copy the link instead.</li><li><b>Canvas on the web:</b> Calendar, then <b>Calendar Feed</b> (bottom right), and copy the link.</li></ol>
+            <ol class="steps"><li><b>Easiest, on a computer:</b> open Canvas in your browser, go to <b>Calendar</b>, click <b>Calendar Feed</b> at the bottom right, and copy the link. Send it to yourself if you want to paste it on your iPad.</li><li><b>On iPad or iPhone:</b> open Canvas in Safari, go to <b>Calendar</b>, scroll down, tap <b>Calendar Feed</b>, then press and hold the link and choose <b>Copy</b>. In the Canvas Student app it's under Settings, <b>Subscribe to Calendar Feed</b>.</li><li>Paste it below and tap <b>Import from link</b>. After that, maxi checks Canvas for new assignments every hour while it's open.</li></ol>
             <label class="fld" for="icsUrl">Canvas calendar link<input id="icsUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="webcal://school.instructure.com/feeds/calendars/user_…"></label>
             <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn blue" id="icsLink">Import from link</button><button class="btn" id="icsPaste">Paste</button></div>
             <label class="chk" style="margin:12px 0 4px"><input type="checkbox" id="icsPer" checked>Give each course its own label</label>
@@ -1048,16 +1048,19 @@ $('#icsFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(
 $('#icsGo').onclick=()=>runICS($('#icsTxt').value);
 $('#icsPer').onchange=e=>{S.settings.icsPer=e.target.checked;save()};
 const feedUrl=u=>{u=String(u||'').trim().replace(/^webcals?:\/\//i,'https://');return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:null};
-async function getFeed(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);const t=await r.text();if(!/BEGIN:VCALENDAR/.test(t))throw new Error('not ics');return t}
+// Canvas won't let web pages read the feed, so maxi's own server fetches it (api/canvas.js on Vercel).
+const FEED_API=/\.vercel\.app$/.test(location.hostname)?'/api/canvas':'https://maxi-smoky.vercel.app/api/canvas';
+async function getFeed(u){let r;try{r=await fetch(FEED_API,{method:'POST',body:u,cache:'no-store'})}catch(e){r=await fetch(u,{cache:'no-store'})}
+  if(!r.ok){let m='';try{m=(await r.json()).status}catch(e){}throw new Error('http '+(m||r.status))}const t=await r.text();if(!/BEGIN:VCALENDAR/.test(t))throw new Error('not ics');return t}
 $('#icsPaste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t)$('#icsUrl').value=t.trim()}catch(e){$('#icsUrl').focus();$('#icsStatus').textContent='Tap and hold in the box, then choose Paste.'}};
 $('#icsLink').onclick=async()=>{
   const u=feedUrl($('#icsUrl').value);
   if(!u){$('#icsStatus').textContent='Paste the link that starts with webcal:// or https:// from Canvas.';return}
-  if(!/\/feeds\/calendars\//.test(u)&&!/\.ics(\?|$)/i.test(u)){$('#icsStatus').textContent='That link does not look like a Canvas calendar feed. It usually contains /feeds/calendars/.';return}
+  if(!/\/feeds\/calendars\/[\w-]+\.ics$/i.test(u.split(/[?#]/)[0])){$('#icsStatus').textContent='That link does not look like a Canvas calendar feed. It usually contains /feeds/calendars/.';return}
   S.settings.canvasUrl=u;save();
   $('#icsStatus').innerHTML='<span class="spin"></span>Connecting to Canvas…';
   try{const t=await getFeed(u);S.settings.canvasSynced=Date.now();save();runICS(t)}
-  catch(e){$('#icsStatus').textContent='Your link is saved, but Canvas only lets apps, not web pages, read it. Use the .ics file below for now; the iPad app version will sync from this link automatically.';$('#icsAlt').open=true}
+  catch(e){$('#icsStatus').textContent=/http (401|403|404)/.test(e.message)?'Canvas didn\'t accept that link. Copy a fresh one from Canvas and paste it again.':'Couldn\'t reach Canvas just now. Check your internet and try again, or use the .ics file below.';$('#icsAlt').open=/http (401|403|404)/.test(e.message)?false:true}
 };
 async function quietSync(){const u=S.settings.canvasUrl;if(!u)return;try{const t=await getFeed(u);const{items}=prepICS(t);let add=0;
   for(const p of items){const s=pd(p.date+'T'+p.start),e=pd(p.date+'T'+p.end);const o={title:p.title,label:p.label,start:iso(s),end:p.due?iso(s):iso(e<=s?addD(e,1):e),due:p.due||undefined,notes:p.notes,src:'canvas',uid:p.uid};const ex=S.events.find(x=>x.uid===p.uid);if(ex)Object.assign(ex,{...o,label:ex.label});else{S.events.push({id:uid(),...o});add++}}
@@ -1089,6 +1092,7 @@ $$('a[data-v=planner]').forEach(a=>a.addEventListener('click',e=>{e.preventDefau
 swatches();route();
 $('#icsUrl').value=S.settings.canvasUrl||'';$('#icsPer').checked=S.settings.icsPer!==false;
 if(S.settings.canvasUrl&&Date.now()-(S.settings.canvasSynced||0)>36e5)quietSync();
+setInterval(()=>{if(S.settings.canvasUrl&&!document.hidden&&Date.now()-(S.settings.canvasSynced||0)>36e5)quietSync()},6e5);
 window.addEventListener('resize',()=>{if(view==='planner'&&mode==='week')render()});
 setInterval(()=>{if(view==='planner'&&mode!=='month'&&!stroke&&!document.activeElement?.closest('#pages'))renderPlanner()},60000);
 // Pull the saved planner down; the newest copy wins.

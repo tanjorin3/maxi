@@ -307,6 +307,107 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(prefers-color-scheme:dark){.alinks button{color:light-dark(var(--cover),#9fb0ff)}}
 .amsg{font-size:14px;font-weight:600;min-height:20px;margin:0;color:var(--soft)}
 .amsg.err{color:#d9480f}
+/* HOME: the scrolling "how it works" page people see before they sign in (website only) */
+.home{position:fixed;inset:0;z-index:90;overflow-y:auto;overflow-x:hidden;background:var(--bg);color:var(--ink);scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.hbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:12px max(20px,env(safe-area-inset-left)) 12px max(20px,env(safe-area-inset-right));background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hbar .abrand{font-size:22px}.hbar .abrand svg{width:32px;height:32px}
+.hjump{display:flex;gap:4px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.hjump button{border:0;background:none;height:40px;padding:0 12px;border-radius:999px;font-weight:650;font-size:14.5px;color:var(--soft)}
+.hjump button:hover{background:var(--line2);color:var(--ink)}
+.hbar .acts{display:flex;gap:8px;margin-left:auto}
+.hbar .acts .btn{height:40px}
+.hero{background:var(--cover);color:#fff;padding:72px 24px 84px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 20%,rgba(255,255,255,.10),transparent 40%),radial-gradient(circle at 85% 80%,rgba(255,90,60,.22),transparent 45%);pointer-events:none}
+.hero>*{position:relative}
+.hero .abrand{justify-content:center;font-size:44px;color:#fff}.hero .abrand svg{width:62px;height:62px}
+.hero .abrand svg rect{fill:#fff}.hero .abrand svg path:first-of-type{stroke:#2443c9}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:26px auto 14px;max-width:16ch}
+.hero h1 i{font-style:normal;color:#ffb3a3}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:36em;margin:0 auto;color:rgba(255,255,255,.86)}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hero .btn{height:50px;padding:0 22px;font-size:16.5px;border-radius:12px}
+.hero .btn.out{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .btn.out:hover{background:rgba(255,255,255,.1)}
+.hcue{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-top:40px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:650;font-size:14.5px;min-height:44px}
+.hcue svg{animation:hbob 1.8s ease-in-out infinite}
+@keyframes hbob{50%{transform:translateY(5px)}}
+.hsec{max-width:1120px;margin:0 auto;padding:84px 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;scroll-margin-top:64px}
+.hsec.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.hsec.flip .htxt{order:2}
+.hsec+.hsec{border-top:1px solid var(--line)}
+.hkick{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--k,var(--h3))}
+.hkick::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--k,var(--h3))}
+.htxt h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:12px 0 14px}
+.htxt>p{font-size:17px;color:var(--soft);margin:0 0 18px;max-width:34em}
+.hlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hlist li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.hlist li::before{content:"";flex:none;width:22px;height:22px;margin-top:0;border-radius:50%;background:color-mix(in srgb,var(--k,var(--h3)) 16%,var(--paper)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat}
+.hlist b{font-weight:700}
+/* mock-ups: little drawings of each tab, made from the app's own colours */
+.mock{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 60px -34px rgba(20,30,80,.45);position:relative}
+.mock .mh{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-weight:800;font-size:18px}
+.mock .mh small{font-weight:600;font-size:13px;color:var(--soft)}
+.mweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mday{display:grid;gap:5px;align-content:start;min-height:220px;padding:6px 4px;border-radius:10px;background:var(--field)}
+.mday>b{font-weight:800;font-size:12px;text-align:center;color:var(--soft);line-height:1.1}.mday>b span{display:block;font-size:18px;color:var(--ink)}
+.mday.today>b span{color:#fff;background:var(--accent);border-radius:8px;width:30px;margin:2px auto 0}
+.mev{border-radius:7px;padding:4px 5px;font-size:11px;font-weight:700;line-height:1.2;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,var(--paper));border-left:3px solid var(--c);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mev.tall{padding-block:12px}
+.mev small{display:block;font-weight:600;color:var(--soft)}
+.mink{position:absolute;right:16px;bottom:16px;width:min(46%,230px);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px -18px rgba(0,0,0,.4);transform:rotate(-2deg)}
+.mink h4{margin:0;font:700 24px/1 Caveat,cursive;color:var(--h3)}
+.mink p{margin:4px 0 0;font:500 21px/1.15 Caveat,cursive}
+.mink svg{display:block;margin-top:2px}
+.mpen{position:absolute;right:-12px;top:-14px;width:52px;height:52px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 10px 20px -8px rgba(255,90,60,.7)}
+.mexam{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:color-mix(in srgb,#7c4dff 10%,var(--paper));margin-bottom:14px}
+.mexam .dt{flex:none;width:48px;height:48px;border-radius:12px;background:#7c4dff;color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:18px;line-height:1}.mexam .dt small{display:block;font-size:10px;letter-spacing:.06em}
+.mexam b{display:block;font-size:15.5px}.mexam div>span{font-size:13px;color:var(--soft)}.mexam .dt>span{color:#fff;font-size:18px}
+.mslots{display:grid;gap:10px}
+.mslots>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;align-items:center}
+.mslots>div>b{font-size:13px;font-weight:800}
+.mslots .ch{display:flex;gap:6px;flex-wrap:wrap}
+.mslots i{font-style:normal;height:32px;padding:0 11px;border-radius:999px;display:inline-flex;align-items:center;border:1px solid color-mix(in srgb,#7c4dff 40%,var(--line));font-size:13px;font-weight:650}
+.mslots i.on{background:#7c4dff;border-color:#7c4dff;color:#fff}
+.mslots i.no{border-style:dashed;color:var(--soft);opacity:.7}
+.mfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft);font-weight:600}
+.mfoot .btn{height:38px;pointer-events:none}
+.mmoney{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.mstat{background:var(--field);border-radius:14px;padding:12px 14px}.mstat small{display:block;font-size:12.5px;color:var(--soft);font-weight:650}.mstat b{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mbars{display:grid;gap:10px}
+.mbars>div{display:grid;grid-template-columns:96px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:13.5px;font-weight:650}
+.mbars span{height:14px;border-radius:7px;background:var(--line2);overflow:hidden}.mbars span i{display:block;height:100%;border-radius:7px;background:var(--c)}
+.mbars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.mgoal{margin-top:16px;font-size:13.5px;font-weight:650;color:var(--soft)}.mgoal span{display:block;height:10px;border-radius:5px;background:var(--line2);margin-top:6px;overflow:hidden}.mgoal span i{display:block;height:100%;width:64%;background:var(--accent);border-radius:5px}
+.mimp{display:grid;grid-template-columns:minmax(0,4fr) auto minmax(0,6fr);gap:14px;align-items:center}
+.mshot{border-radius:16px;background:#1b1d29;padding:10px 8px;color:#e8e9f1;font-size:10.5px;line-height:1.3;transform:rotate(-3deg)}
+.mshot b{display:block;font-size:11.5px;margin-bottom:6px;color:#fff}
+.mshot div{background:#2a2d3d;border-radius:6px;padding:5px 6px;margin-top:5px}.mshot div.me{background:#3a3170;outline:1px solid #9a85ff}
+.marrow{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
+.mrev{display:grid;gap:8px}
+.mrev>div{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--field);font-size:13px;font-weight:650}
+.mrev>div i{flex:none;width:18px;height:18px;border-radius:5px;background:var(--cover);display:grid;place-items:center}
+.mrev>div small{margin-left:auto;color:var(--soft);font-weight:600}
+.msrc{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.msrc span{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:var(--field);font-size:13px;font-weight:700}
+.mthemes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mtheme{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.mtheme .cv{height:56px;background:var(--t);position:relative}
+.mtheme .cv::after{content:"";position:absolute;left:10px;bottom:10px;width:26px;height:6px;border-radius:3px;background:var(--a)}
+.mtheme .pg{padding:8px 10px;display:grid;gap:5px;background:var(--p,var(--paper))}
+.mtheme .pg i{height:6px;border-radius:3px;background:color-mix(in srgb,var(--t) 22%,transparent)}.mtheme .pg i:nth-child(2){width:70%}
+.mtheme small{display:block;padding:6px 10px 9px;font-size:12px;font-weight:700;color:var(--soft);background:var(--p,var(--paper))}
+.msoon{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,var(--paper));color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.hend{background:var(--cover);color:#fff;text-align:center;padding:72px 24px calc(72px + env(safe-area-inset-bottom))}
+.hend h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;margin:0 0 10px;font-weight:800}
+.hend p{margin:0 auto 26px;color:rgba(255,255,255,.85);font-size:17px;max-width:32em}
+.hend .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hend .btn{height:50px;padding:0 22px;font-size:16.5px;border-radius:12px}
+.hend .btn.out{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.ahome{border:0;background:none;color:var(--soft);font-weight:650;font-size:14px;min-height:40px;padding:0;justify-self:center}
+@media(prefers-color-scheme:dark){.hero .abrand svg rect{fill:#fff}}
+@media(max-width:1000px){.hjump{display:none}}
+@media(max-width:860px){.hsec,.hsec.flip{grid-template-columns:minmax(0,1fr);gap:34px;padding:64px 24px}.hsec.flip .htxt{order:0}}
+@media(max-width:560px){.mday{min-height:180px}.mev{font-size:9.5px}.mimp{grid-template-columns:minmax(0,1fr)}.marrow{transform:rotate(90deg);justify-self:center}.mthemes{grid-template-columns:repeat(2,minmax(0,1fr))}.hbar .acts .btn.ghost{display:none}}
+@media(prefers-reduced-motion:reduce){.home{scroll-behavior:auto}.hcue svg{animation:none}}
 @media(prefers-reduced-motion:reduce){.app{transition:none}.toast,.inkbar,.fab svg{transition:none}.spin{animation:none}}
 @media(max-width:1100px){.cols,.cols.wide{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.app,.app.slim{grid-template-columns:minmax(0,1fr)}.side{display:none}.mnav{display:flex}.top h1{font-size:20px}.inkbar{max-width:calc(100vw - 110px)}}
@@ -493,6 +594,151 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </main>
 </div>
 
+<div class="home" id="home" hidden>
+  <header class="hbar">
+    <div class="abrand"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#2443c9"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<span class="i">i</span></span></div>
+    <nav class="hjump" aria-label="How it works"><button type="button" data-to="hPlanner">Planner</button><button type="button" data-to="hStudy">Study</button><button type="button" data-to="hMoney">Money</button><button type="button" data-to="hImport">Import</button><button type="button" data-to="hYours">Make it yours</button></nav>
+    <div class="acts"><button type="button" class="btn ghost" data-auth="in">Sign in</button><button type="button" class="btn pri" data-auth="up">Get started</button></div>
+  </header>
+
+  <section class="hero">
+    <div class="abrand"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<span class="i">i</span></span></div>
+    <h1>Lectures, clinicals, shifts, life. <i>Maximize every hour.</i></h1>
+    <p>One planner for students who also work, do clinicals or volunteer. Your classes, your job and your study time finally live in the same week.</p>
+    <div class="row"><button type="button" class="btn pri" data-auth="up">Create an account</button><button type="button" class="btn out" data-auth="in">I already have one</button></div>
+    <button type="button" class="hcue" data-to="hPlanner">See how it works<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  </section>
+
+  <section class="hsec" id="hPlanner" style="--k:var(--h3)">
+    <div class="htxt">
+      <span class="hkick">Planner</span>
+      <h2>Your whole week on one page.</h2>
+      <p>Lectures, clinicals, work shifts and volunteering sit side by side, each in its own color, so you can see where your time really goes.</p>
+      <ul class="hlist">
+        <li><span><b>Day, week and month</b> spreads that look like a paper planner.</span></li>
+        <li><span><b>Write right on the page</b> with Apple Pencil. Your finger still scrolls and taps.</span></li>
+        <li><span><b>To-dos, notes and what's due soon</b> next to every day.</span></li>
+        <li><span><b>Weekly repeats</b> for classes, so you add them once.</span></li>
+      </ul>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mpen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+      <div class="mh">This week <small>Sun – Sat</small></div>
+      <div class="mweek">
+        <div class="mday"><b>Sun<span>6</span></b><div class="mev" style="--c:#14b8a6">Food bank<small>10 – 1</small></div></div>
+        <div class="mday today"><b>Mon<span>7</span></b><div class="mev" style="--c:#2443c9">Pharm<small>9:00</small></div><div class="mev" style="--c:#f59e0b">Shift<small>4 – 10</small></div></div>
+        <div class="mday"><b>Tue<span>8</span></b><div class="mev tall" style="--c:#10b981">Clinical<small>6:30 – 3</small></div></div>
+        <div class="mday"><b>Wed<span>9</span></b><div class="mev" style="--c:#2443c9">Pharm<small>9:00</small></div><div class="mev" style="--c:#7c4dff">Study<small>1 – 3</small></div><div class="mev" style="--c:#f59e0b">Shift<small>5 – 10</small></div></div>
+        <div class="mday"><b>Thu<span>10</span></b><div class="mev tall" style="--c:#10b981">Clinical<small>6:30 – 3</small></div></div>
+        <div class="mday"><b>Fri<span>11</span></b><div class="mev" style="--c:#ff5a3c">Exam 2<small>Due 9am</small></div><div class="mev" style="--c:#2443c9">Pharm<small>9:00</small></div></div>
+        <div class="mday"><b>Sat<span>12</span></b><div class="mev" style="--c:#f59e0b">Shift<small>7 – 3</small></div></div>
+      </div>
+      <div class="mink"><h4>To-do</h4><p>care plan draft</p><p>buy scrubs</p><svg width="120" height="14" viewBox="0 0 120 14"><path d="M2 9c14-6 24 4 38-1s22-5 34 0 26 3 44-3" fill="none" stroke="#ff5a3c" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    </div>
+  </section>
+
+  <section class="hsec flip" id="hStudy" style="--k:#7c4dff">
+    <div class="htxt">
+      <span class="hkick">Study</span>
+      <h2>Study time that fits around everything else.</h2>
+      <p>Tap an exam or assignment and maxi shows the open times you actually have before it's due, around your classes and shifts. You pick the ones you want.</p>
+      <ul class="hlist">
+        <li><span><b>Exams and big assignments</b> show up on their own from your class schedule.</span></li>
+        <li><span><b>You stay in charge.</b> Nothing gets planned until you tap Add.</span></li>
+        <li><span><b>Room to breathe.</b> It leaves a gap before and after shifts and clinicals.</span></li>
+        <li><span><b>A focus timer</b> built in for when it's time to sit down and study.</span></li>
+      </ul>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mexam"><div class="dt"><span><small>FRI</small>11</span></div><div><b>Pharmacology Exam 2</b><span>4 days away · pick your study times</span></div></div>
+      <div class="mslots">
+        <div><b>Mon 7</b><div class="ch"><i>12:00</i><i class="on">1:00</i><i>2:00</i></div></div>
+        <div><b>Tue 8</b><div class="ch"><i class="no">Clinical</i><i>5:00</i><i>7:30</i></div></div>
+        <div><b>Wed 9</b><div class="ch"><i class="on">1:00</i><i>3:30</i></div></div>
+        <div><b>Thu 10</b><div class="ch"><i>4:00</i><i class="on">6:00</i><i>8:00</i></div></div>
+      </div>
+      <div class="mfoot"><span>3 sessions · 4½ hours</span><span class="btn pri">Add</span></div>
+    </div>
+  </section>
+
+  <section class="hsec" id="hMoney" style="--k:#10b981">
+    <div class="htxt">
+      <span class="hkick">Money</span>
+      <h2>See what your hours are worth.</h2>
+      <p>Give a job its hourly pay once. maxi adds up the shifts on your calendar and shows what you've earned this week and this month.</p>
+      <ul class="hlist">
+        <li><span><b>Hours and pay by job,</b> worked out from your shifts.</span></li>
+        <li><span><b>Take-home estimate</b> after tax, if you want one.</span></li>
+        <li><span><b>An income goal</b> you can turn on or leave off.</span></li>
+      </ul>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mh">December</div>
+      <div class="mmoney"><div class="mstat"><small>Hours worked</small><b>68</b></div><div class="mstat"><small>Earned so far</small><b>$1,284</b></div></div>
+      <div class="mbars">
+        <div>Hospital tech<span><i style="--c:#f59e0b;width:82%"></i></span><em>$1,020</em></div>
+        <div>Tutoring<span><i style="--c:#2443c9;width:30%"></i></span><em>$264</em></div>
+        <div>Volunteer<span><i style="--c:#14b8a6;width:22%"></i></span><em>12 h</em></div>
+      </div>
+      <div class="mgoal">Goal this month: $2,000<span><i></i></span></div>
+    </div>
+  </section>
+
+  <section class="hsec flip" id="hImport" style="--k:#ff5a3c">
+    <div class="htxt">
+      <span class="hkick">Import</span>
+      <h2>Skip the typing.</h2>
+      <p>Bring your schedule in from where it already lives. You always get to check everything before it's added.</p>
+      <ul class="hlist">
+        <li><span><b>Snap your work schedule.</b> Upload a screenshot and maxi pulls out your shifts.</span></li>
+        <li><span><b>Canvas in one step.</b> Paste your Canvas calendar link and every class gets its own color.</span></li>
+        <li><span><b>Stays up to date.</b> New assignments from Canvas come in while maxi is open.</span></li>
+      </ul>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mimp">
+        <div class="mshot"><b>Unit 4 schedule</b><div>Ana R · Mon 7–3</div><div class="me">You · Mon 4–10</div><div>Jo P · Tue 7–7</div><div class="me">You · Wed 5–10</div><div class="me">You · Sat 7–3</div></div>
+        <div class="marrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="mrev">
+          <div><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M5 12l4 4 10-10"/></svg></i>Shift · Mon<small>4 – 10 pm</small></div>
+          <div><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M5 12l4 4 10-10"/></svg></i>Shift · Wed<small>5 – 10 pm</small></div>
+          <div><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M5 12l4 4 10-10"/></svg></i>Shift · Sat<small>7 am – 3</small></div>
+        </div>
+      </div>
+      <div class="msrc"><span>📸 Screenshot</span><span>🎓 Canvas link</span><span>📄 .ics file</span><span>📋 Paste text</span></div>
+    </div>
+  </section>
+
+  <section class="hsec" id="hYours" style="--k:#e11d74">
+    <div class="htxt">
+      <span class="hkick">Make it yours</span>
+      <h2>A planner that looks like you. <span class="msoon">Coming soon</span></h2>
+      <p>Right now you can pick light or dark, choose your label colors, and start your week on Sunday or Monday. Next up: themes and more ways to make maxi feel like your own planner.</p>
+      <ul class="hlist">
+        <li><span><b>Themes</b> that change the cover, the paper and the accent color.</span></li>
+        <li><span><b>Your own label colors</b> for every class, job and clinical site.</span></li>
+        <li><span><b>Layouts that fit you,</b> like your day's hours and your week's first day.</span></li>
+      </ul>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mthemes">
+        <div class="mtheme" style="--t:#2443c9;--a:#ff5a3c"><div class="cv"></div><div class="pg"><i></i><i></i></div><small>Cobalt</small></div>
+        <div class="mtheme" style="--t:#151c45;--a:#ff5a3c;--p:#171923"><div class="cv"></div><div class="pg"><i></i><i></i></div><small>Night</small></div>
+        <div class="mtheme" style="--t:#2f7d5b;--a:#f2c14e"><div class="cv"></div><div class="pg"><i></i><i></i></div><small>Sage</small></div>
+        <div class="mtheme" style="--t:#d9467a;--a:#ffd166"><div class="cv"></div><div class="pg"><i></i><i></i></div><small>Blush</small></div>
+        <div class="mtheme" style="--t:#7c4dff;--a:#22d3ee"><div class="cv"></div><div class="pg"><i></i><i></i></div><small>Lilac</small></div>
+        <div class="mtheme" style="--t:#c2410c;--a:#1b1d29"><div class="cv"></div><div class="pg"><i></i><i></i></div><small>Clay</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hend">
+    <h2>Ready to maximize your week?</h2>
+    <p>Sign in on your iPad, phone or computer and your planner follows you.</p>
+    <div class="row"><button type="button" class="btn pri" data-auth="up">Create an account</button><button type="button" class="btn out" data-auth="in">Sign in</button></div>
+  </section>
+</div>
+
 <div class="auth" id="auth" hidden><form class="acard" id="authForm" novalidate>
   <div class="abrand"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#2443c9"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<span class="i">i</span></span></div>
   <p class="aquote" id="aQuote">Lectures, clinicals, shifts, life.<br><span class="mx">Max<i>i</i></span>mize every hour.</p>
@@ -503,6 +749,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p class="amsg" id="aMsg" role="status"></p>
   <button class="btn pri" id="aGo">Sign in</button>
   <div class="alinks"><button type="button" id="aSwap">New here? Create an account</button><button type="button" id="aForgot">Forgot password?</button></div>
+  <button type="button" class="ahome" id="aHome">← See how maxi works</button>
 </form></div>
 
 <div class="scrim" id="evScrim"><form class="modal" id="evForm">
@@ -1287,10 +1534,18 @@ const AUTH={
   reset:{t:'Choose a new password',s:'At least 6 characters.',b:'Save password',sw:'',pw:true,f:false}};
 function showAuth(m,msg,err){aMode=m;const a=AUTH[m];$('#auth').hidden=false;$('#app').inert=true;if(S.sample&&!(view==='planner'&&mode==='week'))go('week');
   $('#aTitle').textContent=a.t;$('#aSub').textContent=a.s;$('#aSub').hidden=!a.s;$('#aQuote').hidden=!a.q;$('#aGo').textContent=a.b;$('#aSwap').textContent=a.sw;$('#aSwap').hidden=!a.sw;
-  $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;
+  $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;$('#aHome').hidden=!(m==='in'||m==='up');
   $('#aPw').value='';$('#aPw').autocomplete=m==='in'?'current-password':'new-password';$('#aPwWrap').firstChild.textContent=m==='reset'?'New password':'Password';
   aMsg(msg||'',err)}
-function hideAuth(){$('#auth').hidden=true;$('#app').inert=false}
+function hideAuth(){$('#auth').hidden=true;$('#home').hidden=true;$('#app').inert=false}
+// Home page: the "how it works" tour people see before signing in on the website
+function showHome(){$('#home').hidden=false;$('#auth').hidden=true;$('#app').inert=true;$('#home').scrollTop=0}
+function leaveHome(m){$('#home').hidden=true;showAuth(m,sb?'':'Loading…');setTimeout(()=>{try{$('#aEmail').focus({preventScroll:true})}catch(e){}},50)}
+document.querySelectorAll('#home [data-auth]').forEach(b=>b.onclick=()=>leaveHome(b.dataset.auth));
+document.querySelectorAll('#home [data-to]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.to);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('#aHome').onclick=showHome;
+function hadSession(){try{if(localStorage.getItem('maxi.owner'))return true;for(let i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))return true}catch(e){}
+  return /[?&#](code|error_description|access_token|token_hash|type)=/.test(location.href)}
 function aMsg(t,err){$('#aMsg').textContent=t;$('#aMsg').classList.toggle('err',!!err)}
 function aErr(e){const m=(e&&e.message)||'';
   if(/invalid login/i.test(m))return'That email and password don\'t match. Try again, or reset your password.';
@@ -1328,14 +1583,14 @@ async function startCloud(u){
   await syncDown();
 }
 function cloudBoot(){
-  showAuth('in','Loading…');$('#aGo').disabled=true;
+  showAuth('in','Loading…');$('#aGo').disabled=true;if(!hadSession())showHome();
   const sc=document.createElement('script');sc.src=SB_JS;
   sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('#aGo').disabled=false;
     if(/error_description=/.test(location.href)){showAuth('in','That link has expired or was already used. Sign in, or ask for a new link.',1);history.replaceState(null,'',location.pathname)}
     sb.auth.onAuthStateChange((ev,ses)=>{
       if(ev==='PASSWORD_RECOVERY'){showAuth('reset');return}
       if(ses&&ses.user){if(aMode!=='reset')hideAuth();if(dbUser!==ses.user.id)setTimeout(()=>startCloud(ses.user))}
-      else if(ev!=='TOKEN_REFRESHED'){db=null;dbUser=null;if(aMode==='reset'||$('#auth').hidden)showAuth('in');else if($('#aMsg').textContent==='Loading…')aMsg('')}})};
+      else if(ev!=='TOKEN_REFRESHED'){db=null;dbUser=null;if(aMode==='reset'||($('#auth').hidden&&$('#home').hidden))showAuth('in');else if($('#aMsg').textContent==='Loading…')aMsg('')}})};
   sc.onerror=()=>{let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
     if(owner){hideAuth();$('#syncNote').textContent='Offline. Changes are saved on this device for now.'}
     else aMsg('Can\'t reach maxi right now. Check your internet connection and reload.',1)};

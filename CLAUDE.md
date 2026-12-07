@@ -1,0 +1,85 @@
+# CLAUDE.md: maxi
+
+Everything a future session needs to keep building maxi.
+
+## What maxi is
+
+maxi ("maximizing") is a planner for students who also work, do clinicals or volunteer. The owner is a nursing student. It brings lectures, studying, clinicals, shifts, volunteering and life into one calendar, and aims to beat Apple Calendar, Google Calendar and Notion for this kind of student.
+
+- **iPad version (current build):** the full digital planner, with Apple Pencil handwriting on day and week spreads, plus Study, Money and Import.
+- **iPhone version (not started):** a lighter companion, not a copy. See [ROADMAP.md](ROADMAP.md).
+
+## Where it lives
+
+| What | Where |
+|---|---|
+| Live app | Claude artifact "Maxi", slug `8faee1e9-a716-40b6-885e-02005a3af6a0`, https://claude.ai/artifact/Jk58M4yPD6BpfxTG8hGrpX |
+| Source | `index.html` in this repo, a single self-contained file of about 1,060 lines |
+| Plans | `ROADMAP.md` |
+
+The live artifact and `index.html` in this repo must stay identical.
+
+## How to make an update
+
+1. Edit `index.html` in this repo.
+2. Test it in a headless browser (Playwright) at iPad sizes: landscape 1366×1024 and 1180×820, portrait 1024×1366 and 820×1180. Check light and dark mode. The previous session took screenshots and looked at them before every publish.
+3. Publish to the artifact with `publish_files` (slug above, `as: index.html`). Get `base_version` from `get_artifact` first. The artifact's capabilities (`db`, `sample` with images, `user`) are already declared and carry forward, so don't re-declare them unless you add a new one.
+4. Commit and push to `main` here, so GitHub matches the live page.
+5. Tell the owner what changed in plain language, with the artifact link.
+
+If the artifact was changed outside this repo, pull it back first with `read_file` (`paths: ["index.html"]`) and compare it to `index.html`.
+
+## Code map (`index.html`)
+
+- **`<head>` / CSS (lines 1–~420):** the design brief is in the comment at the top of `<style>`. Colors are CSS variables using `light-dark()`. Breakpoints: under 1100px Study and Money drop to one column, under 900px the sidebar is hidden and nav moves to a top strip (`.mnav`), under 700px the pages stack.
+- **HTML:** the sidebar (`.side`) has the logo, nav, mini month and labels. The main area has the top bar (`#top`) and one `<section class="view" id="v-…">` per tab: `planner`, `study`, `money`, `import` and `prefs`. There are modals for events and labels, and a toast with Undo.
+- **Script (from line ~473):**
+  - Helpers: `$`, `esc`, `dk` (date key `YYYY-MM-DD`), `pd` (parse), `iso`, `addD`, `sod`, `mon`/`wkStart` (week start honors `S.settings.weekStart`), `fT` (format time), `uid`.
+  - `seed()`: sample data for first launch (`sample:true`).
+  - State and persistence: global `S`, `save()` (localStorage, then `pushDb()` after a delay), handwriting in `ink`, `saveInk`, `loadInk`.
+  - `occ(a,b)`: expands events, including weekly `repeat`, into occurrences in a range. Use it for anything that lists events.
+  - Routing: the hash (`#day`, `#week`, `#month`, `#study`, `#money`, `#import`, `#prefs`) feeds `route()`, then `render()`. `go(h)` re-routes even when the hash is the same.
+  - Planner: `dayView`, `weekView` (long due lists collapse with "+N more"), `monthView` (more than 3 items shows 2 plus "+N more").
+  - Ink: `<canvas id="ink">`. It's Pencil-only (`pointerType==='pen'`), and fingers scroll or tap through. Floating pen button `#wTog` toggles `.writing` and the `#inkbar`. Key `inkKey()` is `d:YYYY-MM-DD` or `w:<weekStart>`.
+  - Events: `openEv`, plus the label editor (`renderLabList`).
+  - Study: `EXAMY`/`BIGY` regexes choose suggestions. `trueCourse()` strips codes and sections from course labels. `freeBlocks()` finds free time (it respects commitments, 30 min buffer around shift/clinical/volunteer, 10 min otherwise, lighter on heavy days). `planGoal()` spreads a goal's hours into sessions, and `renderStudy()` draws the tab. Then the Pomodoro (`P`, `renderPomo`).
+  - Money: `renderMoney()` uses `hoursBy()` and each label's `rate`. The income goal is optional (`S.settings.goalOn`).
+  - Import: `readShot()` sends a screenshot to Claude via the `sample` capability and gets JSON back. `parseText()` is the paste fallback. `showReview()` lets the user confirm before adding. `parseICS`, `prepICS` and `runICS` import Canvas `.ics`, with one label per course by default (`courseLabel`, `shortCourse`). Canvas feed links (`getFeed`, `quietSync`) are saved, but web pages are usually blocked by CORS, so the `.ics` file is the fallback.
+  - Boot: `window.claude.use('sample' | 'db' | 'user')`. When signed in, state syncs to `db` at `data/users/<userId>/state` (`{v: JSON}`), with ink in `ink_<key>`. The newest `saved` wins.
+
+## Data model (`S`)
+
+```
+{ v:1, sample?:true, saved:<ms>,
+  labels:[{id,name,color,rate,track}],
+  events:[{id,title,label,start,end,loc?,notes?,due?,repeat?:{until},src?:'shot'|'canvas',uid?,goal?}],
+  days:{'YYYY-MM-DD':{todo:[{t,d}]}},
+  goals:[{id,title,due,hours,ev?,label?,time}], dismissed:[…], hidden:[labelId],
+  settings:{goal,goalOn,tax,target,block,from,to,pcal,weekStart,dayFrom,dayTo,theme,icsPer,canvasUrl,canvasSynced},
+  pomo:{log:[]} }
+```
+
+The localStorage keys are `rounds.v1` (state), `rounds.ink` (handwriting) and `maxi.slim` (sidebar). The app's working name used to be "rounds", so **don't rename these keys**, or existing data will be lost. When you add a field, default it when loading (for example `S.goals=S.goals||[]`) so older saved data keeps working.
+
+## Design rules
+
+- Cobalt `#2443c9` sidebar ("planner cover"), white paper, ink `#1b1d29`, coral `#ff5a3c` for actions and today. Study is purple `#7c4dff`. Labels bring their own colors.
+- Figtree for the interface. **Figtree 800 for date numbers and day names** (the owner disliked the handwriting font there). Caveat stays for the handwritten headings on the right page ("Due soon", "To-do", "Notes") and typed to-dos, which the owner wants to keep.
+- The logo is an "m" in cobalt and an "i" in coral, shaped like an upside-down exclamation mark.
+- Weeks start on **Sunday** by default (there's a setting for Monday).
+- Long dates look like "Monday | Dec. 7th", and today looks like "Today | Dec. 6th".
+- Touch targets are at least 40px, and inputs use a 16px font so iPad doesn't zoom in.
+
+## Owner's preferences
+
+- Explain changes in plain, non-technical language, like you would to a new user, and say what they'll see.
+- When the owner says "just keep it in mind" or "don't code yet", write the idea in `ROADMAP.md` and don't build it.
+- Test at iPad sizes in both orientations before publishing. Portrait with a slimmed sidebar broke once.
+- Don't show study suggestions for things that don't need studying, like "Video Projects". The owner chooses what to study, and maxi finds the time.
+- Never commit the owner's real Canvas feed URL or any other personal data. This repo is public.
+
+## Known limits
+
+- Canvas feed links can't be fetched from a web page because of CORS, so the `.ics` file import is the fallback. Auto-sync is planned for the native app.
+- Apple Pencil double-tap or squeeze to switch to the eraser isn't possible on the web. It's planned for the native app.
+- Screenshot import needs the Claude `sample` capability. Outside Claude, users paste the schedule text instead.

@@ -58,6 +58,13 @@ async function signedInUser(req) {
   return u && u.id ? u : null;
 }
 
+// Five Claude reads per person per rolling week, counted in Supabase (table shot_uses, functions shots_left/use_shot).
+async function rpc(name, auth) {
+  const r = await fetch(SB_URL + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: SB_KEY, Authorization: auth, 'Content-Type': 'application/json' }, body: '{}' });
+  if (!r.ok) throw new Error('rpc ' + r.status);
+  return r.json();
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
@@ -73,6 +80,15 @@ module.exports = async (req, res) => {
   const img = String(b.image || '');
   if (!TYPES.includes(b.media_type) || !img || img.length > MAX_IMG || !/^[A-Za-z0-9+/=]+$/.test(img)) {
     return res.status(400).json({ error: 'bad_image' });
+  }
+
+  const auth = String(req.headers.authorization);
+  let claim;
+  try { claim = await rpc('use_shot', auth); } catch (e) { return res.status(502).json({ error: 'failed' }); }
+  if (!claim.ok) {
+    let next = null;
+    try { next = (await rpc('shots_left', auth)).next; } catch (e) {}
+    return res.status(429).json({ error: 'limit', next });
   }
 
   const client = new AnthropicClient();
@@ -95,7 +111,7 @@ module.exports = async (req, res) => {
     const text = msg.content.filter((c) => c.type === 'text').map((c) => c.text).join('');
     let out;
     try { out = JSON.parse(text); } catch (e) { return res.status(502).json({ error: 'unreadable' }); }
-    return res.status(200).json({ items: Array.isArray(out.items) ? out.items : [] });
+    return res.status(200).json({ items: Array.isArray(out.items) ? out.items : [], left: claim.left });
   } catch (e) {
     if (e instanceof AnthropicClient.RateLimitError) return res.status(429).json({ error: 'rate_limited' });
     if (e instanceof AnthropicClient.AuthenticationError) return res.status(503).json({ error: 'not_set_up' });

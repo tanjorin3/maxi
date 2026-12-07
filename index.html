@@ -1383,7 +1383,7 @@ async function readWeb(blob,kind,name,today){
   const b64=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(blob)});
   const{data}=await sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;if(!tok)throw{code:'sign_in'};
   const r=await fetch(/\.vercel\.app$/.test(location.hostname)?'/api/read-shot':'https://maxi-smoky.vercel.app/api/read-shot',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({kind,name,today,media_type:blob.type||'image/jpeg',image:b64})});
-  const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||'failed'};return j}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||'failed',next:j.next};return j}
 async function readShot(file){
   if(!file||!/^image\//.test(file.type)){setShotStatus('That file is not an image.');return}
   shotBlob=await shrink(file).catch(()=>file);$('#dropTxt').textContent='Screenshot loaded';
@@ -1398,15 +1398,16 @@ Reply with JSON only, no prose: {"items":[{"date":"YYYY-MM-DD","start":"HH:MM","
   try{
     let r;
     if(web){try{if(!(sb&&dbUser))throw{code:'not_set_up'};r=await readWeb(shotBlob,kind,name,dk(t))}
-      catch(e){if(!e||!/not_set_up|failed|unreadable|refused/.test(e.code||'failed'))throw e;
+      catch(e){if(!e||!/not_set_up|failed|unreadable|refused|limit/.test(e.code||'failed'))throw e;
+        const lim=e.code==='limit'?`You've used your 5 Claude screenshot reads this week${e.next?` (the next one frees up ${DOWL[new Date(e.next).getDay()]})`:''}, so maxi read this one on your device. `:'';
         const it=await readFree(shotBlob,kind);
-        if(!it.length){setShotStatus('Couldn\'t find shifts in that screenshot. The text it read is in the box below: fix it up and tap Read text.');$('#pasteBox').open=true;return}
-        setShotStatus(`Found ${it.length}. Check them below.`);showReview(it,`${it.length} found in your screenshot`,'Read on your device. Check the dates, times and titles, then add.'+(name?' The name filter only works with Claude reading.':''));return}}
+        if(!it.length){setShotStatus(lim+'Couldn\'t find shifts in that screenshot. The text it read is in the box below: fix it up and tap Read text.');$('#pasteBox').open=true;return}
+        setShotStatus(`${lim}Found ${it.length}. Check them below.`);showReview(it,`${it.length} found in your screenshot`,'Read on your device. Check the dates, times and titles, then add.'+(name?' The name filter only works with Claude reading.':''));return}}
     else if(typeof sampleFn.json==='function')r=await sampleFn.json(prompt,{images:[shotBlob]});
     else{const a=await sampleFn(prompt,{images:[shotBlob]});const m=String(a.text||'').match(/\{[\s\S]*\}/);r=m?JSON.parse(m[0]):{items:[]}}
     const items=(r&&Array.isArray(r.items)?r.items:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&/^\d{1,2}:\d\d$/.test(x.start)).map(x=>({title:String(x.title||'Shift').slice(0,80),date:x.date,start:x.start.padStart(5,'0'),end:String(x.end||x.start).padStart(5,'0'),loc:String(x.location||'').slice(0,80),due:!!x.due,label:x.due?labFor('canvas'):labFor(kind),src:'shot'}));
     if(!items.length){setShotStatus('No shifts found. Try a tighter crop, or check the name filter.');return}
-    setShotStatus(`Found ${items.length}. Check them below.`);showReview(items,`${items.length} found in your screenshot`,'Untick anything that is wrong, fix times, then add. Overlaps with your other plans are flagged.');
+    setShotStatus(`Found ${items.length}. Check them below.`+(r&&r.left!=null?` ${r.left} Claude read${r.left===1?'':'s'} left this week.`:''));showReview(items,`${items.length} found in your screenshot`,'Untick anything that is wrong, fix times, then add. Overlaps with your other plans are flagged.');
   }catch(e){setShotStatus(e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_set_up'?'Screenshot reading isn\'t switched on for this site yet. Paste the schedule text below instead.':e&&e.code==='sign_in'?'Your sign-in expired. Reload maxi, sign in again, and try once more.':e&&e.code==='ocr_load'?'Couldn\'t load the screenshot reader. Check your internet connection and try again.':e&&e.code==='bad_image'?'That image couldn\'t be read. Try a PNG or JPG screenshot.':e&&e.code==='not_granted'?'Claude access was declined. Paste the schedule text below instead.':'Could not read that screenshot. Try again or paste the text below.');if(e&&e.code==='not_granted')$('#pasteBox').open=true}
 }
 $('#pick').onclick=()=>$('#file').click();

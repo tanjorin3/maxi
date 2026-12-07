@@ -190,6 +190,7 @@ button{cursor:pointer}
 .gfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--soft)}
 .gfoot .row{justify-content:flex-end}
 .gfoot .btn{height:36px;padding:0 12px;font-size:14px}
+.xb.trash{display:grid;place-items:center;padding:0;width:40px;height:40px}.xb.trash:hover{color:#d9480f;border-color:currentColor}
 .xb{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--soft);font-size:18px}
 .sugs{display:flex;flex-wrap:wrap;gap:8px}
 .sugc{display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--paper));border-radius:999px;padding:3px 3px 3px 12px;font-size:14px;max-width:100%}
@@ -264,6 +265,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .abrand .i{color:var(--accent)}
 .acard h2{margin:2px 0 0;font-size:22px}
 .acard .sub{margin:-6px 0 0}
+.acard .sub.q{font-size:17px;font-weight:650;color:var(--ink);line-height:1.4}
+.mx{font-weight:850;color:light-dark(var(--cover),#9fb0ff)}.mx i{font-style:normal;color:var(--accent)}
 .acard .btn.pri{height:46px;justify-content:center;font-size:16px}
 .alinks{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .alinks button{border:0;background:none;padding:8px 0;min-height:40px;color:var(--cover);font-weight:650;font-size:14px}
@@ -459,7 +462,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="auth" id="auth" hidden><form class="acard" id="authForm" novalidate>
   <div class="abrand"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#2443c9"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<span class="i">i</span></span></div>
   <h2 id="aTitle">Sign in</h2>
-  <p class="sub" id="aSub">Your planner, the same on your iPad and your phone.</p>
+  <p class="sub q" id="aSub">Lectures, clinicals, shifts, life.<br><span class="mx">Max<i>i</i></span>mize every hour.</p>
   <label class="fld" for="aEmail" id="aEmailWrap">Email<input type="email" id="aEmail" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
   <label class="fld" for="aPw" id="aPwWrap">Password<input type="password" id="aPw" autocomplete="current-password"></label>
   <p class="amsg" id="aMsg" role="status"></p>
@@ -553,12 +556,26 @@ if(!S||!S.labels){S=seed();fresh=true}
 try{ink=JSON.parse(localStorage.getItem('rounds.ink'))||{}}catch(e){ink={}}
 let saveT=null;
 function save(){fresh=false;S.saved=Date.now();try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,800)}
-function saveInk(k){try{localStorage.setItem('rounds.ink',JSON.stringify(ink))}catch(e){}if(db&&dbUser)db.collection('data/users/'+dbUser).doc('ink_'+k.replace(':','_')).set({v:JSON.stringify(ink[k]||[])}).catch(()=>{})}
+// Handwriting: each page carries the time it was last changed, so the newest copy wins (erasing syncs too).
+let inkT={},inkDirty={};try{inkT=JSON.parse(localStorage.getItem('rounds.inkT'))||{};inkDirty=JSON.parse(localStorage.getItem('rounds.inkDirty'))||{}}catch(e){}
+const inkDoc=k=>'ink_'+k.replace(':','_');
+function keepInk(){try{localStorage.setItem('rounds.ink',JSON.stringify(ink));localStorage.setItem('rounds.inkT',JSON.stringify(inkT));localStorage.setItem('rounds.inkDirty',JSON.stringify(inkDirty))}catch(e){}}
+function saveInk(k){inkT[k]=Date.now();inkDirty[k]=1;keepInk();pushInk(k)}
+function pushInk(k){if(!db||!dbUser)return;const t=inkT[k]||Date.now();inkT[k]=t;db.collection('data/users/'+dbUser).doc(inkDoc(k)).set({v:JSON.stringify({t,s:ink[k]||[]})}).then(()=>{if(inkT[k]===t){delete inkDirty[k];keepInk()}syncOK()},inkFail)}
+function flushInk(){Object.keys(inkDirty).forEach(pushInk)}
+function eraseCloudInk(){if(sb&&dbUser)sb.from('planner_docs').update({v:JSON.stringify({t:Date.now(),s:[]}),updated_at:new Date().toISOString()}).eq('user_id',dbUser).like('key','ink\\_%').then(()=>{},()=>{})}
 function pushDb(){if(db&&dbUser)db.collection('data/users/'+dbUser).doc('state').set({v:JSON.stringify(S)}).then(syncOK,syncFail)}
 let syncMsg='';function syncOK(){if(syncMsg)$('#syncNote').textContent=syncMsg}
+function inkFail(){$('#syncNote').textContent='Couldn\'t upload your latest handwriting just now. It\'s safe on this device and maxi will keep trying.'}
 function syncFail(){$('#syncNote').textContent='Couldn\'t reach your account just now. Changes are safe on this device and will upload with your next change.'}
 const inkLoaded=new Set();
-function loadInk(k){if(!db||!dbUser||inkLoaded.has(k))return;inkLoaded.add(k);db.collection('data/users/'+dbUser).doc('ink_'+k.replace(':','_')).get().then(s=>{const d=s&&(s.data?s.data():s);if(d&&d.v){const a=JSON.parse(d.v);if(a.length>=(ink[k]||[]).length){ink[k]=a;try{localStorage.setItem('rounds.ink',JSON.stringify(ink))}catch(e){}if(inkKey()===k)drawInk()}}}).catch(()=>{})}
+function loadInk(k){if(!db||!dbUser||inkLoaded.has(k))return;inkLoaded.add(k);db.collection('data/users/'+dbUser).doc(inkDoc(k)).get().then(s=>{const d=s&&(s.data?s.data():s);const mine=ink[k]||[],lt=inkT[k]||0;
+  if(!d||!d.v){if(mine.length||inkDirty[k])pushInk(k);return}
+  const o=JSON.parse(d.v),a=Array.isArray(o)?o:(o.s||[]),rt=Array.isArray(o)?0:(o.t||0);
+  // older saves had no time: fall back to keeping whichever copy has more strokes
+  const theirs=rt||lt?rt>lt:a.length>mine.length;
+  if(theirs){ink[k]=a;inkT[k]=rt;delete inkDirty[k];keepInk();if(inkKey()===k&&!stroke)drawInk()}
+  else if(lt>rt||!rt&&mine.length>a.length)pushInk(k)}).catch(()=>{inkLoaded.delete(k)})}
 
 /* ---------- events ---------- */
 const lab=id=>S.labels.find(l=>l.id===id)||{id,name:'Other',color:'#888',rate:0};
@@ -780,7 +797,7 @@ $('#labList').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]'
 $('#labSw').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b||swFor==null)return;S.labels[swFor].color=b.dataset.col;save();renderLabList();$('#labSw').hidden=true;render()});
 $('#labAdd').onclick=()=>{S.labels.push({id:uid(),name:'New label',color:SW[S.labels.length%SW.length],rate:0,track:false});save();renderLabList();$('#labList').lastElementChild.querySelector('input').select()};
 $('#labDone').onclick=()=>{$('#labScrim').classList.remove('on');render()};
-$('#clearSample').onclick=()=>confirmBox('Remove all sample events, labels stay?',()=>{S.events=[];S.days={};S.sample=false;ink={};saveInk('x');save();render();toast('Sample data cleared')});
+$('#clearSample').onclick=()=>confirmBox('Remove all sample events, labels stay?',()=>{S.events=[];S.days={};S.goals=[];S.sample=false;const ks=Object.keys(ink);ink={};ks.forEach(saveInk);save();render();toast('Sample data cleared')});
 
 /* ---------- confirm + toast ---------- */
 let cfFn=null;function confirmBox(t,fn){$('#cfTxt').textContent=t;cfFn=fn;$('#cfScrim').classList.add('on')}
@@ -820,7 +837,7 @@ function planGoal(g){
   if(firsts.length>=n){for(let i=0;i<n;i++)pick.push(firsts[n===1?firsts.length-1:Math.round(i*(firsts.length-1)/(n-1))])}
   else{pick.push(...firsts);for(const d of days){if(pick.length>=n)break;if(d[1])pick.push(d[1])}}
   let rem=need-done-plan;pick.sort((x,y)=>x.s-y.s);
-  return pick.map(b=>{const len=Math.max(15,Math.min(S.settings.block,rem));rem-=len;const id=uid();S.events.push({id,title:'Study: '+g.title,label:studyLabel(),start:iso(b.s),end:iso(new Date(+b.s+len*6e4)),goal:g.id});return id});
+  return pick.map(b=>{const len=Math.max(15,Math.min(S.settings.block,rem));rem-=len;const id=uid();const c=courseOf(g.label);S.events.push({id,title:'Study: '+g.title+(c&&!g.title.includes(c)?' · '+c:''),label:studyLabel(),start:iso(b.s),end:iso(new Date(+b.s+len*6e4)),goal:g.id});return id});
 }
 const dayHead=d=>`${dk(d)===dk(new Date())?'Today':DOWL[d.getDay()]} | ${longDate(d)}`;
 const shortH=m=>fH(m/60);
@@ -838,8 +855,8 @@ function renderStudy(){
   const dues=occ(now,addD(now,28),true).filter(o=>o.ev.due);
   $('#gList').innerHTML=dues.map(o=>`<option value="${esc(o.ev.title)}" label="${esc([courseOf(o.ev.label),DOW[o.s.getDay()]+' '+longDate(o.s)].filter(Boolean).join(' · '))}">`).join('');
   if(!$('#gDue').value)$('#gDue').value=dk(addD(now,7));
-  const taken=new Set(S.goals.map(g=>g.ev)),takenT=new Set(S.goals.map(g=>g.title.toLowerCase()));
-  const sug=dues.filter(o=>BIGY.test(o.ev.title)&&!taken.has(o.ev.id+'@'+dk(o.s))&&!takenT.has(o.ev.title.toLowerCase())&&!S.dismissed.includes(o.ev.id+'@'+dk(o.s))).slice(0,6);
+  const taken=new Set(S.goals.map(g=>g.ev)),takenT=new Set(S.goals.map(g=>g.title.toLowerCase()+'|'+(g.label||'')));
+  const sug=dues.filter(o=>BIGY.test(o.ev.title)&&!taken.has(o.ev.id+'@'+dk(o.s))&&!takenT.has(o.ev.title.toLowerCase()+'|'+(o.ev.label||''))&&!S.dismissed.includes(o.ev.id+'@'+dk(o.s))).slice(0,6);
   $('#gSug').innerHTML=sug.length?`<p class="h3s">Exams/assignments coming up</p><div class="sugs">${sug.map(o=>{const c=courseOf(o.ev.label);return `<span class="sugc" style="--c:${esc(c?o.c:'#7c4dff')}"><i></i><span>${esc(o.ev.title)}</span>${c?`<span class="crs">${esc(c)}</span>`:''}<small>· ${DOW[o.s.getDay()]} ${longDate(o.s)}</small><button data-gsug="${o.ev.id}@${dk(o.s)}" aria-label="Add to study plan">+ Add</button><button class="no" data-gno="${o.ev.id}@${dk(o.s)}" aria-label="Not needed">×</button></span>`}).join('')}</div>`:'';
   // goals
   const act=S.goals.filter(g=>pd(g.due)>addD(now,-1)).sort((a,b)=>pd(a.due)-pd(b.due));
@@ -850,7 +867,7 @@ function renderStudy(){
     <div class="gfoot"><span>${shortH(m.done)} done · ${shortH(m.plan)} planned${left?` · <b style="color:var(--ink)">${shortH(left)} to plan</b>`:''} · goal ${g.hours}h</span><span class="row">${left&&!past?`<button class="btn" data-gplan="${g.id}">Plan ${shortH(left)}</button>`:''}<button class="xb" data-gdel="${g.id}" aria-label="Remove ${esc(g.title)}">×</button></span></div></div>`}).join(''):`<p class="empty" style="margin-top:18px">Nothing in your plan yet. Add an exam or a big assignment above.</p>`;
   // upcoming sessions
   const ss=occ(now,addD(now,14),true).filter(o=>o.ev.label===studyLabel()&&timed(o)),by={};ss.forEach(o=>(by[dk(o.s)]=by[dk(o.s)]||[]).push(o));
-  $('#sess').innerHTML=ss.length?`<p class="h3s">Your study sessions</p>`+Object.entries(by).map(([k,l])=>`<div class="sday"><h4>${dayHead(pd(k))}</h4>${l.map(o=>{const g=(S.goals||[]).find(x=>x.id===o.ev.goal),c=g?courseOf(g.label):'';return `<div class="srow" data-ev="${o.ev.id}" style="cursor:pointer;--c:${esc(g?goalColor(g):'#7c4dff')}"><time>${fT(o.s)}–${fT(o.e)}</time><span style="display:flex;align-items:center;gap:8px;min-width:0"><i class="dot"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.ev.title.replace(/^(Study|Pomodoro): /,''))}</span>${c?`<span class="crs">${esc(c)}</span>`:''}</span><span></span></div>`}).join('')}</div>`).join(''):'';
+  $('#sess').innerHTML=ss.length?`<p class="h3s">Your study sessions</p>`+Object.entries(by).map(([k,l])=>`<div class="sday"><h4>${dayHead(pd(k))}</h4>${l.map(o=>{const g=(S.goals||[]).find(x=>x.id===o.ev.goal),c=g?courseOf(g.label):'';return `<div class="srow" data-ev="${o.ev.id}" style="cursor:pointer;--c:${esc(g?goalColor(g):'#7c4dff')}"><time>${fT(o.s)}–${fT(o.e)}</time><span style="display:flex;align-items:center;gap:8px;min-width:0"><i class="dot"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g?g.title:o.ev.title.replace(/^(Study|Pomodoro): /,''))}</span>${c?`<span class="crs">${esc(c)}</span>`:''}</span><button class="xb trash" data-sdel="${o.ev.id}" aria-label="Delete this study session"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`}).join('')}</div>`).join(''):'';
   renderPomo();
 }
 function addGoal(title,due,hours,ev,label){const g={id:uid(),title,due,hours,ev,label:label||null,time:!/T23:59$/.test(due)};S.goals.push(g);const ids=planGoal(g);save();render();
@@ -860,7 +877,8 @@ $('#gTitle').addEventListener('input',e=>{const o=occ(new Date(),addD(new Date()
 $('#goalForm').onsubmit=e=>{e.preventDefault();const t=$('#gTitle').value.trim();if(!t||!$('#gDue').value)return;
   const o=occ(new Date(),addD(new Date(),28),true).find(o=>o.ev.due&&o.ev.title===t&&dk(o.s)===$('#gDue').value);
   addGoal(t,o?iso(o.s):$('#gDue').value+'T23:59',+$('#gHrs').value,o?o.ev.id+'@'+dk(o.s):null,o?o.ev.label:null);$('#gTitle').value=''};
-$('#v-study').addEventListener('click',e=>{const b=e.target.closest('[data-gsug],[data-gno],[data-gplan],[data-gdel]');if(!b)return;
+$('#v-study').addEventListener('click',e=>{const b=e.target.closest('[data-gsug],[data-gno],[data-gplan],[data-gdel],[data-sdel]');if(!b)return;
+  if(b.dataset.sdel){e.stopPropagation();const old=S.events.slice(),ev=S.events.find(x=>x.id===b.dataset.sdel);if(!ev)return;S.events=S.events.filter(x=>x!==ev);save();render();toast('Study session deleted',()=>{S.events=old;save();render()});return}
   if(b.dataset.gsug){const[id,k]=b.dataset.gsug.split('@');const o=occ(pd(k),addD(pd(k),1),true).find(o=>o.ev.id===id);if(o)addGoal(o.ev.title,iso(o.s),EXAMY.test(o.ev.title)?4:2,b.dataset.gsug,o.ev.label)}
   else if(b.dataset.gno){S.dismissed.push(b.dataset.gno);save();renderStudy()}
   else if(b.dataset.gplan){const g=S.goals.find(x=>x.id===b.dataset.gplan);const ids=planGoal(g);save();render();toast(ids.length?`Planned ${ids.length} more session${ids.length>1?'s':''}`:'No free time left before it',ids.length?()=>{S.events=S.events.filter(e=>!ids.includes(e.id));save();render()}:null)}
@@ -1064,7 +1082,7 @@ $('#dayFrom').onchange=e=>{S.settings.dayFrom=+e.target.value;save();render()};
 $('#dayTo').onchange=e=>{S.settings.dayTo=+e.target.value;save();render()};
 $('#prefLabels').onclick=()=>$('#editLabels').click();
 $('#prefSample').onclick=()=>$('#clearSample').click();
-$('#prefErase').onclick=()=>confirmBox('Erase every event, to-do, page of handwriting and setting? This cannot be undone.',()=>{const f=seed();S={...f,events:[],days:{},sample:false,settings:{...f.settings,theme:S.settings.theme}};const ks=Object.keys(ink);ink={};ks.forEach(saveInk);save();render();toast('Everything erased')});
+$('#prefErase').onclick=()=>confirmBox('Erase every event, to-do, page of handwriting and setting? This cannot be undone.',()=>{const f=seed();S={...f,labels:[],events:[],days:{},goals:[],dismissed:[],hidden:[],pomo:{log:[]},sample:false,settings:{...f.settings,theme:S.settings.theme}};const ks=Object.keys(ink);ink={};ks.forEach(saveInk);eraseCloudInk();save();render();toast('Everything erased')});
 applyTheme();
 // Planner tab: stay put if already there; otherwise return to the last day/week/month view
 $$('a[data-v=planner]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(view!=='planner')go(mode)}));
@@ -1076,7 +1094,7 @@ setInterval(()=>{if(view==='planner'&&mode!=='month'&&!stroke&&!document.activeE
 // Pull the saved planner down; the newest copy wins.
 async function syncDown(){
   try{const snap=await db.collection('data/users/'+dbUser).doc('state').get();const v=snap&&(snap.data?snap.data():snap);if(v&&v.v){const r=JSON.parse(v.v);if(fresh||r.saved>S.saved||S.sample&&!r.sample){S=r;fresh=false;try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}applyTheme();render()}else if(r.saved<S.saved)pushDb()}else pushDb()}catch(e){syncFail()}
-  inkLoaded.clear();loadInk(inkKey());
+  flushInk();inkLoaded.clear();loadInk(inkKey());
 }
 
 /* ---------- accounts (outside Claude: Supabase logins + cloud saving) ---------- */
@@ -1087,12 +1105,12 @@ function sbDb(uid){return{collection:()=>({doc:k=>({
   get:async()=>{const{data,error}=await sb.from('planner_docs').select('v').eq('key',k).maybeSingle();if(error)throw error;return data},
   set:async d=>{const{error}=await sb.from('planner_docs').upsert({user_id:uid,key:k,v:d.v,updated_at:new Date().toISOString()});if(error)throw error}})})}}
 const AUTH={
-  in:{t:'Sign in',s:'Your planner, the same on your iPad and your phone.',b:'Sign in',sw:'New here? Create an account',pw:true,f:true},
+  in:{t:'Sign in',h:'Lectures, clinicals, shifts, life.<br><span class="mx">Max<i>i</i></span>mize every hour.',b:'Sign in',sw:'New here? Create an account',pw:true,f:true},
   up:{t:'Create your account',s:'Use any email. You\'ll sign in with it on each device.',b:'Create account',sw:'Have an account? Sign in',pw:true,f:false},
   forgot:{t:'Reset your password',s:'We\'ll email you a link to choose a new one.',b:'Send reset link',sw:'Back to sign in',pw:false,f:false},
   reset:{t:'Choose a new password',s:'At least 6 characters.',b:'Save password',sw:'',pw:true,f:false}};
 function showAuth(m,msg,err){aMode=m;const a=AUTH[m];$('#auth').hidden=false;$('#app').inert=true;
-  $('#aTitle').textContent=a.t;$('#aSub').textContent=a.s;$('#aGo').textContent=a.b;$('#aSwap').textContent=a.sw;$('#aSwap').hidden=!a.sw;
+  $('#aTitle').textContent=a.t;if(a.h)$('#aSub').innerHTML=a.h;else $('#aSub').textContent=a.s;$('#aSub').classList.toggle('q',!!a.h);$('#aGo').textContent=a.b;$('#aSwap').textContent=a.sw;$('#aSwap').hidden=!a.sw;
   $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;
   $('#aPw').value='';$('#aPw').autocomplete=m==='in'?'current-password':'new-password';$('#aPwWrap').firstChild.textContent=m==='reset'?'New password':'Password';
   aMsg(msg||'',err)}
@@ -1123,10 +1141,10 @@ $('#authForm').onsubmit=async e=>{e.preventDefault();if(aBusy||!sb)return;
   }catch(err){aMsg(aErr(err),1)}
   aBusy=false;$('#aGo').disabled=false};
 $('#signOut').onclick=()=>confirmBox('Sign out of maxi on this device?',async()=>{try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
 async function startCloud(u){
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
-  if(owner&&owner!==u.id){S=seed();fresh=true;ink={};try{localStorage.removeItem('rounds.ink')}catch(e){}render()} // someone else used this device: never mix planners
+  if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};['rounds.ink','rounds.inkT','rounds.inkDirty'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});render()} // someone else used this device: never mix planners
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
   db=sbDb(u.id);dbUser=u.id;
   $('#acctRow').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';

@@ -65,9 +65,9 @@ If the artifact was changed outside this repo, pull it back first with `read_fil
   pomo:{log:[]} }
 ```
 
-The localStorage keys are `rounds.v1` (state), `rounds.ink` (handwriting), `maxi.slim` (sidebar) and `maxi.owner` (which account the local copy belongs to).
+The localStorage keys are `rounds.v1` (state), `rounds.ink` (handwriting), `rounds.inkT` (when each handwriting page last changed), `rounds.inkDirty` (pages not yet uploaded), `maxi.slim` (sidebar) and `maxi.owner` (which account the local copy belongs to).
 
-In Supabase, `planner_docs` has one row per user and key: `state` holds the JSON of `S`, and `ink_d_YYYY-MM-DD` or `ink_w_YYYY-MM-DD` holds handwriting. The app's working name used to be "rounds", so **don't rename these keys**, or existing data will be lost. When you add a field, default it when loading (for example `S.goals=S.goals||[]`) so older saved data keeps working.
+In Supabase, `planner_docs` has one row per user and key: `state` holds the JSON of `S`, and `ink_d_YYYY-MM-DD` or `ink_w_YYYY-MM-DD` holds handwriting as `{t:<ms changed>, s:[strokes]}` (older rows are a bare strokes array). The newest `t` wins, so erasing syncs too; pages that failed to upload are retried on every sync (`flushInk`). Day pages and week pages are separate handwriting. The app's working name used to be "rounds", so **don't rename these keys**, or existing data will be lost. When you add a field, default it when loading (for example `S.goals=S.goals||[]`) so older saved data keeps working.
 
 ## Design rules
 

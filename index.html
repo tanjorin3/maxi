@@ -1382,7 +1382,7 @@ async function readFree(blob,kind){
 async function readWeb(blob,kind,name,today){
   const b64=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(blob)});
   const{data}=await sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;if(!tok)throw{code:'sign_in'};
-  const r=await fetch(/\.vercel\.app$/.test(location.hostname)?'/api/read-shot':'https://maxi-smoky.vercel.app/api/read-shot',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({kind,name,today,media_type:blob.type||'image/jpeg',image:b64})});
+  const r=await fetch(/\.vercel\.app$/.test(location.hostname)?'/api/read-shot':'https://maxi-calendar.vercel.app/api/read-shot',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({kind,name,today,media_type:blob.type||'image/jpeg',image:b64})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||'failed',next:j.next};return j}
 async function readShot(file){
   if(!file||!/^image\//.test(file.type)){setShotStatus('That file is not an image.');return}
@@ -1469,7 +1469,7 @@ $('#icsGo').onclick=()=>runICS($('#icsTxt').value);
 $('#icsPer').onchange=e=>{S.settings.icsPer=e.target.checked;save()};
 const feedUrl=u=>{u=String(u||'').trim().replace(/^webcals?:\/\//i,'https://');return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:null};
 // Canvas won't let web pages read the feed, so maxi's own server fetches it (api/canvas.js on Vercel).
-const FEED_API=/\.vercel\.app$/.test(location.hostname)?'/api/canvas':'https://maxi-smoky.vercel.app/api/canvas';
+const FEED_API=/\.vercel\.app$/.test(location.hostname)?'/api/canvas':'https://maxi-calendar.vercel.app/api/canvas';
 async function getFeed(u){let r;try{r=await fetch(FEED_API,{method:'POST',body:u,cache:'no-store'})}catch(e){r=await fetch(u,{cache:'no-store'})}
   if(!r.ok){let m='';try{m=(await r.json()).status}catch(e){}throw new Error('http '+(m||r.status))}const t=await r.text();if(!/BEGIN:VCALENDAR/.test(t))throw new Error('not ics');return t}
 $('#icsPaste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t)$('#icsUrl').value=t.trim()}catch(e){$('#icsUrl').focus();$('#icsStatus').textContent='Tap and hold in the box, then choose Paste.'}};
@@ -1538,10 +1538,14 @@ function showAuth(m,msg,err){aMode=m;const a=AUTH[m];$('#auth').hidden=false;$('
   $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;$('#aHome').hidden=!(m==='in'||m==='up');
   $('#aPw').value='';$('#aPw').autocomplete=m==='in'?'current-password':'new-password';$('#aPwWrap').firstChild.textContent=m==='reset'?'New password':'Password';
   aMsg(msg||'',err)}
-function hideAuth(){$('#auth').hidden=true;$('#home').hidden=true;$('#app').inert=false}
+// /home always opens the tour, even on a signed-in device, so it can be shared as a link
+const HOME_URL=/^\/home\/?$/.test(location.pathname);let homeHold=HOME_URL;
+function hideAuth(){$('#auth').hidden=true;if(homeHold&&!$('#home').hidden)return;$('#home').hidden=true;$('#app').inert=false}
 // Home page: the "how it works" tour people see before signing in on the website
 function showHome(){$('#home').hidden=false;$('#auth').hidden=true;$('#app').inert=true;$('#home').scrollTop=0}
-function leaveHome(m){$('#home').hidden=true;showAuth(m,sb?'':'Loading…');setTimeout(()=>{try{$('#aEmail').focus({preventScroll:true})}catch(e){}},50)}
+function leaveHome(m){homeHold=false;$('#home').hidden=true;if(HOME_URL)history.replaceState(null,'','/'+location.hash);
+  if(dbUser){$('#app').inert=false;return} // already signed in: straight to the planner
+  showAuth(m,sb?'':'Loading…');setTimeout(()=>{try{$('#aEmail').focus({preventScroll:true})}catch(e){}},50)}
 document.querySelectorAll('#home [data-auth]').forEach(b=>b.onclick=()=>leaveHome(b.dataset.auth));
 document.querySelectorAll('#home [data-to]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.to);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('#aHome').onclick=showHome;
@@ -1559,7 +1563,7 @@ function aErr(e){const m=(e&&e.message)||'';
 $('#aSwap').onclick=()=>showAuth(aMode==='in'?'up':'in');
 $('#aForgot').onclick=()=>showAuth('forgot');
 $('#authForm').onsubmit=async e=>{e.preventDefault();if(aBusy||!sb)return;
-  const em=$('#aEmail').value.trim(),pw=$('#aPw').value,here=location.origin+location.pathname;
+  const em=$('#aEmail').value.trim(),pw=$('#aPw').value,here=location.origin+(HOME_URL?'/':location.pathname);
   if(aMode!=='reset'&&!/^\S+@\S+\.\S+$/.test(em))return aMsg('Enter your email address.',1);
   if(AUTH[aMode].pw&&pw.length<6)return aMsg('Passwords need at least 6 characters.',1);
   aBusy=true;$('#aGo').disabled=true;aMsg('One moment…');
@@ -1575,6 +1579,7 @@ $('#authForm').onsubmit=async e=>{e.preventDefault();if(aBusy||!sb)return;
 $('#signOut').onclick=()=>confirmBox('Sign out of maxi on this device?',async()=>{try{await sb.auth.signOut({scope:'local'})}catch(e){}
   ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
 async function startCloud(u){
+  document.querySelectorAll('#home [data-auth=up]').forEach(b=>b.textContent='Open my planner');document.querySelectorAll('#home [data-auth=in]').forEach(b=>b.hidden=true);
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
   if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};['rounds.ink','rounds.inkT','rounds.inkDirty'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});render()} // someone else used this device: never mix planners
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
@@ -1584,7 +1589,7 @@ async function startCloud(u){
   await syncDown();
 }
 function cloudBoot(){
-  showAuth('in','Loading…');$('#aGo').disabled=true;if(!hadSession())showHome();
+  showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession())showHome();
   const sc=document.createElement('script');sc.src=SB_JS;
   sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('#aGo').disabled=false;
     if(/error_description=/.test(location.href)){showAuth('in','That link has expired or was already used. Sign in, or ask for a new link.',1);history.replaceState(null,'',location.pathname)}

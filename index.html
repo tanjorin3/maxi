@@ -449,6 +449,28 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .lrow{grid-template-columns:auto minmax(0,1fr) 76px auto}
   .lrow .chk span{display:none}
 }
+/* launch screen: icon, then the word "maxi" slides out of it, then the planner */
+.splash{position:fixed;inset:0;z-index:200;background:var(--cover);display:grid;place-items:center;transition:opacity .35s ease,visibility .35s}
+.splash.out{opacity:0;visibility:hidden;pointer-events:none}
+.splash .sb{display:flex;align-items:center;gap:0;color:#fff;font:800 52px/1 Figtree,system-ui,sans-serif;letter-spacing:-.03em}
+.splash svg{width:76px;height:76px;flex:none;border-radius:20px;box-shadow:0 14px 34px -12px rgba(0,0,0,.45);animation:spIc .55s cubic-bezier(.3,1.5,.5,1) both}
+.splash .wm{display:inline-block;overflow:hidden;max-width:0;opacity:0;white-space:nowrap;animation:spWm .5s cubic-bezier(.2,1.3,.4,1) .45s forwards}
+.splash .wm span{display:inline-block;padding-left:16px}
+.splash .wm i{font-style:normal;color:#ff5a3c}
+@keyframes spIc{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spWm{0%{max-width:0;opacity:0}60%{opacity:1}100%{max-width:200px;opacity:1}}
+@media(prefers-reduced-motion:reduce){.splash svg,.splash .wm{animation:none}.splash .wm{max-width:none;opacity:1}}
+/* phone: one-time dot on More, and the Add to Home Screen card */
+.tabs a{position:relative}
+.tabs .ndot{position:absolute;top:3px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px var(--paper)}
+.a2hs{display:grid;gap:10px;background:color-mix(in srgb,var(--cover) 9%,var(--paper));border:1px solid color-mix(in srgb,var(--cover) 30%,var(--line));border-radius:16px;padding:16px;position:relative}
+.a2hs h3{margin:0;font-size:17px;display:flex;gap:10px;align-items:center;padding-right:34px}
+.a2hs h3 img{width:36px;height:36px;border-radius:9px;flex:none}
+.a2hs p{margin:0;color:var(--soft);font-size:14px}
+.a2hs ol{margin:0;padding-left:20px;font-size:14.5px;display:grid;gap:4px}
+.a2hs .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:var(--soft);font-size:22px}
+.a2hs .btn{justify-content:center;height:46px}
+.a2hs svg{vertical-align:-3px}
 /* ---------- iPhone (phone-sized screens): a lighter companion, no spreads or handwriting ---------- */
 .ptop,.tabs,#v-more{display:none}
 .phone .side,.phone .top,.phone .mnav,.phone #ink,.phone .fab,.phone .inkbar{display:none!important}
@@ -463,7 +485,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ptop .snapb{background:var(--accent);border-color:var(--accent);color:#fff}
 .ptop .pchip{height:34px;padding:0 10px;font-size:14px}
 .phone .content{grid-row:2;padding:0 max(14px,env(safe-area-inset-right)) 24px max(14px,env(safe-area-inset-left))}
-.phone .tabs{grid-row:3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;background:var(--paper);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+.phone .tabs{grid-row:3;position:relative;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;background:var(--paper);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 .tabs a,.tabs button{display:grid;justify-items:center;gap:2px;padding:4px 0;min-height:48px;border:0;background:none;color:var(--soft);text-decoration:none;font-size:11px;font-weight:700}
 .tabs a.on{color:var(--cover)}
 @media(prefers-color-scheme:dark){.tabs a.on{color:#9fb0ff}}
@@ -568,6 +590,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true"><div class="sb"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="0" y="0" width="34" height="34" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span class="wm"><span>max<i>i</i></span></span></div></div>
 <div class="app" id="app">
   <aside class="side">
     <div class="brand"><button class="logo" id="sideTog" aria-label="Collapse sidebar" title="Collapse sidebar"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg></button><span>max<span class="i">i</span></span></div>
@@ -688,6 +711,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
       <section class="view" id="v-more">
         <div class="pmore">
+          <div class="a2hs" id="a2hs" hidden>
+            <button class="x" id="a2hsX" aria-label="Hide">×</button>
+            <h3><img id="a2hsIc" alt="">Put maxi on your Home Screen</h3>
+            <p>It opens full screen like an app, with no browser bars.</p>
+            <button class="btn pri" id="a2hsGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>Add to Home Screen</button>
+            <ol id="a2hsSteps"><li>Tap <b>Share</b> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg> (the button above, or in Safari's toolbar).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. maxi is now on your Home Screen.</li></ol>
+          </div>
           <div class="plist">
             <a href="#study"><i class="ic" style="--c:#7c4dff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.5 3 3 6 3s6-1.5 6-3V9"/></svg></i><span>Study plan<small>Pick times to study for exams</small></span><b class="go">›</b></a>
             <a href="#money"><i class="ic" style="--c:#10b981"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.8"/></svg></i><span>Money<small>Hours and pay from your shifts</small></span><b class="go">›</b></a>
@@ -759,7 +789,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <a href="#week" data-tab="cal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>Calendar</a>
       <button class="addb" id="pAdd" aria-label="Add"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
       <a href="#timer" data-tab="timer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Timer</a>
-      <a href="#more" data-tab="more"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</a>
+      <a href="#more" data-tab="more"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><i class="ndot" id="moreDot" hidden></i>More</a>
     </nav>
   </main>
 </div>
@@ -1748,6 +1778,7 @@ function renderPhone(){
   $$('#tabs [data-tab]').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
   $('#tabs [data-tab=cal]').setAttribute('href','#'+calMode);
   $('#v-study').classList.toggle('tmr',tmr);
+  renderA2hs();
   if(view==='more')$('#pLabs').innerHTML=S.labels.map(l=>`<button class="${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" aria-pressed="${!S.hidden.includes(l.id)}"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span></button>`).join('')||'<span class="note">No labels yet.</span>';
 }
 $('#pBack').onclick=()=>go('more');
@@ -1772,6 +1803,21 @@ $('#pages').addEventListener('click',e=>{if(!PH)return;
   pg.addEventListener('touchstart',e=>{if(!PH||e.target.closest('input,textarea,select')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
   pg.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*.6)return;shift(dx<0?1:-1)},{passive:true})}
 
+
+/* splash: hide once maxi knows what to show (planner, sign-in or home page), after the animation has played */
+let splashGone=false;function splashDone(){if(splashGone)return;splashGone=true;const w=Math.max(0,1400-performance.now());setTimeout(()=>{const el=$('#splash');el.classList.add('out');setTimeout(()=>el.remove(),400)},w)}
+setTimeout(splashDone,5000);
+/* Add to Home Screen (website on a phone only, never inside Claude or once installed) */
+const installed=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let bip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
+function a2hsOn(){if(!PH||(window.claude&&window.claude.use)||installed())return false;try{return localStorage.getItem('maxi.a2hsHide')!=='1'}catch(e){return true}}
+function renderA2hs(){const on=a2hsOn();let seen='1';try{seen=localStorage.getItem('maxi.a2hsDot')}catch(e){}
+  $('#moreDot').hidden=!(on&&seen!=='1');$('#a2hs').hidden=!on;
+  if(on&&view==='more'){try{localStorage.setItem('maxi.a2hsDot','1')}catch(e){}$('#moreDot').hidden=true;const ic=document.querySelector('link[rel=apple-touch-icon]');if(ic&&!$('#a2hsIc').src)$('#a2hsIc').src=ic.href}}
+$('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;return}
+  if(navigator.share){try{await navigator.share({title:'maxi',url:location.origin+'/'})}catch(e){}}
+  else toast('Tap the Share button in Safari, then Add to Home Screen')};
+$('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- boot ---------- */
 // sidebar: tap the logo or swipe to slim it down to icons
 function setSlim(on){$('#app').classList.toggle('slim',on);$('#sideTog').setAttribute('aria-label',on?'Expand sidebar':'Collapse sidebar');$('#sideTog').title=on?'Expand sidebar':'Collapse sidebar';try{localStorage.setItem('maxi.slim',on?'1':'0')}catch(e){}setTimeout(()=>{if(view==='planner')render()},260)}
@@ -1875,15 +1921,15 @@ async function startCloud(u){
   await syncDown();
 }
 function cloudBoot(){
-  showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession())showHome();
+  showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession()){showHome();splashDone()}
   const sc=document.createElement('script');sc.src=SB_JS;
   sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('#aGo').disabled=false;
     if(/error_description=/.test(location.href)){showAuth('in','That link has expired or was already used. Sign in, or ask for a new link.',1);history.replaceState(null,'',location.pathname)}
-    sb.auth.onAuthStateChange((ev,ses)=>{
+    sb.auth.onAuthStateChange((ev,ses)=>{setTimeout(splashDone,ses&&ses.user?150:0);
       if(ev==='PASSWORD_RECOVERY'){showAuth('reset');return}
       if(ses&&ses.user){if(aMode!=='reset')hideAuth();if(dbUser!==ses.user.id)setTimeout(()=>startCloud(ses.user))}
       else if(ev!=='TOKEN_REFRESHED'){db=null;dbUser=null;if(aMode==='reset'||($('#auth').hidden&&$('#home').hidden))showAuth('in');else if($('#aMsg').textContent==='Loading…')aMsg('')}})};
-  sc.onerror=()=>{let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
+  sc.onerror=()=>{splashDone();let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
     if(owner){hideAuth();$('#syncNote').textContent='Offline. Changes are saved on this device for now.'}
     else aMsg('Can\'t reach maxi right now. Check your internet connection and reload.',1)};
   document.head.appendChild(sc);
@@ -1894,7 +1940,7 @@ async function pullCloud(){if(pulling||!db||!dbUser||document.hidden||stroke||do
   pulling=true;try{await syncDown()}finally{pulling=false}}
 document.addEventListener('visibilitychange',pullCloud);window.addEventListener('focus',pullCloud);setInterval(pullCloud,30000);
 const C=window.claude;
-if(C&&C.use){
+if(C&&C.use){splashDone();
   C.use('sample').then(async s=>{if(!s)return;sampleFn=s;try{const l=s.limits?await s.limits():{images:true};imgOK=!!(l&&l.images)}catch(e){imgOK=true}}).catch(()=>{});
   Promise.all([C.use('db'),C.use('user')]).then(async([d,u])=>{if(!d||!u)return;try{dbUser=await u.id()}catch(e){return}if(!dbUser)return;db=d;
     syncMsg='Synced to your Claude account.';$('#syncNote').textContent=syncMsg;

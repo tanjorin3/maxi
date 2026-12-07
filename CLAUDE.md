@@ -72,7 +72,7 @@ In Supabase, `planner_docs` has one row per user and key: `state` holds the JSON
 ## Design rules
 
 - Cobalt `#2443c9` sidebar ("planner cover"), white paper, ink `#1b1d29`, coral `#ff5a3c` for actions and today. Study is purple `#7c4dff`. Labels bring their own colors.
-- Figtree for the interface. **Figtree 800 for date numbers and day names** (the owner disliked the handwriting font there). Caveat stays for the handwritten headings on the right page ("Due soon", "To-do", "Notes") and typed to-dos, which the owner wants to keep.
+- Figtree for the interface. **Figtree 800 for date numbers and day names** (the owner disliked the handwriting font there). Caveat stays for the handwritten headings on the right page ("Due soon", "To-do", "Notes"), which the owner wants to keep. To-do items use Figtree (owner asked, easier to read in long lists).
 - The logo is an "m" in cobalt and an "i" in coral, shaped like an upside-down exclamation mark.
 - Weeks start on **Sunday** by default (there's a setting for Monday).
 - Long dates look like "Monday | Dec. 7th", and today looks like "Today | Dec. 6th".

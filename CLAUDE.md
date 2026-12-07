@@ -16,6 +16,8 @@ maxi ("maximizing") is a planner for students who also work, do clinicals or vol
 | Live app | Claude artifact "Maxi", slug `8faee1e9-a716-40b6-885e-02005a3af6a0`, https://claude.ai/artifact/Jk58M4yPD6BpfxTG8hGrpX |
 | Source | `index.html` in this repo, a single self-contained file of about 1,060 lines |
 | Plans | `ROADMAP.md` |
+| Public website | Vercel project `maxi` (team `maxi-28ce`), https://maxi-smoky.vercel.app. It deploys `index.html` from `main` automatically on every push. |
+| Accounts and cloud saving | Supabase project `bhuiqfgqppynxzcxmskz` ("tanjorin3's Project"), table `public.planner_docs` |
 
 The live artifact and `index.html` in this repo must stay identical.
 
@@ -24,7 +26,7 @@ The live artifact and `index.html` in this repo must stay identical.
 1. Edit `index.html` in this repo.
 2. Test it in a headless browser (Playwright) at iPad sizes: landscape 1366×1024 and 1180×820, portrait 1024×1366 and 820×1180. Check light and dark mode. The previous session took screenshots and looked at them before every publish.
 3. Publish to the artifact with `publish_files` (slug above, `as: index.html`). Get `base_version` from `get_artifact` first. The artifact's capabilities (`db`, `sample` with images, `user`) are already declared and carry forward, so don't re-declare them unless you add a new one.
-4. Commit and push to `main` here, so GitHub matches the live page.
+4. Commit and push to `main` here, so GitHub matches the live page. This also redeploys the Vercel site.
 5. Tell the owner what changed in plain language, with the artifact link.
 
 If the artifact was changed outside this repo, pull it back first with `read_file` (`paths: ["index.html"]`) and compare it to `index.html`.
@@ -45,6 +47,8 @@ If the artifact was changed outside this repo, pull it back first with `read_fil
   - Study: `EXAMY`/`BIGY` regexes choose suggestions. `trueCourse()` strips codes and sections from course labels. `freeBlocks()` finds free time (it respects commitments, 30 min buffer around shift/clinical/volunteer, 10 min otherwise, lighter on heavy days). `planGoal()` spreads a goal's hours into sessions, and `renderStudy()` draws the tab. Then the Pomodoro (`P`, `renderPomo`).
   - Money: `renderMoney()` uses `hoursBy()` and each label's `rate`. The income goal is optional (`S.settings.goalOn`).
   - Import: `readShot()` sends a screenshot to Claude via the `sample` capability and gets JSON back. `parseText()` is the paste fallback. `showReview()` lets the user confirm before adding. `parseICS`, `prepICS` and `runICS` import Canvas `.ics`, with one label per course by default (`courseLabel`, `shortCourse`). Canvas feed links (`getFeed`, `quietSync`) are saved, but web pages are usually blocked by CORS, so the `.ics` file is the fallback.
+  - Accounts (on Vercel, or anywhere outside Claude): `cloudBoot()` loads supabase-js from jsDelivr and shows the `#auth` sign-in screen (sign in, create account, forgot password, choose new password). Email and password, PKCE flow. `sbDb(uid)` wraps the `planner_docs` table in the same `collection().doc().get()/set()` shape as Claude's `db`, so `save`, `saveInk` and `loadInk` work unchanged. `startCloud(user)` wipes local data if a different person used the device before (`maxi.owner` key), then `syncDown()`. Sign out clears local data and reloads. The publishable key in the file is meant to be public; row-level security keeps every person to their own rows.
+  - `fresh` is true while the planner is unsaved sample data, so a cloud copy always beats it.
   - Boot: `window.claude.use('sample' | 'db' | 'user')`. When signed in, state syncs to `db` at `data/users/<userId>/state` (`{v: JSON}`), with ink in `ink_<key>`. The newest `saved` wins.
 
 ## Data model (`S`)
@@ -59,7 +63,9 @@ If the artifact was changed outside this repo, pull it back first with `read_fil
   pomo:{log:[]} }
 ```
 
-The localStorage keys are `rounds.v1` (state), `rounds.ink` (handwriting) and `maxi.slim` (sidebar). The app's working name used to be "rounds", so **don't rename these keys**, or existing data will be lost. When you add a field, default it when loading (for example `S.goals=S.goals||[]`) so older saved data keeps working.
+The localStorage keys are `rounds.v1` (state), `rounds.ink` (handwriting), `maxi.slim` (sidebar) and `maxi.owner` (which account the local copy belongs to).
+
+In Supabase, `planner_docs` has one row per user and key: `state` holds the JSON of `S`, and `ink_d_YYYY-MM-DD` or `ink_w_YYYY-MM-DD` holds handwriting. The app's working name used to be "rounds", so **don't rename these keys**, or existing data will be lost. When you add a field, default it when loading (for example `S.goals=S.goals||[]`) so older saved data keeps working.
 
 ## Design rules
 
@@ -82,4 +88,5 @@ The localStorage keys are `rounds.v1` (state), `rounds.ink` (handwriting) and `m
 
 - Canvas feed links can't be fetched from a web page because of CORS, so the `.ics` file import is the fallback. Auto-sync is planned for the native app.
 - Apple Pencil double-tap or squeeze to switch to the eraser isn't possible on the web. It's planned for the native app.
-- Screenshot import needs the Claude `sample` capability. Outside Claude, users paste the schedule text instead.
+- Supabase's built-in email sender only delivers to the project's own team members, a few emails an hour. Before others sign up, add custom SMTP (Supabase > Authentication > Emails) or turn off "Confirm email".
+- Screenshot import needs the Claude `sample` capability, so on the Vercel site it isn't available yet. Outside Claude, users paste the schedule text instead.

@@ -165,6 +165,7 @@ button{cursor:pointer}
 .card h3{font-size:16px;margin:16px 0 8px}
 .sub{color:var(--soft);margin:0 0 14px;font-size:14px}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.cols.wide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .pomo{display:grid;justify-items:center;gap:14px;text-align:center}
 .dial{width:min(300px,70vw);aspect-ratio:1;position:relative}
 .dial svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -182,7 +183,7 @@ button{cursor:pointer}
 .sadd{width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,#7c4dff 14%,var(--paper));color:#7c4dff;font-size:22px;font-weight:700;line-height:1}
 .sadd:hover{background:#7c4dff;color:#fff}
 .h3s{font-size:13.5px;font-weight:700;color:var(--soft);margin:22px 0 4px}
-.gform{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(158px,1fr) 80px auto;gap:10px;align-items:end;margin-top:18px}
+.gform{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(158px,1fr) auto;gap:10px;align-items:end;margin-top:18px}
 .gform .btn{height:44px}
 .goal{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
 .gtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -204,7 +205,32 @@ button{cursor:pointer}
 .gtop b{display:inline-flex;align-items:center;gap:8px}
 .sugc button.no{color:var(--soft);font-size:17px}
 .sugc button:hover{background:var(--field)}
-@media(max-width:700px){.gform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gform .fld:first-child{grid-column:1/-1}}
+@media(max-width:700px){.gform{grid-template-columns:minmax(0,1fr) auto}.gform .fld:first-child{grid-column:1/-1}}
+.modal.pk{width:min(640px,100%);gap:14px;padding:0;max-height:calc(100% - 24px);grid-template-rows:auto auto auto minmax(0,1fr) auto;overflow:hidden}
+.pk>*{padding:0 20px}.pkhead{padding-top:20px}
+.pkhead h2{display:flex;align-items:center;gap:9px}.pkhead h2 i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.pkhead p{margin:3px 0 0;color:var(--soft);font-weight:600;font-size:14px}
+.pkbar{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.pkbar .seg button{height:36px;min-width:48px}
+.pkauto{display:flex;gap:8px;align-items:center}.pkauto .in{width:84px;height:42px}.pkauto .btn{height:42px}.pkbar .seg{height:42px;align-items:center}
+.pkdays{overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:4px;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+.pkday{padding:12px 0 4px;border-bottom:1px solid var(--line)}.pkday:last-child{border-bottom:0}
+.pkday h4{margin:0;font-size:14.5px;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pkday h4 small{font-size:12.5px;color:var(--soft);font-weight:600;text-align:right}
+.pkbusy{font-size:12.5px;color:var(--soft);margin:3px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkslots{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.pkslots button{white-space:nowrap;height:40px;padding:0 13px;border-radius:999px;border:1px solid color-mix(in srgb,#7c4dff 40%,var(--line));background:var(--paper);color:var(--ink);font-weight:650;font-size:14px;font-variant-numeric:tabular-nums}
+.pkslots button.on{background:#7c4dff;border-color:#7c4dff;color:#fff}
+.pkslots button.had{background:color-mix(in srgb,#7c4dff 14%,var(--paper));border-style:dashed;color:var(--soft);cursor:default}
+.pkday.full .pkslots{display:none}.pkday.full h4{color:var(--soft)}
+.pkday.due h4{color:var(--accent)}
+.pkfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:18px;font-weight:700}
+.pkfoot .btn.pri:disabled{opacity:.45;filter:none}
+.how{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;counter-reset:h}
+.how li{display:flex;gap:12px;align-items:flex-start;color:var(--soft);font-size:14.5px;counter-increment:h}
+.how li::before{content:counter(h);flex:none;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,#7c4dff 14%,var(--paper));color:#7c4dff;font-weight:800;display:grid;place-items:center;font-size:13px}
+.how b{color:var(--ink)}
+.goal.tap{cursor:pointer}
 .tgt{display:flex;justify-content:space-between;font-size:13.5px;font-weight:650;margin:10px 0 6px}
 .meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
 .meter i{display:block;height:100%}
@@ -281,7 +307,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .amsg{font-size:14px;font-weight:600;min-height:20px;margin:0;color:var(--soft)}
 .amsg.err{color:#d9480f}
 @media(prefers-reduced-motion:reduce){.app{transition:none}.toast,.inkbar,.fab svg{transition:none}.spin{animation:none}}
-@media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.cols,.cols.wide{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.app,.app.slim{grid-template-columns:minmax(0,1fr)}.side{display:none}.mnav{display:flex}.top h1{font-size:20px}.inkbar{max-width:calc(100vw - 110px)}}
 @media(min-width:701px){.top{flex-wrap:nowrap}.top>*{flex-shrink:0}.top h1{flex-shrink:1}}
 @media(max-width:1000px){#newEv span{display:none}#newEv{width:40px;padding:0;justify-content:center}}
@@ -347,7 +373,30 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       </section>
 
       <section class="view" id="v-study">
-        <div class="cols">
+        <div class="cols wide">
+          <div class="card">
+            <h2 id="sTitle" style="margin:0">Study plan</h2>
+            <p class="sub" style="margin:4px 0 0">Pick an exam or assignment, then choose the days and times you want to study for it. Maxi shows your free time around lectures, shifts and clinicals.</p>
+            <div class="tgt"><span id="tgtTxt"></span><span id="tgtPct"></span></div>
+            <div class="meter" id="tgtBar"></div>
+            <form class="gform" id="goalForm" autocomplete="off">
+              <label class="fld" for="gTitle">What are you studying for?<input id="gTitle" list="gList" placeholder="e.g. Patho exam 3" required></label>
+              <label class="fld" for="gDue">Due date<input id="gDue" type="date" required></label>
+              <button class="btn pri" type="submit">Pick times</button>
+              <datalist id="gList"></datalist>
+            </form>
+            <div id="gSug"></div>
+            <div id="goals"></div>
+            <div id="sess"></div>
+            <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:700;color:var(--soft)">Settings</summary>
+              <div class="grid2" style="margin-top:12px">
+                <label class="fld" for="sTarget">Weekly study goal (hours)<input id="sTarget" type="number" min="1" max="60"></label>
+                <label class="fld" for="sBlock">Usual session length (min)<input id="sBlock" type="number" min="25" max="180" step="5"></label>
+                <label class="fld" for="sFrom">Study no earlier than<input id="sFrom" type="time"></label>
+                <label class="fld" for="sTo">Study no later than<input id="sTo" type="time"></label>
+              </div>
+            </details>
+          </div>
           <div class="card pomo">
             <h2>Pomodoro</h2>
             <div class="seg" id="pmode"><button data-p="focus">Focus 25</button><button data-p="short">Break 5</button><button data-p="long">Long 15</button></div>
@@ -358,35 +407,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <p class="note" id="plog"></p>
             <label class="chk"><input type="checkbox" id="pcal">Log finished focus sessions to the calendar</label>
           </div>
-          <div class="card">
-            <h2 id="sTitle" style="margin:0">Study plan</h2>
-            <p class="sub" style="margin:4px 0 0">Add what you need to study for and how many hours it needs. Maxi spreads that time into your free gaps before it's due.</p>
-            <div class="tgt"><span id="tgtTxt"></span><span id="tgtPct"></span></div>
-            <div class="meter" id="tgtBar"></div>
-            <form class="gform" id="goalForm" autocomplete="off">
-              <label class="fld" for="gTitle">What are you studying for?<input id="gTitle" list="gList" placeholder="e.g. Patho exam 3" required></label>
-              <label class="fld" for="gDue">Date<input id="gDue" type="date" required></label>
-              <label class="fld" for="gHrs">Hours<select id="gHrs"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></label>
-              <button class="btn pri" type="submit">Add</button>
-              <datalist id="gList"></datalist>
-            </form>
-            <div id="gSug"></div>
-            <div id="goals"></div>
-            <div id="sess"></div>
-            <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:700;color:var(--soft)">Settings</summary>
-              <div class="grid2" style="margin-top:12px">
-                <label class="fld" for="sTarget">Weekly study goal (h)<input id="sTarget" type="number" min="1" max="60"></label>
-                <label class="fld" for="sBlock">Block length (min)<input id="sBlock" type="number" min="25" max="180" step="5"></label>
-                <label class="fld" for="sFrom">Earliest start<input id="sFrom" type="time"></label>
-                <label class="fld" for="sTo">Latest end<input id="sTo" type="time"></label>
-              </div>
-            </details>
-          </div>
         </div>
       </section>
 
       <section class="view" id="v-money">
-        <div class="cols" style="grid-template-columns:minmax(0,7fr) minmax(0,5fr)">
+        <div class="cols wide">
           <div class="card">
             <h2 id="mHead"></h2>
             <p class="sub" id="mSub"></p>
@@ -504,6 +529,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="mrow"><button class="btn" id="labAdd" style="margin-right:auto">Add label</button><button class="btn pri" id="labDone">Done</button></div>
 </div></div>
 
+<div class="scrim" id="pkScrim"><div class="modal pk" role="dialog" aria-labelledby="pkH">
+  <div class="pkhead" id="pkHead"></div>
+  <div class="pkbar">
+    <div class="fld">Session length<div class="seg" id="pkLen"><button type="button" data-l="30">30m</button><button type="button" data-l="60">1h</button><button type="button" data-l="90">1½h</button><button type="button" data-l="120">2h</button></div></div>
+    <div class="fld">Or let Maxi suggest<div class="pkauto"><select class="in" id="pkHrs" aria-label="Hours to suggest"><option value="2">2h</option><option value="3">3h</option><option value="4" selected>4h</option><option value="6">6h</option><option value="8">8h</option><option value="10">10h</option></select><button type="button" class="btn" id="pkSug">Suggest times</button></div></div>
+  </div>
+  <p class="note" style="margin:-4px 0 0">Tap the times you want to study. Nothing goes on your planner until you tap Add.</p>
+  <div class="pkdays" id="pkDays"></div>
+  <div class="pkfoot"><span id="pkSum"></span><span class="row"><button type="button" class="btn" id="pkNo">Cancel</button><button type="button" class="btn pri" id="pkGo">Add</button></span></div>
+</div></div>
 <div class="scrim" id="cfScrim"><div class="modal" style="width:min(400px,100%)"><h2 id="cfTxt"></h2><div class="mrow"><button class="btn" id="cfNo">Cancel</button><button class="btn pri" id="cfYes">Yes</button></div></div></div>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn" hidden>Undo</button></div>
 
@@ -821,77 +856,123 @@ const BIGY=/\b(exam|quiz|test|final|midterm|hesi|ati|check-?off|competenc|practi
 const trueCourse=n=>{n=String(n||'');let m=n.match(/^[A-Z]{2,5}\s?\d{4}[A-Z]?\b[^-]*-\s*(.+)$/);if(m)return m[1].replace(/\s*\blecture\b/i,'').trim();m=n.match(/^[A-Z]{2,5}\s?\d{4}[A-Z]?\s+(.+)$/);return m?m[1].replace(/\s*\blecture\b/i,'').trim():''};
 const courseOf=lid=>lid?trueCourse(lab(lid).name):'';
 const goalColor=g=>courseOf(g.label)?lab(g.label).color:'#7c4dff';
-// free study blocks between two moments, grouped by day (respects lectures, shifts, clinicals and recovery time)
-function freeBlocks(from,until){
-  const st=S.settings,[fh,fm]=st.from.split(':').map(Number),[th,tm]=st.to.split(':').map(Number),L=st.block*6e4,out=[];
-  for(let d=sod(from);d<until;d=addD(d,1)){const de=addD(d,1);
-    let a=new Date(d);a.setHours(fh,fm);if(a<from){a=new Date(from);a.setMinutes(Math.ceil(a.getMinutes()/15)*15,0,0)}
-    let b=new Date(d);b.setHours(th,tm);if(b>until)b=new Date(until);if(a>=b)continue;
-    const os=occ(addD(d,-1),de,true).filter(timed);
-    const load=os.filter(o=>lab(o.ev.label).track&&o.s>=d).reduce((n,o)=>n+(o.e-o.s)/36e5,0);
-    const max=load>=4?1:2;
-    const busy=os.map(o=>{const t=lab(o.ev.label).track;return[+o.s-(t?30:10)*6e4,+o.e+(t?(load>=8?60:30):10)*6e4]}).sort((x,y)=>x[0]-y[0]);
-    let t=+a;const day=[];
-    for(const [bs,be] of [...busy,[+b,+b]]){while(day.length<max&&t+L<=Math.min(bs,+b)){day.push({s:new Date(t),e:new Date(t+L)});t+=L+20*6e4}if(be>t)t=be;t=Math.ceil(t/9e5)*9e5}
-    if(day.length)out.push(day);
-  }
-  return out;
-}
 const goalSess=g=>S.events.filter(e=>e.goal===g.id);
-function goalMins(g){const now=new Date();let done=0,plan=0;for(const e of goalSess(g)){const m=(pd(e.end)-pd(e.start))/6e4;if(pd(e.end)<=now)done+=m;else plan+=m}return{done,plan,need:g.hours*60}}
-// spread the hours still unplanned across free days before the due time, one block a day where possible
-function planGoal(g){
-  const{done,plan,need}=goalMins(g);let n=Math.ceil((need-done-plan)/S.settings.block);if(n<=0)return[];
-  const days=freeBlocks(new Date(),new Date(+pd(g.due)-60*6e4)),firsts=days.map(d=>d[0]),pick=[];
-  if(firsts.length>=n){for(let i=0;i<n;i++)pick.push(firsts[n===1?firsts.length-1:Math.round(i*(firsts.length-1)/(n-1))])}
-  else{pick.push(...firsts);for(const d of days){if(pick.length>=n)break;if(d[1])pick.push(d[1])}}
-  let rem=need-done-plan;pick.sort((x,y)=>x.s-y.s);
-  return pick.map(b=>{const len=Math.max(15,Math.min(S.settings.block,rem));rem-=len;const id=uid();const c=courseOf(g.label);S.events.push({id,title:'Study: '+g.title+(c&&!g.title.includes(c)?' · '+c:''),label:studyLabel(),start:iso(b.s),end:iso(new Date(+b.s+len*6e4)),goal:g.id});return id});
+// minutes studied (already over) and still planned for a goal; "need" is whatever the person picked
+function goalMins(g){const now=new Date();let done=0,plan=0;for(const e of goalSess(g)){const m=(pd(e.end)-pd(e.start))/6e4;if(pd(e.end)<=now)done+=m;else plan+=m}return{done,plan,need:done+plan}}
+// free start times on one day for a session of `len` minutes (respects lectures, shifts, clinicals and recovery time)
+function daySlots(d,len,until,skip){
+  const st=S.settings,[fh,fm]=st.from.split(':').map(Number),[th,tm]=st.to.split(':').map(Number),L=len*6e4,now=new Date();
+  let a=new Date(d);a.setHours(fh,fm,0,0);if(a<now){a=new Date(now);a.setMinutes(Math.ceil(a.getMinutes()/15)*15,0,0)}
+  let b=new Date(d);b.setHours(th,tm,0,0);if(b>until)b=new Date(until);
+  const os=occ(addD(d,-1),addD(d,1),true).filter(o=>timed(o)&&!(skip&&skip.has(o.ev.id)));
+  const load=os.filter(o=>lab(o.ev.label).track&&o.s>=d).reduce((n,o)=>n+(o.e-o.s)/36e5,0);
+  const busy=os.map(o=>{const t=lab(o.ev.label).track;return[+o.s-(t?30:10)*6e4,+o.e+(t?(load>=8?60:30):10)*6e4]}).sort((x,y)=>x[0]-y[0]);
+  const out=[];if(a>=b)return{out,os,load};
+  let t=+a;
+  for(const[bs,be]of[...busy,[+b,+b]]){while(t+L<=Math.min(bs,+b)){out.push(t);t+=L}if(be>t)t=be;t=Math.ceil(t/9e5)*9e5}
+  return{out,os,load};
 }
 const dayHead=d=>`${dk(d)===dk(new Date())?'Today':DOWL[d.getDay()]} | ${longDate(d)}`;
 const shortH=m=>fH(m/60);
 // "Dec. 7th" (May has no period)
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const longDate=d=>{const m=MON[d.getMonth()];return(m.length>4?m.slice(0,3)+'.':m)+' '+ord(d.getDate())};
+const hm=m=>m<60?m+'m':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'');
 function renderStudy(){
   $('#title').textContent='Study';
   S.goals=S.goals||[];S.dismissed=S.dismissed||[];S.goals.forEach(g=>{if(!g.label&&g.ev){const e=S.events.find(e=>e.id===g.ev.split("@")[0]);if(e)g.label=e.label}});
   const st=S.settings,now=new Date();$('#sTarget').value=st.target;$('#sBlock').value=st.block;$('#sFrom').value=st.from;$('#sTo').value=st.to;$('#pcal').checked=!!st.pcal;
-  const M=mon(now),done=hoursBy(M,addD(M,7))[studyLabel()]||0;
-  $('#tgtTxt').textContent=`${fH(done)} of ${st.target}h studied or planned this week`;$('#tgtPct').textContent=Math.round(done/st.target*100)+'%';
-  $('#tgtBar').innerHTML=`<i style="width:${Math.min(100,done/st.target*100)}%;background:#7c4dff"></i>`;
+  const M=mon(now),sl=studyLabel(),done=hoursBy(M,now)[sl]||0,plan=hoursBy(now,addD(M,7))[sl]||0;
+  $('#tgtTxt').textContent=`This week: ${fH(done)} studied · ${fH(plan)} planned · goal ${st.target}h`;$('#tgtPct').textContent=Math.round((done+plan)/st.target*100)+'%';
+  const pc=x=>Math.min(100,x/st.target*100);
+  $('#tgtBar').innerHTML=`<i style="width:${pc(done)}%;background:#7c4dff"></i><i style="width:${Math.max(0,pc(done+plan)-pc(done))}%;background:color-mix(in srgb,#7c4dff 35%,transparent)"></i>`;
   // upcoming due items: datalist for the form, and exam-like ones as one-tap suggestions
   const dues=occ(now,addD(now,28),true).filter(o=>o.ev.due);
   $('#gList').innerHTML=dues.map(o=>`<option value="${esc(o.ev.title)}" label="${esc([courseOf(o.ev.label),DOW[o.s.getDay()]+' '+longDate(o.s)].filter(Boolean).join(' · '))}">`).join('');
   if(!$('#gDue').value)$('#gDue').value=dk(addD(now,7));
   const taken=new Set(S.goals.map(g=>g.ev)),takenT=new Set(S.goals.map(g=>g.title.toLowerCase()+'|'+(g.label||'')));
   const sug=dues.filter(o=>BIGY.test(o.ev.title)&&!taken.has(o.ev.id+'@'+dk(o.s))&&!takenT.has(o.ev.title.toLowerCase()+'|'+(o.ev.label||''))&&!S.dismissed.includes(o.ev.id+'@'+dk(o.s))).slice(0,6);
-  $('#gSug').innerHTML=sug.length?`<p class="h3s">Exams/assignments coming up</p><div class="sugs">${sug.map(o=>{const c=courseOf(o.ev.label);return `<span class="sugc" style="--c:${esc(c?o.c:'#7c4dff')}"><i></i><span>${esc(o.ev.title)}</span>${c?`<span class="crs">${esc(c)}</span>`:''}<small>· ${DOW[o.s.getDay()]} ${longDate(o.s)}</small><button data-gsug="${o.ev.id}@${dk(o.s)}" aria-label="Add to study plan">+ Add</button><button class="no" data-gno="${o.ev.id}@${dk(o.s)}" aria-label="Not needed">×</button></span>`}).join('')}</div>`:'';
+  $('#gSug').innerHTML=sug.length?`<p class="h3s">Coming up · tap one to plan for it</p><div class="sugs">${sug.map(o=>{const c=courseOf(o.ev.label);return `<span class="sugc" style="--c:${esc(c?o.c:'#7c4dff')}"><i></i><span>${esc(o.ev.title)}</span>${c?`<span class="crs">${esc(c)}</span>`:''}<small>· ${DOW[o.s.getDay()]} ${longDate(o.s)}</small><button data-gsug="${o.ev.id}@${dk(o.s)}" aria-label="Pick study times for ${esc(o.ev.title)}">Pick times</button><button class="no" data-gno="${o.ev.id}@${dk(o.s)}" aria-label="Doesn't need studying">×</button></span>`}).join('')}</div>`:'';
   // goals
   const act=S.goals.filter(g=>pd(g.due)>addD(now,-1)).sort((a,b)=>pd(a.due)-pd(b.due));
-  $('#goals').innerHTML=act.length?`<p class="h3s">Studying for</p>`+act.map(g=>{const m=goalMins(g),left=Math.max(0,m.need-m.done-m.plan),d=pd(g.due),past=d<now;
-    const col=esc(goalColor(g)),c=courseOf(g.label);
-    return `<div class="goal" style="--c:${col}"><div class="gtop"><span style="display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap"><b><i class="dot"></i>${esc(g.title)}</b>${c?`<span class="crs">${esc(c)}</span>`:''}</span><small>${dayHead(d)}${g.time?' · '+fT(d):''}</small></div>
-    <div class="meter"><i style="width:${Math.min(100,m.done/m.need*100)}%;background:${col}"></i><i style="width:${Math.min(100-Math.min(100,m.done/m.need*100),m.plan/m.need*100)}%;background:color-mix(in srgb,${col} 35%,transparent)"></i></div>
-    <div class="gfoot"><span>${shortH(m.done)} done · ${shortH(m.plan)} planned${left?` · <b style="color:var(--ink)">${shortH(left)} to plan</b>`:''} · goal ${g.hours}h</span><span class="row">${left&&!past?`<button class="btn" data-gplan="${g.id}">Plan ${shortH(left)}</button>`:''}<button class="xb" data-gdel="${g.id}" aria-label="Remove ${esc(g.title)}">×</button></span></div></div>`}).join(''):`<p class="empty" style="margin-top:18px">Nothing in your plan yet. Add an exam or a big assignment above.</p>`;
+  $('#goals').innerHTML=act.length?`<p class="h3s">Studying for</p>`+act.map(g=>{const m=goalMins(g),d=pd(g.due),past=d<now;
+    const col=esc(goalColor(g)),c=courseOf(g.label),pct=m.need?m.done/m.need*100:0;
+    return `<div class="goal${past?'':' tap'}" ${past?'':`data-gplan="${g.id}"`} style="--c:${col}"><div class="gtop"><span style="display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap"><b><i class="dot"></i>${esc(g.title)}</b>${c?`<span class="crs">${esc(c)}</span>`:''}</span><small>${dayHead(d)}${g.time?' · '+fT(d):''}</small></div>
+    <div class="meter"><i style="width:${pct}%;background:${col}"></i><i style="width:${m.need?100-pct:0}%;background:color-mix(in srgb,${col} 35%,transparent)"></i></div>
+    <div class="gfoot"><span>${m.need?`${shortH(m.done)} studied · ${shortH(m.plan)} planned`:'No study time picked yet'}</span><span class="row">${past?'':`<button class="btn${m.need?'':' pri'}" data-gplan="${g.id}">${m.need?'Change times':'Pick times'}</button>`}<button class="xb" data-gdel="${g.id}" aria-label="Remove ${esc(g.title)}">×</button></span></div></div>`}).join(''):
+    `<ol class="how"><li><span><b>Choose what to study for.</b> Tap an exam or assignment above, or type one in.</span></li><li><span><b>Pick your days and times.</b> Maxi shows when you're free around class, work and clinicals. You choose, or ask it to suggest.</span></li><li><span><b>Study.</b> Your picks go on your planner, and this page tracks how much you've done.</span></li></ol>`;
   // upcoming sessions
   const ss=occ(now,addD(now,14),true).filter(o=>o.ev.label===studyLabel()&&timed(o)),by={};ss.forEach(o=>(by[dk(o.s)]=by[dk(o.s)]||[]).push(o));
   $('#sess').innerHTML=ss.length?`<p class="h3s">Your study sessions</p>`+Object.entries(by).map(([k,l])=>`<div class="sday"><h4>${dayHead(pd(k))}</h4>${l.map(o=>{const g=(S.goals||[]).find(x=>x.id===o.ev.goal),c=g?courseOf(g.label):'';return `<div class="srow" data-ev="${o.ev.id}" style="cursor:pointer;--c:${esc(g?goalColor(g):'#7c4dff')}"><time>${fT(o.s)}–${fT(o.e)}</time><span style="display:flex;align-items:center;gap:8px;min-width:0"><i class="dot"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g?g.title:o.ev.title.replace(/^(Study|Pomodoro): /,''))}</span>${c?`<span class="crs">${esc(c)}</span>`:''}</span><button class="xb trash" data-sdel="${o.ev.id}" aria-label="Delete this study session"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`}).join('')}</div>`).join(''):'';
   renderPomo();
 }
-function addGoal(title,due,hours,ev,label){const g={id:uid(),title,due,hours,ev,label:label||null,time:!/T23:59$/.test(due)};S.goals.push(g);const ids=planGoal(g);save();render();
-  const m=goalMins(g),short=g.hours*60-m.done-m.plan;
-  toast(ids.length?`Planned ${ids.length} session${ids.length>1?'s':''} for ${title}${short>0?` · not enough free time for ${shortH(short)}`:''}`:`Added ${title} · no free time left before it`,()=>{S.events=S.events.filter(e=>!ids.includes(e.id));S.goals=S.goals.filter(x=>x!==g);save();render()})}
-$('#gTitle').addEventListener('input',e=>{const o=occ(new Date(),addD(new Date(),28),true).find(o=>o.ev.due&&o.ev.title===e.target.value);if(o){$('#gDue').value=dk(o.s);$('#gHrs').value=EXAMY.test(o.ev.title)?'4':'2'}});
+
+/* ---------- pick study times ---------- */
+// PK.g: goal being edited (null for a new one), PK.m: {title,due,ev,label}, PK.sel: start ms -> minutes, PK.rm: existing session ids to delete
+let PK=null;
+function openPick(g,m){
+  const len=[30,60,90,120].reduce((x,y)=>Math.abs(y-S.settings.block)<Math.abs(x-S.settings.block)?y:x);
+  PK={g,m:g?{title:g.title,due:g.due,ev:g.ev,label:g.label}:m,len,sel:new Map(),rm:new Set()};
+  $('#pkHrs').value=EXAMY.test(PK.m.title)?'4':'2';
+  renderPick();$('#pkScrim').classList.add('on');$('#pkDays').scrollTop=0;
+}
+function pickDays(){
+  const due=pd(PK.m.due),until=new Date(+due-(/T23:59$/.test(PK.m.due)?0:60*6e4)),out=[],now=new Date();
+  for(let d=sod(now);d<=due&&out.length<28;d=addD(d,1))out.push({d,...daySlots(d,PK.len,until,PK.rm)});
+  return{out,until};
+}
+function renderPick(){
+  const m=PK.m,due=pd(m.due),c=courseOf(m.label),col=courseOf(m.label)?lab(m.label).color:'#7c4dff',time=!/T23:59$/.test(m.due);
+  $('#pkHead').innerHTML=`<h2 id="pkH" style="--c:${esc(col)}"><i></i>${esc(m.title)}</h2><p>${c?esc(c)+' · ':''}Due ${dayHead(due)}${time?' · '+fT(due):''}</p>`;
+  $$('#pkLen button').forEach(b=>b.classList.toggle('on',+b.dataset.l===PK.len));
+  const{out}=pickDays(),mine=PK.g?goalSess(PK.g).filter(e=>pd(e.end)>new Date()):[];
+  $('#pkDays').innerHTML=out.length?out.map(({d,out:sl,os,load})=>{
+    const k=dk(d),isDue=k===dk(due),had=mine.filter(e=>dk(pd(e.start))===k);
+    const busy=os.filter(o=>dk(o.s)===k||(o.e>d&&o.s<d)).filter(o=>!(PK.g&&o.ev.goal===PK.g.id)).map(o=>`${o.ev.title.replace(/^Study: /,'')} ${fT(o.s)}–${fT(o.e)}`);
+    const note=isDue?`Due${time?' '+fT(due):''}`:!sl.length&&!had.length?'No free time':load>=8?'Long work day':'';
+    return `<div class="pkday${isDue?' due':''}${!sl.length&&!had.length?' full':''}"><h4>${dayHead(d)}<small>${note}</small></h4>${busy.length?`<p class="pkbusy">Busy: ${esc(busy.slice(0,3).join(', '))}${busy.length>3?` +${busy.length-3} more`:''}</p>`:''}
+      <div class="pkslots">${[...had.map(e=>({t:+pd(e.start),e})),...sl.map(t=>({t}))].sort((x,y)=>x.t-y.t).map(({t,e})=>e?`<button type="button" class="${PK.rm.has(e.id)?'':'on'}" data-rm="${e.id}" aria-pressed="${!PK.rm.has(e.id)}" title="Already planned. Tap to remove.">${fT(pd(e.start))}–${fT(pd(e.end))}</button>`:`<button type="button" data-t="${t}" class="${PK.sel.has(t)?'on':''}" aria-pressed="${PK.sel.has(t)}">${fT(new Date(t))}–${fT(new Date(t+PK.len*6e4))}</button>`).join('')}</div></div>`}).join('')
+    :`<p class="empty" style="padding:14px 0">This is already due, so there are no days left to plan.</p>`;
+  const keep=mine.filter(e=>!PK.rm.has(e.id)).reduce((n,e)=>n+(pd(e.end)-pd(e.start))/6e4,0),add=[...PK.sel.values()].reduce((n,x)=>n+x,0),tot=keep+add,changed=PK.sel.size||PK.rm.size;
+  $('#pkSum').textContent=tot?`${hm(tot)} of study picked`:'Nothing picked yet';
+  $('#pkGo').disabled=!changed;$('#pkGo').textContent=PK.g&&PK.rm.size&&!PK.sel.size?'Save':PK.sel.size?`Add ${PK.sel.size} session${PK.sel.size>1?'s':''}`:'Add';
+}
+$('#pkDays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){const t=+b.dataset.t;PK.sel.has(t)?PK.sel.delete(t):PK.sel.set(t,PK.len)}
+  else if(b.dataset.rm){const id=b.dataset.rm;if(PK.rm.has(id)){PK.rm.delete(id);const ev=S.events.find(x=>x.id===id),s0=+pd(ev.start),e0=+pd(ev.end);for(const[t,l]of[...PK.sel])if(t<e0&&t+l*6e4>s0)PK.sel.delete(t)}else PK.rm.add(id)}
+  const y=$('#pkDays').scrollTop;renderPick();$('#pkDays').scrollTop=y});
+$('#pkLen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||+b.dataset.l===PK.len)return;PK.len=+b.dataset.l;PK.sel.clear();renderPick()});
+// suggest: spread sessions evenly over the free days, one a day where possible
+$('#pkSug').onclick=()=>{
+  const{out}=pickDays(),days=out.filter(x=>x.out.length).map(x=>x.out);let n=Math.ceil(+$('#pkHrs').value*60/PK.len);PK.sel.clear();
+  if(!days.length){toast('No free time left before it is due');renderPick();return}
+  const firsts=days.map(d=>d[0]),pick=[];
+  if(firsts.length>=n){for(let i=0;i<n;i++)pick.push(firsts[n===1?firsts.length-1:Math.round(i*(firsts.length-1)/(n-1))])}
+  else{pick.push(...firsts);for(let k=1;pick.length<n&&days.some(d=>d[k*2]);k++)for(const d of days){if(pick.length>=n)break;if(d[k*2])pick.push(d[k*2])}}
+  pick.forEach(t=>PK.sel.set(t,PK.len));const y=$('#pkDays').scrollTop;renderPick();$('#pkDays').scrollTop=y;
+  if(pick.length<n)toast(`Only found room for ${hm(pick.length*PK.len)}`)};
+$('#pkNo').onclick=()=>$('#pkScrim').classList.remove('on');
+$('#pkGo').onclick=()=>{
+  const old=S.events.slice(),oldG=S.goals.slice(),m=PK.m;let g=PK.g;
+  if(!g){g={id:uid(),title:m.title,due:m.due,hours:0,ev:m.ev||null,label:m.label||null,time:!/T23:59$/.test(m.due)};S.goals.push(g)}
+  S.events=S.events.filter(e=>!PK.rm.has(e.id));
+  // merge back-to-back picks into one session
+  const picks=[...PK.sel].sort((a,b)=>a[0]-b[0]),blocks=[];for(const[t,l]of picks){const last=blocks[blocks.length-1];if(last&&last.e===t)last.e=t+l*6e4;else blocks.push({s:t,e:t+l*6e4})}
+  const c=courseOf(g.label);for(const b of blocks)S.events.push({id:uid(),title:'Study: '+g.title+(c&&!g.title.includes(c)?' · '+c:''),label:studyLabel(),start:iso(new Date(b.s)),end:iso(new Date(b.e)),goal:g.id});
+  g.hours=goalMins(g).need/60;
+  const n=blocks.length,r=PK.rm.size;$('#pkScrim').classList.remove('on');save();render();
+  toast([n?`Added ${n} study session${n>1?'s':''} for ${g.title}`:'',r?`removed ${r}`:''].filter(Boolean).join(' · ')||'Saved',()=>{S.events=old;S.goals=oldG;save();render()})};
+$('#gTitle').addEventListener('input',e=>{const o=occ(new Date(),addD(new Date(),28),true).find(o=>o.ev.due&&o.ev.title===e.target.value);if(o)$('#gDue').value=dk(o.s)});
 $('#goalForm').onsubmit=e=>{e.preventDefault();const t=$('#gTitle').value.trim();if(!t||!$('#gDue').value)return;
   const o=occ(new Date(),addD(new Date(),28),true).find(o=>o.ev.due&&o.ev.title===t&&dk(o.s)===$('#gDue').value);
-  addGoal(t,o?iso(o.s):$('#gDue').value+'T23:59',+$('#gHrs').value,o?o.ev.id+'@'+dk(o.s):null,o?o.ev.label:null);$('#gTitle').value=''};
+  const ex=o&&S.goals.find(g=>g.ev===o.ev.id+'@'+dk(o.s));
+  if(ex)openPick(ex);else openPick(null,{title:t,due:o?iso(o.s):$('#gDue').value+'T23:59',ev:o?o.ev.id+'@'+dk(o.s):null,label:o?o.ev.label:null});$('#gTitle').value=''};
 $('#v-study').addEventListener('click',e=>{const b=e.target.closest('[data-gsug],[data-gno],[data-gplan],[data-gdel],[data-sdel]');if(!b)return;
   if(b.dataset.sdel){e.stopPropagation();const old=S.events.slice(),ev=S.events.find(x=>x.id===b.dataset.sdel);if(!ev)return;S.events=S.events.filter(x=>x!==ev);save();render();toast('Study session deleted',()=>{S.events=old;save();render()});return}
-  if(b.dataset.gsug){const[id,k]=b.dataset.gsug.split('@');const o=occ(pd(k),addD(pd(k),1),true).find(o=>o.ev.id===id);if(o)addGoal(o.ev.title,iso(o.s),EXAMY.test(o.ev.title)?4:2,b.dataset.gsug,o.ev.label)}
+  if(b.dataset.gsug){const[id,k]=b.dataset.gsug.split('@');const o=occ(pd(k),addD(pd(k),1),true).find(o=>o.ev.id===id);if(o)openPick(null,{title:o.ev.title,due:iso(o.s),ev:b.dataset.gsug,label:o.ev.label})}
   else if(b.dataset.gno){S.dismissed.push(b.dataset.gno);save();renderStudy()}
-  else if(b.dataset.gplan){const g=S.goals.find(x=>x.id===b.dataset.gplan);const ids=planGoal(g);save();render();toast(ids.length?`Planned ${ids.length} more session${ids.length>1?'s':''}`:'No free time left before it',ids.length?()=>{S.events=S.events.filter(e=>!ids.includes(e.id));save();render()}:null)}
-  else if(b.dataset.gdel){const g=S.goals.find(x=>x.id===b.dataset.gdel),now=new Date(),old=S.events.slice(),oldG=S.goals.slice();S.events=S.events.filter(e=>!(e.goal===g.id&&pd(e.start)>now));S.goals=S.goals.filter(x=>x!==g);save();render();toast(`Removed ${g.title} and its upcoming sessions`,()=>{S.events=old;S.goals=oldG;save();render()})}
+  else if(b.dataset.gdel){e.stopPropagation();const g=S.goals.find(x=>x.id===b.dataset.gdel),now=new Date(),old=S.events.slice(),oldG=S.goals.slice();S.events=S.events.filter(e=>!(e.goal===g.id&&pd(e.start)>now));S.goals=S.goals.filter(x=>x!==g);save();render();toast(`Removed ${g.title} and its upcoming sessions`,()=>{S.events=old;S.goals=oldG;save();render()})}
+  else if(b.dataset.gplan){const g=S.goals.find(x=>x.id===b.dataset.gplan);if(g)openPick(g)}
 });
 function studyLabel(){let l=S.labels.find(l=>/study/i.test(l.name));if(!l){l={id:'study',name:'Study',color:'#7c4dff',rate:0,track:false};S.labels.push(l)}return l.id}
 function addStudy(s){S.events.push({id:uid(),title:s.title,label:studyLabel(),start:iso(s.s),end:iso(s.e)})}

@@ -59,6 +59,7 @@ async function signedInUser(req) {
 }
 
 // Five Claude reads per person per rolling week, counted in Supabase (table shot_uses, functions shots_left/use_shot).
+// Only successful reads are counted.
 async function rpc(name, auth) {
   const r = await fetch(SB_URL + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: SB_KEY, Authorization: auth, 'Content-Type': 'application/json' }, body: '{}' });
   if (!r.ok) throw new Error('rpc ' + r.status);
@@ -82,40 +83,57 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'bad_image' });
   }
 
+  // Check the weekly limit first, but only count a read once Claude has actually read the screenshot,
+  // so a failed read never uses one of the person's 5.
   const auth = String(req.headers.authorization);
-  let claim;
-  try { claim = await rpc('use_shot', auth); } catch (e) { return res.status(502).json({ error: 'failed' }); }
-  if (!claim.ok) {
-    let next = null;
-    try { next = (await rpc('shots_left', auth)).next; } catch (e) {}
-    return res.status(429).json({ error: 'limit', next });
-  }
+  let left;
+  try { left = await rpc('shots_left', auth); } catch (e) { console.error('read-shot: shots_left failed', e.message); return res.status(502).json({ error: 'failed' }); }
+  if (!(left.left > 0)) return res.status(429).json({ error: 'limit', next: left.next || null });
 
-  const client = new AnthropicClient();
-  try {
-    const msg = await client.beta.messages.create({
+  const content = [
+    { type: 'image', source: { type: 'base64', media_type: b.media_type, data: img } },
+    { type: 'text', text: prompt(kind, name, today) },
+  ];
+  const client = new AnthropicClient({ maxRetries: 1, timeout: 90 * 1000 });
+  const ask = (plain) => plain
+    // Plain request: no beta features, in case one of them is what failed.
+    ? client.messages.create({ model: 'claude-opus-5-5', max_tokens: 16000, output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } }, messages: [{ role: 'user', content }] })
+    : client.beta.messages.create({
       model: 'claude-opus-5-5',
       max_tokens: 16000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
-      messages: [{
-        role: 'user',
-        content: [
-          { type: 'image', source: { type: 'base64', media_type: b.media_type, data: img } },
-          { type: 'text', text: prompt(kind, name, today) },
-        ],
-      }],
+      messages: [{ role: 'user', content }],
     });
-    if (msg.stop_reason === 'refusal') return res.status(422).json({ error: 'refused' });
-    const text = msg.content.filter((c) => c.type === 'text').map((c) => c.text).join('');
-    let out;
-    try { out = JSON.parse(text); } catch (e) { return res.status(502).json({ error: 'unreadable' }); }
-    return res.status(200).json({ items: Array.isArray(out.items) ? out.items : [], left: claim.left });
+  const why = (e) => [e && e.status, e && e.error && e.error.error && e.error.error.type, e && e.message].filter(Boolean).join(' ').slice(0, 300);
+
+  let msg;
+  try {
+    try { msg = await ask(false); } catch (e) {
+      if (e instanceof AnthropicClient.RateLimitError || e instanceof AnthropicClient.AuthenticationError) throw e;
+      console.error('read-shot: Claude failed, retrying without beta features:', why(e));
+      msg = await ask(true);
+    }
   } catch (e) {
+    console.error('read-shot: Claude failed:', why(e));
     if (e instanceof AnthropicClient.RateLimitError) return res.status(429).json({ error: 'rate_limited' });
-    if (e instanceof AnthropicClient.AuthenticationError) return res.status(503).json({ error: 'not_set_up' });
-    if (e instanceof AnthropicClient.BadRequestError) return res.status(400).json({ error: 'bad_image' });
+    if (e instanceof AnthropicClient.AuthenticationError || e instanceof AnthropicClient.PermissionDeniedError) return res.status(503).json({ error: 'not_set_up' });
     return res.status(502).json({ error: 'failed' });
   }
+  if (msg.stop_reason === 'refusal') { console.error('read-shot: refused'); return res.status(422).json({ error: 'refused' }); }
+  // Read the last text block (a fallback can leave an earlier, unfinished one), and pull the JSON out of it.
+  const texts = msg.content.filter((c) => c.type === 'text').map((c) => c.text);
+  let out = null;
+  for (const t of texts.reverse()) {
+    try { out = JSON.parse(t); break; } catch (e) {
+      const m = String(t).match(/\{[\s\S]*\}/);
+      if (m) { try { out = JSON.parse(m[0]); break; } catch (e2) {} }
+    }
+  }
+  if (!out) { console.error('read-shot: unreadable reply, stop_reason', msg.stop_reason); return res.status(502).json({ error: 'unreadable' }); }
+
+  let claim = { left: left.left - 1 };
+  try { claim = await rpc('use_shot', auth); } catch (e) { console.error('read-shot: use_shot failed', e.message); }
+  return res.status(200).json({ items: Array.isArray(out.items) ? out.items : [], left: claim.left });
 };

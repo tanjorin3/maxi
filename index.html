@@ -1798,7 +1798,10 @@ Reply with JSON only, no prose: {"items":[{"date":"YYYY-MM-DD","start":"HH:MM","
     if(web){try{if(!(sb&&dbUser))throw{code:'not_set_up'};r=await readWeb(shotBlob,kind,name,dk(t))}
       catch(e){if(!e||!/not_set_up|failed|unreadable|refused|limit/.test(e.code||'failed'))throw e;
         const lim=e.code==='limit'?`You've used your 5 Claude screenshot reads this week${e.next?` (the next one frees up ${DOWL[new Date(e.next).getDay()]})`:''}, so maxi read this one on your device. `:'';
-        const it=await readFree(shotBlob,kind);
+        let it;try{it=await readFree(shotBlob,kind)}
+        catch(e2){console.warn('on-device reading failed',e2);try{ocrWorker&&ocrWorker.terminate()}catch(e3){}ocrWorker=null;
+          if(e2&&e2.code==='ocr_load')throw e2;
+          setShotStatus((e.code==='limit'?'You\'ve used your 5 Claude screenshot reads this week, and this device couldn\'t read it either. ':'Claude couldn\'t read this one just now, and this device couldn\'t either. ')+'Try once more in a minute, or type the shifts in the box below (one per line, like "Fri Dec 11 12pm-6pm"), then tap Read text.');$('#pasteBox').open=true;return}
         if(!it.length){setShotStatus(lim+'Couldn\'t find shifts in that screenshot. The text it read is in the box below: fix it up and tap Read text.');$('#pasteBox').open=true;return}
         setShotStatus(`${lim}Found ${it.length}. Check them below.`);showReview(it,`${it.length} found in your screenshot`,'Read on your device. Check the dates, times and titles, then add.'+(name?' The name filter only works with Claude reading.':''));return}}
     else if(typeof sampleFn.json==='function')r=await sampleFn.json(prompt,{images:[shotBlob]});
@@ -2000,7 +2003,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.08';
+const APP_V='2026.12.08.2';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

@@ -796,7 +796,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="prow"><div><b>Week starts on</b><small>For the week page, month page and weekly totals</small></div><div class="seg" id="wsSeg"><button data-ws="0">Sunday</button><button data-ws="1">Monday</button></div></div>
           <div class="prow"><div><b>Planner hours</b><small>The hours shown on day and week pages</small></div><div style="display:flex;gap:8px;align-items:center"><select id="dayFrom" aria-label="Day starts"></select><span>to</span><select id="dayTo" aria-label="Day ends"></select></div></div>
           <div class="prow"><div><b>Labels</b><small>Names, colors, hourly rates and tracked hours</small></div><button class="btn" id="prefLabels">Edit labels</button></div>
-          <div class="prow" id="acctRow" hidden><div><b>Account</b><small id="acctNote"></small></div><button class="btn" id="signOut">Sign out</button></div>
+          <div class="prow" id="acctRow" hidden><div><b>Account</b><small id="acctNote"></small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="signOut">Sign out</button><button class="btn" id="delAcct" style="color:#d9480f">Delete account</button></div></div>
           <div class="prow"><div><b>Your data</b><small id="syncNote">Saved on this device.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="prefSample" hidden>Clear sample data</button><button class="btn" id="prefErase" style="color:#d9480f">Erase everything</button></div></div>
           <div class="prow" id="fbRow" hidden><div><b>Send feedback</b><small>Report a problem, ask a question or tell us what you think</small></div><button class="btn" id="fbOpen">Send feedback</button></div>
           <div class="prow"><div><b>Privacy &amp; terms</b><small>What maxi keeps, who helps run it, and the rules</small></div><button class="btn" id="prefPriv">Read</button></div>
@@ -809,7 +809,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <!-- legal:start (same text as privacy.html; keep both in sync) -->
 <p class="lgdate">Last updated December 8, 2026</p>
 <p>maxi is a planner made by a student, for students. This page explains, in plain language, what maxi keeps about you, where it goes, and the few rules for using it.</p>
-<div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it.</li><li>No ads, no tracking, and we never sell or share your data.</li><li>You can erase everything, or ask us to delete your account, at any time.</li></ul></div>
+<div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it.</li><li>Right now maxi is free to try and use: no ads, no tracking, and your data isn't sold or shared.</li><li>You can erase everything, or delete your account, at any time.</li></ul></div>
 
 <h3 id="lg-privacy">Privacy policy</h3>
 <h4>What maxi keeps</h4>
@@ -830,18 +830,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <li><b>jsDelivr and Google Fonts</b> deliver code and fonts to your browser. They see your IP address, like any website you load.</li>
 </ul>
 <p>When Claude reading isn't available, maxi reads screenshots on your device instead, and the image never leaves it.</p>
-<h4>What maxi never does</h4>
+<h4>Ads and selling data</h4>
+<p>This version of maxi is free, so people can try it and make use of it. Right now:</p>
 <ul>
-<li>No ads, no analytics trackers and no advertising cookies.</li>
-<li>We never sell your data or share it with your school, employer or anyone else, except if the law requires it.</li>
+<li>There are no ads, no analytics trackers and no advertising cookies.</li>
+<li>Your data isn't sold, or shared with your school, employer or anyone else, except if the law requires it.</li>
 <li>We don't look at your planner. We'd only open your data to fix a problem you asked us about.</li>
 </ul>
+<p>maxi may add ways to make money in the future, such as paid features or ads. If that changes how your data is used, we'll update this page and tell you in maxi before it applies to you, so you can decide whether to keep using it.</p>
 <h4>Your choices</h4>
 <ul>
 <li>Change or delete anything in your planner whenever you like.</li>
 <li><b>Erase everything</b> in Settings deletes your planner from this device and from your account.</li>
 <li><b>Sign out</b> removes your planner from the device you're using. It stays safe in your account.</li>
-<li>To <b>delete your account</b> completely, use <b>Send feedback</b> in Settings and write “Delete my account”. We'll delete it and everything in it within 30 days and let you know.</li>
+<li><b>Delete account</b> in Settings permanently deletes your account and everything in it, right away. If you can't sign in, use “Forgot password?” on the sign-in screen first.</li>
 </ul>
 <h4>Keeping it safe</h4>
 <p>Everything travels over encrypted connections (HTTPS), and the database only lets each person reach their own rows. No system is perfect, so use a password you don't use anywhere else.</p>
@@ -858,7 +860,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <li><b>Double-check what matters.</b> maxi can misread a screenshot or a Canvas calendar. Always confirm shift times, clinical dates and due dates with your employer, clinical site or school. maxi is a planner, not medical, academic or financial advice, and its pay estimates aren't tax advice.</li>
 <li><b>Play fair.</b> Don't try to get into other people's accounts, overload or attack the service, get around the screenshot limit, or use maxi for anything illegal. We may close accounts that do.</li>
 <li><b>Keep your password safe.</b> You're responsible for what happens in your account.</li>
-<li><b>As is.</b> maxi is free and offered as it is, without guarantees. It may have bugs, change, or stop. We do our best to protect your data, but we can't promise it will never be lost, so keep anything critical somewhere else too.</li>
+<li><b>As is.</b> This version of maxi is free and offered as it is, without guarantees. It may have bugs, change, or stop. We do our best to protect your data, but we can't promise it will never be lost, so keep anything critical somewhere else too.</li>
 <li><b>Limits.</b> As far as the law allows, we aren't responsible for missed shifts, classes, deadlines or other losses from using maxi.</li>
 <li>You can stop using maxi at any time. Using it means you agree to these terms.</li>
 </ul>
@@ -1143,6 +1145,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p class="status" id="fbStatus" role="status"></p>
   <div class="mrow"><button type="button" class="btn" id="fbNo">Cancel</button><button type="submit" class="btn pri" id="fbGo">Send</button></div>
 </form></div>
+<div class="scrim" id="delScrim"><form class="modal" id="delForm" role="dialog" aria-labelledby="delH" novalidate style="width:min(440px,100%)"><h2 id="delH">Delete your account?</h2><p class="sub">This permanently deletes your maxi account and everything in it on every device: events, to-dos, study plans, handwriting, settings and any feedback you sent. It can't be undone.</p><label class="fld" for="delTxt"><span>Type <b>delete</b> to confirm</span><input id="delTxt" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="amsg" id="delMsg" role="status"></p><div class="mrow"><button type="button" class="btn" id="delNo">Cancel</button><button class="btn pri" id="delGo" style="background:#d9480f;border-color:#d9480f" disabled>Delete my account</button></div></form></div>
 <div class="scrim" id="cfScrim"><div class="modal" style="width:min(400px,100%)"><h2 id="cfTxt"></h2><div class="mrow"><button class="btn" id="cfNo">Cancel</button><button class="btn pri" id="cfYes">Yes</button></div></div></div>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn" hidden>Undo</button></div>
 
@@ -2096,6 +2099,16 @@ $('#authForm').onsubmit=async e=>{e.preventDefault();if(aBusy||!sb)return;
   aBusy=false;$('#aGo').disabled=false};
 $('#signOut').onclick=()=>confirmBox('Sign out of maxi on this device?',async()=>{try{await sb.auth.signOut({scope:'local'})}catch(e){}
   ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
+$('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
+$('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
+$('#delTxt').oninput=()=>{$('#delGo').disabled=$('#delTxt').value.trim().toLowerCase()!=='delete'};
+$('#delForm').onsubmit=async e=>{e.preventDefault();if($('#delTxt').value.trim().toLowerCase()!=='delete'||!sb)return;
+  $('#delGo').disabled=true;$('#delMsg').textContent='Deleting…';clearTimeout(saveT);const keep=db;db=null;
+  const {error}=await sb.rpc('delete_my_account');
+  if(error){db=keep;$('#delGo').disabled=false;$('#delMsg').textContent='Couldn\'t delete your account. Check your connection and try again.';return}
+  try{await sb.auth.signOut({scope:'local'})}catch(e){}
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  $('#delMsg').textContent='Your account has been deleted.';setTimeout(()=>location.replace('/'),1500)};
 async function startCloud(u){
   document.querySelectorAll('#home [data-auth=up]').forEach(b=>b.textContent='Open my planner');document.querySelectorAll('#home [data-auth=in]').forEach(b=>b.hidden=true);
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}

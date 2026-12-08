@@ -303,6 +303,12 @@ button{cursor:pointer}
 .fld input,.fld select,.fld textarea,.in{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font-size:16px;color:var(--ink);font-weight:500;width:100%}
 .fld textarea{height:auto;padding:10px 12px;min-height:90px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.enl{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px;border:1px dashed var(--line);border-radius:12px}
+.enl[hidden]{display:none}
+.btn:disabled{opacity:.55;cursor:default}
+.enl .dotc{width:30px;height:30px;min-width:30px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.enl .in{flex:1;min-width:0}
+.enl .btn{min-height:44px}
 .big{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:14px 0}
 .kpi{padding:14px;border-radius:12px;background:var(--field)}
@@ -1126,6 +1132,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <label class="fld" for="eStart">Start<input id="eStart" type="time"></label>
     <label class="fld" for="eEnd">End<input id="eEnd" type="time"></label>
   </div>
+  <div class="enl" id="eNewLab" hidden><button type="button" class="dotc" id="eNlCol" aria-label="Change color" title="Tap to change color"></button><input class="in" id="eNlName" placeholder="New label name" aria-label="New label name" maxlength="40"><button type="button" class="btn pri" id="eNlAdd">Add</button><button type="button" class="btn" id="eNlX" aria-label="Cancel new label">✕</button></div>
   <div style="display:flex;gap:18px;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="eDue">Due date (no duration)</label><label class="chk"><input type="checkbox" id="eRep">Repeat weekly</label></div>
   <label class="fld" for="eUntil" id="eUntilW">Repeat until<input id="eUntil" type="date"></label>
   <label class="fld" for="eLoc">Location<input id="eLoc" placeholder="Unit, room or store"></label>
@@ -1454,15 +1461,29 @@ function labOpts(sel){return S.labels.map(l=>`<option value="${l.id}" ${l.id===s
 function openEv(id,at){
   const e=id?S.events.find(x=>x.id===id):null;editing=e;
   const s=e?pd(e.start):at||(()=>{const d=new Date(cur);d.setHours(new Date().getHours()+1,0);return d})(),en=e?pd(e.end||e.start):new Date(+s+36e5);
-  $('#evH').textContent=e?'Edit event':'New event';$('#eTitle').value=e?.title||'';$('#eLabel').innerHTML=labOpts(e?.label||(S.labels[0]||{}).id);
+  $('#evH').textContent=e?'Edit event':'New event';$('#eTitle').value=e?.title||'';evLabOpts(e?.label||(S.labels[0]||{}).id);
   $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);$('#eDue').checked=!!e?.due;$('#eRep').checked=!!e?.repeat;
   $('#eUntil').value=e?.repeat?.until||dk(addD(s,70));$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
   $('#eDel').hidden=!e;$('#eSeries').hidden=!e?.repeat;syncEvForm();$('#evScrim').classList.add('on');setTimeout(()=>$('#eTitle').focus(),50);
 }
+// Label dropdown on the event form ends with "+ New label…", which opens a small row to name it right there.
+let evLabPrev=null,nlCol=null;
+function evLabOpts(sel){$('#eLabel').innerHTML=labOpts(sel)+'<option disabled>──────────</option><option value="__newlab">+ New label…</option>';evLabPrev=$('#eLabel').value;$('#eNewLab').hidden=true;$('#eNlName').value=''}
+function nlNextCol(){const used=new Set(S.labels.map(l=>l.color)),free=SW.filter(c=>!used.has(c)),list=free.length?free:SW;nlCol=list[(list.indexOf(nlCol)+1)%list.length];$('#eNlCol').style.background=nlCol}
+function nlCreate(){const nm=$('#eNlName').value.trim();if(!nm){$('#eNlName').focus();return null}
+  let l=S.labels.find(x=>x.name.toLowerCase()===nm.toLowerCase());
+  if(!l){l={id:uid(),name:nm,color:nlCol||SW[S.labels.length%SW.length],rate:0,track:/work|job|shift|clinical|volunt/i.test(nm)};S.labels.push(l);save()}
+  evLabOpts(l.id);return l}
+$('#eLabel').onchange=()=>{if($('#eLabel').value==='__newlab'){nlCol=null;nlNextCol();$('#eNewLab').hidden=false;$('#eNlName').value='';setTimeout(()=>$('#eNlName').focus(),30)}else{evLabPrev=$('#eLabel').value;$('#eNewLab').hidden=true}};
+$('#eNlCol').onclick=nlNextCol;
+$('#eNlAdd').onclick=()=>{const l=nlCreate();if(l)toast(`Label “${l.name}” added`)};
+$('#eNlName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#eNlAdd').click()}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('#eNlX').click()}};
+$('#eNlX').onclick=()=>{$('#eNewLab').hidden=true;$('#eLabel').value=evLabPrev||(S.labels[0]||{}).id||'';};
 function syncEvForm(){$('#eUntilW').style.display=$('#eRep').checked?'':'none';$('#eEnd').disabled=$('#eDue').checked}
 $('#eRep').onchange=syncEvForm;$('#eDue').onchange=syncEvForm;
 $('#eCancel').onclick=()=>$('#evScrim').classList.remove('on');
 $('#evForm').onsubmit=e=>{e.preventDefault();
+  if($('#eLabel').value==='__newlab'){if($('#eNlName').value.trim())nlCreate();else{$('#eLabel').value=evLabPrev||(S.labels[0]||{}).id||''}}
   const s=pd($('#eDate').value+'T'+($('#eStart').value||'09:00'));let en=pd($('#eDate').value+'T'+($('#eEnd').value||$('#eStart').value||'10:00'));if(en<=s&&!$('#eDue').checked)en=addD(en,1);
   const o={title:$('#eTitle').value.trim()||'Untitled',label:$('#eLabel').value,start:iso(s),end:$('#eDue').checked?iso(s):iso(en),due:$('#eDue').checked||undefined,repeat:$('#eRep').checked?{until:$('#eUntil').value||dk(addD(s,70))}:undefined,loc:$('#eLoc').value.trim()||undefined,notes:$('#eNotes').value.trim()||undefined};
   if(editing)Object.assign(editing,o);else S.events.push({id:uid(),...o});
@@ -1782,9 +1803,14 @@ async function readWeb(blob,kind,name,today){
   const{data}=await sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;if(!tok)throw{code:'sign_in'};
   const r=await fetch(API+'/api/read-shot',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({kind,name,today,media_type:blob.type||'image/jpeg',image:b64})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||'failed',next:j.next};return j}
-async function readShot(file){
+let shotBusy=false;
+async function readShot(file,count){
+  if(shotBusy){toast('One screenshot at a time. maxi is still reading the last one.');return}
   if(!file||!/^image\//.test(file.type)){setShotStatus('That file is not an image.');return}
-  shotBlob=await shrink(file).catch(()=>file);$('#dropTxt').textContent='Screenshot loaded';
+  shotBusy=true;$('#pick').disabled=true;
+  try{await readShot1(file,count)}finally{shotBusy=false;$('#pick').disabled=false}}
+async function readShot1(file,count){
+  shotBlob=await shrink(file).catch(()=>file);$('#dropTxt').textContent=count>1?`Reading the first of ${count} screenshots. Add the others one at a time after this one.`:'Screenshot loaded';
   const web=!(sampleFn&&imgOK);
   const kind=$('#shotKind').value,name=$('#shotName').value.trim(),t=new Date();
   const what={work:'a work schedule',clin:'a clinical rotation schedule for a nursing student',vol:'a volunteer shift schedule',canvas:'a Canvas LMS calendar, assignment list or course syllabus'}[kind];
@@ -1811,11 +1837,12 @@ Reply with JSON only, no prose: {"items":[{"date":"YYYY-MM-DD","start":"HH:MM","
     setShotStatus(`Found ${items.length}. Check them below.`+(r&&r.left!=null?` ${r.left} Claude read${r.left===1?'':'s'} left this week.`:''));showReview(items,`${items.length} found in your screenshot`,'Untick anything that is wrong, fix times, then add. Overlaps with your other plans are flagged.');
   }catch(e){setShotStatus(e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_set_up'?'Screenshot reading isn\'t switched on for this site yet. Paste the schedule text below instead.':e&&e.code==='sign_in'?'Your sign-in expired. Reload maxi, sign in again, and try once more.':e&&e.code==='ocr_load'?'Couldn\'t load the screenshot reader. Check your internet connection and try again.':e&&e.code==='bad_image'?'That image couldn\'t be read. Try a PNG or JPG screenshot.':e&&e.code==='not_granted'?'Claude access was declined. Paste the schedule text below instead.':'Could not read that screenshot. Try again or paste the text below.');if(e&&e.code==='not_granted')$('#pasteBox').open=true}
 }
-$('#pick').onclick=()=>$('#file').click();
+const pickShot=()=>{if(shotBusy){toast('One screenshot at a time. maxi is still reading the last one.');return}$('#file').click()};
+$('#pick').onclick=pickShot;
 $('#file').onchange=e=>{readShot(e.target.files[0]);e.target.value=''};
-$('#snap').onclick=()=>{go('import');$('#file').click()};
+$('#snap').onclick=()=>{go('import');pickShot()};
 const drop=$('#drop');['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('hot')}));['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('hot')}));
-drop.addEventListener('drop',e=>readShot(e.dataTransfer.files[0]));
+drop.addEventListener('drop',e=>readShot(e.dataTransfer.files[0],e.dataTransfer.files.length));
 document.addEventListener('paste',e=>{if(view!=='import')return;const f=[...(e.clipboardData?.files||[])].find(f=>/^image\//.test(f.type));if(f){e.preventDefault();readShot(f)}});
 
 /* ---------- import: pasted text ---------- */
@@ -2003,7 +2030,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.08.2';
+const APP_V='2026.12.08.3';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

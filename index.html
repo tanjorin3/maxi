@@ -492,6 +492,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* phone: one-time dot on More, and the Add to Home Screen card */
 .tabs a{position:relative}
 .tabs .ndot{position:absolute;top:3px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px var(--paper)}
+.view>.a2hs{max-width:760px;margin-bottom:14px}
 .a2hs{display:grid;gap:10px;background:color-mix(in srgb,var(--cover) 9%,var(--paper));border:1px solid color-mix(in srgb,var(--cover) 30%,var(--line));border-radius:16px;padding:16px;position:relative}
 .a2hs h3{margin:0;font-size:17px;display:flex;gap:10px;align-items:center;padding-right:34px}
 .a2hs h3 img{width:36px;height:36px;border-radius:9px;flex:none}
@@ -743,9 +744,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="a2hs" id="a2hs" hidden>
             <button class="x" id="a2hsX" aria-label="Hide">×</button>
             <h3><img id="a2hsIc" alt="">Put maxi on your Home Screen</h3>
-            <p>It opens full screen like an app, with no browser bars.</p>
-            <button class="btn pri" id="a2hsGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>Add to Home Screen</button>
-            <ol id="a2hsSteps"><li>Tap <b>Share</b> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg> (the button above, or in Safari's toolbar).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. maxi is now on your Home Screen.</li></ol>
+            <p>It opens full screen like an app, with no browser bars. This works from Safari.</p>
+            <button class="btn pri" id="a2hsGo" hidden>Install maxi</button>
+            <ol id="a2hsSteps"></ol>
           </div>
           <div class="plist">
             <a href="#study"><i class="ic" style="--c:#7c4dff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.5 3 3 6 3s6-1.5 6-3V9"/></svg></i><span>Study plan<small>Pick times to study for exams</small></span><b class="go">›</b></a>
@@ -1156,7 +1157,7 @@ function render(){
   if(view==='money')renderMoney();
   if(view==='import')$('#title').textContent='Import';
   if(view==='prefs')renderPrefs();
-  if(PH)renderPhone();
+  if(PH)renderPhone();else renderA2hs();
 }
 
 // Signed-in people still looking at the sample planner: tell them how to clear it (hidden once they tap ×).
@@ -1845,14 +1846,22 @@ let splashGone=false;function splashDone(){if(splashGone)return;splashGone=true;
 setTimeout(splashDone,5000);
 /* Add to Home Screen (website on a phone only, never inside Claude or once installed) */
 const installed=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-let bip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
-function a2hsOn(){if(!PH||(window.claude&&window.claude.use)||installed())return false;try{return localStorage.getItem('maxi.a2hsHide')!=='1'}catch(e){return true}}
-function renderA2hs(){const on=a2hsOn();let seen='1';try{seen=localStorage.getItem('maxi.a2hsDot')}catch(e){}
-  $('#moreDot').hidden=!(on&&seen!=='1');$('#a2hs').hidden=!on;
-  if(on&&view==='more'){try{localStorage.setItem('maxi.a2hsDot','1')}catch(e){}$('#moreDot').hidden=true;const ic=document.querySelector('link[rel=apple-touch-icon]');if(ic&&!$('#a2hsIc').src)$('#a2hsIc').src=ic.href}}
-$('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;return}
-  if(navigator.share){try{await navigator.share({title:'maxi',url:location.origin+'/'})}catch(e){}}
-  else toast('Tap the Share button in Safari, then Add to Home Screen')};
+let bip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;renderA2hs()});
+const appleTouch=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function a2hsOn(){if((window.claude&&window.claude.use)||installed())return false;if(!(PH||appleTouch||bip))return false;try{return localStorage.getItem('maxi.a2hsHide')!=='1'}catch(e){return true}}
+const SHARE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>';
+function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=localStorage.getItem('maxi.a2hsDot')}catch(e){}
+  $('#moreDot').hidden=!(PH&&on&&seen!=='1');el.hidden=!on;if(!on)return;
+  // phone: top of More. iPad or computer: top of Settings
+  const home=PH?$('.pmore'):$('#v-prefs');if(el.parentNode!==home)home.prepend(el);
+  $('#a2hsGo').hidden=!bip;
+  const ipad=appleTouch&&!PH;
+  $('#a2hsSteps').innerHTML=bip?'<li>Tap <b>Install maxi</b> above, then <b>Install</b>.</li>':ipad
+    ?`<li>In Safari, tap <b>Share</b> ${SHARE} at the top right. On iPadOS 26 it can be inside the <b>•••</b> menu.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. maxi is now on your Home Screen.</li>`
+    :`<li>In Safari, tap <b>•••</b> next to the address bar at the bottom, then tap <b>Share</b> ${SHARE}. (On older iPhones, Share ${SHARE} is right in the bottom bar.)</li><li>Scroll down, tap <b>View More</b> if you see it, then tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. maxi is now on your Home Screen.</li>`;
+  if(PH&&view==='more'){try{localStorage.setItem('maxi.a2hsDot','1')}catch(e){}$('#moreDot').hidden=true}
+  const ic=document.querySelector('link[rel=apple-touch-icon]');if(ic&&!$('#a2hsIc').src)$('#a2hsIc').src=ic.href}
+$('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- boot ---------- */
 // sidebar: tap the logo or swipe to slim it down to icons

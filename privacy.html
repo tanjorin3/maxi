@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy &amp; terms · maxi</title>
+<meta name="description" content="What maxi keeps about you, who helps run it, and the rules for using it.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://www.maxicalendar.com/privacy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9ecf5,#0d0f17);--paper:light-dark(#fff,#171923);--ink:light-dark(#1b1d29,#e8e9f1);--soft:light-dark(#5d6275,#a2a6b8);--line:light-dark(#e3e6ef,#262938);--field:light-dark(#f3f5fa,#11131b);--cover:#2443c9;--acctext:light-dark(#2443c9,#9fb2ff)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--cover);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 22px}
+header .in,main{max-width:760px;margin:0 auto}
+.logo{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:26px;letter-spacing:-.03em}.logo i{color:#ff5a3c;font-style:normal}
+h1{margin:10px 0 0;font-size:clamp(28px,5vw,38px);letter-spacing:-.025em;font-weight:800}
+main{background:var(--paper);border-radius:18px;margin:0 auto 40px;padding:26px clamp(18px,4vw,36px) 30px}
+.wrap{padding:20px 14px calc(20px + env(safe-area-inset-bottom))}
+a{color:var(--acctext)}
+.legal{line-height:1.6;font-size:16px}
+.legal h3{font-size:22px;letter-spacing:-.02em;margin:32px 0 6px;padding-top:20px;border-top:1px solid var(--line)}
+.legal h4{font-size:16px;margin:22px 0 4px}
+.legal p{margin:0 0 10px}.legal ul{margin:0 0 10px;padding-left:20px}.legal li{margin:0 0 6px}
+.lgdate{color:var(--soft);font-size:13.5px}
+.lgshort{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0 4px}.lgshort ul{margin:6px 0 0}
+.back{display:inline-block;margin:6px 0 0;font-weight:700;min-height:40px;line-height:40px}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<i>i</i></span></a><h1>Privacy &amp; terms</h1></div></header>
+<div class="wrap"><main class="legal">
+<!-- legal:start (same text as the #privacy view in index.html; keep both in sync) -->
+<p class="lgdate">Last updated December 8, 2026</p>
+<p>maxi is a planner made by a student, for students. This page explains, in plain language, what maxi keeps about you, where it goes, and the few rules for using it.</p>
+<div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it.</li><li>No ads, no tracking, and we never sell or share your data.</li><li>You can erase everything, or ask us to delete your account, at any time.</li></ul></div>
+
+<h3 id="lg-privacy">Privacy policy</h3>
+<h4>What maxi keeps</h4>
+<ul>
+<li><b>Your account:</b> your email address and password. Passwords are stored scrambled (hashed) by our sign-in provider, so nobody, including us, can read them.</li>
+<li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, to-dos, study goals, timer history, Apple Pencil handwriting, settings, and your Canvas calendar link if you add one. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
+<li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and maxi version, so we can write back.</li>
+<li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
+</ul>
+<h4>Who helps run maxi</h4>
+<p>maxi uses a few services to work. Each one only gets what it needs:</p>
+<ul>
+<li><b>Supabase</b> stores your account and planner and handles sign-in.</li>
+<li><b>Vercel</b> hosts the website and the small helpers that read screenshots, fetch Canvas calendars and send feedback. Like any web host, it keeps short technical logs (such as IP addresses).</li>
+<li><b>Anthropic (Claude)</b> reads a screenshot when you use Snap shifts while signed in. The image goes to Claude, the shifts come back, and maxi doesn't store the image. Anthropic doesn't use it to train its models.</li>
+<li><b>Resend</b> sends sign-up and password emails, and passes your feedback to us by email.</li>
+<li><b>Your school's Canvas:</b> if you add a Canvas link, maxi's server fetches that calendar for you. The link is saved in your planner, not on the server.</li>
+<li><b>jsDelivr and Google Fonts</b> deliver code and fonts to your browser. They see your IP address, like any website you load.</li>
+</ul>
+<p>When Claude reading isn't available, maxi reads screenshots on your device instead, and the image never leaves it.</p>
+<h4>What maxi never does</h4>
+<ul>
+<li>No ads, no analytics trackers and no advertising cookies.</li>
+<li>We never sell your data or share it with your school, employer or anyone else, except if the law requires it.</li>
+<li>We don't look at your planner. We'd only open your data to fix a problem you asked us about.</li>
+</ul>
+<h4>Your choices</h4>
+<ul>
+<li>Change or delete anything in your planner whenever you like.</li>
+<li><b>Erase everything</b> in Settings deletes your planner from this device and from your account.</li>
+<li><b>Sign out</b> removes your planner from the device you're using. It stays safe in your account.</li>
+<li>To <b>delete your account</b> completely, use <b>Send feedback</b> in Settings and write “Delete my account”. We'll delete it and everything in it within 30 days and let you know.</li>
+</ul>
+<h4>Keeping it safe</h4>
+<p>Everything travels over encrypted connections (HTTPS), and the database only lets each person reach their own rows. No system is perfect, so use a password you don't use anywhere else.</p>
+<h4>Using maxi inside Claude</h4>
+<p>If you open maxi as an app inside Claude rather than on maxicalendar.com, your planner is saved by Claude under Anthropic's own privacy policy instead.</p>
+<h4>Kids</h4>
+<p>maxi is for people 13 and older. If you think a child under 13 made an account, tell us and we'll delete it.</p>
+<h4>Changes</h4>
+<p>If this policy changes in a way that matters, we'll update the date at the top and tell you in maxi.</p>
+
+<h3 id="lg-terms">Terms of use</h3>
+<ul>
+<li><b>Your stuff is yours.</b> You own everything you put in maxi. You let us store and sync it only so the app works for you.</li>
+<li><b>Double-check what matters.</b> maxi can misread a screenshot or a Canvas calendar. Always confirm shift times, clinical dates and due dates with your employer, clinical site or school. maxi is a planner, not medical, academic or financial advice, and its pay estimates aren't tax advice.</li>
+<li><b>Play fair.</b> Don't try to get into other people's accounts, overload or attack the service, get around the screenshot limit, or use maxi for anything illegal. We may close accounts that do.</li>
+<li><b>Keep your password safe.</b> You're responsible for what happens in your account.</li>
+<li><b>As is.</b> maxi is free and offered as it is, without guarantees. It may have bugs, change, or stop. We do our best to protect your data, but we can't promise it will never be lost, so keep anything critical somewhere else too.</li>
+<li><b>Limits.</b> As far as the law allows, we aren't responsible for missed shifts, classes, deadlines or other losses from using maxi.</li>
+<li>You can stop using maxi at any time. Using it means you agree to these terms.</li>
+</ul>
+
+<h3 id="lg-contact">Questions</h3>
+<p>Sign in at <a href="https://www.maxicalendar.com">maxicalendar.com</a> and use <b>Send feedback</b> in Settings (or in More on iPhone). We read every message.</p>
+<!-- legal:end -->
+<a class="back" href="/">← Back to maxi</a>
+</main></div>
+</body>
+</html>

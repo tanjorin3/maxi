@@ -467,6 +467,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hend .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .hend .btn{height:50px;padding:0 22px;font-size:16.5px;border-radius:12px}
 .hend .btn.out{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+/* Privacy & terms (in-app #privacy view and the standalone /privacy page share these rules) */
+.legal{line-height:1.55;font-size:15.5px}
+.legal h3{font-size:21px;letter-spacing:-.02em;margin:30px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+.legal h4{font-size:15.5px;margin:20px 0 4px}
+.legal p{margin:0 0 10px}
+.legal ul{margin:0 0 10px;padding-left:20px}.legal li{margin:0 0 6px}
+.lgdate{color:var(--soft);font-size:13px}
+.lgshort{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0 4px}
+.lgshort ul{margin:6px 0 0}
+.lgback{border:0;background:none;color:var(--acctext,#2443c9);font-weight:700;font-size:15px;min-height:40px;padding:0;margin:-6px 0 4px;cursor:pointer}
+.phone .lgback{display:none}
+.alegal{text-align:center;text-decoration:none;font-weight:600;font-size:13px;min-height:32px;line-height:32px}
+.hlegal{display:inline-block;margin-top:26px;color:rgba(255,255,255,.75);font-size:14px;font-weight:600;min-height:40px;line-height:40px}
 .ahome{border:0;background:none;color:var(--soft);font-weight:650;font-size:14px;min-height:40px;padding:0;justify-self:center}
 @media(prefers-color-scheme:dark){.hero .abrand svg rect{fill:#fff}}
 @media(max-width:1000px){.hjump{display:none}}
@@ -786,7 +799,73 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="prow" id="acctRow" hidden><div><b>Account</b><small id="acctNote"></small></div><button class="btn" id="signOut">Sign out</button></div>
           <div class="prow"><div><b>Your data</b><small id="syncNote">Saved on this device.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="prefSample" hidden>Clear sample data</button><button class="btn" id="prefErase" style="color:#d9480f">Erase everything</button></div></div>
           <div class="prow" id="fbRow" hidden><div><b>Send feedback</b><small>Report a problem, ask a question or tell us what you think</small></div><button class="btn" id="fbOpen">Send feedback</button></div>
+          <div class="prow"><div><b>Privacy &amp; terms</b><small>What maxi keeps, who helps run it, and the rules</small></div><button class="btn" id="prefPriv">Read</button></div>
           <div class="prow"><div><b>About</b><small id="aboutTxt">maxi · student planner for classes, clinicals, shifts and life</small></div></div>
+        </div>
+      </section>
+      <section class="view" id="v-privacy">
+        <div class="card legal" style="max-width:760px">
+          <button type="button" class="lgback" id="privBack">‹ Settings</button>
+<!-- legal:start (same text as privacy.html; keep both in sync) -->
+<p class="lgdate">Last updated December 8, 2026</p>
+<p>maxi is a planner made by a student, for students. This page explains, in plain language, what maxi keeps about you, where it goes, and the few rules for using it.</p>
+<div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it.</li><li>No ads, no tracking, and we never sell or share your data.</li><li>You can erase everything, or ask us to delete your account, at any time.</li></ul></div>
+
+<h3 id="lg-privacy">Privacy policy</h3>
+<h4>What maxi keeps</h4>
+<ul>
+<li><b>Your account:</b> your email address and password. Passwords are stored scrambled (hashed) by our sign-in provider, so nobody, including us, can read them.</li>
+<li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, to-dos, study goals, timer history, Apple Pencil handwriting, settings, and your Canvas calendar link if you add one. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
+<li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and maxi version, so we can write back.</li>
+<li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
+</ul>
+<h4>Who helps run maxi</h4>
+<p>maxi uses a few services to work. Each one only gets what it needs:</p>
+<ul>
+<li><b>Supabase</b> stores your account and planner and handles sign-in.</li>
+<li><b>Vercel</b> hosts the website and the small helpers that read screenshots, fetch Canvas calendars and send feedback. Like any web host, it keeps short technical logs (such as IP addresses).</li>
+<li><b>Anthropic (Claude)</b> reads a screenshot when you use Snap shifts while signed in. The image goes to Claude, the shifts come back, and maxi doesn't store the image. Anthropic doesn't use it to train its models.</li>
+<li><b>Resend</b> sends sign-up and password emails, and passes your feedback to us by email.</li>
+<li><b>Your school's Canvas:</b> if you add a Canvas link, maxi's server fetches that calendar for you. The link is saved in your planner, not on the server.</li>
+<li><b>jsDelivr and Google Fonts</b> deliver code and fonts to your browser. They see your IP address, like any website you load.</li>
+</ul>
+<p>When Claude reading isn't available, maxi reads screenshots on your device instead, and the image never leaves it.</p>
+<h4>What maxi never does</h4>
+<ul>
+<li>No ads, no analytics trackers and no advertising cookies.</li>
+<li>We never sell your data or share it with your school, employer or anyone else, except if the law requires it.</li>
+<li>We don't look at your planner. We'd only open your data to fix a problem you asked us about.</li>
+</ul>
+<h4>Your choices</h4>
+<ul>
+<li>Change or delete anything in your planner whenever you like.</li>
+<li><b>Erase everything</b> in Settings deletes your planner from this device and from your account.</li>
+<li><b>Sign out</b> removes your planner from the device you're using. It stays safe in your account.</li>
+<li>To <b>delete your account</b> completely, use <b>Send feedback</b> in Settings and write “Delete my account”. We'll delete it and everything in it within 30 days and let you know.</li>
+</ul>
+<h4>Keeping it safe</h4>
+<p>Everything travels over encrypted connections (HTTPS), and the database only lets each person reach their own rows. No system is perfect, so use a password you don't use anywhere else.</p>
+<h4>Using maxi inside Claude</h4>
+<p>If you open maxi as an app inside Claude rather than on maxicalendar.com, your planner is saved by Claude under Anthropic's own privacy policy instead.</p>
+<h4>Kids</h4>
+<p>maxi is for people 13 and older. If you think a child under 13 made an account, tell us and we'll delete it.</p>
+<h4>Changes</h4>
+<p>If this policy changes in a way that matters, we'll update the date at the top and tell you in maxi.</p>
+
+<h3 id="lg-terms">Terms of use</h3>
+<ul>
+<li><b>Your stuff is yours.</b> You own everything you put in maxi. You let us store and sync it only so the app works for you.</li>
+<li><b>Double-check what matters.</b> maxi can misread a screenshot or a Canvas calendar. Always confirm shift times, clinical dates and due dates with your employer, clinical site or school. maxi is a planner, not medical, academic or financial advice, and its pay estimates aren't tax advice.</li>
+<li><b>Play fair.</b> Don't try to get into other people's accounts, overload or attack the service, get around the screenshot limit, or use maxi for anything illegal. We may close accounts that do.</li>
+<li><b>Keep your password safe.</b> You're responsible for what happens in your account.</li>
+<li><b>As is.</b> maxi is free and offered as it is, without guarantees. It may have bugs, change, or stop. We do our best to protect your data, but we can't promise it will never be lost, so keep anything critical somewhere else too.</li>
+<li><b>Limits.</b> As far as the law allows, we aren't responsible for missed shifts, classes, deadlines or other losses from using maxi.</li>
+<li>You can stop using maxi at any time. Using it means you agree to these terms.</li>
+</ul>
+
+<h3 id="lg-contact">Questions</h3>
+<p>Use <b>Send feedback</b> in Settings (or in More on iPhone). We read every message.</p>
+<!-- legal:end -->
         </div>
       </section>
 
@@ -992,6 +1071,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <h2>Ready to maximize your week?</h2>
     <p>Sign in on your iPad, phone or computer and your planner follows you.</p>
     <div class="row"><button type="button" class="btn pri" data-auth="up">Create an account</button><button type="button" class="btn out" data-auth="in">Sign in</button></div>
+    <a class="hlegal" href="/privacy">Privacy &amp; terms</a>
   </section>
 </div>
 
@@ -1006,6 +1086,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <button class="btn pri" id="aGo">Sign in</button>
   <div class="alinks"><button type="button" id="aSwap">New here? Create an account</button><button type="button" id="aForgot">Forgot password?</button></div>
   <button type="button" class="ahome" id="aHome">← See how maxi works</button>
+  <a class="ahome alegal" href="/privacy" target="_blank" rel="noopener">Privacy &amp; terms</a>
 </form></div>
 
 <div class="scrim" id="evScrim"><form class="modal" id="evForm">
@@ -1162,14 +1243,14 @@ function hoursBy(a,b){const r={};for(const o of occ(a,b,true)){if(!timed(o))cont
 
 /* ---------- routing ---------- */
 let view='planner',mode='day',cur=sod(new Date()),miniM=new Date(cur.getFullYear(),cur.getMonth(),1);
-function route(){const h=location.hash.slice(1);tmr=false;if(['day','week','month'].includes(h)){view='planner';mode=h;if(h!=='day')calMode=h}else if(['study','money','import','prefs'].includes(h))view=h;else if(h==='timer'){view='study';tmr=PH}else if(h==='more'){view=PH?'more':'prefs'}else{view='planner'}render();if(PH)$('.content').scrollTop=0}
+function route(){const h=location.hash.slice(1);tmr=false;if(['day','week','month'].includes(h)){view='planner';mode=h;if(h!=='day')calMode=h}else if(['study','money','import','prefs','privacy'].includes(h))view=h;else if(h==='timer'){view='study';tmr=PH}else if(h==='more'){view=PH?'more':'prefs'}else{view='planner'}render();if(PH)$('.content').scrollTop=0}
 window.addEventListener('hashchange',route);
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
 function render(){
   H0=S.settings.dayFrom??6;H1=S.settings.dayTo??23;
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
-  $$('.nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+  $$('.nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(view==='privacy'?'prefs':view)));
   $('#navCtl').style.display=view==='planner'?'contents':'none';
   $('#newEv').hidden=$('#snap').hidden=view!=='planner';
   $$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
@@ -1181,6 +1262,7 @@ function render(){
   if(view==='money')renderMoney();
   if(view==='import')$('#title').textContent='Import';
   if(view==='prefs')renderPrefs();
+  if(view==='privacy')$('#title').textContent='Privacy & terms';
   if(PH)renderPhone();else renderA2hs();
 }
 
@@ -1830,7 +1912,7 @@ function pMonth(pg){
   pg.innerHTML=pSeg()+`<div class="pmon">${g}</div><div class="phd"><h3>${sel===t?'Today':DOWL[cur.getDay()]}, ${MON[cur.getMonth()].slice(0,3)}. ${ord(cur.getDate())}</h3><small><button class="pill" data-day="${sel}" data-go="day" style="border:0;background:none;color:var(--h3);font-weight:700;font-size:14px;padding:6px 0">Open day ›</button></small></div><div class="plist">${list.length?list.map(o=>pRow(o,cur)).join(''):'<p class="pempty">Nothing on this day.</p>'}</div>`;
 }
 function renderPhone(){
-  const sub=['study','money','import','prefs'].includes(view)&&!tmr;
+  const sub=['study','money','import','prefs','privacy'].includes(view)&&!tmr;
   $('#pBack').hidden=!sub;
   if(view!=='planner')$('#pTitle').textContent=tmr?'Timer':view==='more'?'More':$('#title').textContent;
   const onToday=view==='planner'&&(mode==='day'?dk(cur)===dk(new Date()):mode==='week'?dk(mon(cur))===dk(mon(new Date())):cur.getMonth()===new Date().getMonth()&&cur.getFullYear()===new Date().getFullYear());
@@ -1842,7 +1924,8 @@ function renderPhone(){
   renderA2hs();
   if(view==='more')$('#pLabs').innerHTML=S.labels.map(l=>`<button class="${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" aria-pressed="${!S.hidden.includes(l.id)}"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span></button>`).join('')||'<span class="note">No labels yet.</span>';
 }
-$('#pBack').onclick=()=>go('more');
+$('#pBack').onclick=()=>go(view==='privacy'?'prefs':'more');
+$('#prefPriv').onclick=()=>go('privacy');$('#privBack').onclick=()=>go('prefs');
 $('#tabs [data-tab=today]').addEventListener('click',e=>{e.preventDefault();cur=sod(new Date());go('day')});
 $('#pToday').onclick=()=>{cur=sod(new Date());render()};
 $('#pSnap').onclick=()=>$('#snap').click();

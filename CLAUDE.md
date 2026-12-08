@@ -16,7 +16,7 @@ maxi ("maximizing") is a planner for students who also work, do clinicals or vol
 | Live app | Claude artifact "Maxi", slug `8faee1e9-a716-40b6-885e-02005a3af6a0`, https://claude.ai/artifact/Jk58M4yPD6BpfxTG8hGrpX |
 | Source | `index.html` in this repo, a single self-contained file of about 1,170 lines, plus `api/canvas.js` (Canvas feed fetcher) and `api/read-shot.js` (screenshot reader) on Vercel, with `package.json` for the Anthropic SDK |
 | Plans | `ROADMAP.md` |
-| Public website | Vercel project `maxi` (team `maxi-28ce`), https://maxi-calendar.vercel.app (renamed from maxi-smoky, which no longer exists). It deploys `index.html` from `main` automatically on every push. |
+| Public website | Vercel project `maxi` (team `maxi-28ce`), https://www.maxicalendar.com (domain bought Dec 8 2026 on Vercel, DNS on Vercel; maxicalendar.com forwards to www; https://maxi-calendar.vercel.app still works). It deploys `index.html` from `main` automatically on every push. |
 | Accounts and cloud saving | Supabase project `bhuiqfgqppynxzcxmskz` ("tanjorin3's Project"), table `public.planner_docs` |
 
 The live artifact and `index.html` in this repo must stay identical.
@@ -94,6 +94,6 @@ In Supabase, `planner_docs` has one row per user and key: `state` holds the JSON
 
 - Canvas feed links only work through `api/canvas.js` on Vercel (Canvas blocks web pages with CORS). Inside the Claude artifact the call may be blocked, so the `.ics` file stays as the fallback.
 - Apple Pencil double-tap or squeeze to switch to the eraser isn't possible on the web. It's planned for the native app.
-- Supabase's built-in email sender only delivers to the project's own team members, a few emails an hour. Before others sign up, add custom SMTP (Supabase > Authentication > Emails) or turn off "Confirm email".
+- Sign-up and password emails go through Resend (free plan: 100 a day, 3,000 a month) as Supabase's custom SMTP, sent as maxi <hello@mail.maxicalendar.com>. The Resend domain `mail.maxicalendar.com` was verified Dec 8 2026 and connected with Resend's Supabase integration. Supabase: Confirm email on, Site URL https://www.maxicalendar.com, redirect URLs for www, bare and vercel.app addresses.
 - Claude screenshot reads are limited to 5 per person per rolling 7 days, enforced in `api/read-shot.js` through Supabase functions `use_shot()` (claims one, refuses past 5) and `shots_left()` over table `public.shot_uses` (RLS on, no policies, no direct grants). Past the limit the site answers `limit` and maxi falls back to on-device reading with a message saying when the next read frees up.
 - Claude screenshot reading on the website needs `ANTHROPIC_API_KEY` in the Vercel project's environment variables (Production). The owner chose the free route for now: without a key (or when not signed in, or Claude fails), maxi reads the screenshot on the device with Tesseract.js (`ocrText`, loaded from jsDelivr) and `ocrShifts()` turns the text into shifts. OCR can't apply the "your name" filter, and the raw text lands in the paste box for fixing.

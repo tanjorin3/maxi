@@ -330,6 +330,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .modal{background:var(--paper);border-radius:18px;width:min(520px,100%);max-height:calc(100% - 24px);overflow:auto;padding:20px;display:grid;gap:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
 .modal h2{margin:0;font-size:20px}
 .mrow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.fbseg{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.fbseg button{min-height:40px;padding:6px 8px;line-height:1.2}
+#fbStatus.err{color:#d9480f}
 .chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
 .chk input{width:20px;height:20px;accent-color:var(--cover)}
 .swatches{display:flex;gap:6px;flex-wrap:wrap}
@@ -769,6 +771,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           </div>
           <div class="plist">
             <a href="#prefs"><i class="ic" style="--c:#2443c9"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></i><span>Settings<small>Appearance, week start, account</small></span><b class="go">›</b></a>
+            <button type="button" id="pFb" hidden><i class="ic" style="--c:#ff5a3c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></i><span>Send feedback<small>Report a problem, ask a question, share an idea</small></span><b class="go">›</b></button>
           </div>
           <p class="note" style="text-align:center;margin:4px 0 0">The full planner with Apple Pencil pages is on iPad and computer. Everything here stays in sync.</p>
         </div>
@@ -782,7 +785,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="prow"><div><b>Labels</b><small>Names, colors, hourly rates and tracked hours</small></div><button class="btn" id="prefLabels">Edit labels</button></div>
           <div class="prow" id="acctRow" hidden><div><b>Account</b><small id="acctNote"></small></div><button class="btn" id="signOut">Sign out</button></div>
           <div class="prow"><div><b>Your data</b><small id="syncNote">Saved on this device.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="prefSample" hidden>Clear sample data</button><button class="btn" id="prefErase" style="color:#d9480f">Erase everything</button></div></div>
-          <div class="prow"><div><b>About</b><small>maxi · student planner for classes, clinicals, shifts and life</small></div></div>
+          <div class="prow" id="fbRow" hidden><div><b>Send feedback</b><small>Report a problem, ask a question or tell us what you think</small></div><button class="btn" id="fbOpen">Send feedback</button></div>
+          <div class="prow"><div><b>About</b><small id="aboutTxt">maxi · student planner for classes, clinicals, shifts and life</small></div></div>
         </div>
       </section>
 
@@ -1049,6 +1053,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </div>
   <div class="mrow"><button type="button" class="btn" id="addNo">Cancel</button></div>
 </div></div>
+<div class="scrim" id="fbScrim"><form class="modal" id="fbForm" role="dialog" aria-labelledby="fbH" novalidate>
+  <h2 id="fbH">Send feedback</h2>
+  <div class="seg fbseg" id="fbKind" role="radiogroup" aria-label="What is it about"><button type="button" data-k="problem" role="radio">Report a problem</button><button type="button" data-k="question" role="radio">Ask a question</button><button type="button" data-k="comment" role="radio">Comment or idea</button></div>
+  <label class="fld" for="fbMsg"><span id="fbLab">What happened?</span><textarea id="fbMsg" maxlength="4000" rows="5"></textarea></label>
+  <label class="chk"><input type="checkbox" id="fbShare" checked>Include my email and device so I can get a reply</label>
+  <p class="note" id="fbWhat" style="margin:-6px 0 0 28px"></p>
+  <p class="status" id="fbStatus" role="status"></p>
+  <div class="mrow"><button type="button" class="btn" id="fbNo">Cancel</button><button type="submit" class="btn pri" id="fbGo">Send</button></div>
+</form></div>
 <div class="scrim" id="cfScrim"><div class="modal" style="width:min(400px,100%)"><h2 id="cfTxt"></h2><div class="mrow"><button class="btn" id="cfNo">Cancel</button><button class="btn pri" id="cfYes">Yes</button></div></div></div>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn" hidden>Undo</button></div>
 
@@ -1656,7 +1669,7 @@ async function readFree(blob,kind){
 async function readWeb(blob,kind,name,today){
   const b64=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(blob)});
   const{data}=await sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;if(!tok)throw{code:'sign_in'};
-  const r=await fetch(/\.vercel\.app$/.test(location.hostname)?'/api/read-shot':'https://maxi-calendar.vercel.app/api/read-shot',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({kind,name,today,media_type:blob.type||'image/jpeg',image:b64})});
+  const r=await fetch(API+'/api/read-shot',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({kind,name,today,media_type:blob.type||'image/jpeg',image:b64})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||'failed',next:j.next};return j}
 async function readShot(file){
   if(!file||!/^image\//.test(file.type)){setShotStatus('That file is not an image.');return}
@@ -1874,6 +1887,35 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
   const ic=document.querySelector('link[rel=apple-touch-icon]');if(ic&&!$('#a2hsIc').src)$('#a2hsIc').src=ic.href}
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
+/* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
+const APP_V='2026.12.08';
+const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
+function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
+  const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
+  return[d+(os&&/iPhone|iPad/.test(d)?' (iOS '+os+')':''),b,innerWidth+'×'+innerHeight,installed()?'Home Screen app':'in browser',(S.settings.skin||'cobalt')+' theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'].join(' · ')}
+const FBK={problem:['What happened?','What were you doing, and what went wrong? For example: "I tapped Add and my shift didn\'t show up on Tuesday."'],question:['Your question','Ask anything about using maxi.'],comment:['Your comment or idea','What do you like, what\'s missing, what would make maxi better?']};
+let fbK='problem',fbBusy=false,cloudEmail='';
+function fbKind(k){fbK=k;$$('#fbKind button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});$('#fbLab').textContent=FBK[k][0];$('#fbMsg').placeholder=FBK[k][1]}
+function fbWhat(){$('#fbWhat').textContent=$('#fbShare').checked?'Sends '+(cloudEmail||'your account email')+', your device ('+deviceInfo().split(' · ').slice(0,2).join(', ')+') and maxi version '+APP_V+'.':'Sent without your email, so we can\'t write back.'}
+function fbSt(t,err){$('#fbStatus').textContent=t;$('#fbStatus').classList.toggle('err',!!err)}
+function openFb(k){fbKind(k||'problem');$('#fbMsg').value='';$('#fbShare').checked=true;fbWhat();fbSt('');$('#fbGo').disabled=false;$('#fbScrim').classList.add('on');setTimeout(()=>{try{$('#fbMsg').focus({preventScroll:true})}catch(e){}},60)}
+$('#fbOpen').onclick=()=>openFb();$('#pFb').onclick=()=>openFb();
+$('#fbKind').onclick=e=>{const b=e.target.closest('[data-k]');if(b)fbKind(b.dataset.k)};
+$('#fbShare').onchange=fbWhat;
+$('#fbMsg').oninput=()=>{if($('#fbStatus').classList.contains('err'))fbSt('')};
+$('#fbNo').onclick=()=>$('#fbScrim').classList.remove('on');
+$('#fbForm').onsubmit=async e=>{e.preventDefault();if(fbBusy)return;const msg=$('#fbMsg').value.trim();
+  if(!msg){fbSt('Write a few words first.',1);$('#fbMsg').focus();return}
+  if(!sb||!dbUser){fbSt('Sign in to send feedback.',1);return}
+  fbBusy=true;$('#fbGo').disabled=true;fbSt('Sending…');
+  try{const{data}=await sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;if(!tok)throw{code:'sign_in'};
+    const share=$('#fbShare').checked;
+    const r=await fetch(API+'/api/feedback',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({kind:fbK,message:msg,share,device:share?deviceInfo():'',version:share?APP_V:''})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||'failed'};
+    $('#fbScrim').classList.remove('on');toast(fbK==='question'&&share?'Sent. You\'ll get a reply by email.':'Thanks! Your feedback was sent.')}
+  catch(err){const c=err&&err.code;fbSt(c==='limit'?'You\'ve sent a lot of feedback in a short time. Try again in an hour.':c==='sign_in'?'Your sign-in expired. Sign out and back in, then try again.':c==='empty'?'Write a few words first.':navigator.onLine===false?'You\'re offline. Your message is still here, so try again when you\'re back online.':'Couldn\'t send just now. Your message is still here, so try again in a minute.',1)}
+  fbBusy=false;$('#fbGo').disabled=false};
+$('#aboutTxt').textContent+=' · version '+APP_V;
 /* ---------- boot ---------- */
 // sidebar: tap the logo or swipe to slim it down to icons
 function setSlim(on){$('#app').classList.toggle('slim',on);$('#sideTog').setAttribute('aria-label',on?'Expand sidebar':'Collapse sidebar');$('#sideTog').title=on?'Expand sidebar':'Collapse sidebar';try{localStorage.setItem('maxi.slim',on?'1':'0')}catch(e){}setTimeout(()=>{if(view==='planner')render()},260)}
@@ -1977,7 +2019,7 @@ async function startCloud(u){
   if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};['rounds.ink','rounds.inkT','rounds.inkDirty'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});render()} // someone else used this device: never mix planners
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
   db=sbDb(u.id);dbUser=u.id;
-  $('#acctRow').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';
+  $('#acctRow').hidden=false;cloudEmail=u.email||'';$('#fbRow').hidden=false;$('#pFb').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';
   syncMsg='Saved to your maxi account. Changes from your other devices show up within a minute, or when you switch back to maxi.';$('#syncNote').textContent=syncMsg;
   await syncDown();
 }

@@ -171,6 +171,23 @@ button{cursor:pointer}
 .ev b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev small{color:var(--soft);font-size:11.5px;white-space:nowrap}
 .ev:hover{background:color-mix(in srgb,var(--c) 28%,var(--paper))}
+.ev,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* Drag to move (hold), stretch from the little curve at the bottom */
+.grip{position:absolute;left:50%;bottom:2px;width:22px;height:7px;transform:translateX(-50%);border:solid var(--c);border-width:0 0 2.5px;border-radius:0 0 14px 14px;opacity:.75;touch-action:none;cursor:ns-resize}
+.grip::before{content:"";position:absolute;left:-14px;right:-14px;top:-9px;bottom:-6px}
+.ev:hover .grip,.ev.drag .grip{opacity:1}
+.ev.drag,.chip.drag{z-index:30;box-shadow:inset 3px 0 0 var(--c),0 10px 26px -8px rgba(10,20,60,.45);background:color-mix(in srgb,var(--c) 30%,var(--paper));transition:none}
+.ev.lift,.chip.lift{transform:scale(1.03);transition:transform .12s}
+.dragging,.dragging *{cursor:grabbing!important}
+.droptgt{outline:2px dashed var(--accent);outline-offset:-3px}
+.dtip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--paper);font:700 13px/1 var(--fT);padding:7px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px));box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.rcust{display:grid;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
+.rcrow{display:flex;align-items:center;gap:8px;font-weight:650;font-size:14px}
+.rcrow .in{background:var(--paper)}#eCn{width:74px}#eCu{width:auto;flex:1}
+.rdays{display:flex;gap:6px;flex-wrap:wrap}
+.rdays button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink)}
+.rdays button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.rpbtns{display:grid;gap:8px}.rpbtns .btn{height:46px;justify-content:center}
 .nowl{position:absolute;left:-6px;right:0;height:2px;background:var(--accent);z-index:3;pointer-events:none}
 .nowl::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 .right h3{font:var(--hW) calc(24px*var(--hS))/1 var(--fH);margin:4px 0 6px;color:var(--h3)}
@@ -1133,13 +1150,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <label class="fld" for="eEnd">End<input id="eEnd" type="time"></label>
   </div>
   <div class="enl" id="eNewLab" hidden><button type="button" class="dotc" id="eNlCol" aria-label="Change color" title="Tap to change color"></button><input class="in" id="eNlName" placeholder="New label name" aria-label="New label name" maxlength="40"><button type="button" class="btn pri" id="eNlAdd">Add</button><button type="button" class="btn" id="eNlX" aria-label="Cancel new label">✕</button></div>
-  <div style="display:flex;gap:18px;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="eDue">Due date (no duration)</label><label class="chk"><input type="checkbox" id="eRep">Repeat weekly</label></div>
-  <label class="fld" for="eUntil" id="eUntilW">Repeat until<input id="eUntil" type="date"></label>
+  <div style="display:flex;gap:18px;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="eDue">Due date (no duration)</label></div>
+  <div class="grid2"><label class="fld" for="eRep">Repeat<select id="eRep"><option value="">No repeat</option><option value="day">Every day</option><option value="weekday">Every weekday (Mon–Fri)</option><option value="week">Every week</option><option value="2week">Every 2 weeks</option><option value="month">Every month</option><option value="year">Every year</option><option value="custom">Custom…</option></select></label>
+  <label class="fld" for="eUntil" id="eUntilW">Until<input id="eUntil" type="date"></label></div>
+  <div class="rcust" id="eCust" hidden><div class="rcrow"><span>Every</span><input class="in" id="eCn" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="How often"><select class="in" id="eCu" aria-label="Unit"><option value="d">days</option><option value="w">weeks</option><option value="m">months</option></select></div><div class="rdays" id="eCd" role="group" aria-label="On these days"></div></div>
   <label class="fld" for="eLoc">Location<input id="eLoc" placeholder="Unit, room or store"></label>
   <label class="fld" for="eNotes">Notes<textarea id="eNotes"></textarea></label>
-  <p class="note" id="eSeries" hidden>This repeats weekly: changes apply to every week.</p>
+  <p class="note" id="eSeries" hidden>This event repeats: changes here apply to every one. To change just one, hold it on the calendar and move it.</p>
   <div class="mrow"><button type="button" class="btn" id="eDel" style="margin-right:auto;color:#d9480f">Delete</button><button type="button" class="btn" id="eCancel">Cancel</button><button class="btn pri" type="submit">Save</button></div>
 </form></div>
+
+<div class="scrim" id="rpScrim"><div class="modal" style="width:min(400px,100%)" role="dialog" aria-labelledby="rpH">
+  <h2 id="rpH">Change a repeating event</h2><p class="note" id="rpTxt" style="font-size:14px"></p>
+  <div class="rpbtns"><button class="btn pri" id="rpOne">Just this one</button><button class="btn" id="rpAll">All of them</button><button class="btn" id="rpNo">Cancel</button></div>
+</div></div>
 
 <div class="scrim" id="labScrim"><div class="modal" style="width:min(600px,100%)">
   <h2>Labels</h2>
@@ -1269,12 +1293,26 @@ function occ(a,b,all){ // occurrences overlapping [a,b)
     if(!all&&S.hidden.includes(e.label))continue;
     const s0=pd(e.start),e0=pd(e.end||e.start),dur=e0-s0;
     const push=s=>{const en=new Date(+s+dur);if((e.due?s>=a&&s<b:s<b&&en>a))out.push({ev:e,s,e:en,c:lab(e.label).color})};
-    if(e.repeat){const u=pd(e.repeat.until+'T23:59');let s=new Date(s0);if(s<a){const wk=Math.floor((a-s0)/6048e5)-1;if(wk>0)s=addD(s0,wk*7)}while(s<b&&s<=u){push(s);s=addD(s,7)}}
+    if(e.repeat){const sk=e.repeat.skip;for(const s of reps(e.repeat,s0,new Date(a-dur),b))if(!sk||!sk.includes(dk(s)))push(s)}
     else push(s0);
   }
   return out.sort((x,y)=>x.s-y.s);
 }
 const timed=o=>!o.ev.due;
+// Repeat rules. repeat:{until, every:'day'|'weekday'|'week'|'2week'|'month'|'year'|'custom', n, unit:'d'|'w'|'m', days:[0-6], skip:[dates]}. No "every" = weekly (older data).
+const REP={day:'Every day',weekday:'Every weekday',week:'Every week','2week':'Every 2 weeks',month:'Every month',year:'Every year'};
+function reps(r,s0,a,b){ // starts of a repeating event that fall in [a,b) and on/after s0
+  const out=[],u=pd((r.until||'2999-12-31')+'T23:59'),end=b<u?b:new Date(+u+1);if(end<=s0)return out;
+  const ev=r.every||'week',n=Math.max(1,+r.n||1),unit=ev==='custom'?r.unit||'w':'';
+  const ok=s=>{if(s>=a&&s<end&&s>=s0)out.push(s)};
+  const steps=(k,f)=>{let i=Math.max(0,Math.floor((a-s0)/(k*864e5))-1);for(let g=0;g<4000;g++,i++){const s=f(i);if(s>=end)break;ok(s)}};
+  if(ev==='day'||ev==='weekday'||unit==='d'){const k=ev==='custom'?n:1;steps(k,i=>addD(s0,i*k));if(ev==='weekday')return out.filter(s=>s.getDay()%6)}
+  else if(ev==='week'||ev==='2week'||unit==='w'&&!(r.days||[]).length){const k=(ev==='2week'?2:ev==='custom'?n:1)*7;steps(k,i=>addD(s0,i*k))}
+  else if(unit==='w'){const w0=addD(s0,-s0.getDay()),ds=[...new Set(r.days)].sort();let i=Math.max(0,Math.floor((a-w0)/(n*6048e5))-1);
+    for(let g=0;g<2000;g++,i++){const w=addD(w0,i*n*7);if(w>=end)break;for(const d of ds)ok(addD(w,d))}}
+  else{const k=ev==='year'?12:ev==='custom'?n:1,D=s0.getDate();let i=Math.max(0,Math.floor(((a.getFullYear()-s0.getFullYear())*12+a.getMonth()-s0.getMonth())/k)-1);
+    for(let g=0;g<2000;g++,i++){const s=new Date(s0.getFullYear(),s0.getMonth()+i*k,D,s0.getHours(),s0.getMinutes());if(s.getDate()!==D){if(s>=end)break;continue}if(s>=end)break;ok(s)}}
+  return out}
 function hoursBy(a,b){const r={};for(const o of occ(a,b,true)){if(!timed(o))continue;const s=Math.max(o.s,a),e=Math.min(o.e,b);if(e>s)r[o.ev.label]=(r[o.ev.label]||0)+(e-s)/36e5}return r}
 
 /* ---------- routing ---------- */
@@ -1330,7 +1368,7 @@ function evHTML(o,day,narrow){
   const ds=sod(day),de=addD(ds,1);const s=o.s<ds?ds:o.s,e=o.e>de?de:o.e;
   const top=yPct(s),bot=e>=de?100:yPct(e),h=Math.max(bot-top,2.6);
   const w=100/o.n;
-  return `<button class="ev" data-ev="${o.ev.id}" style="--c:${esc(o.c)};top:${top}%;height:${h}%;left:calc(${o.col*w}% + 2px);width:calc(${w}% - 4px)"><b>${esc(o.ev.title)}</b>${narrow?'':`<small>${fT(o.s)}–${fT(o.e)}${o.ev.loc?' · '+esc(o.ev.loc):''}</small>`}</button>`;
+  return `<button class="ev" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)};top:${top}%;height:${h}%;left:calc(${o.col*w}% + 2px);width:calc(${w}% - 4px)"><b>${esc(o.ev.title)}</b>${narrow?'':`<small>${fT(o.s)}–${fT(o.e)}${o.ev.loc?' · '+esc(o.ev.loc):''}</small>`}${e<de?'<i class="grip" aria-hidden="true"></i>':''}</button>`;
 }
 function renderPlanner(){
   const sp=$('#spread'),pg=$('#pages');
@@ -1365,9 +1403,9 @@ function weekView(pg){
   let head='<div></div>',ad=dueOpen?'<div><button class="wmore" data-wmore="0" aria-label="Show fewer due items" title="Show fewer" style="width:100%;text-align:center;font-size:16px">⌃</button></div>':'<div></div>',cols='';
   let hl='';for(let h=H0;h<H1;h++)hl+=`<span style="top:${(h-H0)/(H1-H0)*100}%">${h%12||12}${h<12?'a':'p'}</span>`;
   for(let i=0;i<7;i++){const d=addD(M,i),k=dk(d),de=addD(d,1);
-    head+=`<div class="wh ${k===t?'t':''}" data-day="${k}" data-go="day"><div class="w">${DOW[d.getDay()]}</div><div class="n">${d.getDate()}</div></div>`;
+    head+=`<div class="wh ${k===t?'t':''}" data-dropday="${k}" data-day="${k}" data-go="day"><div class="w">${DOW[d.getDay()]}</div><div class="n">${d.getDate()}</div></div>`;
     const dl=os.filter(o=>o.ev.due&&dk(o.s)===k),cut=dueOpen?dl.length:(dl.length>3?2:dl.length);
-    ad+=`<div class="wad">${dl.slice(0,cut).map(o=>`<button class="chip" data-ev="${o.ev.id}" style="--c:${esc(o.c)}">${narrow?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${dl.length>cut?`<button class="wmore" data-wmore="1">+${dl.length-cut} more</button>`:''}${dueOpen&&dl.length>3?`<button class="wmore" data-wmore="0">Show less</button>`:''}</div>`;
+    ad+=`<div class="wad" data-dropday="${k}">${dl.slice(0,cut).map(o=>`<button class="chip" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${narrow?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${dl.length>cut?`<button class="wmore" data-wmore="1">+${dl.length-cut} more</button>`:''}${dueOpen&&dl.length>3?`<button class="wmore" data-wmore="0">Show less</button>`:''}</div>`;
     const tm=layout(os.filter(o=>timed(o)&&o.s<de&&o.e>d));
     const now=new Date(),nl=k===t&&now.getHours()>=H0&&now.getHours()<H1?`<div class="nowl" style="top:${yPct(now)}%;left:0"></div>`:'';
     cols+=`<div class="wcol ${k===t?'t':''}" data-col="${k}">${nl}${tm.map(o=>evHTML(o,d,true)).join('')}</div>`;
@@ -1384,7 +1422,7 @@ function monthView(pg){
   const os=occ(st,addD(st,42));
   let h=wkDays().map(i=>`<div class="dh">${DOW[i]}</div>`).join('');
   for(let i=0;i<42;i++){const d=addD(st,i),k=dk(d),de=addD(d,1);const list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===k:o.e>d));
-    h+=`<div class="mcell ${d.getMonth()!==m?'o ':''}${k===t?'t':''}" data-day="${k}" data-go="day"><span class="n">${d.getDate()}</span>${list.slice(0,list.length>3?2:3).map(o=>`<button class="chip" data-ev="${o.ev.id}" style="--c:${esc(o.c)}">${o.ev.due?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${list.length>3?`<span class="more">+${list.length-2} more</span>`:''}</div>`}
+    h+=`<div class="mcell ${d.getMonth()!==m?'o ':''}${k===t?'t':''}" data-dropday="${k}" data-day="${k}" data-go="day"><span class="n">${d.getDate()}</span>${list.slice(0,list.length>3?2:3).map(o=>`<button class="chip" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${o.ev.due?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${list.length>3?`<span class="more">+${list.length-2} more</span>`:''}</div>`}
   pg.className='';pg.innerHTML=`<div class="month">${h}</div>`;
 }
 
@@ -1441,6 +1479,71 @@ $('#pages').addEventListener('click',e=>{ // tap empty hour = new event
   const r=col.getBoundingClientRect(),hr=H0+(e.clientY-r.top)/r.height*(H1-H0);const h=Math.floor(hr*2)/2;
   const d=col.dataset.col?pd(col.dataset.col):cur;const s=new Date(d);s.setHours(Math.floor(h),h%1?30:0);openEv(null,s);
 });
+/* ---------- drag events: hold to move, pull the curve to stretch ---------- */
+// Timeline events (day and week spreads): hold ~0.4s, then drag to a new time or day. The curve at the bottom changes the end time
+// (drag it into another day's column for a multi-day event). Chips (due items, month view): hold and drop on another day.
+let D=null,noClick=0;
+const snap15=m=>Math.round(m/15)*15;
+const dropCols=()=>[...$('#pages').querySelectorAll('#tl,.wcol')];
+function colAt(x){const cs=dropCols();let best=null,bd=1e9;for(const c of cs){const r=c.getBoundingClientRect();const d=x<r.left?r.left-x:x>r.right?x-r.right:0;if(d<bd){bd=d;best=c}}return best}
+function minAt(c,y){const r=c.getBoundingClientRect();return Math.max(0,Math.min(1,(y-r.top)/r.height))*(H1-H0)*60+H0*60}
+const colDay=c=>c.dataset.col?pd(c.dataset.col):sod(cur);
+const atMin=(day,m)=>{const d=sod(day);d.setMinutes(m);return d};
+const tipTxt=(s,e)=>(dk(s)!==dk(cur)||mode==='week'?DOW[s.getDay()]+' ':'')+fT(s)+(e?'–'+(dk(e)!==dk(s)?DOW[e.getDay()]+' ':'')+fT(e):'');
+function dtip(x,y,t){let el=$('#dtip');if(!el){el=document.createElement('div');el.id='dtip';el.className='dtip';document.body.appendChild(el)}el.textContent=t;el.style.left=x+'px';el.style.top=y+'px'}
+function dEnd(){clearTimeout(D?.timer);const t=$('#dtip');if(t)t.parentNode.removeChild(t);document.body.classList.remove('dragging');$$('.droptgt').forEach(x=>x.classList.remove('droptgt'));D=null}
+$('#pages').addEventListener('pointerdown',e=>{
+  if(writing||PH||D||e.button>0)return;
+  const el=e.target.closest('.ev,.chip[data-ev]');if(!el)return;
+  const ev=S.events.find(x=>x.id===el.dataset.ev);if(!ev||!el.dataset.os)return;
+  const os=pd(el.dataset.os),dur=pd(ev.end||ev.start)-pd(ev.start),grip=!!e.target.closest('.grip');
+  D={el,ev,os,oe:new Date(+os+dur),dur,id:e.pointerId,x0:e.clientX,y0:e.clientY,chip:el.classList.contains('chip'),kind:grip?'size':'move',on:false};
+  if(!D.chip){const c=el.closest('#tl,.wcol');D.grab=minAt(c,e.clientY)-(os.getHours()*60+os.getMinutes())+(sod(os)<colDay(c)?(colDay(c)-sod(os))/6e4:0)}
+  if(grip){e.preventDefault();dStart(e)}
+  else D.timer=setTimeout(()=>{if(D&&!D.on)dStart(e)},e.pointerType==='mouse'?180:380);
+});
+function dStart(e){D.on=true;D.el.classList.add('drag','lift');setTimeout(()=>D&&D.el.classList.remove('lift'),140);document.body.classList.add('dragging');try{D.el.setPointerCapture(D.id)}catch(_){}
+  D.ns=D.os;D.ne=D.oe;dMove(e)}
+function dMove(e){
+  if(!D.mv&&Math.hypot(e.clientX-D.x0,e.clientY-D.y0)<6){dtip(e.clientX,e.clientY,D.chip?'Drag to another day':tipTxt(D.os,D.ev.due?null:D.oe));return}D.mv=true;
+  if(D.chip){D.el.style.transform=`translate(${e.clientX-D.x0}px,${e.clientY-D.y0}px)`;D.el.style.pointerEvents='none';D.el.style.position='relative';D.el.style.zIndex=30;
+    const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-dropday]');$$('.droptgt').forEach(x=>x!==t&&x.classList.remove('droptgt'));
+    if(t){t.classList.add('droptgt');const d=pd(t.dataset.dropday);d.setHours(D.os.getHours(),D.os.getMinutes());D.ns=d;D.ne=new Date(+d+D.dur)}
+    dtip(e.clientX,e.clientY,t?DOW[D.ns.getDay()]+' '+MON[D.ns.getMonth()].slice(0,3)+' '+D.ns.getDate():'Drop on a day');return}
+  const c=colAt(e.clientX);if(!c)return;const day=colDay(c),m=minAt(c,e.clientY);
+  if(D.kind==='move'){D.ns=atMin(day,snap15(m-D.grab));D.ne=new Date(+D.ns+D.dur)}
+  else{let ne=atMin(day,snap15(m));if(ne-D.ns<15*6e4)ne=new Date(+D.ns+15*6e4);D.ne=ne}
+  // preview: draw the block in the column under the finger
+  const el=D.el,ds=sod(day),de=addD(ds,1);
+  if(D.kind==='move'){if(el.parentNode!==c)c.appendChild(el);const st=D.ns<ds?ds:D.ns;el.style.left='2px';el.style.width='calc(100% - 4px)';el.style.top=yPct(st)+'%';el.style.height=Math.max((D.ne>=de?100:yPct(D.ne))-yPct(st),2.6)+'%'}
+  else{const sc=el.closest('#tl,.wcol'),sd=colDay(sc),top=parseFloat(el.style.top);el.style.height=Math.max((D.ne>=addD(sd,1)?100:yPct(D.ne))-top,2.6)+'%';$$('.droptgt').forEach(x=>x.classList.remove('droptgt'));if(c!==sc)c.classList.add('droptgt')}
+  const sm=el.querySelector('small');if(sm)sm.textContent=fT(D.ns)+'–'+fT(D.ne);
+  dtip(e.clientX,e.clientY,tipTxt(D.ns,D.ne));
+}
+document.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;
+  if(!D.on){if(Math.hypot(e.clientX-D.x0,e.clientY-D.y0)>9){clearTimeout(D.timer);D=null}return}
+  e.preventDefault();dMove(e)});
+document.addEventListener('touchmove',e=>{if(D&&D.on)e.preventDefault()},{passive:false});
+document.addEventListener('pointerup',e=>{if(!D||e.pointerId!==D.id)return;if(!D.on){clearTimeout(D.timer);D=null;return}
+  const{ev,os,ns,ne,el}=D,moved=+ns!==+D.os||+ne!==+D.oe,still=Math.hypot(e.clientX-D.x0,e.clientY-D.y0)<6;dEnd();
+  if(moved){noClick=Date.now();dApply(ev,os,ns,ne)}else if(still){el.classList.remove('drag','lift')}else{noClick=Date.now();render()}});
+document.addEventListener('pointercancel',e=>{if(!D||e.pointerId!==D.id)return;const on=D.on;dEnd();if(on)render()});
+document.addEventListener('click',e=>{const t=noClick&&Date.now()-noClick<400;noClick=0;if(t&&e.target.closest&&e.target.closest('#pages')){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#pages .ev,#pages .chip'))e.preventDefault()});
+function dApply(ev,os,ns,ne){
+  const before=JSON.stringify(S.events),undo=()=>{S.events=JSON.parse(before);save();render()};
+  const what=+ns!==+os?'Moved to '+tipTxt(ns,ev.due?null:ne):'Now ends '+tipTxt(ne);
+  const all=()=>{const s0=new Date(+pd(ev.start)+(ns-os));ev.start=iso(s0);ev.end=iso(new Date(+s0+(ne-ns)));
+    const dd=Math.round((sod(ns)-sod(os))/864e5);if(ev.repeat){if(ev.repeat.days&&dd%7)ev.repeat.days=ev.repeat.days.map(d=>((d+dd)%7+7)%7).sort();ev.repeat.skip=undefined}};
+  if(!ev.repeat){all();save();render();toast(what,undo);return}
+  render();
+  $('#rpTxt').textContent=`“${ev.title}” repeats (${(REP[ev.repeat.every||'week']||'custom').toLowerCase()}). Change just ${DOW[os.getDay()]} ${MON[os.getMonth()].slice(0,3)} ${os.getDate()}, or every one?`;
+  $('#rpScrim').classList.add('on');
+  const close=()=>{$('#rpScrim').classList.remove('on');$('#rpOne').onclick=$('#rpAll').onclick=$('#rpNo').onclick=null};
+  $('#rpOne').onclick=()=>{close();ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];const{id,repeat,...rest}=ev;S.events.push({...rest,id:uid(),start:iso(ns),end:iso(ev.due?ns:ne)});save();render();toast(what,undo)};
+  $('#rpAll').onclick=()=>{close();all();save();render();toast(what+' (all of them)',undo)};
+  $('#rpNo').onclick=()=>{close();render()};
+}
 function dayRec(){const k=dk(cur);if(!S.days[k])S.days[k]={todo:[]};return S.days[k]}
 $('#pages').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.tt){dayRec().todo[+t.dataset.tt].t=t.value;save()}
@@ -1462,8 +1565,9 @@ function openEv(id,at){
   const e=id?S.events.find(x=>x.id===id):null;editing=e;
   const s=e?pd(e.start):at||(()=>{const d=new Date(cur);d.setHours(new Date().getHours()+1,0);return d})(),en=e?pd(e.end||e.start):new Date(+s+36e5);
   $('#evH').textContent=e?'Edit event':'New event';$('#eTitle').value=e?.title||'';evLabOpts(e?.label||(S.labels[0]||{}).id);
-  $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);$('#eDue').checked=!!e?.due;$('#eRep').checked=!!e?.repeat;
-  $('#eUntil').value=e?.repeat?.until||dk(addD(s,70));$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
+  $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);$('#eDue').checked=!!e?.due;
+  const r=e?.repeat;$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
+  $('#eUntil').value=r?.until||dk(addD(s,70));$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
   $('#eDel').hidden=!e;$('#eSeries').hidden=!e?.repeat;syncEvForm();$('#evScrim').classList.add('on');setTimeout(()=>$('#eTitle').focus(),50);
 }
 // Label dropdown on the event form ends with "+ New label…", which opens a small row to name it right there.
@@ -1479,13 +1583,20 @@ $('#eNlCol').onclick=nlNextCol;
 $('#eNlAdd').onclick=()=>{const l=nlCreate();if(l)toast(`Label “${l.name}” added`)};
 $('#eNlName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#eNlAdd').click()}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('#eNlX').click()}};
 $('#eNlX').onclick=()=>{$('#eNewLab').hidden=true;$('#eLabel').value=evLabPrev||(S.labels[0]||{}).id||'';};
-function syncEvForm(){$('#eUntilW').style.display=$('#eRep').checked?'':'none';$('#eEnd').disabled=$('#eDue').checked}
-$('#eRep').onchange=syncEvForm;$('#eDue').onchange=syncEvForm;
+let cDays=[];
+function syncEvForm(){const r=$('#eRep').value;$('#eUntilW').style.visibility=r?'':'hidden';$('#eEnd').disabled=$('#eDue').checked;
+  $('#eCust').hidden=r!=='custom';const w=$('#eCu').value==='w';$('#eCd').hidden=!w;
+  if(w)$('#eCd').innerHTML=[0,1,2,3,4,5,6].map(i=>`<button type="button" data-cd="${i}" class="${cDays.includes(i)?'on':''}" aria-pressed="${cDays.includes(i)}" aria-label="${DOWL[i]}">${'SMTWTFS'[i]}</button>`).join('')}
+$('#eRep').onchange=()=>{if($('#eRep').value==='custom'&&!cDays.length)cDays=[pd($('#eDate').value||dk(new Date())).getDay()];syncEvForm()};$('#eDue').onchange=syncEvForm;$('#eCu').onchange=syncEvForm;
+$('#eCd').onclick=e=>{const b=e.target.closest('[data-cd]');if(!b)return;const i=+b.dataset.cd;cDays=cDays.includes(i)?cDays.filter(x=>x!==i):[...cDays,i];syncEvForm()};
+function repOf(s){const v=$('#eRep').value;if(!v)return undefined;const r={until:$('#eUntil').value||dk(addD(s,70))};if(v!=='week')r.every=v;
+  if(v==='custom'){r.n=Math.max(1,Math.min(99,parseInt($('#eCn').value)||1));r.unit=$('#eCu').value;if(r.unit==='w')r.days=cDays.length?[...cDays].sort():[s.getDay()]}
+  if(editing?.repeat?.skip&&editing.start===iso(s))r.skip=editing.repeat.skip;return r}
 $('#eCancel').onclick=()=>$('#evScrim').classList.remove('on');
 $('#evForm').onsubmit=e=>{e.preventDefault();
   if($('#eLabel').value==='__newlab'){if($('#eNlName').value.trim())nlCreate();else{$('#eLabel').value=evLabPrev||(S.labels[0]||{}).id||''}}
   const s=pd($('#eDate').value+'T'+($('#eStart').value||'09:00'));let en=pd($('#eDate').value+'T'+($('#eEnd').value||$('#eStart').value||'10:00'));if(en<=s&&!$('#eDue').checked)en=addD(en,1);
-  const o={title:$('#eTitle').value.trim()||'Untitled',label:$('#eLabel').value,start:iso(s),end:$('#eDue').checked?iso(s):iso(en),due:$('#eDue').checked||undefined,repeat:$('#eRep').checked?{until:$('#eUntil').value||dk(addD(s,70))}:undefined,loc:$('#eLoc').value.trim()||undefined,notes:$('#eNotes').value.trim()||undefined};
+  const o={title:$('#eTitle').value.trim()||'Untitled',label:$('#eLabel').value,start:iso(s),end:$('#eDue').checked?iso(s):iso(en),due:$('#eDue').checked||undefined,repeat:repOf(s),loc:$('#eLoc').value.trim()||undefined,notes:$('#eNotes').value.trim()||undefined};
   if(editing)Object.assign(editing,o);else S.events.push({id:uid(),...o});
   $('#evScrim').classList.remove('on');save();render();toast(editing?'Event updated':'Event added');
 };
@@ -2030,7 +2141,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.08.3';
+const APP_V='2026.12.08.4';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

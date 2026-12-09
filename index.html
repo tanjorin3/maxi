@@ -716,7 +716,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gsteps{list-style:none;margin:0;padding:0;display:grid;gap:13px;counter-reset:g}
 .gsteps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;counter-increment:g;font-size:15px;line-height:1.42}
 .gsteps li::before{content:counter(g);width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--k) 15%,var(--paper));color:color-mix(in srgb,var(--k) 72%,var(--ink));font-weight:800;font-size:14px;display:grid;place-items:center}
-.gsteps b{display:block;font-weight:750}
+.gsteps b{font-weight:750}
+.gsteps li>div{padding-top:3px}
 .gsteps span{color:var(--soft)}
 .gk{display:inline-flex;align-items:center;gap:4px;padding:0 7px;border-radius:7px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-weight:700;font-size:13.5px;line-height:22px;white-space:nowrap}
 .gk.co{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
@@ -1499,37 +1500,28 @@ function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
 // How-to guides (Dec 9 2026). iPad/laptop: the ? beside each page title drops down that page's steps (GUIDE); "How to use maxi" at the top of Settings opens every page's guide in tabs, with the home page's mock-up as the picture, plus an On iPhone tab. iPhone: the same Settings button opens the pocket-version guide (phoneGuide), where each tab is drawn next to the iPad page it matches.
 const GUIDE={
-  planner:{t:'Planner',k:'var(--acctext)',intro:'Your classes, clinicals, shifts and the rest of life on one page, like a paper planner.',steps:[
-    ['Day, Week or Month','Switch at the top. The arrows move back and forward, and <span class="gk">Today</span> brings you back to today.'],
-    ['Add an event','Tap an empty spot at the time you want, or tap <span class="gk">+ Event</span>. Pick a label, and set Repeat for classes so you only add them once.'],
-    ['Change an event','Tap it to edit or delete it. Hold it for a moment to drag it to another time or day. Pull the small curve in its bottom corner to make it longer or shorter.'],
-    ['Write with Apple Pencil','Tap the pen button at the bottom right, then write anywhere on the page. Your finger still scrolls and taps. Day and week pages each keep their own writing.'],
-    ['Due soon and to-dos','The right-hand page of each day shows what\'s due soon and your to-do list. Tap the pin beside a to-do and it follows you to each new day until you check it off.'],
-    ['Labels','Every kind of event has its own color. Tap a label in the sidebar to hide or show it. <span class="gk">Edit labels</span> changes names, colors and hourly pay.'],
-    ['Snap shifts','Have a screenshot of your work schedule? Tap <span class="gk co">Snap shifts</span> and maxi reads the shifts for you to check.']]},
-  study:{t:'Study',k:'#7c4dff',intro:'Pick what you\'re studying for and maxi shows the free time you really have. Nothing is planned until you say so.',steps:[
-    ['Pick what to study for','Exams and big assignments on your calendar show under Coming up. Tap one. Or type what you\'re studying for and its due date, then tap <span class="gk">Pick times</span>.'],
-    ['Choose your times','You\'ll see the open times before it\'s due, around your classes, shifts and clinicals. Tap the ones you want, or tap <span class="gk">Suggest times</span> to spread them out for you.'],
-    ['Add them','Tap <span class="gk">Add</span> and the sessions go on your calendar in purple. To remove one later, tap it in the picker again.'],
-    ['Watch your hours','The bar at the top shows this week\'s study hours against your weekly goal. Change the goal and your earliest and latest study times under Settings at the bottom of the card.'],
-    ['Focus timer','Choose Focus 25, Break 5 or Long 15, pick what you\'re studying, and tap <span class="gk">Start</span>. Finished focus sessions can be added to your calendar too.']]},
-  money:{t:'Money',k:'#10b981',intro:'See your hours and pay without doing any math. It all comes from the shifts on your calendar.',steps:[
-    ['It fills itself in','Every shift on your calendar counts. maxi adds up your hours by label for this week and this month.'],
-    ['Set your pay','Open <span class="gk">Edit labels</span> and give each job its hourly rate. Your earnings update right away.'],
-    ['Unpaid hours count too','Clinicals and volunteering aren\'t paid, but their hours show here so you can see your whole load.'],
-    ['Income goal, if you want one','Turn on "Work toward a monthly income goal" to see how close you are. Add a tax percent to see how much to set aside.']]},
-  import:{t:'Import',k:'var(--acctext)',intro:'Bring in your work schedule and your Canvas calendar instead of typing them.',steps:[
-    ['Screenshot to calendar','Take a screenshot of your work schedule, clinical rotation sheet or Canvas page. Choose what\'s in it, then tap <span class="gk co">Choose screenshot</span>.'],
-    ['Team schedules','If the screenshot lists everyone, type your name the way it appears so maxi only picks your shifts.'],
-    ['Check before adding','maxi shows what it found. Fix anything that\'s off, untick what you don\'t want, then tap <span class="gk">Add to calendar</span>.'],
-    ['Canvas calendar','In Canvas, open Calendar, tap Calendar Feed and copy the link. Paste it here and tap <span class="gk">Import from link</span>. maxi checks for new assignments every hour while it\'s open.'],
-    ['No link? Use the file','Under "Or use the .ics file" you can choose the calendar file from Canvas instead.']]}
+  planner:{t:'Planner',k:'var(--acctext)',steps:[
+    ['Add','tap an empty time, or <span class="gk">+ Event</span>.'],
+    ['Move','hold an event and drag it. Pull its corner to resize.'],
+    ['Write','tap the pen button, then use Apple Pencil.'],
+    ['Pin','a to-do to carry it to the next day.']]},
+  study:{t:'Study',k:'#7c4dff',steps:[
+    ['Pick','an exam under Coming up, or type your own.'],
+    ['Choose','open times, then tap <span class="gk">Add</span>.'],
+    ['Focus','with the timer when you sit down.']]},
+  money:{t:'Money',k:'#10b981',steps:[
+    ['Hours','fill in from the shifts on your calendar.'],
+    ['Pay','is set per label in <span class="gk">Edit labels</span>.'],
+    ['Goal','is optional. Turn it on if you want one.']]},
+  import:{t:'Import',k:'var(--acctext)',steps:[
+    ['Screenshot','your schedule, check what maxi found, then add it.'],
+    ['Canvas','paste your Calendar Feed link and tap <span class="gk">Import from link</span>.']]}
 };
 const GMOCK={planner:'#hPlanner',study:'#hStudy',money:'#hMoney',import:'#hImport'};
-const gStepsH=s=>`<ol class="gsteps">${s.map(x=>`<li><div><b>${x[0]}</b><span>${x[1]}</span></div></li>`).join('')}</ol>`;
+const gStepsH=s=>`<ol class="gsteps">${s.map(x=>`<li><div><b>${x[0]}</b> <span>${x[1]}</span></div></li>`).join('')}</ol>`;
 let helpFor=null,gTab='planner';
 function helpSeen(){try{localStorage.setItem('maxi.helpSeen','1')}catch(e){}$('#helpB').classList.remove('new');$$('.gban .gnew').forEach(n=>n.remove())}
-function helpDrop(open){const d=$('#helpDrop'),g=GUIDE[view];if(open&&g){d.style.setProperty('--k',g.k);$('#hdH').textContent=g.t;$('#hdBody').innerHTML=`<p class="gin">${g.intro}</p>`+gStepsH(g.steps);d.hidden=false;d.scrollTop=0;helpFor=view;helpSeen()}else{d.hidden=true;helpFor=null}$('#helpB').setAttribute('aria-expanded',String(!d.hidden))}
+function helpDrop(open){const d=$('#helpDrop'),g=GUIDE[view];if(open&&g){d.style.setProperty('--k',g.k);$('#hdH').textContent=g.t;$('#hdBody').innerHTML=gStepsH(g.steps);d.hidden=false;d.scrollTop=0;helpFor=view;helpSeen()}else{d.hidden=true;helpFor=null}$('#helpB').setAttribute('aria-expanded',String(!d.hidden))}
 function helpTop(){$('#helpB').hidden=PH||!GUIDE[view];if(helpFor&&helpFor!==view)helpDrop(false)}
 $('#helpB').onclick=e=>{e.stopPropagation();helpDrop($('#helpDrop').hidden)};
 $('#hdX').onclick=$('#hdOk').onclick=()=>helpDrop(false);
@@ -1552,7 +1544,7 @@ function renderGuide(){
   const nav=`<div class="gnav">${pv?`<button type="button" class="btn" data-gt="${pv}">‹ ${name(pv)}</button>`:''}${nx?`<button type="button" class="btn pri" data-gt="${nx}">Next: ${name(nx)} ›</button>`:`<button type="button" class="btn pri" data-gclose>Done</button>`}</div>`;
   if(gTab==='iphone'){$('#gBody').innerHTML=phoneGuide(true)+nav;return}
   const g=GUIDE[gTab];
-  $('#gBody').innerHTML=`<div class="gpage" style="--k:${g.k}"><div><span class="gkick">${g.t}</span><p class="gin" style="margin-top:6px">${g.intro}</p>${gStepsH(g.steps)}</div><div class="gpic"></div></div>`+nav;
+  $('#gBody').innerHTML=`<div class="gpage" style="--k:${g.k}"><div><span class="gkick">${g.t}</span><div style="margin-top:12px">${gStepsH(g.steps)}</div></div><div class="gpic"></div></div>`+nav;
   const m=document.querySelector(GMOCK[gTab]+' .mock');if(m)$('#gBody .gpic').appendChild(m.cloneNode(true));
 }
 // Little drawings for the iPhone guide. Colors match the sample labels.
@@ -1573,26 +1565,15 @@ const GTI={today:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9
 function phoneGuide(two){
   const ic=(c,t)=>`<i class="ic" style="--c:${c}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${GTI[t]}</svg></i>`;
   const S=[
-    ['Today','#2443c9','today','Your iPad day page, turned into a list.',gPair(gPh('today',gTodayScr),'Today tab',gPad('Wed, Dec 9',gDay(true)),'Day page'),[
-      ['Change the day','Swipe left or right, or tap a day in the strip at the top.'],
-      ['Add something','Tap a Free gap to add an event at that time. Tap any event to change it.'],
-      ['Due soon and to-dos','They sit below your schedule, like the right-hand page on iPad.']]],
-    ['Calendar','#2443c9','cal','Your iPad week and month pages.',gPair(gPh('cal',`<p class="gtt">Dec 6 – 12</p><div class="gseg2"><b>Week</b><span>Month</span></div><p class="gdy">7<span>Monday</span></p><div class="gcard">${gRw(GC.C,'Gym','7a')}${gRw(GC.L,'Patho','9a')}</div><p class="gdy">8<span>Tuesday</span></p><div class="gcard">${gRw(GC.L,'Pharm','1p')}${gRw(GC.W,'Barista shift','5p')}</div>`),'Calendar tab',gPad('Dec 6 – 12',gWeek(true)),'Week page'),[
-      ['Week or Month','Week lists every day in order. Month shows a dot for each event. Tap a day to see it.'],
-      ['Move around','Swipe to go to the next or last week or month.']]],
-    ['The + button','#ff5a3c','add','The + Event and Snap shifts buttons from the top of the iPad.',gPair(gPh('add',gTodayScr,`<div class="gdim"></div><div class="gsheet"><p>Add</p><span style="--c:#2443c9">Event</span><span style="--c:#ff5a3c">Snap shifts</span><span style="--c:#12a08a">To-do</span><span style="--c:#7c4dff">Study time</span></div>`),'+ button',gPad('Wed, Dec 9',gDay(false),'top'),'Top buttons'),[
-      ['Four quick adds','An event, shifts from a screenshot, a to-do for today, or study time for an exam.'],
-      ['Snap from anywhere','The camera button at the top of the screen also snaps shifts.']]],
-    ['Timer','#7c4dff','timer','The focus timer from the Study page.',gPair(gPh('timer',`<p class="gtt">Timer</p><div class="gdial"><b>25:00</b></div><div class="gpsel">Studying: Patho</div><span class="gbtnp">Start</span>`),'Timer tab',gPad('Study',gStudy(true)),'Study page'),[
-      ['Keeps going','It keeps running while you use other tabs, and a small chip at the top shows the time left.']]],
-    ['More','#5b6475','more','Everything in the iPad sidebar.',gPair(gPh('more',`<p class="gtt">More</p><div class="gcard glist"><span style="--c:#7c4dff">Study plan</span><span style="--c:#10b981">Money</span><span style="--c:#ff5a3c">Import</span></div><div class="gcard gpills">${Object.values(GC).map((c,i)=>`<i style="--c:${c}">${['Lectures','Clinicals','Work','Volunteer','Study'][i]}</i>`).join('')}</div><div class="gcard glist"><span style="--c:#2443c9">Settings</span></div>`),'More tab',gPad('Wed, Dec 9',gDay(false),'side'),'Sidebar'),[
-      ['Same pages','Study, Money and Import open the same pages you have on iPad.'],
-      ['Labels','Tap a label to hide or show it on your calendar.'],
-      ['Settings','Your theme, fonts, account and this guide.']]]
+    ['Today','#2443c9','today','Your iPad day page, as a list. Swipe to change days.',gPair(gPh('today',gTodayScr),'Today tab',gPad('Wed, Dec 9',gDay(true)),'Day page')],
+    ['Calendar','#2443c9','cal','Your iPad week and month pages.',gPair(gPh('cal',`<p class="gtt">Dec 6 – 12</p><div class="gseg2"><b>Week</b><span>Month</span></div><p class="gdy">7<span>Monday</span></p><div class="gcard">${gRw(GC.C,'Gym','7a')}${gRw(GC.L,'Patho','9a')}</div><p class="gdy">8<span>Tuesday</span></p><div class="gcard">${gRw(GC.L,'Pharm','1p')}${gRw(GC.W,'Barista shift','5p')}</div>`),'Calendar tab',gPad('Dec 6 – 12',gWeek(true)),'Week page')],
+    ['The + button','#ff5a3c','add','Add an event, shifts, a to-do or study time.',gPair(gPh('add',gTodayScr,`<div class="gdim"></div><div class="gsheet"><p>Add</p><span style="--c:#2443c9">Event</span><span style="--c:#ff5a3c">Snap shifts</span><span style="--c:#12a08a">To-do</span><span style="--c:#7c4dff">Study time</span></div>`),'+ button',gPad('Wed, Dec 9',gDay(false),'top'),'Top buttons')],
+    ['Timer','#7c4dff','timer','The focus timer from Study.',gPair(gPh('timer',`<p class="gtt">Timer</p><div class="gdial"><b>25:00</b></div><div class="gpsel">Studying: Patho</div><span class="gbtnp">Start</span>`),'Timer tab',gPad('Study',gStudy(true)),'Study page')],
+    ['More','#5b6475','more','The iPad sidebar: Study, Money, Import, labels, Settings.',gPair(gPh('more',`<p class="gtt">More</p><div class="gcard glist"><span style="--c:#7c4dff">Study plan</span><span style="--c:#10b981">Money</span><span style="--c:#ff5a3c">Import</span></div><div class="gcard gpills">${Object.values(GC).map((c,i)=>`<i style="--c:${c}">${['Lectures','Clinicals','Work','Volunteer','Study'][i]}</i>`).join('')}</div><div class="gcard glist"><span style="--c:#2443c9">Settings</span></div>`),'More tab',gPad('Wed, Dec 9',gDay(false),'side'),'Sidebar')]
   ];
-  const sec=([t,c,n,sub,pic,steps])=>`<section class="gsec" style="--k:${c}"><h3>${ic(c,n)}${t}</h3><p>${sub}</p>${pic}${gStepsH(steps)}</section>`;
-  const only=`<section class="gsec" style="--k:#2443c9"><h3>${ic('#2443c9','pen')}Only on iPad and laptop</h3><p>The big-screen extras. Anything you add there shows up here.</p><div class="gonly">${gPad('Dec 6 – 12',gWeek(false,true))}<span class="gkey">Apple Pencil writing, moving and stretching events</span></div>${gStepsH([['Write with Apple Pencil','Handwriting lives on the iPad day and week pages.'],['Move and stretch events','Hold an event to drag it, or pull its corner to change the length.']])}</section>`;
-  const intro=`<div class="gintro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 5h2"/></svg><span>${two?'On iPhone, maxi is the pocket version of your planner: the same events, to-dos and study times, laid out for one hand. Sign in with the same account and both stay in sync.':'This is the pocket version of maxi. It shows the same planner as your iPad or laptop, laid out for one hand. Sign in with the same account and both stay in sync.'} The <b style="color:var(--acctext)">outlines</b> show which part matches.</span></div>`;
+  const sec=([t,c,n,sub,pic,steps])=>`<section class="gsec" style="--k:${c}"><h3>${ic(c,n)}${t}</h3><p>${sub}</p>${pic}</section>`;
+  const only=`<section class="gsec" style="--k:#2443c9"><h3>${ic('#2443c9','pen')}Only on iPad</h3><p>Apple Pencil writing, and dragging events.</p><div class="gonly">${gPad('Dec 6 – 12',gWeek(false,true))}</div></section>`;
+  const intro=`<div class="gintro"><span>Same planner as your iPad, made for one hand. The <b style="color:var(--acctext)">outlines</b> show what matches.</span></div>`;
   return intro+`<div class="gsecs${two?' two':''}">${S.map(sec).join('')}${only}</div>`;
 }
 function render(){
@@ -2432,7 +2413,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.7';
+const APP_V='2026.12.09.8';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

@@ -1504,7 +1504,7 @@ const GUIDE={
     ['Add an event','Tap an empty spot at the time you want, or tap <span class="gk">+ Event</span>. Pick a label, and set Repeat for classes so you only add them once.'],
     ['Change an event','Tap it to edit or delete it. Hold it for a moment to drag it to another time or day. Pull the small curve in its bottom corner to make it longer or shorter.'],
     ['Write with Apple Pencil','Tap the pen button at the bottom right, then write anywhere on the page. Your finger still scrolls and taps. Day and week pages each keep their own writing.'],
-    ['Due soon and to-dos','The right-hand page of each day shows what\'s due soon and your to-do list. Mark a to-do as important and it follows you to each new day until you check it off.'],
+    ['Due soon and to-dos','The right-hand page of each day shows what\'s due soon and your to-do list. Tap the pin beside a to-do and it follows you to each new day until you check it off.'],
     ['Labels','Every kind of event has its own color. Tap a label in the sidebar to hide or show it. <span class="gk">Edit labels</span> changes names, colors and hourly pay.'],
     ['Snap shifts','Have a screenshot of your work schedule? Tap <span class="gk co">Snap shifts</span> and maxi reads the shifts for you to check.']]},
   study:{t:'Study',k:'#7c4dff',intro:'Pick what you\'re studying for and maxi shows the free time you really have. Nothing is planned until you say so.',steps:[
@@ -2432,7 +2432,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.6';
+const APP_V='2026.12.09.7';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

@@ -127,12 +127,19 @@ button{cursor:pointer}
 .fprev .d{font:var(--dW) calc(24px*var(--dS))/1.1 var(--fD);letter-spacing:-.02em}.fprev .d em{font-style:normal;color:var(--acctext)}
 .fprev .h{font:var(--hW) calc(24px*var(--hS))/1 var(--fH);color:var(--h3)}
 .fprev .t{font:500 15px/1.4 var(--fT)}.fprev .t small{display:block;color:var(--soft);font-size:13px}
-.fslot{display:grid;gap:8px}.fslot>b{font-size:14.5px}.fslot>b small{font-weight:500;color:var(--soft);margin-left:6px;font-size:13px}
-.fchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
-.fchip{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;min-height:56px;text-align:left;display:grid;gap:2px;align-content:center;color:var(--ink)}
-.fchip span{font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fchip small{font:600 11.5px/1.2 var(--fT);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fchip.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+@media(min-width:901px){.app:not(.slim) #labRow{display:none}}.phone #labRow{display:none}
+.fslot{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}.fslot>div:first-child b{font-size:14.5px}.fslot>div:first-child small{display:block;color:var(--soft);font-size:13px}
+.fdd{position:relative;flex:0 1 230px;min-width:200px}
+.fdbtn{width:100%;min-height:48px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:6px 10px 6px 14px;text-align:left;color:var(--ink)}
+.fdbtn>span{flex:1;display:grid;gap:1px;min-width:0}
+.fdbtn span span,.fdopt>span{font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fdbtn small,.fdopt small{font:600 11.5px/1.2 var(--fT);color:var(--soft);white-space:nowrap}
+.fdbtn svg{flex:none;color:var(--soft);transition:transform .15s ease}.fdd.open .fdbtn svg{transform:rotate(180deg)}
+.fdd.open .fdbtn{border-color:var(--ink)}
+.fdlist{position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:max(100%,250px);max-height:min(360px,60vh);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(10,14,40,.22);padding:6px}
+.fdopt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;width:100%;min-height:50px;border:0;background:none;border-radius:10px;padding:6px 10px;text-align:left;color:var(--ink)}
+.fdopt small{grid-column:1}.fdopt i{grid-column:2;grid-row:1/3;width:20px;height:20px;display:grid;place-items:center;color:var(--acctext);opacity:0}
+.fdopt:hover{background:var(--field)}.fdopt.on{background:var(--field)}.fdopt.on i{opacity:1}
 .prow b{display:block}.prow small{color:var(--soft);font-size:13.5px}
 .prow select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 10px;font-size:16px}
 .sp{flex:1}
@@ -1004,7 +1011,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div class="card">
           <div class="prow"><div><b>Week starts on</b><small>For the week page, month page and weekly totals</small></div><div class="seg" id="wsSeg"><button data-ws="0">Sunday</button><button data-ws="1">Monday</button></div></div>
           <div class="prow"><div><b>Planner hours</b><small>The hours shown on day and week pages</small></div><div style="display:flex;gap:8px;align-items:center"><select id="dayFrom" aria-label="Day starts"></select><span>to</span><select id="dayTo" aria-label="Day ends"></select></div></div>
-          <div class="prow"><div><b>Labels</b><small>Names, colors, hourly rates and tracked hours</small></div><button class="btn" id="prefLabels">Edit labels</button></div>
+          <div class="prow" id="labRow"><div><b>Labels</b><small>Names, colors, hourly rates and tracked hours</small></div><button class="btn" id="prefLabels">Edit labels</button></div>
           <div class="prow" id="acctRow" hidden><div><b>Account</b><small id="acctNote"></small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="signOut">Sign out</button><button class="btn" id="delAcct" style="color:#d9480f">Delete account</button></div></div>
           <div class="prow"><div><b>Your data</b><small id="syncNote">Saved on this device.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="prefSample" hidden>Clear sample data</button><button class="btn" id="prefErase" style="color:#d9480f">Erase everything</button></div></div>
           <div class="prow" id="fbRow" hidden><div><b>Send feedback</b><small>Report a problem, ask a question or tell us what you think</small></div><button class="btn" id="fbOpen">Send feedback</button></div>
@@ -1017,9 +1024,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="prow"><div><b>Appearance</b><small>Light, dark, or follow your device</small></div><div class="seg" id="themeSeg"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="system">Match system</button></div></div>
           <div class="prow frow"><div><b>Fonts</b><small>Pick a font for each part of your pages.</small></div>
             <div class="fprev" aria-hidden="true"><div class="d">Today <em>|</em> Dec. 8th</div><div class="h">Due soon</div><div class="t">Pharmacology quiz<small>2:00 PM · Chapter 12</small></div></div>
-            <div class="fslot"><b>Headings<small>Schedule, Due soon, To-do, Notes</small></b><div class="fchips" data-slot="hand"></div></div>
-            <div class="fslot"><b>Dates and day names<small>Today | Dec. 8th, the week strip</small></b><div class="fchips" data-slot="date"></div></div>
-            <div class="fslot"><b>Everything else<small>Events, to-dos, buttons and menus</small></b><div class="fchips" data-slot="text"></div></div>
+            <div class="fslot"><div><b>Headings</b><small>Schedule, Due soon, To-do, Notes</small></div><div class="fdd" data-slot="hand"><button type="button" class="fdbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Headings font"></button><div class="fdlist" role="listbox" aria-label="Headings font" hidden></div></div></div>
+            <div class="fslot"><div><b>Dates and day names</b><small>Today | Dec. 8th, the week strip</small></div><div class="fdd" data-slot="date"><button type="button" class="fdbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Dates and day names font"></button><div class="fdlist" role="listbox" aria-label="Dates and day names font" hidden></div></div></div>
+            <div class="fslot"><div><b>Everything else</b><small>Events, to-dos, buttons and menus</small></div><div class="fdd" data-slot="text"><button type="button" class="fdbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Everything else font"></button><div class="fdlist" role="listbox" aria-label="Everything else font" hidden></div></div></div>
             <div><button class="btn" id="fontReset">Back to the original fonts</button></div>
           </div>
         </div>
@@ -2413,7 +2420,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.10';
+const APP_V='2026.12.09.11';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -2455,8 +2462,13 @@ const FDEF={hand:'caveat',date:'figtree',text:'figtree'},FSAMP={hand:'Due soon',
 function fontOf(slot){const k=(S.settings.fonts||{})[slot];return FSLOT[slot].includes(k)?k:FDEF[slot]}
 function loadFont(k){const g=FONTS[k][2];if(!g||document.getElementById('gf-'+k))return;const l=document.createElement('link');l.rel='stylesheet';l.id='gf-'+k;l.href='https://fonts.googleapis.com/css2?family='+g+'&display=swap';document.head.appendChild(l)}
 function applyFonts(){const st=document.documentElement.style,h=FONTS[fontOf('hand')],d=FONTS[fontOf('date')],t=FONTS[fontOf('text')];['hand','date','text'].forEach(x=>loadFont(fontOf(x)));st.setProperty('--fH',h[1]);st.setProperty('--hW',h[3]);st.setProperty('--hS',h[4]);st.setProperty('--fD',d[1]);st.setProperty('--dW',d[3]);st.setProperty('--dS',d[5]);st.setProperty('--fT',t[1]+',-apple-system,sans-serif')}
-function renderFonts(){Object.keys(FONTS).forEach(loadFont);$$('.fchips').forEach(box=>{const sl=box.dataset.slot,cur=fontOf(sl);if(!box.children.length)box.innerHTML=FSLOT[sl].map(k=>{const f=FONTS[k],w=sl==='text'?(f[3]>500?500:400):f[3];return`<button type="button" class="fchip" data-f="${k}" aria-pressed="false" aria-label="${f[0]}, ${f[6]}"><span style="font-family:${esc(f[1])};font-weight:${w}">${FSAMP[sl]}</span><small>${f[0]}${k===FDEF[sl]?' · original':''}</small></button>`}).join('');[...box.children].forEach(b=>{const on=b.dataset.f===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})});$('#fontReset').hidden=['hand','date','text'].every(x=>fontOf(x)===FDEF[x])}
-$('#persCard').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(b){const sl=b.parentNode.dataset.slot;S.settings.fonts={...(S.settings.fonts||{}),[sl]:b.dataset.f};save();applyFonts();renderFonts();return}if(e.target.closest('#fontReset')){S.settings.fonts={};save();applyFonts();renderFonts()}});
+const CHEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',TICK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+function fSamp(sl,k){const f=FONTS[k],w=sl==='text'?(f[3]>500?500:400):f[3];return`<span style="font-family:${esc(f[1])};font-weight:${w}">${FSAMP[sl]}</span>`}
+function fName(sl,k){return FONTS[k][0]+(k===FDEF[sl]?' · original':'')}
+function closeFonts(){$$('.fdd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.fdlist').hidden=true;d.querySelector('.fdbtn').setAttribute('aria-expanded','false')})}
+function renderFonts(){Object.keys(FONTS).forEach(loadFont);$$('.fdd').forEach(dd=>{const sl=dd.dataset.slot,cur=fontOf(sl),list=dd.querySelector('.fdlist');dd.querySelector('.fdbtn').innerHTML=`<span>${fSamp(sl,cur)}<small>${fName(sl,cur)}</small></span>${CHEV}`;if(!list.children.length)list.innerHTML=FSLOT[sl].map(k=>`<button type="button" class="fdopt" role="option" data-f="${k}" aria-selected="false" aria-label="${FONTS[k][0]}, ${FONTS[k][6]}">${fSamp(sl,k)}<small>${fName(sl,k)}</small><i>${TICK}</i></button>`).join('');[...list.children].forEach(o=>{const on=o.dataset.f===cur;o.classList.toggle('on',on);o.setAttribute('aria-selected',on)})});$('#fontReset').hidden=['hand','date','text'].every(x=>fontOf(x)===FDEF[x])}
+$('#persCard').addEventListener('click',e=>{const t=e.target.closest('.fdbtn');if(t){const dd=t.parentNode,open=!dd.classList.contains('open');closeFonts();if(open){dd.classList.add('open');const l=dd.querySelector('.fdlist');l.hidden=false;t.setAttribute('aria-expanded','true');const on=l.querySelector('.on');if(on)l.scrollTop=on.offsetTop-l.clientHeight/2+on.offsetHeight/2;const rc=l.getBoundingClientRect();if(rc.bottom>innerHeight-8)l.scrollIntoView({block:'nearest',behavior:'smooth'})}return}const b=e.target.closest('.fdopt');if(b){const sl=b.closest('.fdd').dataset.slot;S.settings.fonts={...(S.settings.fonts||{}),[sl]:b.dataset.f};save();applyFonts();closeFonts();renderFonts();return}if(e.target.closest('#fontReset')){S.settings.fonts={};save();applyFonts();closeFonts();renderFonts()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.fdd'))closeFonts()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.fdd.open')){closeFonts()}});
 const SKINS=[["cobalt", "Cobalt", 0, "The classic maxi: cobalt cover, coral pen."], ["night", "Night", 0, "Deep indigo with a soft moon-gold glow."], ["sage", "Sage", 0, "Calm sage green with warm honey."], ["blush", "Blush", 1, "Rosy pink with a berry pop."], ["lilac", "Lilac", 1, "Lavender cover, violet ink, dreamy."], ["clay", "Clay", 0, "Terracotta and deep teal, earthy and warm."], ["peach", "Peach", 1, "Peaches and cream with a coral kiss."], ["sorbet", "Sorbet", 1, "Pink melting into lilac and sky blue."], ["latte", "Latte", 1, "Mocha brown, cream and dusty rose."], ["ocean", "Ocean", 0, "Sea blue fading to teal, sunset orange."], ["sunset", "Sunset", 0, "Coral to rose to plum, golden button."], ["cherry", "Cherry", 1, "Cherry red cover with sweet pink."]];
 function skinId(){const k=S.settings.skin;return SKINS.some(x=>x[0]===k)?k:'cobalt'}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>themeMeta())}catch(e){}

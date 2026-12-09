@@ -174,14 +174,11 @@ button{cursor:pointer}
 .ev:hover{background:color-mix(in srgb,var(--c) 28%,var(--paper))}
 .ev,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* Drag to move (hold), stretch from the little curve at the bottom */
-/* glassy curved handle hugging the bottom-right corner */
-.grip{position:absolute;right:-6px;bottom:-7px;width:28px;height:28px;z-index:2;touch-action:none;cursor:nwse-resize;filter:drop-shadow(0 2px 3px rgba(10,15,40,.28))}
-.grip::before{content:"";position:absolute;inset:-8px}
+/* small curved handle tucked inside the bottom-right corner */
+.grip{position:absolute;right:3px;bottom:3px;width:14px;height:14px;z-index:2;touch-action:none;cursor:nwse-resize;color:var(--c);opacity:.85}
+.grip::before{content:"";position:absolute;inset:-10px}
 .grip svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
-.grip .gr{stroke:light-dark(rgba(60,70,100,.28),rgba(255,255,255,.28))}
-.grip .gb{stroke:light-dark(rgba(255,255,255,.92),rgba(200,205,220,.42))}
-.grip .gh{stroke:light-dark(#fff,rgba(255,255,255,.7));opacity:.95}
-.ev.drag .grip .gb{stroke:light-dark(#fff,rgba(220,225,240,.6))}
+.ev:hover .grip,.ev.drag .grip{opacity:1}
 .ev.drag,.chip.drag{z-index:30;box-shadow:inset 3px 0 0 var(--c),0 10px 26px -8px rgba(10,20,60,.45);background:color-mix(in srgb,var(--c) 30%,var(--paper));transition:none}
 .ev.lift,.chip.lift{transform:scale(1.03);transition:transform .12s}
 .dragging,.dragging *{cursor:grabbing!important}
@@ -1370,7 +1367,7 @@ function layout(list){ // overlap columns
   for(const o of list){if(grp.length&&o.s>=end){flush();end=0}grp.push(o);end=Math.max(end,+o.e)}flush();return res;
 }
 const yPct=d=>Math.max(0,Math.min(100,((d.getHours()+d.getMinutes()/60)-H0)/(H1-H0)*100));
-const GRIP='<i class="grip" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke-linecap="round"><path class="gr" d="M24.5 6V12A12.5 12.5 0 0 1 12 24.5H6" stroke-width="8.5"/><path class="gb" d="M24.5 6V12A12.5 12.5 0 0 1 12 24.5H6" stroke-width="6.5"/><path class="gh" d="M23.3 8V12A11.3 11.3 0 0 1 17 22.2" stroke-width="1.4"/></svg></i>';
+const GRIP='<i class="grip" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2.5V6A6 6 0 0 1 6 12H2.5"/></svg></i>';
 function evHTML(o,day,narrow){
   const ds=sod(day),de=addD(ds,1);const s=o.s<ds?ds:o.s,e=o.e>de?de:o.e;
   const top=yPct(s),bot=e>=de?100:yPct(e),h=Math.max(bot-top,2.6);
@@ -2148,7 +2145,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.1';
+const APP_V='2026.12.09.2';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

@@ -169,6 +169,8 @@ button{cursor:pointer}
 .tl .hr:nth-child(odd){background:linear-gradient(var(--line2),var(--line2)) 0 50%/100% 1px no-repeat}
 .ev{position:absolute;border-radius:8px;padding:0;font-size:12.5px;line-height:1.25;overflow:visible;border:0;text-align:left;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,var(--paper));box-shadow:inset 3px 0 0 var(--c);cursor:pointer}
 .evi{position:absolute;inset:0;padding:4px 7px;overflow:hidden;border-radius:inherit}
+.evn{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:11.5px;line-height:1.3;color:var(--ink);opacity:.78;white-space:pre-line;overflow-wrap:anywhere}
+.evn[hidden]{display:none}
 .ev b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev small{color:var(--soft);font-size:11.5px;white-space:nowrap}
 .ev:hover{background:color-mix(in srgb,var(--c) 28%,var(--paper))}
@@ -321,6 +323,11 @@ button{cursor:pointer}
 .meter i{display:block;height:100%}
 .fld{display:grid;gap:4px;font-size:13px;font-weight:650;color:var(--soft)}
 .fld input,.fld select,.fld textarea,.in{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font-size:16px;color:var(--ink);font-weight:500;width:100%}
+.fld,.grid2>*{min-width:0}
+.grid2.evtimes{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* iOS gives date/time boxes a wide built-in size: keep them inside their column */
+.fld input[type=date],.fld input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;line-height:42px}
+.fld input::-webkit-date-and-time-value{text-align:left;margin:0}
 .fld textarea{height:auto;padding:10px 12px;min-height:90px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .enl{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px;border:1px dashed var(--line);border-radius:12px}
@@ -620,6 +627,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .prow2>span{display:block;min-width:0}
 .prow2 span span{display:block;color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow2.past{opacity:.55}
+.prow2 span .pnote{white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--ink);opacity:.75;font-size:12.5px;margin-top:2px}
 .prow2.free{min-height:40px;padding-top:6px;padding-bottom:6px;background:var(--field)}
 .prow2.free span span{font-weight:650;font-size:13px}
 .prow2.free i{background:none;border-left:2px dashed var(--line)}
@@ -665,6 +673,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .psheet button small{display:block;font-weight:500;color:var(--soft);font-size:13px}
 /* other tabs on a phone */
 .phone .scrim{place-items:end center;padding:0;padding-top:env(safe-area-inset-top)}
+.phone .evtimes>:nth-child(-n+2){grid-column:1/-1}
 .phone .modal{width:100%!important;border-radius:20px 20px 0 0;max-height:92%;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .phone .modal.pk{padding-bottom:0}.phone .pkfoot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 .phone .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -1146,7 +1155,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="scrim" id="evScrim"><form class="modal" id="evForm">
   <h2 id="evH">New event</h2>
   <label class="fld" for="eTitle">Title<input id="eTitle" required></label>
-  <div class="grid2">
+  <div class="grid2 evtimes">
     <label class="fld" for="eLabel">Label<select id="eLabel"></select></label>
     <label class="fld" for="eDate">Date<input id="eDate" type="date" required></label>
     <label class="fld" for="eStart">Start<input id="eStart" type="time"></label>
@@ -1372,7 +1381,7 @@ function evHTML(o,day,narrow){
   const ds=sod(day),de=addD(ds,1);const s=o.s<ds?ds:o.s,e=o.e>de?de:o.e;
   const top=yPct(s),bot=e>=de?100:yPct(e),h=Math.max(bot-top,2.6);
   const w=100/o.n;
-  return `<button class="ev" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)};top:${top}%;height:${h}%;left:calc(${o.col*w}% + 2px);width:calc(${w}% - 4px)"><span class="evi"><b>${esc(o.ev.title)}</b>${narrow?'':`<small>${fT(o.s)}–${fT(o.e)}${o.ev.loc?' · '+esc(o.ev.loc):''}</small>`}</span>${e<de?GRIP:''}</button>`;
+  return `<button class="ev" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)};top:${top}%;height:${h}%;left:calc(${o.col*w}% + 2px);width:calc(${w}% - 4px)"><span class="evi"><b>${esc(o.ev.title)}</b>${narrow?'':`<small>${fT(o.s)}–${fT(o.e)}${o.ev.loc?' · '+esc(o.ev.loc):''}</small>`}${o.ev.notes?`<span class="evn">${esc(o.ev.notes)}</span>`:''}</span>${e<de?GRIP:''}</button>`;
 }
 function renderPlanner(){
   const sp=$('#spread'),pg=$('#pages');
@@ -1381,7 +1390,7 @@ function renderPlanner(){
   sp.style.background=mode==='month'?'none':'';sp.style.boxShadow=mode==='month'?'none':'';
   if(PH){pg.className='';if(mode==='day')pDay(pg);else if(mode==='week')pWeek(pg);else pMonth(pg);return}
   if(mode==='day')dayView(pg);else if(mode==='week')weekView(pg);else monthView(pg);
-  if(mode!=='month'){loadInk(inkKey());sizeInk()}
+  if(mode!=='month'){loadInk(inkKey());sizeInk();requestAnimationFrame(fitNotes)}
 }
 function dayView(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1);
@@ -1468,6 +1477,8 @@ $('#sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;penC=b.d
 $('#undo').onclick=()=>{const k=inkKey(),u=redo[k+'u'];if(!u||!u.length)return;(redo[k]=redo[k]||[]).push(ink[k]||[]);ink[k]=u.pop();drawInk();saveInk(k)};
 $('#redo').onclick=()=>{const k=inkKey(),r=redo[k];if(!r||!r.length)return;(redo[k+'u']=redo[k+'u']||[]).push(ink[k]||[]);ink[k]=r.pop();drawInk();saveInk(k)};
 $('#clearInk').onclick=()=>{const k=inkKey();if(!(ink[k]||[]).length)return;const old=ink[k];(redo[k+'u']=redo[k+'u']||[]).push(old);ink[k]=[];drawInk();saveInk(k);toast('Page cleared',()=>{ink[k]=old;drawInk();saveInk(k)})};
+function fitNotes(){for(const n of $$('#pages .evn')){n.hidden=false;n.style.webkitLineClamp='';const box=n.parentNode,lh=parseFloat(getComputedStyle(n).lineHeight)||15,room=box.clientHeight-6-(n.offsetTop-box.offsetTop)-(box.parentNode.querySelector('.grip')?6:0),k=Math.floor(room/lh);if(k<1)n.hidden=true;else n.style.webkitLineClamp=k}}
+new ResizeObserver(()=>{if(view==='planner'&&mode!=='month'&&!PH)fitNotes()}).observe($('#pages'));
 const roInk=new ResizeObserver(()=>{if(view==='planner'&&mode!=='month'&&!PH)sizeInk()});roInk.observe($('#spread'));
 
 /* ---------- planner interactions ---------- */
@@ -2036,9 +2047,9 @@ function setPhone(){PH=phq.matches;document.body.classList.toggle('phone',PH)}
 setPhone();phq.addEventListener?.('change',()=>{setPhone();render()});
 const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?' '+r+'m':''):r+'m'};
 function pRow(o,day,past){const e=o.ev,l=lab(e.label),ds=sod(day),de=addD(ds,1);
-  if(e.due)return `<button class="prow2 due" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>Due<small>${fT(o.s)}</small></time><i></i><span><b>${esc(e.title)}</b><span>${esc(l.name)}</span></span></button>`;
+  if(e.due)return `<button class="prow2 due" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>Due<small>${fT(o.s)}</small></time><i></i><span><b>${esc(e.title)}</b><span>${esc(l.name)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
   const s=o.s<ds?null:o.s,en=o.e>de?null:o.e;
-  return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b><span>${esc([e.loc,l.name].filter(Boolean).join(' · '))}</span></span></button>`}
+  return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b><span>${esc([e.loc,l.name].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
 function pDots(list){const c=[...new Set(list.map(o=>o.c))].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}</span>`}
 function pDay(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1),now=new Date(),isT=k===dk(now),W=mon(d),t=dk(now);
@@ -2145,7 +2156,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.2';
+const APP_V='2026.12.09.4';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

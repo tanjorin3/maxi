@@ -443,6 +443,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .alinks{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .alinks button{border:0;background:none;padding:8px 0;min-height:40px;color:var(--cover);font-weight:650;font-size:14px}
 @media(prefers-color-scheme:dark){.alinks button{color:light-dark(var(--cover),#9fb0ff)}}
+.ahint{font-size:12.5px;font-weight:500;color:var(--soft)}
 .amsg{font-size:14px;font-weight:600;min-height:20px;margin:0;color:var(--soft)}
 .amsg.err{color:#d9480f}
 /* HOME: the scrolling "how it works" page people see before they sign in (website only) */
@@ -1374,7 +1375,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <h2 id="aTitle">Sign in</h2>
   <p class="sub" id="aSub" hidden></p>
   <label class="fld" for="aEmail" id="aEmailWrap">Email<input type="email" id="aEmail" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
-  <label class="fld" for="aPw" id="aPwWrap">Password<input type="password" id="aPw" autocomplete="current-password"></label>
+  <label class="fld" for="aPw" id="aPwWrap">Password<input type="password" id="aPw" autocomplete="current-password" aria-describedby="aPwHint"><small class="ahint" id="aPwHint" hidden>At least 6 characters</small></label>
   <p class="amsg" id="aMsg" role="status"></p>
   <button class="btn pri" id="aGo">Sign in</button>
   <p class="aterms" id="aTerms" hidden>By creating an account, you agree to maxi's <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
@@ -2592,7 +2593,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.15';
+const APP_V='2026.12.09.16';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -2687,7 +2688,7 @@ const AUTH={
   reset:{t:'Choose a new password',s:'At least 6 characters.',b:'Save password',sw:'',pw:true,f:false}};
 function showAuth(m,msg,err){aMode=m;const a=AUTH[m];$('#auth').hidden=false;$('#app').inert=true;if(S.sample&&!(view==='planner'&&mode==='week'))go('week');
   $('#aTitle').textContent=a.t;$('#aSub').textContent=a.s;$('#aSub').hidden=!a.s;$('#aQuote').hidden=!a.q;$('#aGo').textContent=a.b;$('#aSwap').textContent=a.sw;$('#aSwap').hidden=!a.sw;
-  $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;$('#aTerms').hidden=m!=='up';$('#aHome').hidden=!(m==='in'||m==='up');
+  $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;$('#aTerms').hidden=m!=='up';$('#aPwHint').hidden=m!=='up';$('#aHome').hidden=!(m==='in'||m==='up');
   $('#aPw').value='';$('#aPw').autocomplete=m==='in'?'current-password':'new-password';$('#aPwWrap').firstChild.textContent=m==='reset'?'New password':'Password';
   aMsg(msg||'',err)}
 // /home always opens the tour, even on a signed-in device, so it can be shared as a link

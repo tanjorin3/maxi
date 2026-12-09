@@ -211,8 +211,10 @@ button{cursor:pointer}
 .todo input[type=checkbox]{width:20px;height:20px;accent-color:var(--cover);flex:none}
 .todo .done .line-in{text-decoration:line-through;color:var(--soft)}
 .todo .x{border:0;background:none;color:var(--soft);width:30px;height:30px;font-size:18px;opacity:.6}
-.todo .tpri{border:0;background:none;flex:none;width:30px;height:30px;padding:0;font-family:var(--fT);font-weight:800;font-size:15px;line-height:1;letter-spacing:-1px;color:var(--soft);opacity:.4;cursor:pointer;border-radius:8px}
+.todo .tpri{border:0;background:none;flex:none;width:30px;height:30px;padding:0;display:grid;place-items:center;color:var(--soft);opacity:.45;cursor:pointer;border-radius:8px}
+.todo .tpri svg{transform:rotate(35deg);transition:transform .15s}
 .todo .tpri.on{color:#e5303a;opacity:1}
+.todo .tpri.on svg{fill:currentColor;transform:rotate(0)}
 .todo .since{flex:none;font-size:11px;color:var(--soft);white-space:nowrap}
 .notes{flex:1;min-height:110px;border-radius:10px;background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/20px 20px}
 .empty{color:var(--soft);font-size:14px;padding:2px 0}
@@ -1570,8 +1572,9 @@ function dayRec(){const k=dk(cur);if(!S.days[k])S.days[k]={todo:[]};return S.day
 function todoRows(k){const rows=[];
   for(const kk of Object.keys(S.days).filter(x=>x<k).sort())(S.days[kk].todo||[]).forEach((x,i)=>{if(x.p&&(!x.d||(x.dd||kk)>=k))rows.push({k:kk,i,x,c:1,done:x.d&&(x.dd||kk)<=k})});
   ((S.days[k]||{}).todo||[]).forEach((x,i)=>rows.push({k,i,x,done:x.d&&(!x.p||(x.dd||k)<=k)}));return rows}
+const PIN='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
 function todoHTML(k){return todoRows(k).map(r=>{const id=r.k+'|'+r.i,x=r.x;
-  return `<label class="${r.done?'done':''}${x.p?' pri':''}"><input type="checkbox" data-td="${id}" ${r.done?'checked':''}><input class="line-in" data-tt="${id}" value="${esc(x.t)}" aria-label="To-do">${r.c?`<small class="since">since ${MON[pd(r.k).getMonth()].slice(0,3)} ${pd(r.k).getDate()}</small>`:''}<button type="button" class="tpri${x.p?' on':''}" data-tp="${id}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Priority: stays on your list until done':'Mark as priority'}" title="${x.p?'Priority: stays on your list each day until checked off':'Keep this on my list until it’s done'}">!!</button><button type="button" class="x" data-tx="${id}" aria-label="Remove">×</button></label>`}).join('')}
+  return `<label class="${r.done?'done':''}${x.p?' pri':''}"><input type="checkbox" data-td="${id}" ${r.done?'checked':''}><input class="line-in" data-tt="${id}" value="${esc(x.t)}" aria-label="To-do">${r.c?`<small class="since">since ${MON[pd(r.k).getMonth()].slice(0,3)} ${pd(r.k).getDate()}</small>`:''}<button type="button" class="tpri${x.p?' on':''}" data-tp="${id}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Pinned: stays on your list until done':'Pin to keep on my list'}" title="${x.p?'Pinned: stays on your list each day until checked off':'Pin to keep this on my list until it’s done'}">${PIN}</button><button type="button" class="x" data-tx="${id}" aria-label="Remove">×</button></label>`}).join('')}
 function tdRef(s){const [k,i]=String(s).split('|'),list=S.days[k]&&S.days[k].todo;return list&&list[+i]?{k,i:+i,list,x:list[+i]}:null}
 function togPri(s){const r=tdRef(s);if(!r)return;const here=dk(cur);
   if(!r.x.p){r.x.p=true;delete r.x.dd;if(r.x.d)r.x.dd=r.k}
@@ -2173,7 +2176,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.5';
+const APP_V='2026.12.09.6';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

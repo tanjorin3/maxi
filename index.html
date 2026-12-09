@@ -1088,7 +1088,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </ul>
 
 <h3 id="lg-contact">Questions</h3>
-<p>Email us at <a href="mailto:getmaxicalendar@gmail.com">getmaxicalendar@gmail.com</a>, or use <b>Send feedback</b> in Settings (or in More on iPhone). We read every message. You can also find maxi on <a href="https://www.instagram.com/maxicalendar" target="_blank" rel="noopener">Instagram</a> and <a href="https://x.com/maxicalendar" target="_blank" rel="noopener">X</a> at @maxicalendar.</p>
+<p>Email us at <a href="mailto:getmaxicalendar@gmail.com">getmaxicalendar@gmail.com</a>, or use <b>Send feedback</b> in Settings (or in More on iPhone). We read every message. You can also find maxi on <a href="https://www.instagram.com/maxicalendar" target="_blank" rel="noopener">Instagram</a>, <a href="https://x.com/maxicalendar" target="_blank" rel="noopener">X</a> and <a href="https://www.tiktok.com/@maxicalendar" target="_blank" rel="noopener">TikTok</a> at @maxicalendar.</p>
 <!-- legal:end -->
         </div>
       </section>
@@ -1295,7 +1295,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <h2>Ready to maximize your week?</h2>
     <p>Sign in on your iPad, phone or computer and your planner follows you.</p>
     <div class="row"><button type="button" class="btn pri" data-auth="up">Create an account</button><button type="button" class="btn out" data-auth="in">Sign in</button></div>
-    <div class="hfoot"><a class="hlegal" href="/privacy">Privacy &amp; terms</a><a class="hlegal" href="https://www.instagram.com/maxicalendar" target="_blank" rel="noopener">Instagram</a><a class="hlegal" href="https://x.com/maxicalendar" target="_blank" rel="noopener">X</a><a class="hlegal" href="mailto:getmaxicalendar@gmail.com">getmaxicalendar@gmail.com</a></div>
+    <div class="hfoot"><a class="hlegal" href="/privacy">Privacy &amp; terms</a><a class="hlegal" href="https://www.instagram.com/maxicalendar" target="_blank" rel="noopener">Instagram</a><a class="hlegal" href="https://x.com/maxicalendar" target="_blank" rel="noopener">X</a><a class="hlegal" href="https://www.tiktok.com/@maxicalendar" target="_blank" rel="noopener">TikTok</a><a class="hlegal" href="mailto:getmaxicalendar@gmail.com">getmaxicalendar@gmail.com</a></div>
   </section>
 </div>
 
@@ -2413,7 +2413,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.9';
+const APP_V='2026.12.09.10';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

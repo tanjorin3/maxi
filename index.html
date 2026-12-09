@@ -531,7 +531,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lgback{border:0;background:none;color:var(--acctext,#2443c9);font-weight:700;font-size:15px;min-height:40px;padding:0;margin:-6px 0 4px;cursor:pointer}
 .phone .lgback{display:none}
 .alegal{text-align:center;text-decoration:none;font-weight:600;font-size:13px;min-height:32px;line-height:32px}
-.hlegal{display:inline-block;margin-top:26px;color:rgba(255,255,255,.75);font-size:14px;font-weight:600;min-height:40px;line-height:40px}
+.hfoot{display:flex;flex-wrap:wrap;justify-content:center;column-gap:22px;margin-top:26px}.hlegal{display:inline-block;color:rgba(255,255,255,.75);font-size:14px;font-weight:600;min-height:40px;line-height:40px}
 .ahome{border:0;background:none;color:var(--soft);font-weight:650;font-size:14px;min-height:40px;padding:0;justify-self:center}
 @media(prefers-color-scheme:dark){.hero .abrand svg rect{fill:#fff}}
 @media(max-width:1000px){.hjump{display:none}}
@@ -1029,7 +1029,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div class="card legal" style="max-width:760px">
           <button type="button" class="lgback" id="privBack">‹ Settings</button>
 <!-- legal:start (same text as privacy.html; keep both in sync) -->
-<p class="lgdate">Last updated December 8, 2026</p>
+<p class="lgdate">Last updated December 9, 2026</p>
 <p>maxi is a planner made by a student, for students. This page explains, in plain language, what maxi keeps about you, where it goes, and the few rules for using it.</p>
 <div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it.</li><li>Right now maxi is free to try and use: no ads, no tracking, and your data isn't sold or shared.</li><li>You can erase everything, or delete your account, at any time.</li></ul></div>
 
@@ -1088,7 +1088,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </ul>
 
 <h3 id="lg-contact">Questions</h3>
-<p>Use <b>Send feedback</b> in Settings (or in More on iPhone). We read every message.</p>
+<p>Email us at <a href="mailto:getmaxicalendar@gmail.com">getmaxicalendar@gmail.com</a>, or use <b>Send feedback</b> in Settings (or in More on iPhone). We read every message. You can also find maxi on <a href="https://www.instagram.com/maxicalendar" target="_blank" rel="noopener">Instagram</a> and <a href="https://x.com/maxicalendar" target="_blank" rel="noopener">X</a> at @maxicalendar.</p>
 <!-- legal:end -->
         </div>
       </section>
@@ -1295,7 +1295,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <h2>Ready to maximize your week?</h2>
     <p>Sign in on your iPad, phone or computer and your planner follows you.</p>
     <div class="row"><button type="button" class="btn pri" data-auth="up">Create an account</button><button type="button" class="btn out" data-auth="in">Sign in</button></div>
-    <a class="hlegal" href="/privacy">Privacy &amp; terms</a>
+    <div class="hfoot"><a class="hlegal" href="/privacy">Privacy &amp; terms</a><a class="hlegal" href="https://www.instagram.com/maxicalendar" target="_blank" rel="noopener">Instagram</a><a class="hlegal" href="https://x.com/maxicalendar" target="_blank" rel="noopener">X</a><a class="hlegal" href="mailto:getmaxicalendar@gmail.com">getmaxicalendar@gmail.com</a></div>
   </section>
 </div>
 
@@ -2413,7 +2413,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.8';
+const APP_V='2026.12.09.9';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

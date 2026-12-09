@@ -696,6 +696,152 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .phone .lrow .chk span{display:none}
 .phone .prow .seg{flex-wrap:wrap}
 .phone #v-import .cols{grid-template-columns:minmax(0,1fr)!important}
+/* How-to guides (Dec 9 2026): ? button + drop-down on each page, full guide in Settings, iPhone guide with pictures */
+.top{position:relative;z-index:25}
+.helpb{flex:none!important;width:40px;height:40px;border:0;background:none;padding:0;display:grid;place-items:center;position:relative;margin:0 0 0 -10px;cursor:pointer}
+.helpb span{width:28px;height:28px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--soft) 50%,transparent);color:var(--soft);font:800 15px/1 var(--fT);display:grid;place-items:center;background:var(--paper);transition:background .15s,color .15s,border-color .15s}
+.helpb:hover span,.helpb[aria-expanded=true] span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.helpb.new::after{content:"";position:absolute;top:5px;right:4px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.hdrop{position:absolute;left:14px;top:calc(100% - 2px);width:min(580px,calc(100vw - 36px));max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -22px rgba(10,20,60,.5);padding:16px 20px 16px;transform-origin:20px 0;animation:hdrop .24s cubic-bezier(.2,.9,.3,1.15)}
+.hdrop[hidden]{display:none}
+@keyframes hdrop{from{opacity:0;transform:translateY(-12px) scale(.96)}}
+.hdh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.hdh h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;flex:1}
+.gkick{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.gkick::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--k)}
+.hdrop .x,.ghd .x{flex:none;width:40px;height:40px;border:0;background:none;color:var(--soft);font-size:24px;border-radius:10px;margin:-6px -10px -6px 0}
+.gin{margin:0 0 14px;color:var(--soft);font-size:15px;line-height:1.45}
+.gsteps{list-style:none;margin:0;padding:0;display:grid;gap:13px;counter-reset:g}
+.gsteps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;counter-increment:g;font-size:15px;line-height:1.42}
+.gsteps li::before{content:counter(g);width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--k) 15%,var(--paper));color:color-mix(in srgb,var(--k) 72%,var(--ink));font-weight:800;font-size:14px;display:grid;place-items:center}
+.gsteps b{display:block;font-weight:750}
+.gsteps span{color:var(--soft)}
+.gk{display:inline-flex;align-items:center;gap:4px;padding:0 7px;border-radius:7px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-weight:700;font-size:13.5px;line-height:22px;white-space:nowrap}
+.gk.co{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.hdf{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+/* Settings banner */
+.gban{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 16px;padding:14px 18px;min-height:64px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--accent) 9%,var(--paper));color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.gban .ic,.gsec h3 .ic{font-style:normal}
+.gban .ic{background:var(--accent);color:var(--onacc);font-weight:800;font-size:19px;width:40px;height:40px;border-radius:12px}
+.gban b{display:block;font-size:17px;font-weight:800}
+.gban small{display:block;color:var(--soft);font-size:14px;font-weight:500;margin-top:1px}
+.gban .go{margin-left:auto;font-size:22px;color:var(--soft);font-weight:600}
+.gban .gnew{display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--onacc);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.gphonly{display:none}.phone .gphonly{display:inline}.phone .gpadonly{display:none}
+/* the full guide */
+.modal.guide{width:min(920px,100%);padding:0;gap:0;display:block}
+.ghd{position:sticky;top:0;z-index:3;background:var(--paper);padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.ghd>div{display:flex;align-items:center;gap:10px}
+.ghd h2{margin:0;flex:1;font-size:22px;letter-spacing:-.01em}
+.gtabs{display:flex;margin-top:12px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.gtabs button{white-space:nowrap;height:36px}
+.gbody{padding:20px}
+.gpage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.gpage .mock{box-shadow:none;font-size:15px}
+.gpage .mock .mday{min-height:180px}
+.gnav{display:flex;justify-content:space-between;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.gnav .btn:only-child{margin-left:auto}
+@media(max-width:820px){.gpage{grid-template-columns:minmax(0,1fr)}}
+/* iPhone guide: little pictures of the phone next to the iPad page it matches */
+.gintro{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--accent) 9%,var(--paper));font-size:15px;line-height:1.45}
+.gintro svg{flex:none;margin-top:2px;color:var(--acctext)}
+.gsecs{display:grid;gap:26px}
+.gsecs.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
+.gsec h3{display:flex;align-items:center;gap:8px;margin:0 0 3px;font-size:18px;font-weight:800}
+.gsec h3 .ic{width:28px;height:28px;border-radius:8px;font-size:13px}
+.gsec>p{margin:0 0 10px;color:var(--soft);font-size:14.5px;line-height:1.4}
+.gsec .gsteps{margin-top:12px;gap:9px}
+.gsec .gsteps li{font-size:14.5px}
+.gpair{display:flex;align-items:center;justify-content:center;gap:7px;padding:14px 6px 10px;border-radius:16px;background:var(--field);font-size:10px}
+.gpair figure{margin:0;display:grid;justify-items:center;gap:6px;min-width:0}
+.gpair figcaption{font-size:12px;font-weight:700;color:var(--soft);text-align:center;line-height:1.2}
+.gpair figcaption b{color:var(--ink);display:block}
+.gsw{flex:none;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;color:var(--soft);margin-bottom:22px}
+.gkey{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--soft);font-weight:600;margin:8px 0 0}
+.gkey i{width:14px;height:10px;border-radius:3px;outline:2px solid var(--accent)}
+.gph,.gpad{position:relative;overflow:hidden;background:var(--bg);border:3px solid color-mix(in srgb,var(--ink) 82%,transparent);color:var(--ink);text-align:left;line-height:1.2}
+.gph{width:11.6em;height:21em;border-radius:1.8em;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.gscr{padding:.8em .6em .4em;display:grid;gap:.42em;align-content:start;overflow:hidden}
+.gtt{margin:0;font-weight:800;font-size:1.3em;letter-spacing:-.02em;white-space:nowrap}
+.gtt s{display:inline-block;width:.12em;height:.9em;background:var(--accent);vertical-align:-.1em;margin:0 .15em}
+.gstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:.15em;text-align:center;font-size:.7em;font-weight:700;color:var(--soft)}
+.gstrip span{border-radius:.6em;padding:.2em 0}
+.gstrip b{display:block;font-size:1.35em;color:var(--ink)}
+.gstrip .on{background:var(--accent);color:var(--onacc)}.gstrip .on b{color:var(--onacc)}
+.gh{margin:.1em 0 0;font:var(--hW) calc(1.45em*var(--hS))/1 var(--fH);color:var(--h3)}
+.gcard{background:var(--paper);border:1px solid var(--line);border-radius:.8em;overflow:hidden}
+.grw{display:grid;grid-template-columns:2.3em .22em minmax(0,1fr);gap:.4em;align-items:center;padding:.4em .5em;border-bottom:1px solid var(--line);font-size:.85em}
+.grw:last-child{border-bottom:0}
+.grw em{font-style:normal;font-weight:800;font-size:.9em}
+.grw i{align-self:stretch;min-height:1.3em;border-radius:.2em;background:var(--c)}
+.grw b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grw.free{background:var(--field)}.grw.free i{background:none;border-left:1px dashed var(--soft)}.grw.free b{color:var(--soft);font-weight:650}
+.gtd{display:flex;align-items:center;gap:.45em;padding:.4em .55em;border-bottom:1px solid var(--line);font-size:.85em;font-weight:600}
+.gtd:last-child{border-bottom:0}
+.gtd i{width:.95em;height:.95em;border-radius:.25em;border:1px solid var(--soft);flex:none}
+.gdy{margin:.15em 0 0;font-weight:800;font-size:.95em}.gdy span{color:var(--soft);font-weight:700;margin-left:.3em}
+.gseg2{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:.6em;padding:.18em;font-size:.8em;font-weight:700;text-align:center;color:var(--soft)}
+.gseg2 b{background:var(--ink);color:var(--paper);border-radius:.45em;padding:.25em 0}.gseg2 span{padding:.25em 0}
+.gtb{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center;height:2.6em;background:var(--paper);border-top:1px solid var(--line);padding:0 .3em}
+.gtb i{width:1.05em;height:1.05em;border-radius:.3em;border:2px solid var(--soft);opacity:.55}
+.gtb i.on{border-color:var(--tabon,var(--cover));opacity:1;outline:2px solid var(--accent);outline-offset:3px}
+.gtb u{width:2em;height:2em;border-radius:50%;background:var(--accent);transform:translateY(-.45em);display:grid;place-items:center;color:var(--onacc);font-weight:800;text-decoration:none;font-size:1.2em;line-height:1}
+.gtb u.on{outline:2px solid var(--accent);outline-offset:3px}
+.gdim{position:absolute;inset:0;background:rgba(10,14,30,.35)}
+.gsheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:1.2em 1.2em 0 0;padding:.8em .6em 3em;display:grid;gap:.35em;font-size:.85em;font-weight:700}
+.gsheet p{margin:0 0 .1em;font-weight:800;font-size:1.2em}
+.gsheet span{display:flex;align-items:center;gap:.5em;border:1px solid var(--line);background:var(--field);border-radius:.6em;padding:.4em .5em}
+.gsheet span::before{content:"";width:1.3em;height:1.3em;border-radius:.4em;background:var(--c);flex:none}
+.gdial{width:8.4em;height:8.4em;margin:.6em auto .3em;border-radius:50%;background:conic-gradient(#7c4dff 0 72%,var(--line) 0);display:grid;place-items:center;position:relative}
+.gdial::before{content:"";position:absolute;inset:.75em;border-radius:50%;background:var(--bg)}
+.gdial b{position:relative;font-size:1.6em;font-weight:800;font-variant-numeric:tabular-nums}
+.gbtnp{justify-self:center;background:var(--accent);color:var(--onacc);border-radius:.6em;padding:.45em 1.6em;font-weight:800;font-size:.9em}
+.gpsel{background:var(--paper);border:1px solid var(--line);border-radius:.6em;padding:.4em .6em;font-size:.8em;font-weight:650;color:var(--soft)}
+.glist span{display:flex;align-items:center;gap:.5em;padding:.45em .5em;border-bottom:1px solid var(--line);font-size:.85em;font-weight:700}
+.glist span:last-child{border-bottom:0}
+.glist span::before{content:"";width:1.4em;height:1.4em;border-radius:.4em;background:var(--c);flex:none}
+.gpills{display:flex;flex-wrap:wrap;gap:.3em;padding:.45em}
+.gpills i{display:inline-flex;align-items:center;gap:.3em;font-style:normal;font-size:.75em;font-weight:650;border:1px solid var(--line);background:var(--field);border-radius:99px;padding:.2em .55em}
+.gpills i::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--c)}
+.gpad{width:18em;height:13em;border-radius:1.1em;display:grid;grid-template-columns:3.3em minmax(0,1fr)}
+.gside{background:var(--side);padding:.6em .45em;display:flex;flex-direction:column;gap:.38em}
+.gside .lg{width:1.3em;height:1.3em;border-radius:.35em;background:#fff;margin-bottom:.2em}
+.gside i{height:.55em;border-radius:.2em;background:rgba(255,255,255,.4)}
+.gside i.on{background:#fff}
+.gside em{height:1px;background:rgba(255,255,255,.25);margin:.25em 0}
+.gside u{display:flex;align-items:center;gap:.25em}.gside u::before{content:"";width:.5em;height:.5em;border-radius:.15em;background:var(--c);flex:none}.gside u::after{content:"";height:.35em;flex:1;border-radius:.2em;background:rgba(255,255,255,.35)}
+.gmain{display:grid;grid-template-rows:auto minmax(0,1fr);gap:.4em;padding:.45em;min-width:0}
+.gtop{display:flex;align-items:center;gap:.3em;padding:.1em .1em;border-radius:.4em}
+.gtop b{font-size:.85em;font-weight:800;white-space:nowrap;margin-right:auto}
+.gtop span{height:1.4em;border-radius:.35em;background:var(--paper);border:1px solid var(--line);font-size:.75em;font-weight:800;padding:0 .45em;display:grid;place-items:center;white-space:nowrap}
+.gtop span.co{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.gpaper{background:var(--paper);border-radius:.6em;min-height:0;position:relative;overflow:hidden}
+.gday{display:grid;grid-template-columns:1fr 1fr;gap:.5em;padding:.45em}
+.gtl{position:relative;border-right:1px dashed var(--line);background:repeating-linear-gradient(var(--paper) 0 1.05em,var(--line) 1.05em calc(1.05em + 1px))}
+.gtl i,.gwk i{position:absolute;left:.15em;right:.3em;border-radius:.25em;background:color-mix(in srgb,var(--c) 22%,var(--paper));border-left:2px solid var(--c)}
+.gright{display:grid;gap:.4em;align-content:start}
+.gright .gh{font-size:1.1em}
+.gln{height:.4em;border-radius:.2em;background:var(--line2,var(--line));display:flex}
+.gln.ck{margin-left:.7em;position:relative}.gln.ck::before{content:"";position:absolute;left:-.7em;top:-.1em;width:.5em;height:.5em;border:1px solid var(--soft);border-radius:.12em}
+.gwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.15em;padding:.35em .3em}
+.gwk>div{display:grid;grid-template-rows:auto minmax(0,1fr);gap:.2em;min-height:0}
+.gwk>div>b{font-size:.75em;font-weight:800;text-align:center}
+.gwk>div.t>b{color:var(--acctext)}
+.gwk>div>div{position:relative;background:var(--field);border-radius:.25em}
+.gwk i{left:.1em;right:.1em;border-left-width:1.5px}
+.gstudy{display:grid;grid-template-columns:1.1fr 1fr;gap:.4em;min-height:0}
+.gstudy>div{background:var(--paper);border-radius:.6em;padding:.45em;display:grid;gap:.3em;align-content:start;min-height:0}
+.gstudy .gdial{width:4.6em;height:4.6em;margin:.2em auto}
+.gstudy .gdial::before{inset:.45em;background:var(--paper)}
+.gstudy .gdial b{font-size:.85em}
+.gchips{display:flex;flex-wrap:wrap;gap:.2em}.gchips i{height:.9em;width:2.2em;border-radius:99px;border:1px solid color-mix(in srgb,#7c4dff 45%,var(--line))}.gchips i.on{background:#7c4dff;border-color:#7c4dff}
+.gmini{font-size:.7em;font-weight:800}
+.ginkw{position:absolute;inset:0;pointer-events:none}
+.gfab{position:absolute;right:.5em;bottom:.5em;width:2em;height:2em;border-radius:50%;background:var(--cover);display:grid;place-items:center}
+.hl{outline:2px solid var(--accent)!important;outline-offset:2px;border-radius:.5em}
+.gonly{display:grid;justify-items:center;gap:8px;padding:14px 6px 12px;border-radius:16px;background:var(--field);font-size:10px}
+.phone .gpair,.phone .gonly{font-size:min(10px,2.4vw)}
+@media(min-width:600px){.gpair,.gonly{font-size:11px}}
 </style>
 <script>try{var _s=(JSON.parse(localStorage.getItem('rounds.v1')||'{}').settings)||{};if(_s.skin)document.documentElement.setAttribute('data-skin',_s.skin);if(_s.theme&&_s.theme!=='system')document.documentElement.setAttribute('data-app-theme',_s.theme)}catch(e){}</script>
 </head>
@@ -724,6 +870,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </header>
     <div class="top" id="top">
       <h1 id="title">Planner</h1>
+      <button type="button" class="helpb" id="helpB" aria-label="How to use this page" aria-expanded="false" aria-controls="helpDrop" title="How to use this page"><span>?</span></button>
       <span id="navCtl" style="display:contents">
         <button class="ib" id="prev" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="btn" id="today">Today</button>
@@ -734,6 +881,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <button class="pchip" id="pchip"></button>
       <button class="btn" id="newEv" aria-label="New event"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg><span>Event</span></button>
       <button class="btn pri" id="snap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Snap shifts</button>
+      <div class="hdrop" id="helpDrop" hidden role="dialog" aria-labelledby="hdH">
+        <div class="hdh"><div style="flex:1"><span class="gkick">How to use</span><h3 id="hdH">Planner</h3></div><button type="button" class="x" id="hdX" aria-label="Close">×</button></div>
+        <div id="hdBody"></div>
+        <div class="hdf"><button type="button" class="btn" id="hdAll">See the whole guide</button><button type="button" class="btn pri" id="hdOk">Got it</button></div>
+      </div>
     </div>
     <nav class="mnav" id="mnav"><a href="#day" data-v="planner">Planner</a><a href="#study" data-v="study">Study</a><a href="#money" data-v="money">Money</a><a href="#import" data-v="import">Import</a><a href="#prefs" data-v="prefs">Settings</a></nav>
     <div class="sampnote" id="sampNote" hidden role="note"><div><b>This is sample data.</b> <span id="sampHow">When you're ready, tap Settings, then Erase everything, to start with a clean planner.</span></div><button class="btn" id="sampGo">Settings</button><button class="x" id="sampX" aria-label="Hide this note">×</button></div>
@@ -844,6 +996,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         </div>
       </section>
       <section class="view" id="v-prefs">
+        <button type="button" class="gban" id="guideOpen"><i class="ic">?</i><span><b>How to use maxi<span class="gnew">New</span></b><small><span class="gpadonly">A quick guide to every page: Planner, Study, Money and Import.</span><span class="gphonly">How the pocket version works, and how it matches your iPad.</span></small></span><b class="go">›</b></button>
         <div class="pgrid">
         <div class="card">
           <div class="prow"><div><b>Week starts on</b><small>For the week page, month page and weekly totals</small></div><div class="seg" id="wsSeg"><button data-ws="0">Sunday</button><button data-ws="1">Monday</button></div></div>
@@ -1220,6 +1373,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="mrow"><button type="button" class="btn" id="fbNo">Cancel</button><button type="submit" class="btn pri" id="fbGo">Send</button></div>
 </form></div>
 <div class="scrim" id="delScrim"><form class="modal" id="delForm" role="dialog" aria-labelledby="delH" novalidate style="width:min(440px,100%)"><h2 id="delH">Delete your account?</h2><p class="sub">This permanently deletes your maxi account and everything in it on every device: events, to-dos, study plans, handwriting, settings and any feedback you sent. It can't be undone.</p><label class="fld" for="delTxt"><span>Type <b>delete</b> to confirm</span><input id="delTxt" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="amsg" id="delMsg" role="status"></p><div class="mrow"><button type="button" class="btn" id="delNo">Cancel</button><button class="btn pri" id="delGo" style="background:#d9480f;border-color:#d9480f" disabled>Delete my account</button></div></form></div>
+<div class="scrim" id="guideScrim"><div class="modal guide" id="guideBox" role="dialog" aria-labelledby="guideH">
+  <div class="ghd"><div><h2 id="guideH">How to use maxi</h2><button type="button" class="x" id="guideX" aria-label="Close">×</button></div><div class="seg gtabs" id="gTabs"></div></div>
+  <div class="gbody" id="gBody"></div>
+</div></div>
 <div class="scrim" id="cfScrim"><div class="modal" style="width:min(400px,100%)"><h2 id="cfTxt"></h2><div class="mrow"><button class="btn" id="cfNo">Cancel</button><button class="btn pri" id="cfYes">Yes</button></div></div></div>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn" hidden>Undo</button></div>
 
@@ -1338,6 +1495,104 @@ function route(){const h=location.hash.slice(1);tmr=false;if(['day','week','mont
 window.addEventListener('hashchange',route);
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
+// How-to guides (Dec 9 2026). iPad/laptop: the ? beside each page title drops down that page's steps (GUIDE); "How to use maxi" at the top of Settings opens every page's guide in tabs, with the home page's mock-up as the picture, plus an On iPhone tab. iPhone: the same Settings button opens the pocket-version guide (phoneGuide), where each tab is drawn next to the iPad page it matches.
+const GUIDE={
+  planner:{t:'Planner',k:'var(--acctext)',intro:'Your classes, clinicals, shifts and the rest of life on one page, like a paper planner.',steps:[
+    ['Day, Week or Month','Switch at the top. The arrows move back and forward, and <span class="gk">Today</span> brings you back to today.'],
+    ['Add an event','Tap an empty spot at the time you want, or tap <span class="gk">+ Event</span>. Pick a label, and set Repeat for classes so you only add them once.'],
+    ['Change an event','Tap it to edit or delete it. Hold it for a moment to drag it to another time or day. Pull the small curve in its bottom corner to make it longer or shorter.'],
+    ['Write with Apple Pencil','Tap the pen button at the bottom right, then write anywhere on the page. Your finger still scrolls and taps. Day and week pages each keep their own writing.'],
+    ['Due soon and to-dos','The right-hand page of each day shows what\'s due soon and your to-do list. Mark a to-do as important and it follows you to each new day until you check it off.'],
+    ['Labels','Every kind of event has its own color. Tap a label in the sidebar to hide or show it. <span class="gk">Edit labels</span> changes names, colors and hourly pay.'],
+    ['Snap shifts','Have a screenshot of your work schedule? Tap <span class="gk co">Snap shifts</span> and maxi reads the shifts for you to check.']]},
+  study:{t:'Study',k:'#7c4dff',intro:'Pick what you\'re studying for and maxi shows the free time you really have. Nothing is planned until you say so.',steps:[
+    ['Pick what to study for','Exams and big assignments on your calendar show under Coming up. Tap one. Or type what you\'re studying for and its due date, then tap <span class="gk">Pick times</span>.'],
+    ['Choose your times','You\'ll see the open times before it\'s due, around your classes, shifts and clinicals. Tap the ones you want, or tap <span class="gk">Suggest times</span> to spread them out for you.'],
+    ['Add them','Tap <span class="gk">Add</span> and the sessions go on your calendar in purple. To remove one later, tap it in the picker again.'],
+    ['Watch your hours','The bar at the top shows this week\'s study hours against your weekly goal. Change the goal and your earliest and latest study times under Settings at the bottom of the card.'],
+    ['Focus timer','Choose Focus 25, Break 5 or Long 15, pick what you\'re studying, and tap <span class="gk">Start</span>. Finished focus sessions can be added to your calendar too.']]},
+  money:{t:'Money',k:'#10b981',intro:'See your hours and pay without doing any math. It all comes from the shifts on your calendar.',steps:[
+    ['It fills itself in','Every shift on your calendar counts. maxi adds up your hours by label for this week and this month.'],
+    ['Set your pay','Open <span class="gk">Edit labels</span> and give each job its hourly rate. Your earnings update right away.'],
+    ['Unpaid hours count too','Clinicals and volunteering aren\'t paid, but their hours show here so you can see your whole load.'],
+    ['Income goal, if you want one','Turn on "Work toward a monthly income goal" to see how close you are. Add a tax percent to see how much to set aside.']]},
+  import:{t:'Import',k:'var(--acctext)',intro:'Bring in your work schedule and your Canvas calendar instead of typing them.',steps:[
+    ['Screenshot to calendar','Take a screenshot of your work schedule, clinical rotation sheet or Canvas page. Choose what\'s in it, then tap <span class="gk co">Choose screenshot</span>.'],
+    ['Team schedules','If the screenshot lists everyone, type your name the way it appears so maxi only picks your shifts.'],
+    ['Check before adding','maxi shows what it found. Fix anything that\'s off, untick what you don\'t want, then tap <span class="gk">Add to calendar</span>.'],
+    ['Canvas calendar','In Canvas, open Calendar, tap Calendar Feed and copy the link. Paste it here and tap <span class="gk">Import from link</span>. maxi checks for new assignments every hour while it\'s open.'],
+    ['No link? Use the file','Under "Or use the .ics file" you can choose the calendar file from Canvas instead.']]}
+};
+const GMOCK={planner:'#hPlanner',study:'#hStudy',money:'#hMoney',import:'#hImport'};
+const gStepsH=s=>`<ol class="gsteps">${s.map(x=>`<li><div><b>${x[0]}</b><span>${x[1]}</span></div></li>`).join('')}</ol>`;
+let helpFor=null,gTab='planner';
+function helpSeen(){try{localStorage.setItem('maxi.helpSeen','1')}catch(e){}$('#helpB').classList.remove('new');$$('.gban .gnew').forEach(n=>n.remove())}
+function helpDrop(open){const d=$('#helpDrop'),g=GUIDE[view];if(open&&g){d.style.setProperty('--k',g.k);$('#hdH').textContent=g.t;$('#hdBody').innerHTML=`<p class="gin">${g.intro}</p>`+gStepsH(g.steps);d.hidden=false;d.scrollTop=0;helpFor=view;helpSeen()}else{d.hidden=true;helpFor=null}$('#helpB').setAttribute('aria-expanded',String(!d.hidden))}
+function helpTop(){$('#helpB').hidden=PH||!GUIDE[view];if(helpFor&&helpFor!==view)helpDrop(false)}
+$('#helpB').onclick=e=>{e.stopPropagation();helpDrop($('#helpDrop').hidden)};
+$('#hdX').onclick=$('#hdOk').onclick=()=>helpDrop(false);
+$('#hdAll').onclick=()=>{const v=view;helpDrop(false);openGuide(v)};
+document.addEventListener('pointerdown',e=>{if(!$('#helpDrop').hidden&&!e.target.closest('#helpDrop,#helpB'))helpDrop(false)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#helpDrop').hidden)helpDrop(false)});
+try{if(!localStorage.getItem('maxi.helpSeen'))$('#helpB').classList.add('new')}catch(e){}
+$('#guideOpen').onclick=()=>openGuide();
+$('#guideX').onclick=()=>$('#guideScrim').classList.remove('on');
+$('#gTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gt]');if(b){gTab=b.dataset.gt;renderGuide()}});
+$('#gBody').addEventListener('click',e=>{if(e.target.closest('[data-gclose]')){$('#guideScrim').classList.remove('on');return}const b=e.target.closest('[data-gt]');if(b){gTab=b.dataset.gt;renderGuide()}});
+function openGuide(tab){if(tab&&(GUIDE[tab]||tab==='iphone'))gTab=tab;helpSeen();renderGuide();$('#guideScrim').classList.add('on')}
+function renderGuide(){
+  const keys=[...Object.keys(GUIDE),'iphone'],name=k=>k==='iphone'?'On iPhone':GUIDE[k].t;
+  $('#guideH').textContent=PH?'How to use maxi on iPhone':'How to use maxi';
+  $('#gTabs').hidden=PH;$('#guideBox').scrollTop=0;
+  if(PH){$('#gBody').innerHTML=phoneGuide(false);return}
+  $('#gTabs').innerHTML=keys.map(k=>`<button type="button" data-gt="${k}" class="${k===gTab?'on':''}">${name(k)}</button>`).join('');
+  const i=keys.indexOf(gTab),pv=keys[i-1],nx=keys[i+1];
+  const nav=`<div class="gnav">${pv?`<button type="button" class="btn" data-gt="${pv}">‹ ${name(pv)}</button>`:''}${nx?`<button type="button" class="btn pri" data-gt="${nx}">Next: ${name(nx)} ›</button>`:`<button type="button" class="btn pri" data-gclose>Done</button>`}</div>`;
+  if(gTab==='iphone'){$('#gBody').innerHTML=phoneGuide(true)+nav;return}
+  const g=GUIDE[gTab];
+  $('#gBody').innerHTML=`<div class="gpage" style="--k:${g.k}"><div><span class="gkick">${g.t}</span><p class="gin" style="margin-top:6px">${g.intro}</p>${gStepsH(g.steps)}</div><div class="gpic"></div></div>`+nav;
+  const m=document.querySelector(GMOCK[gTab]+' .mock');if(m)$('#gBody .gpic').appendChild(m.cloneNode(true));
+}
+// Little drawings for the iPhone guide. Colors match the sample labels.
+const GC={L:'#4a6cf7',C:'#e2557f',W:'#f39c12',V:'#14a38b',S:'#7c4dff'};
+const gRw=(c,t,tm)=>`<div class="grw" style="--c:${c}"><em>${tm}</em><i></i><b>${t}</b></div>`;
+const gTb=on=>`<div class="gtb">${['today','cal','add','timer','more'].map(k=>k==='add'?`<u class="${on==='add'?'on':''}">+</u>`:`<i class="${k===on?'on':''}"></i>`).join('')}</div>`;
+const gPh=(on,body,over='')=>`<div class="gph"><div class="gscr">${body}</div>${over}${gTb(on)}</div>`;
+const gTodayScr=`<p class="gtt">Today<s></s>Dec. 9</p><div class="gstrip">${'SMTWTFS'.split('').map((d,i)=>`<span class="${i===3?'on':''}">${d}<b>${6+i}</b></span>`).join('')}</div><p class="gh">Schedule</p><div class="gcard">${gRw(GC.L,'Patho','9a')}<div class="grw free"><em></em><i></i><b>Free · 6h</b></div>${gRw(GC.V,'Clinic intake','5:30p')}</div><p class="gh">To-do</p><div class="gcard"><div class="gtd"><i></i>Care plan</div><div class="gtd"><i></i>Drug cards</div></div>`;
+const gSide=hl=>`<div class="gside${hl?' hl':''}"><span class="lg"></span><i class="on"></i><i></i><i></i><i></i><em></em>${Object.values(GC).map(c=>`<u style="--c:${c}"></u>`).join('')}</div>`;
+const gTop=(t,hl)=>`<div class="gtop${hl?' hl':''}"><b>${t}</b><span>+ Event</span><span class="co">Snap</span></div>`;
+const gPad=(t,body,hl='')=>`<div class="gpad">${gSide(hl==='side')}<div class="gmain">${gTop(t,hl==='top')}${body}</div></div>`;
+const gDay=hl=>`<div class="gpaper gday${hl?' hl':''}"><div class="gtl"><i style="--c:${GC.L};top:14%;height:15%"></i><i style="--c:${GC.V};top:60%;height:24%"></i></div><div class="gright"><p class="gh">Due soon</p><span class="gln"></span><span class="gln" style="width:70%"></span><p class="gh">To-do</p><span class="gln ck"></span><span class="gln ck" style="width:60%"></span></div></div>`;
+const GWK=[[],[[GC.C,4,7],[GC.L,22,15]],[[GC.L,48,9],[GC.W,66,30]],[[GC.L,22,15],[GC.V,70,18]],[[GC.C,18,20],[GC.L,48,9]],[[GC.C,6,78]],[[GC.W,18,38],[GC.S,62,10]]];
+const gWeek=(hl,ink)=>`<div class="gpaper gwk${hl?' hl':''}">${GWK.map((d,i)=>`<div class="${i===3?'t':''}"><b>${6+i}</b><div>${d.map(([c,t,h])=>`<i style="--c:${c};top:${t}%;height:${h}%"></i>`).join('')}</div></div>`).join('')}${ink?`<svg class="ginkw" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 50c6-5 10 3 16-2s8-4 14 0" fill="none" stroke="${GC.C}" stroke-width="1.2" stroke-linecap="round"/><path d="M60 20l4 4 8-10" fill="none" stroke="#ff5a3c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gfab hl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></span>`:''}</div>`;
+const gStudy=hl=>`<div class="gstudy"><div><span class="gmini">Study plan</span><div class="gchips"><i></i><i class="on"></i><i></i><i class="on"></i><i></i></div><span class="gln"></span><span class="gln" style="width:60%"></span></div><div class="${hl?'hl':''}"><span class="gmini">Pomodoro</span><div class="gdial"><b>25:00</b></div></div></div>`;
+const gPair=(ph,phc,pad,padc)=>`<div class="gpair"><figure>${ph}<figcaption><b>iPhone</b>${phc}</figcaption></figure><span class="gsw" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg></span><figure>${pad}<figcaption><b>iPad &amp; laptop</b>${padc}</figcaption></figure></div>`;
+const GTI={today:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M12 13v4"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/>',add:'<path d="M12 5v14M5 12h14"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>'};
+function phoneGuide(two){
+  const ic=(c,t)=>`<i class="ic" style="--c:${c}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${GTI[t]}</svg></i>`;
+  const S=[
+    ['Today','#2443c9','today','Your iPad day page, turned into a list.',gPair(gPh('today',gTodayScr),'Today tab',gPad('Wed, Dec 9',gDay(true)),'Day page'),[
+      ['Change the day','Swipe left or right, or tap a day in the strip at the top.'],
+      ['Add something','Tap a Free gap to add an event at that time. Tap any event to change it.'],
+      ['Due soon and to-dos','They sit below your schedule, like the right-hand page on iPad.']]],
+    ['Calendar','#2443c9','cal','Your iPad week and month pages.',gPair(gPh('cal',`<p class="gtt">Dec 6 – 12</p><div class="gseg2"><b>Week</b><span>Month</span></div><p class="gdy">7<span>Monday</span></p><div class="gcard">${gRw(GC.C,'Gym','7a')}${gRw(GC.L,'Patho','9a')}</div><p class="gdy">8<span>Tuesday</span></p><div class="gcard">${gRw(GC.L,'Pharm','1p')}${gRw(GC.W,'Barista shift','5p')}</div>`),'Calendar tab',gPad('Dec 6 – 12',gWeek(true)),'Week page'),[
+      ['Week or Month','Week lists every day in order. Month shows a dot for each event. Tap a day to see it.'],
+      ['Move around','Swipe to go to the next or last week or month.']]],
+    ['The + button','#ff5a3c','add','The + Event and Snap shifts buttons from the top of the iPad.',gPair(gPh('add',gTodayScr,`<div class="gdim"></div><div class="gsheet"><p>Add</p><span style="--c:#2443c9">Event</span><span style="--c:#ff5a3c">Snap shifts</span><span style="--c:#12a08a">To-do</span><span style="--c:#7c4dff">Study time</span></div>`),'+ button',gPad('Wed, Dec 9',gDay(false),'top'),'Top buttons'),[
+      ['Four quick adds','An event, shifts from a screenshot, a to-do for today, or study time for an exam.'],
+      ['Snap from anywhere','The camera button at the top of the screen also snaps shifts.']]],
+    ['Timer','#7c4dff','timer','The focus timer from the Study page.',gPair(gPh('timer',`<p class="gtt">Timer</p><div class="gdial"><b>25:00</b></div><div class="gpsel">Studying: Patho</div><span class="gbtnp">Start</span>`),'Timer tab',gPad('Study',gStudy(true)),'Study page'),[
+      ['Keeps going','It keeps running while you use other tabs, and a small chip at the top shows the time left.']]],
+    ['More','#5b6475','more','Everything in the iPad sidebar.',gPair(gPh('more',`<p class="gtt">More</p><div class="gcard glist"><span style="--c:#7c4dff">Study plan</span><span style="--c:#10b981">Money</span><span style="--c:#ff5a3c">Import</span></div><div class="gcard gpills">${Object.values(GC).map((c,i)=>`<i style="--c:${c}">${['Lectures','Clinicals','Work','Volunteer','Study'][i]}</i>`).join('')}</div><div class="gcard glist"><span style="--c:#2443c9">Settings</span></div>`),'More tab',gPad('Wed, Dec 9',gDay(false),'side'),'Sidebar'),[
+      ['Same pages','Study, Money and Import open the same pages you have on iPad.'],
+      ['Labels','Tap a label to hide or show it on your calendar.'],
+      ['Settings','Your theme, fonts, account and this guide.']]]
+  ];
+  const sec=([t,c,n,sub,pic,steps])=>`<section class="gsec" style="--k:${c}"><h3>${ic(c,n)}${t}</h3><p>${sub}</p>${pic}${gStepsH(steps)}</section>`;
+  const only=`<section class="gsec" style="--k:#2443c9"><h3>${ic('#2443c9','pen')}Only on iPad and laptop</h3><p>The big-screen extras. Anything you add there shows up here.</p><div class="gonly">${gPad('Dec 6 – 12',gWeek(false,true))}<span class="gkey">Apple Pencil writing, moving and stretching events</span></div>${gStepsH([['Write with Apple Pencil','Handwriting lives on the iPad day and week pages.'],['Move and stretch events','Hold an event to drag it, or pull its corner to change the length.']])}</section>`;
+  const intro=`<div class="gintro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 5h2"/></svg><span>${two?'On iPhone, maxi is the pocket version of your planner: the same events, to-dos and study times, laid out for one hand. Sign in with the same account and both stay in sync.':'This is the pocket version of maxi. It shows the same planner as your iPad or laptop, laid out for one hand. Sign in with the same account and both stay in sync.'} The <b style="color:var(--acctext)">outlines</b> show which part matches.</span></div>`;
+  return intro+`<div class="gsecs${two?' two':''}">${S.map(sec).join('')}${only}</div>`;
+}
 function render(){
   H0=S.settings.dayFrom??6;H1=S.settings.dayTo??23;
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
@@ -1354,6 +1609,7 @@ function render(){
   if(view==='import')$('#title').textContent='Import';
   if(view==='prefs')renderPrefs();
   if(view==='privacy')$('#title').textContent='Privacy & terms';
+  helpTop();
   if(PH)renderPhone();else renderA2hs();
 }
 

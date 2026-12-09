@@ -1016,7 +1016,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="prow"><div><b>Your data</b><small id="syncNote">Saved on this device.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="prefSample" hidden>Clear sample data</button><button class="btn" id="prefErase" style="color:#d9480f">Erase everything</button></div></div>
           <div class="prow" id="fbRow" hidden><div><b>Send feedback</b><small>Report a problem, ask a question or tell us what you think</small></div><button class="btn" id="fbOpen">Send feedback</button></div>
           <div class="prow"><div><b>Privacy &amp; terms</b><small>What maxi keeps, who helps run it, and the rules</small></div><button class="btn" id="prefPriv">Read</button></div>
-          <div class="prow"><div><b>About</b><small id="aboutTxt">maxi · student planner for classes, clinicals, shifts and life</small></div></div>
+          <div class="prow"><div><b>About</b><small id="aboutTxt">maxi · student calendar/planner for school, work, and life</small></div></div>
         </div>
         <div class="card pcard" id="persCard">
           <h2>Personalize</h2><p>Make maxi look the way you like. Changes show right away.</p>
@@ -2420,7 +2420,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.11';
+const APP_V='2026.12.09.12';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

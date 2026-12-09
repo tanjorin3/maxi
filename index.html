@@ -211,6 +211,9 @@ button{cursor:pointer}
 .todo input[type=checkbox]{width:20px;height:20px;accent-color:var(--cover);flex:none}
 .todo .done .line-in{text-decoration:line-through;color:var(--soft)}
 .todo .x{border:0;background:none;color:var(--soft);width:30px;height:30px;font-size:18px;opacity:.6}
+.todo .tpri{border:0;background:none;flex:none;width:30px;height:30px;padding:0;font-family:var(--fT);font-weight:800;font-size:15px;line-height:1;letter-spacing:-1px;color:var(--soft);opacity:.4;cursor:pointer;border-radius:8px}
+.todo .tpri.on{color:#e5303a;opacity:1}
+.todo .since{flex:none;font-size:11px;color:var(--soft);white-space:nowrap}
 .notes{flex:1;min-height:110px;border-radius:10px;background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/20px 20px}
 .empty{color:var(--soft);font-size:14px;padding:2px 0}
 .wkgrid{grid-template-columns:46px repeat(7,minmax(0,1fr));grid-template-rows:auto auto minmax(380px,1fr);padding:14px 14px 12px 6px}
@@ -635,7 +638,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pempty{padding:18px 16px;color:var(--soft);font-size:14.5px;margin:0}
 .phone .todo{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:2px 14px}
 .phone .todo label:last-child{border-bottom:0}
-.phone .todo .x{width:40px;height:40px}
+.phone .todo .x,.phone .todo .tpri{width:40px;height:40px}
+.phone .todo .tpri{margin-right:-10px}
+.phone .todo .since{display:none}
 /* week and month */
 .pseg{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
 .pseg .seg{flex:1;display:grid;grid-template-columns:1fr 1fr}
@@ -1264,7 +1269,7 @@ function seed(){
   ev('Patho exam 3','due',at(9,9),null,{due:true,src:'canvas'});
   ev('Dosage calc practice set','due',at(8,23,59),null,{due:true,src:'canvas'});
   ev('Study: Patho ch. 18 renal','study',at(5,15),at(5,16,30));
-  const days={};days[dk(new Date())]={todo:[{t:'Finish care plan nursing diagnoses',d:false},{t:'Drug cards: anticoagulants',d:false},{t:'Email clinical instructor about Friday',d:true},{t:'Print SBAR sheet',d:false},{t:'Pick up pay stub',d:false}]};
+  const days={};days[dk(new Date())]={todo:[{t:'Finish care plan nursing diagnoses',d:false,p:true},{t:'Drug cards: anticoagulants',d:false},{t:'Email clinical instructor about Friday',d:true},{t:'Print SBAR sheet',d:false},{t:'Pick up pay stub',d:false}]};
   const g0={id:'g0',title:'Patho exam 3',due:at(9,9),hours:4,time:true};E.forEach(e=>{if(e.title.startsWith('Study: Patho'))e.goal='g0'});
   return {v:1,sample:true,goals:[g0],dismissed:[],labels:L,events:E,days,hidden:[],settings:{goal:1200,tax:10,target:12,block:50,from:'08:00',to:'22:00',pcal:true},pomo:{log:[]},saved:Date.now()};
 }
@@ -1400,12 +1405,11 @@ function dayView(pg){
   let hrs='';for(let h=H0;h<H1;h++)hrs+=`<div class="hr"><span>${h%12||12}${h<12?'a':'p'}</span></div>`;
   const now=new Date(),nl=dk(now)===k&&now.getHours()>=H0&&now.getHours()<H1?`<div class="nowl" style="top:${yPct(now)}%"></div>`:'';
   const dueSoon=occ(ds,addD(ds,8)).filter(o=>o.ev.due).slice(0,5);
-  const day=S.days[k]||{todo:[]};
   pg.className='daygrid';
   pg.innerHTML=`<section class="pg left"><header class="ph"><div class="dnum">${d.getDate()}</div><div><div class="dname">${DOWL[d.getDay()]}</div><div class="dmeta">${MON[d.getMonth()]} ${d.getFullYear()} · week ${weekNo(d)}</div></div><div class="dsum">${sum||'Open day'}</div></header>
   <div class="tl" id="tl">${hrs}${nl}${tm.map(o=>evHTML(o,d)).join('')}</div></section><div class="ring"></div>
   <section class="pg right"><h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<button data-ev="${o.ev.id}" style="--c:${esc(o.c)}"><time>${dk(o.s)===k?fT(o.s):DOW[o.s.getDay()]+' '+fT(o.s)}</time><span>${esc(o.ev.title)}</span></button>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
-  <h3>To-do</h3><div class="todo">${(day.todo||[]).map((t,i)=>`<label class="${t.d?'done':''}"><input type="checkbox" data-td="${i}" ${t.d?'checked':''}><input class="line-in" data-tt="${i}" value="${esc(t.t)}" aria-label="To-do"><button class="x" data-tx="${i}" aria-label="Remove">×</button></label>`).join('')}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" placeholder="Add a to-do…"></label></div>
+  <h3>To-do</h3><div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" placeholder="Add a to-do…"></label></div>
   <h3>Notes</h3><div class="notes"></div></section>`;
 }
 let dueOpen=false;
@@ -1487,7 +1491,8 @@ document.addEventListener('click',e=>{
   const evb=e.target.closest('[data-ev]');if(evb){e.stopPropagation();openEv(evb.dataset.ev);return}
   const lb=e.target.closest('[data-lab]');if(lb){const id=lb.dataset.lab;S.hidden=S.hidden.includes(id)?S.hidden.filter(x=>x!==id):[...S.hidden,id];save();render();return}
   const dy=e.target.closest('[data-day]');if(dy){cur=pd(dy.dataset.day);if(dy.dataset.go||view!=='planner'){mode='day';go('day')}else render();return}
-  const tx=e.target.closest('[data-tx]');if(tx){const d=dayRec();d.todo.splice(+tx.dataset.tx,1);save();render();return}
+  const tx=e.target.closest('[data-tx]');if(tx){const r=tdRef(tx.dataset.tx);if(r){r.list.splice(r.i,1);save();render()}return}
+  const tp=e.target.closest('[data-tp]');if(tp){togPri(tp.dataset.tp);return}
 });
 $('#pages').addEventListener('click',e=>{ // tap empty hour = new event
   if(writing||e.target.closest('.ev'))return;const col=e.target.closest('#tl,.wcol');if(!col)return;
@@ -1560,9 +1565,22 @@ function dApply(ev,os,ns,ne){
   $('#rpNo').onclick=()=>{close();render()};
 }
 function dayRec(){const k=dk(cur);if(!S.days[k])S.days[k]={todo:[]};return S.days[k]}
+/* To-dos. Flagged ones (p, the red !!) carry forward: they show on every later day until checked off.
+   Checking a flagged one stores the day it was done (dd), so earlier days still show it open and later days drop it. */
+function todoRows(k){const rows=[];
+  for(const kk of Object.keys(S.days).filter(x=>x<k).sort())(S.days[kk].todo||[]).forEach((x,i)=>{if(x.p&&(!x.d||(x.dd||kk)>=k))rows.push({k:kk,i,x,c:1,done:x.d&&(x.dd||kk)<=k})});
+  ((S.days[k]||{}).todo||[]).forEach((x,i)=>rows.push({k,i,x,done:x.d&&(!x.p||(x.dd||k)<=k)}));return rows}
+function todoHTML(k){return todoRows(k).map(r=>{const id=r.k+'|'+r.i,x=r.x;
+  return `<label class="${r.done?'done':''}${x.p?' pri':''}"><input type="checkbox" data-td="${id}" ${r.done?'checked':''}><input class="line-in" data-tt="${id}" value="${esc(x.t)}" aria-label="To-do">${r.c?`<small class="since">since ${MON[pd(r.k).getMonth()].slice(0,3)} ${pd(r.k).getDate()}</small>`:''}<button type="button" class="tpri${x.p?' on':''}" data-tp="${id}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Priority: stays on your list until done':'Mark as priority'}" title="${x.p?'Priority: stays on your list each day until checked off':'Keep this on my list until it’s done'}">!!</button><button type="button" class="x" data-tx="${id}" aria-label="Remove">×</button></label>`}).join('')}
+function tdRef(s){const [k,i]=String(s).split('|'),list=S.days[k]&&S.days[k].todo;return list&&list[+i]?{k,i:+i,list,x:list[+i]}:null}
+function togPri(s){const r=tdRef(s);if(!r)return;const here=dk(cur);
+  if(!r.x.p){r.x.p=true;delete r.x.dd;if(r.x.d)r.x.dd=r.k}
+  else if(r.k!==here){r.list.splice(r.i,1);const x={t:r.x.t,d:!!r.x.d&&(r.x.dd||r.k)<=here};(S.days[here]=S.days[here]||{todo:[]}).todo=(S.days[here].todo||[]);S.days[here].todo.push(x)} /* unflagging a carried one keeps it on this day only */
+  else{r.x.p=false;delete r.x.dd}
+  save();render()}
 $('#pages').addEventListener('change',e=>{const t=e.target;
-  if(t.dataset.tt){dayRec().todo[+t.dataset.tt].t=t.value;save()}
-  else if(t.dataset.td){dayRec().todo[+t.dataset.td].d=t.checked;save();t.closest('label').classList.toggle('done',t.checked)}
+  if(t.dataset.tt){const r=tdRef(t.dataset.tt);if(r){r.x.t=t.value;save()}}
+  else if(t.dataset.td){const r=tdRef(t.dataset.td);if(!r)return;r.x.d=t.checked;if(t.checked&&r.x.p)r.x.dd=dk(cur);else delete r.x.dd;save();t.closest('label').classList.toggle('done',t.checked);if(PH)render()}
 });
 $('#pages').addEventListener('keydown',e=>{if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({t:e.target.value.trim(),d:false});save();render();$('#tdNew')?.focus()}});
 const shift=n=>{if(mode==='day')cur=addD(cur,n);else if(mode==='week')cur=addD(cur,7*n);else cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
@@ -2068,14 +2086,13 @@ function pDay(pg){
   for(const o of tm){if(end&&o.s-end>=45*6e4){const at=end;rows+=`<button class="prow2 free" data-pnew="${iso(at)}"><time></time><i></i><span><span>Free · ${dur((o.s-at)/6e4)}</span></span></button>`}
     rows+=pRow(o,d,isT&&o.e<=now);end=end&&end>o.e?end:o.e}
   const dueSoon=occ(de,addD(ds,8)).filter(o=>o.ev.due).slice(0,5);
-  const day=S.days[k]||{todo:[]};
   pg.innerHTML=`<div class="pstrip">${strip}</div>${card}
   <div class="phd"><h3>Schedule</h3><small>${tm.length?fH(tm.reduce((n,o)=>n+(Math.min(o.e,de)-Math.max(o.s,ds))/36e5,0))+' booked':''}</small></div>
   <div class="plist">${dues.map(o=>pRow(o,d)).join('')}${rows||(dues.length?'':'<p class="pempty">Nothing scheduled. Tap + to add a class, shift or anything else.</p>')}</div>
   <div class="phd"><h3>Due soon</h3><small>next 7 days</small></div>
   <div class="plist">${dueSoon.length?dueSoon.map(o=>`<button class="prow2 due" data-ev="${o.ev.id}" style="--c:${esc(o.c)}"><time>${DOW[o.s.getDay()]}<small>${fT(o.s)}</small></time><i></i><span><b>${esc(o.ev.title)}</b><span>${esc(lab(o.ev.label).name)}</span></span></button>`).join(''):'<p class="pempty">Nothing due this week.</p>'}</div>
-  <div class="phd"><h3>To-do</h3><small>${(day.todo||[]).filter(x=>!x.d).length||''}${(day.todo||[]).filter(x=>!x.d).length?' left':''}</small></div>
-  <div class="todo">${(day.todo||[]).map((x,i)=>`<label class="${x.d?'done':''}"><input type="checkbox" data-td="${i}" ${x.d?'checked':''}><input class="line-in" data-tt="${i}" value="${esc(x.t)}" aria-label="To-do"><button class="x" data-tx="${i}" aria-label="Remove">×</button></label>`).join('')}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" placeholder="Add a to-do…" enterkeyhint="done"></label></div>`;
+  <div class="phd"><h3>To-do</h3><small>${(n=>n?n+' left':'')(todoRows(k).filter(r=>!r.done).length)}</small></div>
+  <div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" placeholder="Add a to-do…" enterkeyhint="done"></label></div>`;
 }
 function pSeg(lbl){return `<div class="pseg"><button class="ar" data-pshift="-1" aria-label="Previous">‹</button><div class="seg"><button data-pm="week" class="${mode==='week'?'on':''}">Week</button><button data-pm="month" class="${mode==='month'?'on':''}">Month</button></div><button class="ar" data-pshift="1" aria-label="Next">›</button></div>`}
 function pWeek(pg){
@@ -2156,7 +2173,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.4';
+const APP_V='2026.12.09.5';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

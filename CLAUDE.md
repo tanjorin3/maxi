@@ -41,6 +41,7 @@ If the artifact was changed outside this repo, pull it back first with `read_fil
   - `seed()`: sample data for first launch (`sample:true`).
   - State and persistence: global `S`, `save()` (localStorage, then `pushDb()` after a delay), handwriting in `ink`, `saveInk`, `loadInk`.
   - `occ(a,b)`: expands events, including `repeat`, into occurrences in a range. Use it for anything that lists events. Repeats (Dec 8 2026) go through `reps(r,s0,a,b)`: `repeat.every` is `day`, `weekday`, `week` (or missing, for older data), `2week`, `month`, `year` or `custom` (`n`, `unit` d/w/m, `days` 0–6 for weekly). Months that lack the date are skipped (like Apple). `repeat.skip` lists dates (`YYYY-MM-DD`) removed from the series when one occurrence was moved on its own.
+  - Priority to-dos (Dec 9 2026): the `!!` button (`.tpri`, `data-tp`) beside each to-do sets `p`; red when on, faint gray when off. Flagged to-dos that aren't done show on every later day (`todoRows(k)` pulls them from earlier days, with a small "since Dec 5" on iPad) until checked; checking stores the day done in `dd`, so earlier days still show it open. Unflagging a carried one moves it to the day you're on. To-do rows are addressed as `YYYY-MM-DD|index` (`tdRef`), since a row can belong to another day.
   - Event notes (Dec 9 2026): timeline blocks show the note under the time when it fits (`.evn`; `fitNotes()` clamps it to whole lines or hides it, after render and on resize); phone rows always show it (`.pnote`, 2 lines).
   - Event form layout: `.evtimes` is 2 columns (Label | Date, Start | End); on phones Label and Date take full rows. Date/time inputs get `appearance:none` and `min-width:0` because iOS Safari otherwise makes them overflow their column.
   - Event form Repeat is a dropdown (`#eRep`: No repeat, Every day, Every weekday, Every week, Every 2 weeks, Every month, Every year, Custom…); Custom shows `#eCust` (every N days/weeks/months, plus weekday circles `#eCd` for weeks). `repOf()` builds the object.
@@ -72,7 +73,7 @@ If the artifact was changed outside this repo, pull it back first with `read_fil
 { v:1, sample?:true, saved:<ms>,
   labels:[{id,name,color,rate,track}],
   events:[{id,title,label,start,end,loc?,notes?,due?,repeat?:{until},src?:'shot'|'canvas',uid?,goal?}],
-  days:{'YYYY-MM-DD':{todo:[{t,d}]}},
+  days:{'YYYY-MM-DD':{todo:[{t,d,p?,dd?}]}},
   goals:[{id,title,due,hours,ev?,label?,time}], dismissed:[…], hidden:[labelId],
   settings:{goal,goalOn,tax,target,block,from,to,pcal,weekStart,dayFrom,dayTo,theme,skin,icsPer,canvasUrl,canvasSynced},
   pomo:{log:[]} }

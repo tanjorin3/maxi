@@ -381,6 +381,32 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .newlab input.nm{flex:1;min-width:160px}.newlab input.rt{width:110px}
 .steps{margin:0 0 12px;padding-left:20px;color:var(--soft);font-size:14px}
 .steps li{margin:3px 0}
+.howto{border:1px solid var(--line);border-radius:14px;padding:6px 14px 10px;margin:4px 0 14px}
+.hwh{margin:8px 0 2px;font-size:13px;font-weight:700;color:var(--soft)}
+.hw{border-bottom:1px solid var(--line)}
+.hw summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:700;font-size:15px}
+.hw summary::-webkit-details-marker{display:none}
+.hw summary::after{content:'';margin-left:auto;width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.hw[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.hw summary i{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;font-style:normal;font-size:13px;font-weight:800;display:grid;place-items:center}
+.hw .steps{margin:2px 0 10px}
+.hwn{font-size:13px;color:var(--soft);margin:6px 0 8px}
+.cals{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.cals h3{margin:0 0 8px;font-size:15px}
+.calrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.calrow:last-child{border-bottom:0}
+.calrow>i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.calrow b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calrow small{display:block;color:var(--soft);font-size:12.5px}
+.calrow .cbt{display:flex;gap:6px}
+.calrow .ib svg{pointer-events:none}
+.calrow.spin .ib[data-cr]{animation:cspin 1s linear infinite}
+@keyframes cspin{to{transform:rotate(360deg)}}
+.caled{grid-column:1/-1;display:grid;gap:10px;padding:4px 0 6px}
+.caled .row{justify-content:flex-start}
+.calempty{color:var(--soft);font-size:14px;margin:0}
+.calrm{display:grid;gap:8px}
+.rvrep{font-size:12px;color:var(--soft);font-weight:600;margin-top:3px}
 .status{font-size:14px;font-weight:600;color:var(--soft);min-height:20px}
 .spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -702,6 +728,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .phone .rv td:nth-child(2),.phone .rv td:nth-child(3),.phone .rv td:nth-child(6){grid-column:2/-1}
 .phone .rv td select,.phone .rv td input[data-f=title]{min-width:0}
 .phone .lrow{grid-template-columns:auto minmax(0,1fr) 70px auto}
+.phone .calrow{grid-template-columns:auto minmax(0,1fr);row-gap:6px}.phone .calrow .cbt{grid-column:2}.phone .calrow b{white-space:normal}
 .phone .lrow .chk span{display:none}
 .phone .prow .seg{flex-wrap:wrap}
 .phone #v-import .cols{grid-template-columns:minmax(0,1fr)!important}
@@ -1051,7 +1078,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <h4>What maxi keeps</h4>
 <ul>
 <li><b>Your account:</b> your email address and password. Passwords are stored scrambled (hashed) by our sign-in provider, so nobody, including us, can read them.</li>
-<li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, to-dos, study goals, timer history, Apple Pencil handwriting, settings, and your Canvas calendar link if you add one. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
+<li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, to-dos, study goals, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
 <li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and maxi version, so we can write back.</li>
 <li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
 </ul>
@@ -1059,10 +1086,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <p>maxi uses a few services to work. Each one only gets what it needs:</p>
 <ul>
 <li><b>Supabase</b> stores your account and planner and handles sign-in.</li>
-<li><b>Vercel</b> hosts the website and the small helpers that read screenshots, fetch Canvas calendars and send feedback. Like any web host, it keeps short technical logs (such as IP addresses).</li>
+<li><b>Vercel</b> hosts the website and the small helpers that read screenshots, fetch the calendars you link and send feedback. Like any web host, it keeps short technical logs (such as IP addresses).</li>
 <li><b>Anthropic (Claude)</b> reads a screenshot when you use Snap shifts while signed in. The image goes to Claude, the shifts come back, and maxi doesn't store the image. Anthropic doesn't use it to train its models.</li>
 <li><b>Resend</b> sends sign-up and password emails, and passes your feedback to us by email.</li>
-<li><b>Your school's Canvas:</b> if you add a Canvas link, maxi's server fetches that calendar for you. The link is saved in your planner, not on the server.</li>
+<li><b>Calendars you link:</b> if you add a Canvas, Google Calendar, Apple Calendar or other calendar link, maxi's server fetches that calendar for you. The link is saved in your planner, not on the server.</li>
 <li><b>jsDelivr and Google Fonts</b> deliver code and fonts to your browser. They see your IP address, like any website you load.</li>
 </ul>
 <p>When Claude reading isn't available, maxi reads screenshots on your device instead, and the image never leaves it.</p>
@@ -1093,7 +1120,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <h3 id="lg-terms">Terms of use</h3>
 <ul>
 <li><b>Your stuff is yours.</b> You own everything you put in maxi. You let us store and sync it only so the app works for you.</li>
-<li><b>Double-check what matters.</b> maxi can misread a screenshot or a Canvas calendar. Always confirm shift times, clinical dates and due dates with your employer, clinical site or school. maxi is a planner, not medical, academic or financial advice, and its pay estimates aren't tax advice.</li>
+<li><b>Double-check what matters.</b> maxi can misread a screenshot or an imported calendar. Always confirm shift times, clinical dates and due dates with your employer, clinical site or school. maxi is a planner, not medical, academic or financial advice, and its pay estimates aren't tax advice.</li>
 <li><b>Play fair.</b> Don't try to get into other people's accounts, overload or attack the service, get around the screenshot limit, or use maxi for anything illegal. We may close accounts that do.</li>
 <li><b>Keep your password safe.</b> You're responsible for what happens in your account.</li>
 <li><b>As is.</b> This version of maxi is free and offered as it is, without guarantees. It may have bugs, change, or stop. We do our best to protect your data, but we can't promise it will never be lost, so keep anything critical somewhere else too.</li>
@@ -1123,19 +1150,31 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
               <button class="btn" id="parseTxt" style="margin-top:8px">Read text</button>
             </details>
           </div>
-          <div class="card">
-            <h2>Canvas calendar</h2>
-            <p class="sub">Bring in every assignment, quiz and class event from Canvas. Importing again updates items rather than duplicating them.</p>
-            <ol class="steps"><li><b>Easiest, on a computer:</b> open Canvas in your browser, go to <b>Calendar</b>, click <b>Calendar Feed</b> at the bottom right, and copy the link. Send it to yourself if you want to paste it on your iPad.</li><li><b>On iPad or iPhone:</b> open Canvas in Safari, go to <b>Calendar</b>, scroll down, tap <b>Calendar Feed</b>, then press and hold the link and choose <b>Copy</b>. In the Canvas Student app it's under Settings, <b>Subscribe to Calendar Feed</b>.</li><li>Paste it below and tap <b>Import from link</b>. After that, maxi checks Canvas for new assignments every hour while it's open.</li></ol>
-            <label class="fld" for="icsUrl">Canvas calendar link<input id="icsUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="webcal://school.instructure.com/feeds/calendars/user_…"></label>
+          <div class="card" id="calCard">
+            <h2>Import your calendar</h2>
+            <p class="sub">Bring in Canvas, Google Calendar, Apple Calendar or any calendar link. maxi keeps them up to date, and importing again updates items instead of doubling them.</p>
+            <div class="howto">
+              <p class="hwh">How to get your link</p>
+              <details class="hw" name="hw"><summary><i style="--c:#e2412e">C</i>Canvas</summary>
+                <ol class="steps"><li><b>On a computer:</b> open Canvas in your browser, go to <b>Calendar</b>, click <b>Calendar Feed</b> at the bottom right, and copy the link. Send it to yourself if you want to paste it on your iPad.</li><li><b>On iPad or iPhone:</b> open Canvas in Safari, go to <b>Calendar</b>, scroll down, tap <b>Calendar Feed</b>, then press and hold the link and choose <b>Copy</b>. In the Canvas Student app it's under Settings, <b>Subscribe to Calendar Feed</b>.</li><li>Paste it below and tap <b>Import from link</b>. Each course gets its own label.</li></ol></details>
+              <details class="hw" name="hw"><summary><i style="--c:#1a73e8">G</i>Google Calendar</summary>
+                <ol class="steps"><li>Open <b>calendar.google.com</b> in a web browser on a computer. The Google Calendar app doesn't show this link.</li><li>Click the <b>gear</b>, then <b>Settings</b>. On the left, under <b>Settings for my calendars</b>, click the calendar you want.</li><li>Click <b>Integrate calendar</b> and copy the <b>Secret address in iCal format</b>.</li><li>Paste it below and tap <b>Import from link</b>. Keep this link to yourself, since anyone who has it can see that calendar.</li></ol>
+                <p class="hwn">Just want a one-time copy? In Settings, <b>Import &amp; export</b>, then <b>Export</b> gives you .ics files you can add under "Or use a .ics file".</p></details>
+              <details class="hw" name="hw"><summary><i style="--c:#ff3b30">A</i>Apple Calendar</summary>
+                <ol class="steps"><li>On iPhone or iPad, open <b>Calendar</b> and tap <b>Calendars</b>.</li><li>Tap <b>ⓘ</b> next to the calendar you want. It needs to be an iCloud calendar, not one "On My iPhone".</li><li>Turn on <b>Public Calendar</b>, tap <b>Share Link</b>, then <b>Copy</b>.</li><li>Paste it below and tap <b>Import from link</b>.</li></ol>
+                <p class="hwn">On a Mac: in Calendar, Control-click the calendar, choose <b>Share Calendar</b>, tick <b>Public Calendar</b> and copy the link. Public means anyone with the link can see it, but nobody can find it without the link.</p></details>
+              <p class="hwn">Outlook or something else? Any calendar link that starts with webcal:// or ends in .ics works too.</p>
+            </div>
+            <label class="fld" for="icsUrl">Calendar link<input id="icsUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="webcal://… or https://….ics"></label>
             <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn blue" id="icsLink">Import from link</button><button class="btn" id="icsPaste">Paste</button></div>
-            <label class="chk" style="margin:12px 0 4px"><input type="checkbox" id="icsPer" checked>Give each course its own label</label>
+            <label class="chk" style="margin:12px 0 4px"><input type="checkbox" id="icsPer" checked>Canvas: give each course its own label</label>
             <p class="status" id="icsStatus" style="margin-top:6px"></p>
-            <details id="icsAlt" style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">Or use the .ics file</summary>
+            <details id="icsAlt" style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">Or use a .ics file</summary>
               <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn" id="icsPick">Choose .ics file</button><input type="file" id="icsFile" accept=".ics,text/calendar" hidden></div>
               <label class="fld" for="icsTxt" style="margin-top:12px">Or paste the calendar text<textarea id="icsTxt" placeholder="BEGIN:VCALENDAR…"></textarea></label>
               <button class="btn" id="icsGo" style="margin-top:8px">Read calendar</button>
             </details>
+            <div class="cals"><h3>Your calendars</h3><div id="calList"></div></div>
           </div>
         </div>
         <div class="card" id="review" hidden style="margin-top:16px">
@@ -1258,8 +1297,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <p>Bring your schedule in from where it already lives. You always get to check everything before it's added.</p>
       <ul class="hlist">
         <li><span><b>Snap your work schedule.</b> Upload a screenshot and maxi pulls out your shifts.</span></li>
-        <li><span><b>Canvas in one step.</b> Paste your Canvas calendar link and every class gets its own color.</span></li>
-        <li><span><b>Stays up to date.</b> New assignments from Canvas come in while maxi is open.</span></li>
+        <li><span><b>Bring your calendars.</b> Paste a Canvas, Google Calendar or Apple Calendar link. Every Canvas class gets its own color.</span></li>
+        <li><span><b>Stays up to date.</b> New assignments and events come in on their own while maxi is open.</span></li>
       </ul>
     </div>
     <div class="mock" aria-hidden="true">
@@ -1272,7 +1311,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M5 12l4 4 10-10"/></svg></i>Shift · Sat<small>7 am – 3</small></div>
         </div>
       </div>
-      <div class="msrc"><span>📸 Screenshot</span><span>🎓 Canvas link</span><span>📄 .ics file</span><span>📋 Paste text</span></div>
+      <div class="msrc"><span>📸 Screenshot</span><span>🎓 Canvas</span><span>📅 Google &amp; Apple</span><span>📄 .ics file</span><span>📋 Paste text</span></div>
     </div>
   </section>
 
@@ -1390,6 +1429,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="mrow"><button type="button" class="btn" id="fbNo">Cancel</button><button type="submit" class="btn pri" id="fbGo">Send</button></div>
 </form></div>
 <div class="scrim" id="delScrim"><form class="modal" id="delForm" role="dialog" aria-labelledby="delH" novalidate style="width:min(440px,100%)"><h2 id="delH">Delete your account?</h2><p class="sub">This permanently deletes your maxi account and everything in it on every device: events, to-dos, study plans, handwriting, settings and any feedback you sent. It can't be undone.</p><label class="fld" for="delTxt"><span>Type <b>delete</b> to confirm</span><input id="delTxt" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="amsg" id="delMsg" role="status"></p><div class="mrow"><button type="button" class="btn" id="delNo">Cancel</button><button class="btn pri" id="delGo" style="background:#d9480f;border-color:#d9480f" disabled>Delete my account</button></div></form></div>
+<div class="scrim" id="calScrim"><div class="modal" role="dialog" aria-labelledby="calH" style="width:min(440px,100%)"><h2 id="calH">Remove this calendar?</h2><p class="sub" id="calTxt"></p><div class="calrm"><button type="button" class="btn pri" id="calRmAll" style="background:#d9480f;border-color:#d9480f">Remove it and its events</button><button type="button" class="btn" id="calRmKeep">Keep the events, stop updating</button><button type="button" class="btn" id="calRmNo">Cancel</button></div></div></div>
 <div class="scrim" id="guideScrim"><div class="modal guide" id="guideBox" role="dialog" aria-labelledby="guideH">
   <div class="ghd"><div><h2 id="guideH">How to use maxi</h2><button type="button" class="x" id="guideX" aria-label="Close">×</button></div><div class="seg gtabs" id="gTabs"></div></div>
   <div class="gbody" id="gBody"></div>
@@ -1413,6 +1453,7 @@ const wkStart=()=>{try{return S&&S.settings&&S.settings.weekStart===1?1:0}catch(
 const mon=d=>{const x=sod(d),ws=wkStart();return addD(x,-((x.getDay()-ws+7)%7))}; // start of the week containing d
 const wkDays=()=>{const a=[0,1,2,3,4,5,6].map(i=>(i+wkStart())%7);return a};
 const uid=()=>Math.random().toString(36).slice(2,10);
+const tD=o=>o.ev.allday?'All day':fT(o.s);
 const fT=d=>{let h=d.getHours(),m=d.getMinutes();const a=h<12?'a':'p';h=h%12||12;return h+(m?':'+pad(m):'')+a};
 const fH=h=>(Math.round(h*10)/10).toLocaleString()+'h';
 const money=n=>'$'+Math.round(n).toLocaleString();
@@ -1529,7 +1570,8 @@ const GUIDE={
     ['Goal','is optional. Turn it on if you want one.']]},
   import:{t:'Import',k:'var(--acctext)',steps:[
     ['Screenshot','your schedule, check what maxi found, then add it.'],
-    ['Canvas','paste your Calendar Feed link and tap <span class="gk">Import from link</span>.']]}
+    ['Calendars','open <span class="gk">How to get your link</span> for Canvas, Google or Apple, paste the link and tap <span class="gk">Import from link</span>.'],
+    ['Your calendars','lists every calendar you added. Update, rename or remove one there.']]}
 };
 const GMOCK={planner:'#hPlanner',study:'#hStudy',money:'#hMoney',import:'#hImport'};
 const gStepsH=s=>`<ol class="gsteps">${s.map(x=>`<li><div><b>${x[0]}</b> <span>${x[1]}</span></div></li>`).join('')}</ol>`;
@@ -1603,7 +1645,7 @@ function render(){
   if(view==='planner')renderPlanner();
   if(view==='study')renderStudy();
   if(view==='money')renderMoney();
-  if(view==='import')$('#title').textContent='Import';
+  if(view==='import'){$('#title').textContent='Import';renderCals()}
   if(view==='prefs'||view==='style')renderPrefs();
   if(view==='privacy')$('#title').textContent='Privacy & terms';
   helpTop();
@@ -1661,7 +1703,7 @@ function dayView(pg){
   pg.className='daygrid';
   pg.innerHTML=`<section class="pg left"><header class="ph"><div class="dnum">${d.getDate()}</div><div><div class="dname">${DOWL[d.getDay()]}</div><div class="dmeta">${MON[d.getMonth()]} ${d.getFullYear()} · week ${weekNo(d)}</div></div><div class="dsum">${sum||'Open day'}</div></header>
   <div class="tl" id="tl">${hrs}${nl}${tm.map(o=>evHTML(o,d)).join('')}</div></section><div class="ring"></div>
-  <section class="pg right"><h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<button data-ev="${o.ev.id}" style="--c:${esc(o.c)}"><time>${dk(o.s)===k?fT(o.s):DOW[o.s.getDay()]+' '+fT(o.s)}</time><span>${esc(o.ev.title)}</span></button>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
+  <section class="pg right"><h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<button data-ev="${o.ev.id}" style="--c:${esc(o.c)}"><time>${dk(o.s)===k?tD(o):DOW[o.s.getDay()]+' '+tD(o)}</time><span>${esc(o.ev.title)}</span></button>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
   <h3>To-do</h3><div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" placeholder="Add a to-do…"></label></div>
   <h3>Notes</h3><div class="notes"></div></section>`;
 }
@@ -1675,7 +1717,7 @@ function weekView(pg){
   for(let i=0;i<7;i++){const d=addD(M,i),k=dk(d),de=addD(d,1);
     head+=`<div class="wh ${k===t?'t':''}" data-dropday="${k}" data-day="${k}" data-go="day"><div class="w">${DOW[d.getDay()]}</div><div class="n">${d.getDate()}</div></div>`;
     const dl=os.filter(o=>o.ev.due&&dk(o.s)===k),cut=dueOpen?dl.length:(dl.length>3?2:dl.length);
-    ad+=`<div class="wad" data-dropday="${k}">${dl.slice(0,cut).map(o=>`<button class="chip" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${narrow?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${dl.length>cut?`<button class="wmore" data-wmore="1">+${dl.length-cut} more</button>`:''}${dueOpen&&dl.length>3?`<button class="wmore" data-wmore="0">Show less</button>`:''}</div>`;
+    ad+=`<div class="wad" data-dropday="${k}">${dl.slice(0,cut).map(o=>`<button class="chip" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${narrow||o.ev.allday?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${dl.length>cut?`<button class="wmore" data-wmore="1">+${dl.length-cut} more</button>`:''}${dueOpen&&dl.length>3?`<button class="wmore" data-wmore="0">Show less</button>`:''}</div>`;
     const tm=layout(os.filter(o=>timed(o)&&o.s<de&&o.e>d));
     const now=new Date(),nl=k===t&&now.getHours()>=H0&&now.getHours()<H1?`<div class="nowl" style="top:${yPct(now)}%;left:0"></div>`:'';
     cols+=`<div class="wcol ${k===t?'t':''}" data-col="${k}">${nl}${tm.map(o=>evHTML(o,d,true)).join('')}</div>`;
@@ -1813,7 +1855,7 @@ function dApply(ev,os,ns,ne){
   $('#rpTxt').textContent=`“${ev.title}” repeats (${(REP[ev.repeat.every||'week']||'custom').toLowerCase()}). Change just ${DOW[os.getDay()]} ${MON[os.getMonth()].slice(0,3)} ${os.getDate()}, or every one?`;
   $('#rpScrim').classList.add('on');
   const close=()=>{$('#rpScrim').classList.remove('on');$('#rpOne').onclick=$('#rpAll').onclick=$('#rpNo').onclick=null};
-  $('#rpOne').onclick=()=>{close();ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];const{id,repeat,...rest}=ev;S.events.push({...rest,id:uid(),start:iso(ns),end:iso(ev.due?ns:ne)});save();render();toast(what,undo)};
+  $('#rpOne').onclick=()=>{close();ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];const{id,repeat,uid:_u,...rest}=ev;S.events.push({...rest,id:uid(),start:iso(ns),end:iso(ev.due?ns:ne)});save();render();toast(what,undo)};
   $('#rpAll').onclick=()=>{close();all();save();render();toast(what+' (all of them)',undo)};
   $('#rpNo').onclick=()=>{close();render()};
 }
@@ -1883,7 +1925,7 @@ $('#eCancel').onclick=()=>$('#evScrim').classList.remove('on');
 $('#evForm').onsubmit=e=>{e.preventDefault();
   if($('#eLabel').value==='__newlab'){if($('#eNlName').value.trim())nlCreate();else{$('#eLabel').value=evLabPrev||(S.labels[0]||{}).id||''}}
   const s=pd($('#eDate').value+'T'+($('#eStart').value||'09:00'));let en=pd($('#eDate').value+'T'+($('#eEnd').value||$('#eStart').value||'10:00'));if(en<=s&&!$('#eDue').checked)en=addD(en,1);
-  const o={title:$('#eTitle').value.trim()||'Untitled',label:$('#eLabel').value,start:iso(s),end:$('#eDue').checked?iso(s):iso(en),due:$('#eDue').checked||undefined,repeat:repOf(s),loc:$('#eLoc').value.trim()||undefined,notes:$('#eNotes').value.trim()||undefined};
+  const o={title:$('#eTitle').value.trim()||'Untitled',label:$('#eLabel').value,start:iso(s),end:$('#eDue').checked?iso(s):iso(en),due:$('#eDue').checked||undefined,allday:$('#eDue').checked&&editing&&editing.allday||undefined,repeat:repOf(s),loc:$('#eLoc').value.trim()||undefined,notes:$('#eNotes').value.trim()||undefined};
   if(editing)Object.assign(editing,o);else S.events.push({id:uid(),...o});
   $('#evScrim').classList.remove('on');save();render();toast(editing?'Event updated':'Event added');
 };
@@ -2124,7 +2166,7 @@ function renderReview(){
   const opts=sel=>(newLab&&newLab.on?`<option value="__new" ${sel==='__new'?'selected':''}>${esc(newLab.name||'New label')} (new)</option>`:'')+labOpts(sel);
   const n=pending.filter(p=>p.on).length;
   const all=(i,f)=>bulk&&bulk.i===i&&bulk.f===f&&n>1?`<label class="allchk"><input type="checkbox" data-all="1">Change for all shifts?</label>`:'';
-  $('#rvBody').innerHTML=pending.map((p,i)=>{const cf=p.due?[]:conflicts(p);return `<tr><td class="c"><input type="checkbox" data-ri="${i}" data-f="on" ${p.on?'checked':''} aria-label="Include"></td><td><input data-ri="${i}" data-f="title" value="${esc(p.title)}" aria-label="Title">${all(i,'title')}${cf.length?`<div class="warn">Overlaps ${esc(cf[0].ev.title)} ${fT(cf[0].s)}</div>`:''}</td><td><input type="date" data-ri="${i}" data-f="date" value="${esc(p.date)}"></td><td><input type="time" data-ri="${i}" data-f="start" value="${esc(p.start)}">${all(i,'start')}</td><td><input type="time" data-ri="${i}" data-f="end" value="${esc(p.end)}" ${p.due?'disabled':''}>${all(i,'end')}</td><td><select data-ri="${i}" data-f="label">${opts(p.label)}</select>${all(i,'label')}</td></tr>`}).join('');
+  $('#rvBody').innerHTML=pending.map((p,i)=>{const cf=p.due?[]:conflicts(p);return `<tr><td class="c"><input type="checkbox" data-ri="${i}" data-f="on" ${p.on?'checked':''} aria-label="Include"></td><td><input data-ri="${i}" data-f="title" value="${esc(p.title)}" aria-label="Title">${all(i,'title')}${p.repeat?`<div class="rvrep">Repeats ${esc(repTxt(p.repeat))}</div>`:''}${p.allday?'<div class="rvrep">All day</div>':''}${cf.length?`<div class="warn">Overlaps ${esc(cf[0].ev.title)} ${fT(cf[0].s)}</div>`:''}</td><td><input type="date" data-ri="${i}" data-f="date" value="${esc(p.date)}"></td><td><input type="time" data-ri="${i}" data-f="start" value="${esc(p.start)}">${all(i,'start')}</td><td><input type="time" data-ri="${i}" data-f="end" value="${esc(p.end)}" ${p.due?'disabled':''}>${all(i,'end')}</td><td><select data-ri="${i}" data-f="label">${opts(p.label)}</select>${all(i,'label')}</td></tr>`}).join('');
   $('#rvAdd').textContent=`Add ${pending.filter(p=>p.on).length} to calendar`;
 }
 $('#rvBody').addEventListener('change',e=>{const t=e.target;
@@ -2134,12 +2176,12 @@ $('#rvBody').addEventListener('change',e=>{const t=e.target;
 $('#rvNew').addEventListener('input',e=>{if(!newLab)return;if(e.target.id==='nlName'){newLab.name=e.target.value;document.querySelectorAll('#rvBody option[value="__new"]').forEach(o=>o.textContent=(newLab.name||'New label')+' (new)')}if(e.target.id==='nlRate')newLab.rate=e.target.value});
 $('#rvNew').addEventListener('change',e=>{if(e.target.id!=='nlOn'||!newLab)return;newLab.on=e.target.checked;const fb=(S.labels.find(l=>/work|job|shift/i.test(l.name))||S.labels[0]).id;
   pending.forEach(p=>{if(!newLab.on&&p.label==='__new'){p.label=fb;p.wasNew=1}else if(newLab.on&&p.wasNew){p.label='__new';delete p.wasNew}});renderReview()});
-$('#rvCancel').onclick=()=>{pending=[];$('#review').hidden=true};
+$('#rvCancel').onclick=()=>{pending=[];pendCal=null;$('#review').hidden=true};
 $('#rvAdd').onclick=()=>{const add=pending.filter(p=>p.on&&p.date&&p.start);const ids=[];let upd=0;
   if(add.some(p=>p.label==='__new')){const nm=(newLab&&newLab.name.trim())||'Work';let l=S.labels.find(x=>x.name.toLowerCase()===nm.toLowerCase());
     if(!l){l={id:uid(),name:nm,color:newLab.color,rate:parseFloat(String(newLab.rate).replace(/[^\d.]/g,''))||0,track:true};S.labels.push(l)}add.forEach(p=>{if(p.label==='__new')p.label=l.id})}newLab=null;
-  for(const p of add){const s=pd(p.date+'T'+p.start);let e=pd(p.date+'T'+(p.end||p.start));if(e<=s&&!p.due)e=addD(e,1);
-    const o={title:p.title||'Shift',label:p.label,start:iso(s),end:p.due?iso(s):iso(e),due:p.due||undefined,loc:p.loc||undefined,notes:p.notes||undefined,src:p.src,uid:p.uid};
+  if(pendCal&&add.some(p=>p.cal===pendCal.id)&&!cals().includes(pendCal))cals().push(pendCal);pendCal=null;
+  for(const p of add){const o=evOf(p);
     const ex=p.uid&&S.events.find(x=>x.uid===p.uid);if(ex){Object.assign(ex,o);upd++}else{const id=uid();S.events.push({id,...o});ids.push(id)}}
   if(S.sample&&add.length)S.sample=S.sample;
   save();pending=[];$('#review').hidden=true;
@@ -2260,57 +2302,163 @@ function parseText(txt){
 }
 $('#parseTxt').onclick=()=>{const it=parseText($('#pasteTxt').value);if(!it.length){setShotStatus('No shifts found. Each line needs a date and a time range.');return}setShotStatus(`Found ${it.length}.`);showReview(it,`${it.length} shifts found in your text`,'Check the times, then add.')};
 
-/* ---------- import: Canvas .ics ---------- */
+/* ---------- import: calendars (.ics files, and subscribed links from Canvas, Google, Apple, Outlook or anything else) ---------- */
+// Subscribed calendars live in S.cals:[{id,kind,name,url,label?,synced,err?}]. Their events carry cal:<id> and uid:'ics:<UID>'.
+const icsDate=v=>{const m=String(v||'').match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?/);if(!m)return null;if(!m[4])return{d:new Date(+m[1],+m[2]-1,+m[3]),allDay:true};return{d:m[7]?new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])):new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]),allDay:false}};
+const WKD=['SU','MO','TU','WE','TH','FR','SA'];
+// RRULE -> maxi's repeat object. Returns {r} for shapes maxi repeats natively, {list} of dates for "2nd Tuesday" style months, or null.
+function rrule(v,st){const P={};v.split(';').forEach(x=>{const i=x.indexOf('=');P[x.slice(0,i)]=x.slice(i+1)});
+  const n=Math.max(1,+P.INTERVAL||1),by=(P.BYDAY||'').split(',').filter(Boolean),ds=by.map(d=>WKD.indexOf(d.slice(-2))).filter(x=>x>=0);
+  const until=P.UNTIL?icsDate(P.UNTIL):null,count=+P.COUNT||0;
+  if(P.BYHOUR||P.BYMINUTE||P.BYWEEKNO||P.BYYEARDAY)return null;
+  if(P.FREQ==='MONTHLY'&&by.length===1&&(/^[+-]?\d/.test(by[0])||P.BYSETPOS)){ // e.g. 2TU, -1FR
+    const nth=+(by[0].match(/^[+-]?\d+/)||[P.BYSETPOS])[0],wd=ds[0],out=[],stop=until?until.d:addD(new Date(),400);
+    for(let i=0;i<240&&out.length<(count||1e4);i+=n){const y=st.getFullYear(),mo=st.getMonth()+i;let d;
+      if(nth>0){const f=new Date(y,mo,1);d=new Date(y,mo,1+((wd-f.getDay()+7)%7)+(nth-1)*7)}else{const l=new Date(y,mo+1,0);d=new Date(y,mo+1,l.getDate()-((l.getDay()-wd+7)%7)+(nth+1)*7)}
+      if(d.getMonth()!==((mo%12)+12)%12)continue;d.setHours(st.getHours(),st.getMinutes());if(d>stop)break;if(d>=sod(st))out.push(d)}
+    return{list:out}}
+  if(by.some(d=>/^[+-]?\d/.test(d))||P.BYSETPOS||P.BYMONTHDAY&&+P.BYMONTHDAY!==st.getDate()||P.BYMONTH&&P.FREQ!=='YEARLY')return null;
+  const wkday=a=>a.length===5&&!a.includes(0)&&!a.includes(6);let r=null;
+  if(P.FREQ==='DAILY')r=ds.length?(n===1&&wkday(ds)?{every:'weekday'}:null):n===1?{every:'day'}:{every:'custom',n,unit:'d'};
+  else if(P.FREQ==='WEEKLY'){const wk=ds.length?[...new Set(ds)].sort():[st.getDay()];
+    r=n===1&&wkday(wk)?{every:'weekday'}:wk.length===1&&wk[0]===st.getDay()?(n===1?{every:'week'}:n===2?{every:'2week'}:{every:'custom',n,unit:'w',days:wk}):{every:'custom',n,unit:'w',days:wk}}
+  else if(P.FREQ==='MONTHLY'&&!ds.length)r=n===1?{every:'month'}:{every:'custom',n,unit:'m'};
+  else if(P.FREQ==='YEARLY'&&!ds.length)r=n===1?{every:'year'}:{every:'custom',n:n*12,unit:'m'};
+  if(!r)return null;
+  if(until)r.until=dk(until.d);else if(count){const all=reps(r,st,st,addD(st,count*400));if(all[count-1])r.until=dk(all[count-1])}
+  return{r}}
 function parseICS(txt){
-  const lines=txt.replace(/\r?\n[ \t]/g,'').split(/\r?\n/),evs=[];let c=null;
-  for(const l of lines){if(l==='BEGIN:VEVENT'){c={};continue}if(l==='END:VEVENT'){if(c)evs.push(c);c=null;continue}if(!c)continue;const i=l.indexOf(':');if(i<0)continue;const k=l.slice(0,i),v=l.slice(i+1);c[k.split(';')[0]]={v,p:k}}
+  const lines=txt.replace(/\r?\n[ \t]/g,'').split(/\r?\n/),evs=[];let c=null,sub=0,name='';
+  for(const l of lines){if(l==='BEGIN:VEVENT'){c={ex:[]};sub=0;continue}if(l==='END:VEVENT'){if(c)evs.push(c);c=null;continue}
+    if(!c){if(/^X-WR-CALNAME[;:]/.test(l))name=l.slice(l.indexOf(':')+1).trim();continue}
+    if(/^BEGIN:/.test(l)){sub++;continue}if(/^END:/.test(l)){sub--;continue}if(sub>0)continue; // skip alarms inside events
+    const i=l.indexOf(':');if(i<0)continue;const k=l.slice(0,i),v=l.slice(i+1),kk=k.split(';')[0].toUpperCase();
+    if(kk==='EXDATE')c.ex.push(...v.split(','));else c[kk]={v,p:k}}
   const un=s=>(s||'').replace(/\\n/gi,'\n').replace(/\\([,;\\])/g,'$1');
-  const dt=o=>{if(!o)return null;const m=o.v.match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?/);if(!m)return null;if(!m[4])return{d:new Date(+m[1],+m[2]-1,+m[3]),allDay:true};const d=m[7]?new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])):new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]);return{d,allDay:false}};
-  return evs.map(e=>{const s=dt(e.DTSTART),en=dt(e.DTEND);if(!s)return null;const sum=un(e.SUMMARY?.v).trim();const cm=sum.match(/\[([^\]]+)\]\s*$/);const course=cm?cm[1]:'';const title=cm?sum.replace(cm[0],'').trim():sum;
-    const url=e.URL?.v||'';const isDue=/assignment/i.test(url)||/assignment/i.test(e.UID?.v||'')||(!en)||(en&&+en.d===+s.d&&!s.allDay)||s.allDay&&!/calendar_event/i.test(e.UID?.v||'');
-    let st=s.d;if(s.allDay){st=new Date(s.d);st.setHours(23,59)}
-    const end=isDue?st:(en?en.d:new Date(+st+36e5));
-    return{uid:'ics:'+(e.UID?.v||sum+st.getTime()),title:title||'Canvas item',course,date:dk(st),start:tk(st),end:tk(end),due:isDue,notes:un(e.DESCRIPTION?.v).slice(0,400)||undefined,src:'canvas'}}).filter(Boolean);
+  const canvas=/PRODID:[^\n]*instructure/i.test(txt)||evs.some(e=>/^event-(assignment|calendar-event)/i.test(e.UID?.v||''));
+  const dur=v=>{const m=String(v||'').match(/P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?/);return m?((+m[1]||0)*7*1440+(+m[2]||0)*1440+(+m[3]||0)*60+(+m[4]||0))*6e4:0};
+  const out=[],skips={};
+  for(const e of evs){const s=icsDate(e.DTSTART?.v),en=icsDate(e.DTEND?.v);if(!s)continue;if(/CANCELLED/i.test(e.STATUS?.v||''))continue;
+    const sum=un(e.SUMMARY?.v).trim(),U=e.UID?.v||sum+(+s.d),notes=un(e.DESCRIPTION?.v).trim().slice(0,400)||undefined;
+    if(canvas){const cm=sum.match(/\[([^\]]+)\]\s*$/);const course=cm?cm[1]:'';const title=cm?sum.replace(cm[0],'').trim():sum;
+      const url=e.URL?.v||'';const isDue=/assignment/i.test(url)||/assignment/i.test(U)||(!en)||(en&&+en.d===+s.d&&!s.allDay)||s.allDay&&!/calendar_event/i.test(U);
+      let st=s.d;if(s.allDay){st=new Date(s.d);st.setHours(23,59)}
+      const end=isDue?st:(en?en.d:new Date(+st+36e5));
+      out.push({uid:'ics:'+U,title:title||'Canvas item',course,date:dk(st),start:tk(st),end:tk(end),due:isDue,notes,src:'canvas'});continue}
+    const st=s.d,end=s.allDay?st:en&&!en.allDay?en.d:new Date(+st+(dur(e.DURATION?.v)||36e5));
+    const base={title:sum||'(No title)',date:dk(st),start:tk(st),end:tk(end),loc:un(e.LOCATION?.v).trim().slice(0,120)||undefined,notes,src:'ics'};
+    if(s.allDay)Object.assign(base,{due:true,allday:true});else if(dk(end)!==dk(st)&&end-st<864e5*14)base.edate=dk(end);
+    const rid=icsDate(e['RECURRENCE-ID']?.v);
+    if(rid){(skips[U]=skips[U]||[]).push(dk(rid.d));out.push({...base,uid:'ics:'+U+'@'+dk(rid.d)});continue}
+    const rr=e.RRULE?rrule(e.RRULE.v,st):null,ex=e.ex.map(x=>icsDate(x)).filter(Boolean).map(x=>dk(x.d));
+    if(rr&&rr.list){rr.list.filter(d=>!ex.includes(dk(d))).forEach(d=>out.push({...base,date:dk(d),uid:'ics:'+U+'@'+dk(d)}));continue}
+    out.push({...base,uid:'ics:'+U,repeat:rr?{...rr.r,skip:ex.length?ex:undefined}:undefined,_u:U})}
+  for(const x of out){if(x.repeat&&skips[x._u])x.repeat.skip=[...new Set([...(x.repeat.skip||[]),...skips[x._u]])];delete x._u}
+  return{items:out,name,canvas};
 }
+const KINDS={canvas:['Canvas','#e2412e'],google:['Google Calendar','#1a73e8'],apple:['Apple Calendar','#ff3b30'],outlook:['Outlook','#0f6cbd'],other:['Calendar','#0d9488']};
+const kindOf=u=>/\/feeds\/calendars\//i.test(u)?'canvas':/calendar\.google\.com/i.test(u)?'google':/icloud\.com/i.test(u)?'apple':/outlook\.|office365\.com|\.live\.com/i.test(u)?'outlook':'other';
+const calName=(kind,n)=>kind==='canvas'?'Canvas':n&&!/@/.test(n)?n.slice(0,40):KINDS[kind][0];
+function cals(){ // moves the old single Canvas link (settings.canvasUrl) into the list the first time
+  if(!S.cals){S.cals=[];const u=S.settings.canvasUrl;if(u){const c={id:uid(),kind:'canvas',name:'Canvas',url:u,synced:S.settings.canvasSynced||0};S.cals.push(c);S.events.forEach(e=>{if(e.src==='canvas'&&/^ics:/.test(e.uid||''))e.cal=c.id})}delete S.settings.canvasUrl;delete S.settings.canvasSynced}
+  return S.cals}
 function courseLabel(name,i){let l=S.labels.find(x=>x.name===name);if(!l){l={id:uid(),name,color:['#3b6cf6','#0ea5e9','#6366f1','#0891b2','#a16207','#0f766e'][i%6],rate:0,track:false};S.labels.push(l)}return l.id}
+function calLabel(name,kind){let l=S.labels.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!l){l={id:uid(),name,color:KINDS[kind||'other'][1],rate:0,track:false};S.labels.push(l)}return l.id}
 // "HLT4306 18478 MAIN - Womens Health Issues" -> "HLT 4306 Womens Health Issues"
 const shortCourse=c=>{const m=String(c).match(/^([A-Z]{2,5})\s?(\d{4})\b[^-]*-\s*(.+)$/);return(m?`${m[1]} ${m[2]} ${m[3].replace(/\s*\blecture\b/i,'')}`:String(c)).trim().slice(0,60)};
-function prepICS(txt){
-  const now=mon(new Date());let items=parseICS(txt).filter(x=>pd(x.date)>=now).map(x=>({...x,course:x.course?shortCourse(x.course):''}));
-  const per=S.settings.icsPer!==false,courses=[...new Set(items.map(x=>x.course).filter(Boolean))];
-  items=items.map(x=>({...x,label:per&&x.course?courseLabel(x.course,courses.indexOf(x.course)):labFor('canvas'),title:per||!x.course?x.title:x.title+' ('+x.course+')'}));
-  return{items,courses};
+function prepICS(txt,c){
+  const P=parseICS(txt),now=mon(new Date()),canvas=c?c.kind==='canvas':P.canvas;
+  if(c&&!c.name)c.name=calName(c.kind,P.name);
+  let items=P.items.filter(x=>x.repeat?!x.repeat.until||pd(x.repeat.until)>=now:pd(x.date)>=now),courses=[];
+  if(canvas){items=items.map(x=>({...x,course:x.course?shortCourse(x.course):''}));
+    const per=S.settings.icsPer!==false;courses=[...new Set(items.map(x=>x.course).filter(Boolean))];
+    items=items.map(x=>({...x,label:per&&x.course?courseLabel(x.course,courses.indexOf(x.course)):labFor('canvas'),title:per||!x.course?x.title:x.title+' ('+x.course+')'}))}
+  else if(items.length){const L=c&&c.label&&S.labels.some(l=>l.id===c.label)?c.label:calLabel(c?c.name:calName('other',P.name),c?c.kind:'other');if(c)c.label=L;items=items.map(x=>({...x,label:L}))}
+  if(c)items.forEach(x=>x.cal=c.id);
+  return{items,courses,canvas,uids:new Set(P.items.map(x=>x.uid))};
+}
+// one review/sync row -> a stored event
+function evOf(p){const s=pd(p.date+'T'+p.start);let e=pd((p.edate||p.date)+'T'+(p.end||p.start));if(e<=s&&!p.due)e=addD(e,1);
+  return{title:p.title||'Shift',label:p.label,start:iso(s),end:p.due?iso(s):iso(e),due:p.due||undefined,allday:p.allday||undefined,loc:p.loc||undefined,notes:p.notes||undefined,src:p.src,uid:p.uid,cal:p.cal||undefined,repeat:p.repeat||undefined}}
+const repTxt=r=>(r.every==='custom'?(r.unit==='d'?`every ${r.n} days`:r.unit==='m'?`every ${r.n>1?r.n+' months':'month'}`:`every ${r.n>1?r.n+' weeks':'week'}${(r.days||[]).length?' on '+r.days.map(d=>DOW[d]).join(', '):''}`):(REP[r.every||'week']||'').toLowerCase())+(r.until?' until '+MON[pd(r.until).getMonth()].slice(0,3)+' '+pd(r.until).getDate():'');
+let pendCal=null;
+function reviewICS(items,courses,canvas,c){
+  const n=items.length;
+  if(canvas){$('#icsStatus').textContent=`${n} items from ${courses.length||1} course${courses.length===1?'':'s'}.`;
+    showReview(items,`${n} Canvas items`,'Assignments and quizzes come in as due dates; class events keep their times. Importing again later updates what is already here.')}
+  else{$('#icsStatus').textContent=`${n} upcoming event${n===1?'':'s'}${c?' in '+c.name:''}.`;
+    showReview(items,`${n} event${n===1?'':'s'}${c?' from '+c.name:''}`,'Events keep their times, all-day events sit with your due items, and repeating events come in as one repeating event.'+(c?' maxi checks this calendar for changes every hour while it\'s open.':''))}
 }
 function runICS(txt){
   if(!/BEGIN:VCALENDAR/.test(txt)){$('#icsStatus').textContent='That does not look like a calendar file. It should start with BEGIN:VCALENDAR.';return}
-  const{items,courses}=prepICS(txt);
+  pendCal=null;const{items,courses,canvas}=prepICS(txt,null);
   if(!items.length){$('#icsStatus').textContent='No upcoming items found in that calendar.';return}
-  save();renderSide();
-  $('#icsStatus').textContent=`${items.length} items from ${courses.length||1} course${courses.length===1?'':'s'}.`;
-  showReview(items,`${items.length} Canvas items`,'Assignments and quizzes come in as due dates; class events keep their times. Re-importing later updates what is already here.');
+  save();renderSide();reviewICS(items,courses,canvas,null);
 }
 $('#icsPick').onclick=()=>$('#icsFile').click();
 $('#icsFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(runICS);e.target.value=''};
 $('#icsGo').onclick=()=>runICS($('#icsTxt').value);
 $('#icsPer').onchange=e=>{S.settings.icsPer=e.target.checked;save()};
 const feedUrl=u=>{u=String(u||'').trim().replace(/^webcals?:\/\//i,'https://');return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:null};
-// Canvas won't let web pages read the feed, so maxi's own server fetches it (api/canvas.js on Vercel).
-const FEED_API=/\.vercel\.app$/.test(location.hostname)?'/api/canvas':'https://maxi-calendar.vercel.app/api/canvas';
+// Most calendars won't let web pages read their feed, so maxi's own server fetches it (api/canvas.js on Vercel).
+const FEED_API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'/api/canvas':'https://maxi-calendar.vercel.app/api/canvas';
 async function getFeed(u){let r;try{r=await fetch(FEED_API,{method:'POST',body:u,cache:'no-store'})}catch(e){r=await fetch(u,{cache:'no-store'})}
   if(!r.ok){let m='';try{m=(await r.json()).status}catch(e){}throw new Error('http '+(m||r.status))}const t=await r.text();if(!/BEGIN:VCALENDAR/.test(t))throw new Error('not ics');return t}
 $('#icsPaste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t)$('#icsUrl').value=t.trim()}catch(e){$('#icsUrl').focus();$('#icsStatus').textContent='Tap and hold in the box, then choose Paste.'}};
 $('#icsLink').onclick=async()=>{
   const u=feedUrl($('#icsUrl').value);
-  if(!u){$('#icsStatus').textContent='Paste the link that starts with webcal:// or https:// from Canvas.';return}
-  if(!/\/feeds\/calendars\/[\w-]+\.ics$/i.test(u.split(/[?#]/)[0])){$('#icsStatus').textContent='That link does not look like a Canvas calendar feed. It usually contains /feeds/calendars/.';return}
-  S.settings.canvasUrl=u;save();
-  $('#icsStatus').innerHTML='<span class="spin"></span>Connecting to Canvas…';
-  try{const t=await getFeed(u);S.settings.canvasSynced=Date.now();save();runICS(t)}
-  catch(e){$('#icsStatus').textContent=/http (401|403|404)/.test(e.message)?'Canvas didn\'t accept that link. Copy a fresh one from Canvas and paste it again.':'Couldn\'t reach Canvas just now. Check your internet and try again, or use the .ics file below.';$('#icsAlt').open=/http (401|403|404)/.test(e.message)?false:true}
+  if(!u){$('#icsStatus').textContent='Paste the calendar link. It starts with webcal:// or https://.';return}
+  const kind=kindOf(u),who=KINDS[kind][0];
+  $('#icsStatus').innerHTML=`<span class="spin"></span>Connecting to ${kind==='other'?'your calendar':esc(who)}…`;
+  try{const t=await getFeed(u),had=cals().find(c=>c.url===u),c=had||{id:uid(),kind,name:'',url:u,synced:0};
+    const{items,courses,canvas}=prepICS(t,c);c.synced=Date.now();c.err=0;
+    if(!had){pendCal=c;if(!items.length){cals().push(c);pendCal=null;save();renderCals();$('#icsStatus').textContent=`Added ${c.name}. It has no upcoming events yet; maxi will check it every hour.`;$('#icsUrl').value='';return}}
+    else pendCal=null;
+    save();renderSide();renderCals();if(!items.length){$('#icsStatus').textContent=`${c.name} is already in your list and has no upcoming events.`;return}
+    $('#icsUrl').value='';reviewICS(items,courses,canvas,c)}
+  catch(e){const bad=/http (400|401|403|404|410)/.test(e.message);
+    $('#icsStatus').textContent=bad?`${kind==='other'?'That calendar':who} didn't accept that link. Copy a fresh one and paste it again.`:/not ics/.test(e.message)?'That link didn\'t return a calendar. Check that you copied the calendar link itself.':`Couldn't reach ${kind==='other'?'that calendar':who} just now. Check your internet and try again, or use a .ics file below.`;$('#icsAlt').open=!bad}
 };
-async function quietSync(){const u=S.settings.canvasUrl;if(!u)return;try{const t=await getFeed(u);const{items}=prepICS(t);let add=0;
-  for(const p of items){const s=pd(p.date+'T'+p.start),e=pd(p.date+'T'+p.end);const o={title:p.title,label:p.label,start:iso(s),end:p.due?iso(s):iso(e<=s?addD(e,1):e),due:p.due||undefined,notes:p.notes,src:'canvas',uid:p.uid};const ex=S.events.find(x=>x.uid===p.uid);if(ex)Object.assign(ex,{...o,label:ex.label});else{S.events.push({id:uid(),...o});add++}}
-  S.settings.canvasSynced=Date.now();save();render();if(add)toast(`Canvas synced: ${add} new`)}catch(e){}}
+async function syncCal(c){
+  const t=await getFeed(c.url),{items,uids}=prepICS(t,c),now=new Date();let add=0;
+  for(const p of items){const o=evOf(p),ex=S.events.find(x=>x.uid===p.uid);
+    if(ex){if(o.repeat&&ex.repeat&&ex.repeat.skip)o.repeat.skip=[...new Set([...(o.repeat.skip||[]),...ex.repeat.skip])];Object.assign(ex,{...o,label:ex.label})}
+    else{S.events.push({id:uid(),...o});add++}}
+  const n0=S.events.length;S.events=S.events.filter(e=>!(e.cal===c.id&&e.uid&&!uids.has(e.uid)&&(e.repeat||pd(e.start)>=now))); // deleted at the source
+  c.synced=Date.now();c.err=0;return{add,rm:n0-S.events.length}}
+let calBusy=false;
+async function syncAll(force){if(calBusy||!S.cals&&!S.settings.canvasUrl)return;const due=cals().filter(c=>force||Date.now()-(c.synced||0)>36e5);if(!due.length)return;calBusy=true;let add=0;
+  for(const c of due){try{add+=(await syncCal(c)).add}catch(e){c.err=Date.now()}}
+  calBusy=false;save();render();if(view==='import')renderCals();if(add)toast(`Calendars updated: ${add} new`)}
+const ago=t=>{if(!t)return'not updated yet';const m=Math.round((Date.now()-t)/6e4);return m<2?'updated just now':m<60?`updated ${m} min ago`:m<1440?`updated ${Math.round(m/60)} h ago`:'updated '+MON[new Date(t).getMonth()].slice(0,3)+' '+new Date(t).getDate()};
+const CI={r:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
+  e:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'};
+let calEd=null;
+function renderCals(){const L=cals();
+  $('#calList').innerHTML=L.length?L.map(c=>{const col=c.kind==='canvas'?KINDS.canvas[1]:lab(c.label).color,n=S.events.filter(e=>e.cal===c.id).length;
+    return `<div class="calrow" data-cal="${c.id}" style="--c:${esc(col)}"><i></i><div><b>${esc(c.name)}</b><small>${esc(KINDS[c.kind]?.[0]||'Calendar')} · ${n} item${n===1?'':'s'} · ${c.err?'couldn\'t update, try again later':ago(c.synced)}</small></div><div class="cbt"><button class="ib" data-cr="${c.id}" aria-label="Update ${esc(c.name)} now" title="Update now">${CI.r}</button><button class="ib" data-ce="${c.id}" aria-label="Rename ${esc(c.name)}" title="Rename">${CI.e}</button><button class="ib" data-cx="${c.id}" aria-label="Remove ${esc(c.name)}" title="Remove">${CI.x}</button></div>${calEd===c.id?`<div class="caled"><label class="fld">Name<input class="in" id="ceName" value="${esc(c.name)}" maxlength="40" enterkeyhint="done"></label>${c.kind==='canvas'?'':`<label class="fld">Label<select id="ceLab">${labOpts(c.label)}</select></label>`}<div class="row"><button class="btn blue" data-cs="${c.id}">Save</button><button class="btn" data-cc="1">Cancel</button></div></div>`:''}</div>`}).join('')
+    :'<p class="calempty">Calendars you add by link show up here. maxi checks them for changes every hour while it\'s open.</p>';
+  if(calEd&&$('#ceName'))$('#ceName').focus()}
+let calRm=null;
+function calSave(c){const nm=$('#ceName').value.trim().slice(0,40),old=c.name;
+  if(nm&&nm!==old){c.name=nm;const l=c.kind!=='canvas'&&S.labels.find(x=>x.id===c.label);if(l&&l.name===old&&!S.cals.some(o=>o!==c&&o.label===l.id))l.name=nm}
+  const nl=$('#ceLab')?.value;if(nl&&nl!==c.label){c.label=nl;S.events.forEach(e=>{if(e.cal===c.id)e.label=nl})}
+  calEd=null;save();render();renderCals();toast('Saved')}
+$('#calList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.cr||b.dataset.ce||b.dataset.cx||b.dataset.cs,c=id&&cals().find(x=>x.id===id);
+  if(b.dataset.cc){calEd=null;renderCals();return}if(!c)return;
+  if(b.dataset.cr){const row=b.closest('.calrow');row.classList.add('spin');try{const r=await syncCal(c);save();render();toast(r.add||r.rm?`${c.name}: ${r.add} new${r.rm?`, ${r.rm} removed`:''}`:`${c.name} is up to date`)}catch(err){c.err=Date.now();save();toast(`Couldn't reach ${c.name} just now`)}renderCals()}
+  else if(b.dataset.ce){calEd=calEd===id?null:id;renderCals()}
+  else if(b.dataset.cs)calSave(c);
+  else if(b.dataset.cx){calRm=c;const n=S.events.filter(x=>x.cal===c.id).length;$('#calH').textContent=`Remove ${c.name}?`;$('#calTxt').textContent=`maxi will stop checking this calendar for changes. You can also take its ${n} item${n===1?'':'s'} off your planner.`;$('#calScrim').classList.add('on')}});
+$('#calList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ceName'){const c=cals().find(x=>x.id===calEd);if(c)calSave(c)}else if(e.key==='Escape'&&calEd){calEd=null;renderCals()}});
+function calRemove(drop){const c=calRm;$('#calScrim').classList.remove('on');calRm=null;if(!c)return;
+  const oldE=JSON.stringify(S.events),oldC=JSON.stringify(S.cals);
+  S.cals=S.cals.filter(x=>x!==c);if(drop)S.events=S.events.filter(x=>x.cal!==c.id);else S.events.forEach(x=>{if(x.cal===c.id)delete x.cal});
+  save();render();renderCals();toast(`Removed ${c.name}`,()=>{S.events=JSON.parse(oldE);S.cals=JSON.parse(oldC);save();render();renderCals()})}
+$('#calRmAll').onclick=()=>calRemove(true);$('#calRmKeep').onclick=()=>calRemove(false);
+$('#calRmNo').onclick=()=>{calRm=null;$('#calScrim').classList.remove('on')};
+$('#calScrim').addEventListener('click',e=>{if(e.target.id==='calScrim')$('#calRmNo').click()});
 
 /* ---------- iPhone: lighter companion layout (Today, Calendar, Add, Timer, More) ---------- */
 const phq=matchMedia('(max-width:599px),(max-height:499px) and (max-width:999px)');
@@ -2319,7 +2467,7 @@ function setPhone(){PH=phq.matches;document.body.classList.toggle('phone',PH)}
 setPhone();phq.addEventListener?.('change',()=>{setPhone();render()});
 const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?' '+r+'m':''):r+'m'};
 function pRow(o,day,past){const e=o.ev,l=lab(e.label),ds=sod(day),de=addD(ds,1);
-  if(e.due)return `<button class="prow2 due" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>Due<small>${fT(o.s)}</small></time><i></i><span><b>${esc(e.title)}</b><span>${esc(l.name)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
+  if(e.due)return `<button class="prow2 due" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b><span>${esc(l.name)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
   const s=o.s<ds?null:o.s,en=o.e>de?null:o.e;
   return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b><span>${esc([e.loc,l.name].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
 function pDots(list){const c=[...new Set(list.map(o=>o.c))].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}</span>`}
@@ -2344,7 +2492,7 @@ function pDay(pg){
   <div class="phd"><h3>Schedule</h3><small>${tm.length?fH(tm.reduce((n,o)=>n+(Math.min(o.e,de)-Math.max(o.s,ds))/36e5,0))+' booked':''}</small></div>
   <div class="plist">${dues.map(o=>pRow(o,d)).join('')}${rows||(dues.length?'':'<p class="pempty">Nothing scheduled. Tap + to add a class, shift or anything else.</p>')}</div>
   <div class="phd"><h3>Due soon</h3><small>next 7 days</small></div>
-  <div class="plist">${dueSoon.length?dueSoon.map(o=>`<button class="prow2 due" data-ev="${o.ev.id}" style="--c:${esc(o.c)}"><time>${DOW[o.s.getDay()]}<small>${fT(o.s)}</small></time><i></i><span><b>${esc(o.ev.title)}</b><span>${esc(lab(o.ev.label).name)}</span></span></button>`).join(''):'<p class="pempty">Nothing due this week.</p>'}</div>
+  <div class="plist">${dueSoon.length?dueSoon.map(o=>`<button class="prow2 due" data-ev="${o.ev.id}" style="--c:${esc(o.c)}"><time>${DOW[o.s.getDay()]}<small>${tD(o)}</small></time><i></i><span><b>${esc(o.ev.title)}</b><span>${esc(lab(o.ev.label).name)}</span></span></button>`).join(''):'<p class="pempty">Nothing due this week.</p>'}</div>
   <div class="phd"><h3>To-do</h3><small>${(n=>n?n+' left':'')(todoRows(k).filter(r=>!r.done).length)}</small></div>
   <div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" placeholder="Add a to-do…" enterkeyhint="done"></label></div>`;
 }
@@ -2427,7 +2575,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.13';
+const APP_V='2026.12.09.14';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -2498,9 +2646,8 @@ applyTheme();
 // Planner tab: stay put if already there; otherwise return to the last day/week/month view
 $$('a[data-v=planner]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(view!=='planner')go(mode)}));
 swatches();route();
-$('#icsUrl').value=S.settings.canvasUrl||'';$('#icsPer').checked=S.settings.icsPer!==false;
-if(S.settings.canvasUrl&&Date.now()-(S.settings.canvasSynced||0)>36e5)quietSync();
-setInterval(()=>{if(S.settings.canvasUrl&&!document.hidden&&Date.now()-(S.settings.canvasSynced||0)>36e5)quietSync()},6e5);
+$('#icsPer').checked=S.settings.icsPer!==false;
+syncAll();setInterval(()=>{if(!document.hidden)syncAll()},6e5);
 window.addEventListener('resize',()=>{if(view==='planner'&&mode==='week')render()});
 setInterval(()=>{if(view==='planner'&&mode!=='month'&&!stroke&&!document.activeElement?.closest('#pages'))renderPlanner()},60000);
 // Pull the saved planner down; the newest copy wins.

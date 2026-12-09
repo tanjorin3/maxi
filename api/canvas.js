@@ -1,6 +1,7 @@
-// Fetches a Canvas calendar feed for maxi, because Canvas doesn't let web pages read it directly (CORS).
-// Only Canvas calendar feed links are allowed, so this can't be used to fetch anything else.
-// The link is sent in the request body (not the URL) so the private feed token stays out of logs.
+// Fetches a calendar feed (Canvas, Google Calendar, Apple/iCloud, Outlook or any .ics link) for maxi,
+// because those sites don't let web pages read their feeds directly (CORS).
+// Only calendar-shaped links are allowed, and only VCALENDAR text is ever returned, so this isn't an open proxy.
+// The link is sent in the request body (not the URL) so private feed tokens stay out of logs.
 const MAX = 5 * 1024 * 1024;
 
 function check(raw) {
@@ -8,10 +9,14 @@ function check(raw) {
   try { u = new URL(String(raw || '').trim().replace(/^webcals?:\/\//i, 'https://')); } catch (e) { return null; }
   if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
   const h = u.hostname.toLowerCase();
-  // no bare IPs or local names; schools use *.instructure.com or their own canvas domain
-  if (!h.includes('.') || /^[\d.]+$/.test(h) || h.includes(':') || /(^|\.)(localhost|local|internal)$/.test(h)) return null;
-  if (!/^\/feeds\/calendars\/[A-Za-z0-9_-]+\.ics$/.test(u.pathname)) return null;
-  return u;
+  // no bare IPs or local names
+  if (!h.includes('.') || /^[\d.]+$/.test(h) || h.includes(':') || /(^|\.)(localhost|local|internal|localdomain)$/.test(h)) return null;
+  const p = u.pathname;
+  if (/^\/feeds\/calendars\/[A-Za-z0-9_-]+\.ics$/.test(p)) return u; // Canvas (*.instructure.com or a school's own domain)
+  if (h === 'calendar.google.com' && /^\/calendar\/ical\//.test(p)) return u; // Google Calendar
+  if (/(^|\.)icloud\.com$/.test(h) && /^\/published\//.test(p)) return u; // Apple Calendar public link
+  if (/\.ics$/i.test(p)) return u; // Outlook and any other .ics link
+  return null;
 }
 
 module.exports = async (req, res) => {
@@ -25,14 +30,14 @@ module.exports = async (req, res) => {
   if (body && typeof body === 'object' && !Buffer.isBuffer(body)) body = body.url;
   else if (Buffer.isBuffer(body)) body = body.toString('utf8');
   const u = check(body);
-  if (!u) return res.status(400).json({ error: 'That is not a Canvas calendar feed link.' });
+  if (!u) return res.status(400).json({ error: 'That is not a calendar link.' });
   try {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 15000);
     const r = await fetch(u, { signal: ctl.signal, redirect: 'follow', headers: { Accept: 'text/calendar' } });
     clearTimeout(timer);
-    if (new URL(r.url).protocol !== 'https:') return res.status(502).json({ error: 'Canvas sent an unexpected answer.' });
-    if (!r.ok) return res.status(502).json({ error: 'Canvas answered ' + r.status, status: r.status });
+    if (new URL(r.url).protocol !== 'https:') return res.status(502).json({ error: 'The calendar sent an unexpected answer.' });
+    if (!r.ok) return res.status(502).json({ error: 'The calendar answered ' + r.status, status: r.status });
     const len = +r.headers.get('content-length') || 0;
     if (len > MAX) return res.status(413).json({ error: 'That calendar is too big.' });
     const t = await r.text();
@@ -41,6 +46,6 @@ module.exports = async (req, res) => {
     res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
     return res.status(200).send(t);
   } catch (e) {
-    return res.status(504).json({ error: 'Could not reach Canvas.' });
+    return res.status(504).json({ error: 'Could not reach that calendar.' });
   }
 };

@@ -266,6 +266,32 @@ button{cursor:pointer}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
 .cols.wide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .pomo{display:grid;justify-items:center;gap:14px;text-align:center}
+.pomo{position:relative}
+.pexp{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--soft);display:grid;place-items:center;padding:0;cursor:pointer}
+.pexp:hover{color:var(--ink);border-color:var(--soft)}
+.pexp svg{width:18px;height:18px}
+/* full-screen focus timer (#focus): only the timer, the logo and what you're studying */
+.focus{position:fixed;inset:0;z-index:150;background:var(--side);color:var(--onc);display:grid;grid-template-rows:auto 1fr;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.focus.on{opacity:1;visibility:visible}
+.focus .ftop{display:flex;justify-content:space-between;align-items:center}
+.focus .fb{display:flex;align-items:center;gap:10px;font:800 26px/1 Figtree,system-ui,sans-serif;letter-spacing:-.02em}
+.focus .fb svg{width:38px;height:38px;border-radius:11px;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.focus .fb svg path:first-of-type{stroke:var(--logo)}.focus .fb svg circle,.focus .fb svg path+path{fill:var(--accent)}
+.focus .fb i{font-style:normal;color:var(--brandi)}
+.focus .fx{width:48px;height:48px;border-radius:50%;border:0;background:color-mix(in srgb,var(--onc) 16%,transparent);color:var(--onc);display:grid;place-items:center;padding:0;cursor:pointer}
+.focus .fx:hover{background:color-mix(in srgb,var(--onc) 26%,transparent)}
+.focus .fx svg{width:22px;height:22px}
+.focus .fmid{display:grid;place-content:center;justify-items:center;gap:clamp(14px,3vh,28px);text-align:center;min-height:0}
+.focus .fdial{width:min(68vmin,560px);aspect-ratio:1;position:relative}
+.focus .fdial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.focus .fdial .tt{position:absolute;inset:0;display:grid;place-content:center;gap:6px}
+.focus .fdial b{font:800 clamp(56px,15vmin,132px)/1 Figtree,system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.focus .fdial span{font-weight:700;font-size:clamp(15px,2.4vmin,20px);opacity:.75}
+.focus .fsub{font-size:clamp(15px,2.2vmin,18px);font-weight:600;color:color-mix(in srgb,var(--onc) 75%,transparent)}
+.focus .fsub strong{display:block;margin-top:4px;font-size:clamp(22px,4vmin,34px);font-weight:800;letter-spacing:-.02em;color:var(--onc);max-width:min(86vw,720px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.focus .fgo{min-width:132px;height:52px;border-radius:26px;border:2px solid var(--onc);background:color-mix(in srgb,var(--onc) 10%,transparent);font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;padding:0 26px;color:var(--onc)}
+.focus .fgo:hover{background:color-mix(in srgb,var(--onc) 20%,transparent)}
+@media (orientation:landscape) and (max-height:499px){.focus .fmid{grid-template-columns:auto auto;column-gap:48px;row-gap:16px;align-content:center}.focus .fdial{width:min(64vh,300px);grid-row:span 2}.focus .fsub{align-self:end;text-align:left}.focus .fgo{align-self:start;justify-self:start}.focus .fsub strong{font-size:24px;max-width:40vw}}
 .dial{width:min(300px,70vw);aspect-ratio:1;position:relative}
 .dial svg{width:100%;height:100%;transform:rotate(-90deg)}
 .dial .tt{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
@@ -886,6 +912,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div class="sb"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="0" y="0" width="34" height="34" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span class="wm"><span>max<i>i</i></span></span></div></div>
+<div class="focus" id="focus" role="dialog" aria-modal="true" aria-label="Full-screen timer" aria-hidden="true"><div class="ftop"><div class="fb"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="0" y="0" width="34" height="34" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<i>i</i></span></div><button class="fx" id="fx" aria-label="Exit full screen" title="Exit full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="fmid"><div class="fdial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="9"/><circle id="farc" cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg><div class="tt"><b id="ftime">25:00</b><span id="flabel">Focus</span></div></div><div class="fsub" id="fsub">Studying<strong id="fsubj">General review</strong></div><button class="fgo" id="fgo">Start</button></div></div>
 <div class="app" id="app">
   <aside class="side">
     <div class="brand"><button class="logo" id="sideTog" aria-label="Collapse sidebar" title="Collapse sidebar"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg></button><span>max<span class="i">i</span></span></div>
@@ -972,6 +999,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             </details>
           </div>
           <div class="card pomo">
+            <button class="pexp" id="pexp" aria-label="Full-screen timer" title="Full-screen timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
             <h2>Pomodoro</h2>
             <div class="seg" id="pmode"><button data-p="focus">Focus 25</button><button data-p="short">Break 5</button><button data-p="long">Long 15</button></div>
             <div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="#7c4dff" stroke-width="14" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0"/></svg><div class="tt"><b id="ptime">25:00</b><span id="plabel">Focus</span></div></div>
@@ -2144,6 +2172,7 @@ function renderPomo(){
   const tot=PM[P.m][0]*60,l=Math.max(0,P.left),t=`${pad(Math.floor(l/60))}:${pad(Math.floor(l%60))}`;
   $('#ptime').textContent=t;$('#plabel').textContent=PM[P.m][1];$('#arc').style.strokeDashoffset=553*(1-l/tot);$('#arc').style.stroke=P.m==='focus'?'#7c4dff':'#12a08a';
   $('#pgo').textContent=P.run?'Pause':(l<tot?'Resume':'Start');
+  if(focusOn){$('#ftime').textContent=t;$('#flabel').textContent=PM[P.m][1];$('#farc').style.strokeDashoffset=565.5*(1-l/tot);$('#fgo').textContent=$('#pgo').textContent;const br=P.m!=='focus';$('#fsub').firstChild.textContent=br?'Up next':'Studying';$('#fsubj').textContent=$('#psub').value||'General review'}
   const sel=$('#psub');if(!sel.options.length||sel.dataset.n!==String((S.goals||[]).length)){const v=sel.value;const subs=[...new Set((S.goals||[]).filter(g=>pd(g.due)>addD(new Date(),-1)).map(g=>g.title))];sel.innerHTML=['General review',...subs].map(s=>`<option>${esc(s)}</option>`).join('');sel.dataset.n=(S.goals||[]).length;if(v)sel.value=v}
   const today=dk(new Date()),lg=S.pomo.log.filter(x=>x.d===today);$('#pdots').innerHTML=Array.from({length:Math.max(4,lg.length)},(_,i)=>`<i class="${i<lg.length?'f':''}"></i>`).join('');
   $('#plog').textContent=lg.length?`${lg.length} focus session${lg.length>1?'s':''} today · ${lg.reduce((n,x)=>n+x.min,0)} min`:'No focus sessions yet today';
@@ -2163,6 +2192,17 @@ $('#pgo').onclick=()=>{if(P.run){P.run=false;P.left=(P.end-Date.now())/1000}else
 $('#pskip').onclick=()=>{P.run=false;finish()};$('#preset').onclick=()=>setMode(P.m);
 $('#pmode').onclick=e=>{const b=e.target.closest('[data-p]');if(b)setMode(b.dataset.p)};
 $('#pchip').onclick=()=>go('study');
+// full-screen timer: just the dial, the logo and what you're studying; × or Escape exits
+let focusOn=false,wl=null,fsUs=false;
+function wake(on){try{if(on&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(w=>{wl=w;w.addEventListener('release',()=>{wl=null})}).catch(()=>{});else if(!on&&wl){wl.release();wl=null}}catch(e){}}
+function focusMode(on){focusOn=on;const f=$('#focus');f.classList.toggle('on',on);f.setAttribute('aria-hidden',on?'false':'true');wake(on);
+  const d=document,fe=d.fullscreenElement||d.webkitFullscreenElement;
+  try{if(on&&!fe){const r=d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen;if(r)Promise.resolve(r.call(d.documentElement)).then(()=>{fsUs=true}).catch(()=>{})}else if(!on&&fe){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}catch(e){}
+  if(on){renderPomo();$('#fx').focus()}else $('#pexp').focus({preventScroll:true})}
+$('#pexp').onclick=()=>focusMode(true);$('#fx').onclick=()=>focusMode(false);$('#fgo').onclick=()=>$('#pgo').click();
+document.addEventListener('keydown',e=>{if(!focusOn)return;if(e.key==='Escape'){e.preventDefault();focusMode(false)}else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('#pgo').click()}},true);
+['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&fsUs){fsUs=false;if(focusOn)focusMode(false)}}));
+document.addEventListener('visibilitychange',()=>{if(focusOn&&document.visibilityState==='visible')wake(true)});
 
 /* ---------- money ---------- */
 function renderMoney(){
@@ -2627,7 +2667,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.10.2';
+const APP_V='2026.12.10.3';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

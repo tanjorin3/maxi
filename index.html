@@ -159,7 +159,7 @@ button{cursor:pointer}
 #v-planner.on{display:flex;flex-direction:column;height:100%;gap:10px}
 .spread{position:relative;flex:1;min-height:600px;background:var(--paper);border-radius:16px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(20,30,80,.35);overflow:hidden}
 #pages{position:absolute;inset:0;display:grid}
-.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:auto}
+.ink{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none;touch-action:auto}
 .writing .ink{pointer-events:auto;touch-action:none;cursor:crosshair}
 .writing,.writing *,.ink{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .daygrid{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)}
@@ -253,7 +253,7 @@ button{cursor:pointer}
 .fab{position:fixed;z-index:21;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:var(--cover);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(20,40,140,.7)}
 .writing .fab{background:var(--accent);color:var(--onacc);box-shadow:0 12px 26px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
 .fab svg{transition:transform .18s}.writing .fab svg{transform:rotate(-20deg)}
-#v-planner:not(.on) .fab,#v-planner:not(.on) .inkbar,#v-planner.mo .fab,#v-planner.mo .inkbar{display:none}
+#v-planner:not(.on) .fab,#v-planner:not(.on) .inkbar{display:none}
 .tool{width:40px;height:40px;border-radius:10px;border:0;background:none;display:grid;place-items:center;color:var(--soft)}
 .tool.on{background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .sw{width:28px;height:28px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);padding:0}
@@ -1764,11 +1764,10 @@ function evHTML(o,day,narrow){
 function renderPlanner(){
   const sp=$('#spread'),pg=$('#pages');
   $('#v-planner').classList.toggle('mo',mode==='month');
-  $('#inkbar').style.display=mode==='month'?'none':'';$('#ink').style.display=mode==='month'?'none':'';
   sp.style.background=mode==='month'?'none':'';sp.style.boxShadow=mode==='month'?'none':'';
   if(PH){pg.className='';if(mode==='day')pDay(pg);else if(mode==='week')pWeek(pg);else pMonth(pg);return}
   if(mode==='day')dayView(pg);else if(mode==='week')weekView(pg);else monthView(pg);
-  if(mode!=='month'){loadInk(inkKey());sizeInk();requestAnimationFrame(fitNotes)}
+  loadInk(inkKey());sizeInk();if(mode!=='month')requestAnimationFrame(fitNotes)
 }
 function dayView(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1);
@@ -1820,7 +1819,7 @@ function monthView(pg){
 const cv=$('#ink'),cx=cv.getContext('2d');
 let tool='pen',penW=3.5,penC='ink',writing=false,stroke=null,redo={};
 const INKC=[['ink','var(--ink)'],['#2443c9','#2443c9'],['#e0467c','#e0467c'],['#12a08a','#12a08a'],['#f08c00','#f08c00']],HLC=['#ffd60a','#ff8fab','#7ee8c7','#9ec5ff'];
-const inkKey=()=>mode==='week'?'w:'+dk(mon(cur)):'d:'+dk(cur);
+const inkKey=()=>mode==='week'?'w:'+dk(mon(cur)):mode==='month'?'m:'+dk(new Date(cur.getFullYear(),cur.getMonth(),1)):'d:'+dk(cur);
 function swatches(){const list=tool==='hl'?HLC.map(c=>[c,c]):INKC;if(!list.find(x=>x[0]===penC))penC=list[0][0];$('#sws').innerHTML=list.map(([v,c])=>`<button class="sw ${v===penC?'on':''}" data-c="${v}" style="background:${c}" aria-label="Color"></button>`).join('')}
 function sizeInk(){const r=$('#spread'),w=r.clientWidth,h=Math.max(r.clientHeight,$('#pages').scrollHeight),dpr=devicePixelRatio||1;cv.style.height=h+'px';cv.width=w*dpr;cv.height=h*dpr;drawInk()}
 function inkColor(c){return c==='ink'?getComputedStyle(document.body).color:c}
@@ -1856,7 +1855,7 @@ $('#redo').onclick=()=>{const k=inkKey(),r=redo[k];if(!r||!r.length)return;(redo
 $('#clearInk').onclick=()=>{const k=inkKey();if(!(ink[k]||[]).length)return;const old=ink[k];(redo[k+'u']=redo[k+'u']||[]).push(old);ink[k]=[];drawInk();saveInk(k);toast('Page cleared',()=>{ink[k]=old;drawInk();saveInk(k)})};
 function fitNotes(){for(const n of $$('#pages .evn')){n.hidden=false;n.style.webkitLineClamp='';const box=n.parentNode,lh=parseFloat(getComputedStyle(n).lineHeight)||15,room=box.clientHeight-6-(n.offsetTop-box.offsetTop)-(box.parentNode.querySelector('.grip')?6:0),k=Math.floor(room/lh);if(k<1)n.hidden=true;else n.style.webkitLineClamp=k}}
 new ResizeObserver(()=>{if(view==='planner'&&mode!=='month'&&!PH)fitNotes()}).observe($('#pages'));
-const roInk=new ResizeObserver(()=>{if(view==='planner'&&mode!=='month'&&!PH)sizeInk()});roInk.observe($('#spread'));
+const roInk=new ResizeObserver(()=>{if(view==='planner'&&!PH)sizeInk()});roInk.observe($('#spread'));
 
 /* ---------- planner interactions ---------- */
 document.addEventListener('click',e=>{
@@ -2667,7 +2666,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.10.4';
+const APP_V='2026.12.10.5';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

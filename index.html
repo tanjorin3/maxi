@@ -1522,7 +1522,39 @@ function saveInk(k){inkT[k]=Date.now();inkDirty[k]=1;keepInk();pushInk(k)}
 function pushInk(k){if(!db||!dbUser)return;const t=inkT[k]||Date.now();inkT[k]=t;db.collection('data/users/'+dbUser).doc(inkDoc(k)).set({v:JSON.stringify({t,s:ink[k]||[]})}).then(()=>{if(inkT[k]===t){delete inkDirty[k];keepInk()}syncOK()},inkFail)}
 function flushInk(){Object.keys(inkDirty).forEach(pushInk)}
 function eraseCloudInk(){if(sb&&dbUser)sb.from('planner_docs').update({v:JSON.stringify({t:Date.now(),s:[]}),updated_at:new Date().toISOString()}).eq('user_id',dbUser).like('key','ink\\_%').then(()=>{},()=>{})}
-function pushDb(){if(db&&dbUser)db.collection('data/users/'+dbUser).doc('state').set({v:JSON.stringify(S)}).then(syncOK,syncFail)}
+function pushDb(){if(db&&dbUser)syncState().then(syncOK,syncFail)}
+/* Syncing the planner between devices. Never a blind overwrite: maxi keeps the last copy both sides agreed on ("base",
+   rounds.base) and, when this device and the cloud both changed since then, merges them item by item (events, to-dos,
+   labels, goals, settings…). Something added on one device is never dropped because another device saved later;
+   only a real delete or edit on one side carries over. Every upload reads the cloud copy first. */
+const sj=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,q)=>(o[q]=x[q],o),{}):x);
+const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const mkey=x=>isO(x)?(x.id!=null?'id:'+x.id:x.i!=null?'i:'+x.i:('t' in x&&'d' in x)?'t:'+x.t:'j:'+sj(x)):'j:'+sj(x);
+function keyed(a){const n={};return(Array.isArray(a)?a:[]).map(x=>{let k=mkey(x);n[k]=(n[k]||0)+1;return[k+'#'+n[k],x]})} // repeats get #2, #3 so nothing collapses
+function m3(b,l,r,pl){if(l===undefined)return b!==undefined&&sj(b)===sj(r)?undefined:r; // deleted here (kept if the other side edited it)
+  if(r===undefined)return b!==undefined&&sj(b)===sj(l)?undefined:l;
+  const sl=sj(l),sr=sj(r);if(sl===sr)return l;const sb=b===undefined?undefined:sj(b);if(sb===sl)return r;if(sb===sr)return l;
+  if(isO(l)&&isO(r)){const o={},bb=isO(b)?b:{};for(const k of new Set([...Object.keys(pl?l:r),...Object.keys(pl?r:l)])){const v=m3(bb[k],l[k],r[k],pl);if(v!==undefined)o[k]=v}return o}
+  if(Array.isArray(l)&&Array.isArray(r)){const bm=new Map(keyed(b)),lm=new Map(keyed(l)),rm=new Map(keyed(r));
+    return[...new Set([...(pl?lm:rm).keys(),...(pl?rm:lm).keys()])].map(k=>m3(bm.get(k),lm.get(k),rm.get(k),pl)).filter(x=>x!==undefined)}
+  return pl?l:r}
+function getBase(){try{return JSON.parse(localStorage.getItem('rounds.base'))}catch(e){return null}}
+function setBase(t){try{localStorage.setItem('rounds.base',t)}catch(e){}}
+function useCloud(r,t){S=r;fresh=false;try{localStorage.setItem('rounds.v1',t)}catch(e){}setBase(t);applyTheme();render()}
+let syncP=null,syncAgain=false;
+function syncState(){if(syncP){syncAgain=true;return syncP}
+  syncP=(async()=>{do{syncAgain=false;await sync1()}while(syncAgain)})().finally(()=>{syncP=null});return syncP}
+async function sync1(){const doc=db.collection('data/users/'+dbUser).doc('state');
+  const snap=await doc.get(),v=snap&&(snap.data?snap.data():snap),put=async()=>{const t=JSON.stringify(S);await doc.set({v:t});setBase(t)};
+  if(!v||!v.v)return put();
+  const r=JSON.parse(v.v);
+  if(fresh||S.sample&&!r.sample)return useCloud(r,v.v); // sample data on this device: the account's planner wins
+  if(r.sample&&!S.sample)return put();
+  const base=getBase(),mine=!base||S.saved!==base.saved,theirs=!base||r.saved!==base.saved;
+  if(!theirs)return mine?put():undefined; // cloud unchanged since we last agreed: upload this device's changes
+  if(!mine||sj({...S,saved:0})===sj({...r,saved:0}))return useCloud(r,v.v); // only the cloud changed
+  const m=m3(base||undefined,S,r,(S.saved||0)>=(r.saved||0));m.saved=Date.now();m.v=1;delete m.sample; // both changed: merge
+  S=m;fresh=false;try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}applyTheme();render();return put()}
 let syncMsg='';function syncOK(){if(syncMsg)$('#syncNote').textContent=syncMsg}
 function inkFail(){$('#syncNote').textContent='Couldn\'t upload your latest handwriting just now. It\'s safe on this device and maxi will keep trying.'}
 function syncFail(){$('#syncNote').textContent='Couldn\'t reach your account just now. Changes are safe on this device and will upload with your next change.'}
@@ -1889,14 +1921,14 @@ function todoHTML(k){return todoRows(k).map(r=>{const id=r.k+'|'+r.i,x=r.x;
 function tdRef(s){const [k,i]=String(s).split('|'),list=S.days[k]&&S.days[k].todo;return list&&list[+i]?{k,i:+i,list,x:list[+i]}:null}
 function togPri(s){const r=tdRef(s);if(!r)return;const here=dk(cur);
   if(!r.x.p){r.x.p=true;delete r.x.dd;if(r.x.d)r.x.dd=r.k}
-  else if(r.k!==here){r.list.splice(r.i,1);const x={t:r.x.t,d:!!r.x.d&&(r.x.dd||r.k)<=here};(S.days[here]=S.days[here]||{todo:[]}).todo=(S.days[here].todo||[]);S.days[here].todo.push(x)} /* unflagging a carried one keeps it on this day only */
+  else if(r.k!==here){r.list.splice(r.i,1);const x={t:r.x.t,d:!!r.x.d&&(r.x.dd||r.k)<=here};if(r.x.i)x.i=r.x.i;(S.days[here]=S.days[here]||{todo:[]}).todo=(S.days[here].todo||[]);S.days[here].todo.push(x)} /* unflagging a carried one keeps it on this day only */
   else{r.x.p=false;delete r.x.dd}
   save();render()}
 $('#pages').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.tt){const r=tdRef(t.dataset.tt);if(r){r.x.t=t.value;save()}}
   else if(t.dataset.td){const r=tdRef(t.dataset.td);if(!r)return;r.x.d=t.checked;if(t.checked&&r.x.p)r.x.dd=dk(cur);else delete r.x.dd;save();t.closest('label').classList.toggle('done',t.checked);if(PH)render()}
 });
-$('#pages').addEventListener('keydown',e=>{if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({t:e.target.value.trim(),d:false});save();render();$('#tdNew')?.focus()}});
+$('#pages').addEventListener('keydown',e=>{if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({i:uid(),t:e.target.value.trim(),d:false});save();render();$('#tdNew')?.focus()}});
 const shift=n=>{if(mode==='day')cur=addD(cur,n);else if(mode==='week')cur=addD(cur,7*n);else cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
 $('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);
 $('#today').onclick=()=>{cur=sod(new Date());miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
@@ -2593,7 +2625,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.09.16';
+const APP_V='2026.12.10.1';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -2668,9 +2700,9 @@ $('#icsPer').checked=S.settings.icsPer!==false;
 syncAll();setInterval(()=>{if(!document.hidden)syncAll()},6e5);
 window.addEventListener('resize',()=>{if(view==='planner'&&mode==='week')render()});
 setInterval(()=>{if(view==='planner'&&mode!=='month'&&!stroke&&!document.activeElement?.closest('#pages'))renderPlanner()},60000);
-// Pull the saved planner down; the newest copy wins.
+// Pull the saved planner down and merge it with this device's changes (see syncState).
 async function syncDown(){
-  try{const snap=await db.collection('data/users/'+dbUser).doc('state').get();const v=snap&&(snap.data?snap.data():snap);if(v&&v.v){const r=JSON.parse(v.v);if(fresh||r.saved>S.saved||S.sample&&!r.sample){S=r;fresh=false;try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}applyTheme();render()}else if(r.saved<S.saved)pushDb()}else pushDb()}catch(e){syncFail()}
+  try{await syncState();syncOK()}catch(e){syncFail()}
   flushInk();inkLoaded.clear();loadInk(inkKey());sampNote();
 }
 
@@ -2730,7 +2762,7 @@ $('#authForm').onsubmit=async e=>{e.preventDefault();if(aBusy||!sb)return;
   }catch(err){aMsg(aErr(err),1)}
   aBusy=false;$('#aGo').disabled=false};
 $('#signOut').onclick=()=>confirmBox('Sign out of maxi on this device?',async()=>{try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
 $('#delTxt').oninput=()=>{$('#delGo').disabled=$('#delTxt').value.trim().toLowerCase()!=='delete'};
@@ -2739,12 +2771,12 @@ $('#delForm').onsubmit=async e=>{e.preventDefault();if($('#delTxt').value.trim()
   const {error}=await sb.rpc('delete_my_account');
   if(error){db=keep;$('#delGo').disabled=false;$('#delMsg').textContent='Couldn\'t delete your account. Check your connection and try again.';return}
   try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   $('#delMsg').textContent='Your account has been deleted.';setTimeout(()=>location.replace('/'),1500)};
 async function startCloud(u){
   document.querySelectorAll('#home [data-auth=up]').forEach(b=>b.textContent='Open my planner');document.querySelectorAll('#home [data-auth=in]').forEach(b=>b.hidden=true);
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
-  if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};['rounds.ink','rounds.inkT','rounds.inkDirty'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});render()} // someone else used this device: never mix planners
+  if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};['rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});render()} // someone else used this device: never mix planners
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
   db=sbDb(u.id);dbUser=u.id;
   $('#acctRow').hidden=false;cloudEmail=u.email||'';$('#fbRow').hidden=false;$('#pFb').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';

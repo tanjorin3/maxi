@@ -2667,7 +2667,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.10.3';
+const APP_V='2026.12.10.4';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -2722,8 +2722,8 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>the
 function themeMeta(){requestAnimationFrame(()=>{const c=getComputedStyle(document.body).backgroundColor;document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c)})}
 function applyTheme(){document.documentElement.setAttribute('data-skin',skinId());applyFonts();themeMeta();const t=S.settings.theme||'system';if(t==='system')document.documentElement.removeAttribute('data-app-theme');else document.documentElement.setAttribute('data-app-theme',t);if(view==='planner'&&mode!=='month')drawInk()}
 function renderPrefs(){$('#title').textContent=view==='style'?'Personalize':'Settings';const sg=$('#skinGrid');if(!sg.children.length)sg.innerHTML=SKINS.map(([id,n,cute,v])=>`<button type="button" class="skin" data-skin="${id}" aria-pressed="false" aria-label="${n} theme: ${esc(v)}" title="${esc(v)}"><span class="cv"><span>max<em>i</em></span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></span><span class="pg"><span><i></i><i></i></span><b>${n}${cute?'<em aria-hidden="true">♥</em>':''}</b></span></button>`).join('');const sk=skinId();$$('#skinGrid .skin').forEach(b=>{const on=b.dataset.skin===sk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$$('#wsSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.ws===wkStart()));const t=S.settings.theme||'system';$$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  const hl=h=>h===24?'12a (midnight)':(h%12||12)+(h<12?'a':'p');
-  $('#dayFrom').innerHTML=[4,5,6,7,8,9,10].map(h=>`<option value="${h}" ${h===H0?'selected':''}>${hl(h)}</option>`).join('');
+  const hl=h=>h===24||h===0?'12a (midnight)':(h%12||12)+(h<12?'a':'p');
+  $('#dayFrom').innerHTML=[0,1,2,3,4,5,6,7,8,9,10].map(h=>`<option value="${h}" ${h===H0?'selected':''}>${hl(h)}</option>`).join('');
   $('#dayTo').innerHTML=[18,19,20,21,22,23,24].map(h=>`<option value="${h}" ${h===H1?'selected':''}>${hl(h)}</option>`).join('');
   $('#prefSample').hidden=!S.sample;renderFonts()}
 $('#skinGrid').onclick=e=>{const b=e.target.closest('.skin');if(!b)return;S.settings.skin=b.dataset.skin;save();applyTheme();renderPrefs()};

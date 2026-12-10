@@ -1504,7 +1504,7 @@ function seed(){
   ev('Study: Patho ch. 18 renal','study',at(5,15),at(5,16,30));
   const days={};days[dk(new Date())]={todo:[{t:'Finish care plan nursing diagnoses',d:false,p:true},{t:'Drug cards: anticoagulants',d:false},{t:'Email clinical instructor about Friday',d:true},{t:'Print SBAR sheet',d:false},{t:'Pick up pay stub',d:false}]};
   const g0={id:'g0',title:'Patho exam 3',due:at(9,9),hours:4,time:true};E.forEach(e=>{if(e.title.startsWith('Study: Patho'))e.goal='g0'});
-  return {v:1,sample:true,goals:[g0],dismissed:[],labels:L,events:E,days,hidden:[],settings:{goal:1200,tax:10,target:12,block:50,from:'08:00',to:'22:00',pcal:true},pomo:{log:[]},saved:Date.now()};
+  return {v:1,sample:true,goals:[g0],dismissed:[],labels:L,events:E,days,hidden:[],settings:{goal:1200,tax:10,target:12,block:50,from:'08:00',to:'22:00',pcal:false},pomo:{log:[]},saved:Date.now()};
 }
 
 /* ---------- state & persistence ---------- */
@@ -2033,10 +2033,12 @@ const shortH=m=>fH(m/60);
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const longDate=d=>{const m=MON[d.getMonth()];return(m.length>4?m.slice(0,3)+'.':m)+' '+ord(d.getDate())};
 const hm=m=>m<60?m+'m':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'');
+// Logging focus sessions to the calendar is off until the person ticks it (Dec 10 2026, owner's request). Older data had pcal:true by default, so it only counts once they chose it (pcalOk).
+const pcalOn=()=>!!(S.settings.pcal&&S.settings.pcalOk);
 function renderStudy(){
   $('#title').textContent='Study';
   S.goals=S.goals||[];S.dismissed=S.dismissed||[];S.goals.forEach(g=>{if(!g.label&&g.ev){const e=S.events.find(e=>e.id===g.ev.split("@")[0]);if(e)g.label=e.label}});
-  const st=S.settings,now=new Date();$('#sTarget').value=st.target;$('#sBlock').value=st.block;$('#sFrom').value=st.from;$('#sTo').value=st.to;$('#pcal').checked=!!st.pcal;
+  const st=S.settings,now=new Date();$('#sTarget').value=st.target;$('#sBlock').value=st.block;$('#sFrom').value=st.from;$('#sTo').value=st.to;$('#pcal').checked=pcalOn();
   const M=mon(now),sl=studyLabel(),done=hoursBy(M,now)[sl]||0,plan=hoursBy(now,addD(M,7))[sl]||0;
   $('#tgtTxt').textContent=`This week: ${fH(done)} studied · ${fH(plan)} planned · goal ${st.target}h`;$('#tgtPct').textContent=Math.round((done+plan)/st.target*100)+'%';
   const pc=x=>Math.min(100,x/st.target*100);
@@ -2132,7 +2134,7 @@ $('#v-study').addEventListener('click',e=>{const b=e.target.closest('[data-gsug]
 function studyLabel(){let l=S.labels.find(l=>/study/i.test(l.name));if(!l){l={id:'study',name:'Study',color:'#7c4dff',rate:0,track:false};S.labels.push(l)}return l.id}
 function addStudy(s){S.events.push({id:uid(),title:s.title,label:studyLabel(),start:iso(s.s),end:iso(s.e)})}
 ['sTarget','sBlock','sFrom','sTo'].forEach(id=>$('#'+id).onchange=e=>{const k={sTarget:'target',sBlock:'block',sFrom:'from',sTo:'to'}[id];S.settings[k]=e.target.type==='number'?Math.max(1,+e.target.value||1):e.target.value;save();renderStudy()});
-$('#pcal').onchange=e=>{S.settings.pcal=e.target.checked;save()};
+$('#pcal').onchange=e=>{S.settings.pcal=e.target.checked;S.settings.pcalOk=1;save()};
 
 /* ---------- pomodoro ---------- */
 const PM={focus:[25,'Focus'],short:[5,'Short break'],long:[15,'Long break']};
@@ -2153,7 +2155,7 @@ function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)
 function setMode(m){P={...P,m,left:PM[m][0]*60,run:false};renderPomo()}
 function finish(){
   if(P.m==='focus'){P.count++;const sub=$('#psub').value||'Study';S.pomo.log.push({d:dk(new Date()),min:25,s:sub});
-    if(S.settings.pcal){const e=new Date(),s=new Date(+e-25*6e4);S.events.push({id:uid(),title:'Pomodoro: '+sub,label:studyLabel(),start:iso(s),end:iso(e)})}save();setMode(P.count%4?'short':'long')}
+    if(pcalOn()){const e=new Date(),s=new Date(+e-25*6e4);S.events.push({id:uid(),title:'Pomodoro: '+sub,label:studyLabel(),start:iso(s),end:iso(e)})}save();setMode(P.count%4?'short':'long')}
   else setMode('focus');chime();toast(P.m==='focus'?'Break over. Ready to focus?':'Nice work. Take a break.');if(view==='planner')render();
 }
 setInterval(()=>{if(!P.run)return;P.left=(P.end-Date.now())/1000;if(P.left<=0){P.run=false;finish()}renderPomo()},250);
@@ -2625,7 +2627,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.10.1';
+const APP_V='2026.12.10.2';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

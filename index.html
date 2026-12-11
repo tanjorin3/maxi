@@ -1403,7 +1403,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <h2 id="aTitle">Sign in</h2>
   <p class="sub" id="aSub" hidden></p>
   <label class="fld" for="aEmail" id="aEmailWrap">Email<input type="email" id="aEmail" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
-  <label class="fld" for="aPw" id="aPwWrap">Password<input type="password" id="aPw" autocomplete="current-password" aria-describedby="aPwHint"><small class="ahint" id="aPwHint" hidden>At least 6 characters</small></label>
+  <label class="fld" for="aPw" id="aPwWrap">Password<input type="password" id="aPw" autocomplete="current-password" aria-describedby="aPwHint"><small class="ahint" id="aPwHint" hidden>At least 8 characters</small></label>
   <p class="amsg" id="aMsg" role="status"></p>
   <button class="btn pri" id="aGo">Sign in</button>
   <p class="aterms" id="aTerms" hidden>By creating an account, you agree to maxi's <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
@@ -2286,7 +2286,8 @@ let sampleFn=null,imgOK=false,shotBlob=null;
 function setShotStatus(t,busy){$('#shotStatus').innerHTML=(busy?'<span class="spin"></span>':'')+esc(t)}
 async function shrink(file){const url=URL.createObjectURL(file);const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url});const k=Math.min(1,2000/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);$('#shotImg').src=url;$('#shotImg').hidden=false;return new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.9))}
 // Free reader: Tesseract OCR runs on the device (nothing leaves it), then ocrShifts() turns the text into shifts.
-const OCR_JS='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';let ocrWorker=null;
+// On maxi's own site the library is served from maxi itself (vendor/), so no outside server runs code next to people's sign-in.
+const OCR_JS=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'/vendor/tesseract-7.0.0.min.js':'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';let ocrWorker=null;
 async function ocrText(blob){
   if(!window.Tesseract)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=OCR_JS;sc.onload=ok;sc.onerror=()=>no({code:'ocr_load'});document.head.appendChild(sc)});
   if(!ocrWorker)ocrWorker=await Tesseract.createWorker('eng');
@@ -2666,7 +2667,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.10.5';
+const APP_V='2026.12.11';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -2748,7 +2749,7 @@ async function syncDown(){
 }
 
 /* ---------- accounts (outside Claude: Supabase logins + cloud saving) ---------- */
-const SB_URL='https://bhuiqfgqppynxzcxmskz.supabase.co',SB_KEY='sb_publishable_NlvW_u9Ot91Pb71HV7K0aA_9h3h7GVT',SB_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+const SB_URL='https://bhuiqfgqppynxzcxmskz.supabase.co',SB_KEY='sb_publishable_NlvW_u9Ot91Pb71HV7K0aA_9h3h7GVT',SB_JS=API?'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js':'/vendor/supabase-js-2.120.0.js'; // self-hosted on maxi's site (see vendor/)
 let sb=null,aMode='in',aBusy=false;
 // Same shape as Claude's db, so save/ink code works unchanged. Row-level security keeps each person to their own rows.
 function sbDb(uid){return{collection:()=>({doc:k=>({
@@ -2758,7 +2759,7 @@ const AUTH={
   in:{t:'Sign in',s:'',q:true,b:'Sign in',sw:'New here? Create an account',pw:true,f:true},
   up:{t:'Create your account',s:'Use any email. You\'ll sign in with it on each device.',b:'Create account',sw:'Have an account? Sign in',pw:true,f:false},
   forgot:{t:'Reset your password',s:'We\'ll email you a link to choose a new one.',b:'Send reset link',sw:'Back to sign in',pw:false,f:false},
-  reset:{t:'Choose a new password',s:'At least 6 characters.',b:'Save password',sw:'',pw:true,f:false}};
+  reset:{t:'Choose a new password',s:'At least 8 characters.',b:'Save password',sw:'',pw:true,f:false}};
 function showAuth(m,msg,err){aMode=m;const a=AUTH[m];$('#auth').hidden=false;$('#app').inert=true;if(S.sample&&!(view==='planner'&&mode==='week'))go('week');
   $('#aTitle').textContent=a.t;$('#aSub').textContent=a.s;$('#aSub').hidden=!a.s;$('#aQuote').hidden=!a.q;$('#aGo').textContent=a.b;$('#aSwap').textContent=a.sw;$('#aSwap').hidden=!a.sw;
   $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;$('#aTerms').hidden=m!=='up';$('#aPwHint').hidden=m!=='up';$('#aHome').hidden=!(m==='in'||m==='up');
@@ -2791,7 +2792,7 @@ $('#aForgot').onclick=()=>showAuth('forgot');
 $('#authForm').onsubmit=async e=>{e.preventDefault();if(aBusy||!sb)return;
   const em=$('#aEmail').value.trim(),pw=$('#aPw').value,here=location.origin+(HOME_URL?'/':location.pathname);
   if(aMode!=='reset'&&!/^\S+@\S+\.\S+$/.test(em))return aMsg('Enter your email address.',1);
-  if(AUTH[aMode].pw&&pw.length<6)return aMsg('Passwords need at least 6 characters.',1);
+  if(AUTH[aMode].pw&&pw.length<(aMode==='in'?6:8))return aMsg(aMode==='in'?'Passwords need at least 6 characters.':'Choose a password with at least 8 characters.',1);
   aBusy=true;$('#aGo').disabled=true;aMsg('One moment…');
   try{
     if(aMode==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}

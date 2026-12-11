@@ -74,7 +74,9 @@ module.exports = async (req, res) => {
   try { user = await signedInUser(req); } catch (e) {}
   if (!user) return res.status(401).json({ error: 'sign_in' });
 
-  const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
+  let b = req.body;
+  if (typeof b === 'string') { try { b = JSON.parse(b || '{}'); } catch (e) { b = {}; } }
+  b = b || {};
   const kind = KINDS[b.kind] ? b.kind : 'work';
   const name = String(b.name || '').slice(0, 60);
   const today = /^\d{4}-\d\d-\d\d$/.test(b.today) ? b.today : new Date().toISOString().slice(0, 10);

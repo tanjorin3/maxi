@@ -2697,9 +2697,12 @@ function shHead(x,C,F,big,sub,right,rsub){const H=210;x.fillStyle=C.cover;x.fill
   x.textAlign='right';x.font=`800 54px ${F.d}`;x.fillText(right,SHW-64,rsub?114:136);x.globalAlpha=.82;x.font=`600 28px ${F.t}`;x.fillText(rsub,SHW-64,160);x.globalAlpha=1;return H}
 function shFoot(x,C,F){const Y=SHH-92;x.fillStyle=C.line;x.fillRect(0,Y,SHW,2);shLogo(x,C,F,56,Y+22);
   x.font='800 34px Figtree,system-ui,sans-serif';const lx=56+46+14+x.measureText('maxi').width+22;x.fillStyle=C.line;x.fillRect(lx,Y+30,2,32);
-  x.textAlign='left';x.textBaseline='middle';x.font=`600 22px ${F.t}`;x.fillStyle=C.soft;const pl='Plan yours free at ',pw=x.measureText(pl).width;x.fillText(pl,lx+20,Y+46);x.font=`800 22px ${F.t}`;x.fillStyle=C.cover;x.fillText('maxicalendar.com',lx+20+pw,Y+46);
   const [f,t]=shWin();x.textAlign='right';x.textBaseline='middle';x.font=`600 24px ${F.t}`;x.fillStyle=SHFREE;
   const k=f===0&&t===24?'Free time counted all day':`Free time counted ${shHr(f)}–${shHr(t)}`;x.fillText(k,SHW-56,Y+46);const kw=x.measureText(k).width;
+  // the plug shrinks if it would run into the free-time key
+  const room=SHW-56-kw-40-24-(lx+20),pl='Plan your week for free at ',url='maxicalendar.com';let fs=22,pw,uw;
+  for(;fs>14;fs--){x.font=`600 ${fs}px ${F.t}`;pw=x.measureText(pl).width;x.font=`800 ${fs}px ${F.t}`;uw=x.measureText(url).width;if(pw+uw<=room)break}
+  x.textAlign='left';x.font=`600 ${fs}px ${F.t}`;x.fillStyle=C.soft;x.fillText(pl,lx+20,Y+46);x.font=`800 ${fs}px ${F.t}`;x.fillStyle=C.cover;x.fillText(url,lx+20+pw,Y+46);
   x.fillStyle=shHatch(x);shRR(x,SHW-56-kw-40,Y+34,26,26,6);x.fill();x.strokeStyle='rgba(18,160,138,.55)';x.lineWidth=2;x.stroke()}
 const shName=o=>$('#shNames').checked?o.ev.title:'Busy';
 const shCol=o=>$('#shNames').checked?o.c:'#7b8194';

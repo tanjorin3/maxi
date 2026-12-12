@@ -245,6 +245,11 @@ button{cursor:pointer}
 .todo .tpri svg{transform:rotate(35deg);transition:transform .15s}
 .todo .tpri.on{color:#e5303a;opacity:1}
 .todo .tpri.on svg{fill:currentColor;transform:rotate(0)}
+.todo label{align-items:flex-start}
+.todo input[type=checkbox]{margin-top:8px}
+.todo .x,.todo .tpri{margin-top:3px}
+.todo .since{margin-top:11px}
+.todo .tdt{resize:none;overflow:hidden;display:block;white-space:pre-wrap;overflow-wrap:anywhere;height:36px;color:inherit}
 .todo .since{flex:none;font-size:11px;color:var(--soft);white-space:nowrap}
 .notes{flex:1;min-height:110px;border-radius:10px;background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/20px 20px}
 .empty{color:var(--soft);font-size:14px;padding:2px 0}
@@ -791,7 +796,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pempty{padding:18px 16px;color:var(--soft);font-size:14.5px;margin:0}
 .phone .todo{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:2px 14px}
 .phone .todo label:last-child{border-bottom:0}
-.phone .todo .x,.phone .todo .tpri{width:40px;height:40px}
+.phone .todo .x,.phone .todo .tpri{width:40px;height:40px;margin-top:-2px}
 .phone .todo .tpri{margin-right:-10px}
 .phone .todo .since{display:none}
 /* week and month */
@@ -1911,7 +1916,7 @@ function render(){
   $('#clearSample').hidden=!S.sample;
   sampNote();
   renderSide();
-  if(view==='planner')renderPlanner();
+  if(view==='planner'){renderPlanner();tdFitAll()}
   if(view==='study')renderStudy();
   if(view==='money')renderMoney();
   if(view==='import'){$('#title').textContent='Import';renderCals()}
@@ -2149,7 +2154,7 @@ function todoRows(k){const rows=[];
   ((S.days[k]||{}).todo||[]).forEach((x,i)=>rows.push({k,i,x,done:x.d&&(!x.p||(x.dd||k)<=k)}));return rows}
 const PIN='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
 function todoHTML(k){return todoRows(k).map(r=>{const id=r.k+'|'+r.i,x=r.x;
-  return `<label class="${r.done?'done':''}${x.p?' pri':''}"><input type="checkbox" data-td="${id}" ${r.done?'checked':''}><input class="line-in" data-tt="${id}" value="${esc(x.t)}" aria-label="To-do">${r.c?`<small class="since">since ${MON[pd(r.k).getMonth()].slice(0,3)} ${pd(r.k).getDate()}</small>`:''}<button type="button" class="tpri${x.p?' on':''}" data-tp="${id}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Pinned: stays on your list until done':'Pin to keep on my list'}" title="${x.p?'Pinned: stays on your list each day until checked off':'Pin to keep this on my list until it’s done'}">${PIN}</button><button type="button" class="x" data-tx="${id}" aria-label="Remove">×</button></label>`}).join('')}
+  return `<label class="${r.done?'done':''}${x.p?' pri':''}"><input type="checkbox" data-td="${id}" ${r.done?'checked':''}><textarea class="line-in tdt" data-tt="${id}" rows="1" enterkeyhint="done" aria-label="To-do">${esc(x.t)}</textarea>${r.c?`<small class="since">since ${MON[pd(r.k).getMonth()].slice(0,3)} ${pd(r.k).getDate()}</small>`:''}<button type="button" class="tpri${x.p?' on':''}" data-tp="${id}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Pinned: stays on your list until done':'Pin to keep on my list'}" title="${x.p?'Pinned: stays on your list each day until checked off':'Pin to keep this on my list until it’s done'}">${PIN}</button><button type="button" class="x" data-tx="${id}" aria-label="Remove">×</button></label>`}).join('')}
 /* open to-dos for a day, for the Week/Month marker. Pinned ones carried from earlier days count only up to today, so future days aren't all marked. */
 function tdOpen(k){const t=dk(new Date());return todoRows(k).filter(r=>!r.done&&(!r.c||k<=t)).length}
 const TDI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5"/><path d="M4.8 8.2l2.2 2.2 4.2-4.6"/></svg>';
@@ -2164,7 +2169,12 @@ $('#pages').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.tt){const r=tdRef(t.dataset.tt);if(r){r.x.t=t.value;save()}}
   else if(t.dataset.td){const r=tdRef(t.dataset.td);if(!r)return;r.x.d=t.checked;trk(t.checked?'todo_done':'todo_undone',{pin:r.x.p?1:0});if(t.checked&&r.x.p)r.x.dd=dk(cur);else delete r.x.dd;save();t.closest('label').classList.toggle('done',t.checked);if(PH)render()}
 });
-$('#pages').addEventListener('keydown',e=>{if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({i:uid(),t:e.target.value.trim(),d:false});trk('todo_add');save();render();$('#tdNew')?.focus()}});
+/* to-dos wrap onto more lines (owner, Dec 12 2026): each one is a one-row textarea that grows to fit; Enter finishes editing instead of adding a line break */
+function tdFit(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+function tdFitAll(){for(const t of $$('#pages .tdt'))tdFit(t)}
+new ResizeObserver(()=>{if(view==='planner'&&mode==='day')tdFitAll()}).observe($('#pages'));
+$('#pages').addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('tdt'))return;if(/\n/.test(t.value)){const c=t.selectionStart;t.value=t.value.replace(/\s*\n\s*/g,' ');t.selectionStart=t.selectionEnd=Math.min(c,t.value.length)}tdFit(t)});
+$('#pages').addEventListener('keydown',e=>{if(e.target.classList.contains('tdt')&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({i:uid(),t:e.target.value.trim(),d:false});trk('todo_add');save();render();$('#tdNew')?.focus()}});
 const shift=n=>{if(mode==='day')cur=addD(cur,n);else if(mode==='week')cur=addD(cur,7*n);else cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
 $('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);
 $('#today').onclick=()=>{cur=sod(new Date());miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
@@ -3033,7 +3043,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.12o';
+const APP_V='2026.12.12p';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

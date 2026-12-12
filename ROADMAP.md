@@ -1,7 +1,115 @@
-# maxi: plans to keep in mind (not started)
+# maxi roadmap
 
-- **iPhone, next steps (first version built Dec 7 2026):** widgets and notifications ("Clinical in 1 hour") need the native app; maybe a lock-screen Pomodoro.
-- **Simpler first look for new users:** start with an empty planner instead of sample data, show fewer things at once, and reveal more as people use it.
-- **Tutorial / onboarding** once the app is in its full form.
-- **Native iPad app later:** Canvas link auto-sync (some schools' feeds only let apps read them, not web pages), Pencil double-tap and squeeze to switch to the eraser, and spacing for a full screen without Claude's bar.
-- **Public contact address:** consider support@maxicalendar.com so people can reach you without signing in (the privacy page only points to Send feedback).
+Rewritten Dec 12 2026. Nothing below is built yet unless it says so. When the owner says "just keep it in mind", the idea goes here and isn't built.
+
+**What maxi is going for:** Google and Apple Calendar show you your time but don't help you use it. Notion can do almost anything, but only after you build the system yourself. maxi comes ready to use for people whose weeks don't fit a 9-to-5: students who work, shift workers, people with more than one job, side hustlers and caregivers. Its edge is that it understands **free time, shifts, money and focus** together, and it feels like a real planner (Apple Pencil, themes, handwriting headings).
+
+## Suggested order
+
+1. **Focus page** (small change, opens maxi up to people out of school)
+2. **Sunday Reset** (the weekly habit that brings people back)
+3. **Circles** (friends and groups; profiles are already live)
+4. **Money upgrades**
+5. **Separate planners** (trips and other projects)
+6. **Native app** (App Store, widgets, notifications)
+
+The "Stand out" ideas further down can slot in anywhere.
+
+---
+
+## 1. Focus page (Study for people out of school)
+
+People who aren't in school see **Focus** where students see Study. The profile already asks what someone uses maxi for (school, work, clinicals, volunteering, other), so maxi can pick Study or Focus from that answer, with a switch in Settings.
+
+- **Current project:** one or more projects you're working on (a certification, a side business, a portfolio, learning guitar, marathon training), each with a goal in hours and an optional deadline. Same time picker as Study: maxi shows your free slots and you tap the ones you want. Nothing is planned for you automatically.
+- **Pomodoro for that project:** the timer (and the full-screen timer) is tied to the project you pick, and the time counts toward its goal.
+- **Tasks for the shift:** a short checklist attached to a shift ("restock, close register, email manager") that shows when the shift starts and on the Today screen. Repeating shifts can reuse the same list.
+- **Progress:** hours put in this week, streak of days worked on it (feeds the solo streak in Circles), how far from the goal.
+- Students who also have a side project could see both, Study and Focus, on one page.
+
+## 2. Sunday Reset
+
+A short guided weekly check-in, a few minutes long. A reminder on Sunday (the time is the person's choice, and it can be turned off): **"Sunday Reset! Let's set your week straight!"**
+
+Steps, one screen each, with Skip on every step:
+1. **Look back:** last week at a glance. Hours worked, earned, studied or focused, to-dos done, what didn't get done (move it to this week with one tap).
+2. **Look ahead:** the coming week, with free hours per day and warnings like "Thursday has no break between class and your shift" or "52 hours booked and no day off".
+3. **Fix things:** drag events, cross off what's not happening, add missing shifts (Snap shifts right there), update calendar links.
+4. **Pick your top 3** for the week. They pin to the top of every day until done.
+5. **Place your focus time:** open the time picker for exams, assignments or projects due soon.
+6. **Done:** a small summary card that can be shared as a picture ("My week: 3 shifts, 2 exams, 14 free hours").
+
+Notes: the reminder needs notifications (web push works once maxi is added to the Home Screen on iPhone/iPad; otherwise a banner the first time maxi opens on Sunday). Keep a history of past resets so people can see their weeks over time.
+
+## 3. Circles (friends and groups)
+
+Profiles (name, @username, bio, picture) are built and live. Circles is the tab that uses them. The grayed "Coming soon" row is already in the iPad sidebar.
+
+- **Friends:** add people by @username, a QR code, or a link. Requests must be accepted.
+- **Groups:** study groups, coworkers, roommates, a family, a club. Anyone can start one and invite people.
+- **"When are we all free?"**: the group's shared free time, shown as overlapping free blocks, without showing what anyone's events are (just Busy, like the Share picture's Busy mode). Pick a slot and send everyone an invite that drops into their maxi.
+- **Shared plans:** a group event or study session appears on everyone's calendar; a group to-do list (who's bringing what, project tasks with a person assigned).
+- **Focus together:** start a group Pomodoro so friends study or work "in the same room" from different places, with a live timer everyone sees.
+- **Streaks** (owner's request): a **solo streak** for days in a row you studied or focused (a Pomodoro or a study/focus session counts), shown on your profile if you choose, and **group streaks** that a whole group keeps alive together (for example, every member focuses at least once that day, or the group hits a weekly hours goal). Gentle, not guilt-trippy: a "freeze" day or two per month so one bad shift week doesn't wipe it out, and a nudge like "2 of 4 have focused today, keep the streak going". Friends can cheer each other on.
+- **Privacy first:** each person chooses what friends see (nothing, Busy/Free only, or event names per label). The "what do you use maxi for" answer is never shown to others. Blocking and reporting are needed before launch (App Store rule for social features).
+- Later: share a whole planner with a group (see Separate planners), a group chat or comments on shared events.
+
+## 4. Money page upgrades
+
+maxi already tracks hours and pay per label, with an optional income goal.
+
+- **Paycheck preview:** "This week you'll make about $412 after tax," with pay dates per job (weekly, every 2 weeks, twice a month) shown on the calendar.
+- **Overtime and hour limits:** warn before going over 40 hours, or over a limit you set (for example a student work-hours cap or a visa limit).
+- **Tips** logged on each shift, and shift differentials (nights, weekends, holidays pay more).
+- **Several jobs side by side**, with which one pays best per hour after travel time.
+- **Bills and due dates:** rent, phone, subscriptions, tuition, loan payments as reminders on the calendar, plus "rent is due 2 days before payday" warnings.
+- **Savings goals:** "Spring break trip: $600 by March 1, you're at $240," fed by hours worked.
+- **Spending check-in (optional):** a simple weekly "what did you spend" number, not a full budget app.
+- **Hours report:** a shareable or printable summary per job or per client (useful for freelancers, babysitters, tutors, and for checking a paycheck is right).
+- **Year view:** total earned this year, for taxes.
+
+## 5. Separate planners (trips and other projects)
+
+People already use maxi to plan trips. Let them start a **new planner** for one thing: a trip, a move, a wedding, a semester abroad, a big event.
+
+- Tapping the planner button (or "+ New planner") makes a planner with its own name, dates, cover color and icon.
+- Inside: an **itinerary** (day by day), a **packing or to-do list**, a **budget** (ties into Money: saved so far, planned spending), notes and handwriting pages, and places with addresses.
+- Its events still show on the main calendar (in the planner's color), so nothing is missed, and can be hidden like a label.
+- Ready-made templates: Trip, Move, Event, Exam season, Job hunt.
+- With Circles: share a trip planner with the friends going, and everyone can add to it.
+- When it's over, it's archived and can be shared as a recap picture.
+
+## Stand out from Notion and Google/Apple Calendar
+
+Ideas that play to what maxi already does well.
+
+- **"Do I have time for this?"** Type a task and how long it takes ("4 hour care plan"), and maxi shows where it fits before the due date, with your shifts and commitments already accounted for.
+- **Free time as the main thing:** a free-hours number on every day, week and month (the Share picture already calculates it), and a "free tonight?" view on the phone.
+- **Shift-aware planning:** after a night shift maxi suggests a sleep block and keeps the next morning clear; warns about "clopens" (closing then opening).
+- **Leave-by times:** travel time between places, so maxi can say "leave by 6:40 for clinicals" and flag back-to-back plans that can't really happen.
+- **Snap anything:** screenshot reading for more than shift schedules: an appointment card, a syllabus, a flyer, a wedding invite. Plus typing plainly: "dentist thursday 3pm".
+- **Work back from a deadline:** for a big exam or project, maxi suggests checkpoints (start reading, first draft, review) and you choose which to keep.
+- **Handwriting that does things (iPad):** a brain-dump page where handwritten lines become to-dos, and a short daily reflection page.
+- **Monthly recap:** a "Wrapped"-style picture at the end of each month or semester: hours worked, earned, studied, busiest day, longest focus streak. Built for sharing, and it advertises maxi.
+- **Semester and year view:** a whole term on one page (exams, breaks, clinical rotations, paydays) so people can see crunch weeks coming.
+- **Balance check:** a gentle weekly warning when work, school and sleep don't leave room for rest. Part of the Sunday Reset.
+- **Life admin:** renewals and deadlines that are easy to forget (license and CPR renewals, CEUs, car registration, financial aid forms) as repeating reminders.
+
+## Native app (App Store)
+
+Things a website can't do well, saved for the iPhone and iPad app:
+
+- **Widgets:** Today's schedule, next event, free hours today, Pomodoro.
+- **Live Activity countdown** on the Lock Screen and Dynamic Island: "Clinical in 45 min", or the Pomodoro timer.
+- **Push reminders:** "Shift in 1 hour", "Assignment due tonight", the Sunday Reset. (Web push already works for people who add maxi to their Home Screen, so a first version can come before the app.)
+- **Canvas auto-sync** for schools whose feeds only let apps read them, not web pages.
+- **Apple Pencil double-tap and squeeze** to switch to the eraser.
+- **Full-screen spacing** without the browser's bars.
+- Sign in with Apple and Google are already built on the website, ready for the App Store.
+
+## Smaller things to keep in mind
+
+- **Simpler first look for new users:** start with an empty planner instead of sample data (there's now a notice to clear it), show fewer things at once and reveal more as people use it.
+- **Tutorial / onboarding** once the app is in its full form. Keep it to a few one-line tips with pictures.
+- **Public contact address:** consider support@maxicalendar.com so people can reach maxi without signing in (the privacy page only points to Send feedback).
+- **Privacy text:** every new feature that stores or shares something (Circles, notifications, shared planners) needs the privacy page updated before launch.

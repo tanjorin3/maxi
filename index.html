@@ -651,6 +651,24 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .achk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink);cursor:pointer;margin:-2px 0 0}.achk[hidden]{display:none}
 .achk input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--cover)}.achk a{color:var(--acctext,#2443c9);font-weight:650}
 .achk.need span{color:#d9480f}.achk.need input{outline:2px solid #d9480f;outline-offset:2px;border-radius:4px}
+#profScrim{z-index:94}
+.modal.prof{width:min(480px,100%);gap:14px}.modal.prof .sub{margin:-6px 0 0;font-size:14.5px;line-height:1.45}.pfstep{display:grid;gap:14px}.pfstep[hidden],.modal.prof .fld[hidden]{display:none}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:light-dark(var(--cover),color-mix(in srgb,var(--acctext,#2443c9) 70%,#000));color:#fff;display:grid;place-items:center;font:800 22px/1 Figtree,system-ui,sans-serif;overflow:hidden;border:0;padding:0;text-transform:lowercase}
+.av img{width:100%;height:100%;object-fit:cover;display:block}.av svg{opacity:.85}
+.av.big{width:84px;height:84px;font-size:42px;cursor:pointer;position:relative}
+.pfpic{display:flex;align-items:center;gap:16px}.pfpic>div{display:flex;gap:8px;flex-wrap:wrap}.pfpic .btn[hidden]{display:none}
+.pfat{display:flex;align-items:center;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding-left:12px}.pfat:focus-within{outline:2px solid var(--cover);outline-offset:-1px}
+.pfat>span{color:var(--soft);font-weight:700;font-size:16px}.pfat input{border:0!important;background:none!important;padding-left:2px!important;outline:none;height:42px!important}
+.modal.prof .mrow{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:12px 20px 20px;background:var(--paper);border-top:1px solid var(--line)}.phone .modal.prof .mrow{bottom:calc(-20px - env(safe-area-inset-bottom));margin-bottom:calc(-20px - env(safe-area-inset-bottom));padding-bottom:calc(20px + env(safe-area-inset-bottom))}.modal.prof .status{margin:0;min-height:0}.modal.prof .status:empty{display:none}.pfh{font-weight:600;min-height:16px}.pfh.ok{color:#14894e}.pfh.bad{color:#d9480f}.fld small.opt{font-weight:500}
+.pfbio{display:flex;justify-content:flex-end;font-weight:500}
+.pfuses{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pfuse{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:15.5px;text-align:left;cursor:pointer}
+.pfuse i{font-style:normal;font-size:20px}.pfuse[aria-pressed=true]{border-color:var(--acctext,#2443c9);background:color-mix(in srgb,var(--acctext,#2443c9) 12%,var(--paper))}
+.pfuse[aria-pressed=true]::after{content:"✓";margin-left:auto;color:var(--acctext,#2443c9);font-weight:800}
+.profcard{display:flex;align-items:center;gap:16px;margin-bottom:14px;padding:16px 18px}.profcard .av{width:60px;height:60px;font-size:30px}
+.profcard .pci{flex:1;min-width:0}.profcard b{display:block;font-size:17px}.profcard .ph{color:var(--soft);font-weight:600;font-size:14px}
+.profcard p{margin:4px 0 0;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.pmore .plist>button.pprof{min-height:76px}#pProfL{margin-bottom:4px}.pprof .av{width:48px;height:48px;font-size:24px}.pprof span small{display:block;color:var(--soft);font-weight:600;font-size:13px}
 #tosScrim{z-index:95}.asoc{display:grid;gap:10px}.asoc[hidden]{display:none}
 .aor{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;font-weight:600;margin:-2px 0}.aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--line)}
 .soc{height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650;font-size:16px;border:1px solid transparent;cursor:pointer}.soc[hidden]{display:none}.soc:disabled{opacity:.6}
@@ -1118,6 +1136,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <button class="btn pri" id="a2hsGo" hidden>Install maxi</button>
             <ol id="a2hsSteps"></ol>
           </div>
+          <div class="plist" id="pProfL" hidden><button type="button" class="pprof" id="pProf"></button></div>
           <div class="plist">
             <a href="#study"><i class="ic" style="--c:#7c4dff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.5 3 3 6 3s6-1.5 6-3V9"/></svg></i><span>Study plan<small>Pick times to study for exams</small></span><b class="go">›</b></a>
             <a href="#money"><i class="ic" style="--c:#10b981"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.8"/></svg></i><span>Money<small>Hours and pay from your shifts</small></span><b class="go">›</b></a>
@@ -1137,6 +1156,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <section class="view" id="v-prefs">
         <button type="button" class="gban" id="guideOpen"><i class="ic">?</i><span><b>How to use maxi<span class="gnew">New</span></b><small><span class="gpadonly">A quick guide to every page: Planner, Study, Money and Import.</span><span class="gphonly">How the pocket version works, and how it matches your iPad.</span></small></span><b class="go">›</b></button>
         <div class="pgrid pone">
+        <div class="card profcard" id="profCard" hidden></div>
         <div class="card">
           <div class="prow"><div><b>Week starts on</b><small>For the week page, month page and weekly totals</small></div><div class="seg" id="wsSeg"><button data-ws="0">Sunday</button><button data-ws="1">Monday</button></div></div>
           <div class="prow"><div><b>Planner hours</b><small>The hours shown on day and week pages</small></div><div style="display:flex;gap:8px;align-items:center"><select id="dayFrom" aria-label="Day starts"></select><span>to</span><select id="dayTo" aria-label="Day ends"></select></div></div>
@@ -1179,6 +1199,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <h4>What maxi keeps</h4>
 <ul>
 <li><b>Your account:</b> your email address and password. Passwords are stored scrambled (hashed) by our sign-in provider, so nobody, including us, can read them. If you sign in with Apple or Google instead, maxi gets your email address (with Apple you can hide it, and Apple then gives us a private relay address) and, from Google, your name and profile picture. maxi never sees your Apple or Google password. We also keep the date you agreed to these terms.</li>
+<li><b>Your profile:</b> your first name, last name if you add one, your @username, bio, profile picture, and what you said you use maxi for. Right now only you can see your profile. When friends and groups arrive, we'll tell you what others can see before anything is shown to them. Pictures are shrunk on your device before upload. Deleting your account deletes your profile.</li>
 <li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, to-dos, study goals, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
 <li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and maxi version, so we can write back.</li>
 <li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
@@ -1560,6 +1581,24 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p class="note" id="fbWhat" style="margin:-6px 0 0 28px"></p>
   <p class="status" id="fbStatus" role="status"></p>
   <div class="mrow"><button type="button" class="btn" id="fbNo">Cancel</button><button type="submit" class="btn pri" id="fbGo">Send</button></div>
+</form></div>
+<div class="scrim" id="profScrim"><form class="modal prof" id="profForm" role="dialog" aria-modal="true" aria-labelledby="profH" novalidate>
+  <div class="pfstep" id="pf1">
+    <h2 id="profH">Make your profile</h2>
+    <p class="sub" id="profSub">This is how friends will find you in Circles, coming soon to maxi. Only you can see it for now.</p>
+    <div class="pfpic"><button type="button" class="av big" id="pfAv" aria-label="Choose a profile picture"></button><div><button type="button" class="btn" id="pfPick">Add a photo</button><button type="button" class="btn" id="pfRm" hidden>Remove</button></div><input type="file" accept="image/*" id="pfFile" hidden></div>
+    <div class="grid2"><label class="fld" for="pfFirst">First name<input id="pfFirst" maxlength="40" autocomplete="given-name"></label><label class="fld" for="pfLast"><span>Last name <small class="opt">(optional)</small></span><input id="pfLast" maxlength="40" autocomplete="family-name"></label></div>
+    <label class="fld" for="pfHandle">Username<div class="pfat"><span>@</span><input id="pfHandle" maxlength="20" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" inputmode="email"></div><small class="pfh" id="pfHMsg" role="status"></small></label>
+    <label class="fld" for="pfBio"><span>Bio <small class="opt">(optional)</small></span><textarea id="pfBio" maxlength="160" rows="3" placeholder="Student, part-time barista, always studying"></textarea><small class="pfbio" id="pfBioN">0/160</small></label>
+  </div>
+  <div class="pfstep" id="pf2" hidden>
+    <h2 id="pf2H">What are you using maxi for?</h2>
+    <p class="sub">Pick all that fit. It helps us shape maxi around what you do.</p>
+    <div class="pfuses" id="pfUses"><button type="button" class="pfuse" data-u="school" aria-pressed="false"><i>🎓</i>School</button><button type="button" class="pfuse" data-u="work" aria-pressed="false"><i>💼</i>Work</button><button type="button" class="pfuse" data-u="clinicals" aria-pressed="false"><i>🩺</i>Clinicals</button><button type="button" class="pfuse" data-u="volunteer" aria-pressed="false"><i>🤝</i>Volunteering</button><button type="button" class="pfuse" data-u="other" aria-pressed="false" style="grid-column:1/-1"><i>✨</i>Something else</button></div>
+    <label class="fld" for="pfOther" id="pfOtherF" hidden><span>What else? <small class="opt">(optional)</small></span><input id="pfOther" maxlength="60" placeholder="Like sports, a side business, family"></label>
+  </div>
+  <p class="status" id="pfMsg" role="status"></p>
+  <div class="mrow"><button type="button" class="btn" id="pfNo">Not now</button><button type="submit" class="btn pri" id="pfGo">Next</button></div>
 </form></div>
 <div class="scrim" id="tosScrim"><form class="modal" id="tosForm" role="dialog" aria-labelledby="tosH" novalidate style="width:min(440px,100%)"><h2 id="tosH">One last step</h2><p class="sub">Welcome to maxi. Before you start, please read and agree to how maxi works and what it keeps.</p><label class="achk"><input type="checkbox" id="tosAgree"><span>I agree to maxi's <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></span></label><p class="amsg" id="tosMsg" role="status"></p><div class="mrow"><button type="button" class="btn" id="tosNo">Cancel and sign out</button><button class="btn pri" id="tosGo" disabled>Continue</button></div></form></div>
 <div class="scrim" id="delScrim"><form class="modal" id="delForm" role="dialog" aria-labelledby="delH" novalidate style="width:min(440px,100%)"><h2 id="delH">Delete your account?</h2><p class="sub">This permanently deletes your maxi account and everything in it on every device: events, to-dos, study plans, handwriting, settings and any feedback you sent. It can't be undone.</p><label class="fld" for="delTxt"><span>Type <b>delete</b> to confirm</span><input id="delTxt" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="amsg" id="delMsg" role="status"></p><div class="mrow"><button type="button" class="btn" id="delNo">Cancel</button><button class="btn pri" id="delGo" style="background:#d9480f;border-color:#d9480f" disabled>Delete my account</button></div></form></div>
@@ -2968,7 +3007,7 @@ const SHARE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=localStorage.getItem('maxi.a2hsDot')}catch(e){}
   $('#moreDot').hidden=!(PH&&on&&seen!=='1');el.hidden=!on;if(!on)return;
   // phone: top of More. iPad or computer: top of Settings
-  const home=PH?$('.pmore'):$('#v-prefs');if(el.parentNode!==home)home.prepend(el);
+  const home=PH?$('.pmore'):$('#v-prefs');if(el.parentNode!==home)home.prepend(el);pProfTop();
   $('#a2hsGo').hidden=!bip;
   const ipad=appleTouch&&!PH;
   $('#a2hsSteps').innerHTML=bip?'<li>Tap <b>Install maxi</b> above, then <b>Install</b>.</li>':ipad
@@ -2979,7 +3018,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.12k';
+const APP_V='2026.12.12l';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -3143,9 +3182,9 @@ $('#tosForm').onsubmit=async e=>{e.preventDefault();if(!$('#tosAgree').checked)r
   if(error){$('#tosGo').disabled=false;$('#tosMsg').textContent='Couldn\'t save that. Check your connection and try again.';return}
   trk('terms_ok');$('#tosScrim').classList.remove('on')};
 $('#tosNo').onclick=async()=>{trk('terms_no');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.replace('/')};
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.replace('/')};
 $('#signOut').onclick=()=>confirmBox('Sign out of maxi on this device?',async()=>{trk('sign_out');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
 $('#delTxt').oninput=()=>{$('#delGo').disabled=$('#delTxt').value.trim().toLowerCase()!=='delete'};
@@ -3154,14 +3193,107 @@ $('#delForm').onsubmit=async e=>{e.preventDefault();if($('#delTxt').value.trim()
   const {error}=await sb.rpc('delete_my_account');
   if(error){db=keep;$('#delGo').disabled=false;$('#delMsg').textContent='Couldn\'t delete your account. Check your connection and try again.';return}
   try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   $('#delMsg').textContent='Your account has been deleted.';setTimeout(()=>location.replace('/'),1500)};
+/* ---------- Profiles (website only; Supabase table public.profiles, see CLAUDE.md "Profiles") ----------
+   First name, optional last name, a unique @, bio, picture (a small JPEG kept in the row) and what they use maxi for.
+   Everyone signed in is asked once: right after sign-up, or on their next visit if they signed up before profiles. */
+let pfSugTok=0,prof=null,pfMode='new',pfAvData=null,pfHTouched=false,pfHOk=false,pfHT=null,pfHSeq=0,pfUser=null;
+const PF_USES={school:'School',work:'Work',clinicals:'Clinicals',volunteer:'Volunteering',other:'Something else'};
+const PF_CAM='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+try{const c=JSON.parse(localStorage.getItem('maxi.prof')||'null');if(c&&c.id)prof=c}catch(e){}
+function avHTML(p,cam){if(p&&p.avatar&&/^data:image\/(jpeg|png|webp);base64,/.test(p.avatar))return `<img src="${esc(p.avatar)}" alt="">`;
+  const f=(p&&p.first_name||'').trim();return f?esc([...f][0].toLowerCase()):(cam?PF_CAM:'')}
+function profName(p){return [p.first_name,p.last_name].filter(Boolean).join(' ')}
+function pProfTop(){const pm=$('.pmore'),l=$('#pProfL');if(pm&&l&&pm.firstElementChild!==l)pm.prepend(l)}
+function renderProf(){pProfTop();const card=$('#profCard'),row=$('#pProf');if(!card||!dbUser||!sb){if(card)card.hidden=true;$('#pProfL').hidden=true;return}
+  const p=prof&&prof.id===dbUser?prof:null;card.hidden=false;$('#pProfL').hidden=false;
+  if(p){card.innerHTML=`<div class="av">${avHTML(p)}</div><div class="pci"><b>${esc(profName(p))}</b><span class="ph">@${esc(p.handle)}</span>${p.bio?`<p>${esc(p.bio)}</p>`:''}</div><button class="btn" type="button" data-pf="edit">Edit profile</button>`;
+    row.innerHTML=`<span class="av">${avHTML(p)}</span><span>${esc(profName(p))}<small>@${esc(p.handle)}</small></span><b class="go">›</b>`}
+  else{card.innerHTML=`<div class="av">${PF_CAM}</div><div class="pci"><b>Your profile</b><span class="ph">Add your name, an @ and a picture, ready for Circles.</span></div><button class="btn pri" type="button" data-pf="new">Make your profile</button>`;
+    row.innerHTML=`<span class="av">${PF_CAM}</span><span>Make your profile<small>Your name, @ and picture</small></span><b class="go">›</b>`}}
+$('#profCard').onclick=e=>{const b=e.target.closest('[data-pf]');if(b)openProf(prof&&prof.id===dbUser?'edit':'new')};
+$('#pProf').onclick=()=>openProf(prof&&prof.id===dbUser?'edit':'new');
+async function profLoad(u){pfUser=u;if(prof&&prof.id!==u.id){prof=null;try{localStorage.removeItem('maxi.prof')}catch(e){}}renderProf();
+  let r;try{r=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle()}catch(e){return}
+  if(r.error||dbUser!==u.id)return;prof=r.data||null;try{prof?localStorage.setItem('maxi.prof',JSON.stringify(prof)):localStorage.removeItem('maxi.prof')}catch(e){}renderProf();
+  if(!prof)profAsk()}
+// Wait until the terms sheet, sign-in and home page are out of the way, then ask once per visit.
+function profAsk(){let later=false;try{later=sessionStorage.getItem('maxi.profLater')==='1'}catch(e){}if(later||prof)return;
+  const t=setInterval(()=>{if(!dbUser||prof){clearInterval(t);return}
+    if($('#tosScrim').classList.contains('on')||!$('#auth').hidden||!$('#home').hidden||document.querySelector('.scrim.on:not(#sampScrim)'))return;
+    clearInterval(t);openProf('new')},600)}
+function pfMetaFirst(){const md=pfUser&&pfUser.user_metadata||{};const n=(md.given_name||md.first_name||md.full_name||md.name||'').trim();return n?n.split(/\s+/)[0].slice(0,40):''}
+function pfMetaLast(){const md=pfUser&&pfUser.user_metadata||{};if(md.family_name)return String(md.family_name).slice(0,40);const n=(md.full_name||md.name||'').trim().split(/\s+/);return n.length>1?n.slice(1).join(' ').slice(0,40):''}
+function openProf(m){pfMode=m;const p=m==='edit'&&prof?prof:null;
+  $('#pfFirst').value=p?p.first_name:pfMetaFirst();$('#pfLast').value=p?p.last_name||'':pfMetaLast();$('#pfHandle').value=p?p.handle:'';$('#pfBio').value=p?p.bio||'':'';
+  pfAvData=p?p.avatar||null:null;pfHTouched=!!p;pfHOk=!!p;$('#pfHMsg').textContent='';$('#pfHMsg').className='pfh';
+  const us=p?p.uses||[]:[];$$('#pfUses .pfuse').forEach(b=>b.setAttribute('aria-pressed',us.includes(b.dataset.u)));$('#pfOther').value=p?p.uses_other||'':'';pfOtherShow();
+  $('#profH').textContent=p?'Edit profile':'Make your profile';$('#profSub').hidden=!!p;
+  $('#pf1').hidden=false;$('#pf2').hidden=!p;$('#pf2H').textContent=p?'What you use maxi for':'What are you using maxi for?';
+  $('#pfNo').textContent=p?'Cancel':'Not now';$('#pfGo').textContent=p?'Save':'Next';$('#pfGo').disabled=false;$('#pfMsg').textContent='';
+  pfBioN();pfAv();if(!p)pfSuggest();
+  $('#sampScrim').classList.remove('on');$('#profScrim').classList.add('on');trk('profile_open',{m});
+  if(!PH)setTimeout(()=>{try{$(p||$('#pfFirst').value?'#pfBio':'#pfFirst').focus({preventScroll:true})}catch(e){}},80)}
+function closeProf(){$('#profScrim').classList.remove('on');if(pfMode==='new'&&!prof){try{sessionStorage.setItem('maxi.profLater','1')}catch(e){}trk('profile_later')}sampNote()}
+function pfAv(){$('#pfAv').innerHTML=avHTML({first_name:$('#pfFirst').value,avatar:pfAvData},1);$('#pfPick').textContent=pfAvData?'Change photo':'Add a photo';$('#pfRm').hidden=!pfAvData}
+function pfBioN(){$('#pfBioN').textContent=[...$('#pfBio').value].length+'/160'}
+function pfOtherShow(){$('#pfOtherF').hidden=$('#pfUses [data-u=other]').getAttribute('aria-pressed')!=='true'}
+const pfClean=v=>v.toLowerCase().replace(/^@+/,'').replace(/[^a-z0-9_.]/g,'').replace(/\.{2,}/g,'.').slice(0,20);
+const pfValid=h=>/^[a-z0-9_][a-z0-9_.]{1,18}[a-z0-9_]$/.test(h)&&!/\.\./.test(h);
+function pfHMsg(t,c){const m=$('#pfHMsg');m.textContent=t;m.className='pfh'+(c?' '+c:'')}
+async function pfCheck(h,quiet){const seq=++pfHSeq;pfHOk=false;
+  if(!h){pfHMsg('Letters, numbers, _ and . (3 to 20)');return false}
+  if(!pfValid(h)){pfHMsg(h.length<3?'At least 3 characters':'Can\'t start or end with a period','bad');return false}
+  if(!quiet)pfHMsg('Checking…');let ok=null;try{const{data,error}=await sb.rpc('handle_free',{h});if(!error)ok=!!data}catch(e){}
+  if(seq!==pfHSeq)return pfHOk;if(ok===null){pfHMsg('Couldn\'t check right now. You can still try saving.');pfHOk=true;return true}
+  pfHOk=ok;pfHMsg(ok?'@'+h+' is yours if you want it':'@'+h+' is taken. Try another.',ok?'ok':'bad');return ok}
+async function pfSuggest(){if(pfHTouched)return;const f=pfClean($('#pfFirst').value.normalize('NFD').replace(/[̀-ͯ]/g,'')).replace(/\./g,''),l=pfClean($('#pfLast').value.normalize('NFD').replace(/[̀-ͯ]/g,'')).replace(/\./g,'');
+  let base=(f+(l?'.'+l:'')).slice(0,20);if(!f){$('#pfHandle').value='';pfHMsg('Letters, numbers, _ and . (3 to 20)');return}
+  if(base.length<3)base=(base+'_maxi').slice(0,20);base=base.replace(/\.$/,'');
+  const tok=++pfSugTok;for(const c of [base,...[1,2,3,4,5].map(()=>base.slice(0,16)+Math.floor(10+Math.random()*990))]){
+    if(pfHTouched||tok!==pfSugTok)return;$('#pfHandle').value=c;if(await pfCheck(c,1))return}}
+$('#pfFirst').oninput=()=>{pfAv();clearTimeout(pfHT);pfHT=setTimeout(pfSuggest,450)};
+$('#pfLast').oninput=()=>{clearTimeout(pfHT);pfHT=setTimeout(pfSuggest,450)};
+$('#pfHandle').oninput=()=>{const i=$('#pfHandle'),v=pfClean(i.value);if(i.value!==v)i.value=v;pfHTouched=true;pfHOk=false;clearTimeout(pfHT);pfHMsg(v?'Checking…':'Letters, numbers, _ and . (3 to 20)');pfHT=setTimeout(()=>pfCheck(v),400)};
+$('#pfBio').oninput=pfBioN;
+$('#pfAv').onclick=$('#pfPick').onclick=()=>$('#pfFile').click();
+$('#pfRm').onclick=()=>{pfAvData=null;pfAv()};
+// Pictures are cropped to a square and shrunk to 320px on the device before they leave it.
+$('#pfFile').onchange=async()=>{const f=$('#pfFile').files[0];$('#pfFile').value='';if(!f)return;$('#pfMsg').textContent='';
+  try{const url=URL.createObjectURL(f),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
+    const n=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=320;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,320,320);
+    g.drawImage(im,(im.naturalWidth-n)/2,(im.naturalHeight-n)/2,n,n,0,0,320,320);URL.revokeObjectURL(url);
+    let q=.86,d=c.toDataURL('image/jpeg',q);while(d.length>140000&&q>.4){q-=.12;d=c.toDataURL('image/jpeg',q)}
+    if(d.length>140000)throw 0;pfAvData=d;pfAv();trk('profile_photo')}
+  catch(e){$('#pfMsg').textContent='That picture couldn\'t be opened. Try a JPEG or PNG.'}};
+$('#pfUses').onclick=e=>{const b=e.target.closest('.pfuse');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');pfOtherShow()};
+$('#pfNo').onclick=()=>{if(pfMode==='new'&&!$('#pf2').hidden&&$('#pf1').hidden){$('#pf2').hidden=true;$('#pf1').hidden=false;$('#pfNo').textContent='Not now';$('#pfGo').textContent='Next';return}closeProf()};
+$('#profScrim').addEventListener('click',e=>{if(e.target.id==='profScrim'&&pfMode==='edit')closeProf()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#profScrim').classList.contains('on'))closeProf()});
+async function pfStep1Ok(){const f=$('#pfFirst').value.trim(),h=$('#pfHandle').value;
+  if(!f){$('#pfMsg').textContent='Add your first name.';$('#pfFirst').focus();return false}
+  if(!pfHOk&&!(await pfCheck(h))){$('#pfMsg').textContent='Pick a username that\'s free.';$('#pfHandle').focus();return false}
+  $('#pfMsg').textContent='';return true}
+$('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
+  if(pfMode==='new'&&$('#pf2').hidden){if(!(await pfStep1Ok()))return;$('#pf1').hidden=true;$('#pf2').hidden=false;$('#pfNo').textContent='Back';$('#pfGo').textContent='Done';$('.modal.prof').scrollTop=0;return}
+  if(pfMode==='edit'&&!(await pfStep1Ok()))return;
+  const uses=$$('#pfUses .pfuse[aria-pressed=true]').map(b=>b.dataset.u),oth=uses.includes('other')?$('#pfOther').value.trim().slice(0,60):'';
+  const row={id:dbUser,first_name:$('#pfFirst').value.trim().slice(0,40),last_name:$('#pfLast').value.trim().slice(0,40)||null,handle:$('#pfHandle').value,bio:$('#pfBio').value.trim().slice(0,160)||null,avatar:pfAvData||null,uses,uses_other:oth||null};
+  $('#pfGo').disabled=true;$('#pfMsg').textContent='Saving…';
+  let r;try{r=await sb.from('profiles').upsert(row).select().single()}catch(er){r={error:er}}
+  $('#pfGo').disabled=false;
+  if(r.error){const taken=r.error.code==='23505';$('#pfMsg').textContent=taken?'Someone just took @'+row.handle+'. Pick another.':'Couldn\'t save your profile. Check your connection and try again.';
+    if(taken&&pfMode==='new'){$('#pf2').hidden=true;$('#pf1').hidden=false;$('#pfNo').textContent='Not now';$('#pfGo').textContent='Next';pfHOk=false;pfHMsg('@'+row.handle+' is taken. Try another.','bad')}return}
+  const first=!prof;prof=r.data;try{localStorage.setItem('maxi.prof',JSON.stringify(prof))}catch(er){}
+  trk(first?'profile_make':'profile_edit',{uses:uses.join('.'),pic:!!row.avatar,bio:!!row.bio,last:!!row.last_name});
+  $('#profScrim').classList.remove('on');renderProf();toast(first?'Welcome to maxi, '+row.first_name+'!':'Profile saved');sampNote()};
 async function startCloud(u){
   document.querySelectorAll('#home [data-auth=up]').forEach(b=>b.textContent='Open my planner');document.querySelectorAll('#home [data-auth=in]').forEach(b=>b.hidden=true);
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
   if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};['rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});render()} // someone else used this device: never mix planners
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
-  db=sbDb(u.id);dbUser=u.id;tosCheck(u);
+  db=sbDb(u.id);dbUser=u.id;tosCheck(u);profLoad(u);
   $('#acctRow').hidden=false;cloudEmail=u.email||'';$('#fbRow').hidden=false;$('#pFb').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';
   syncMsg='Saved to your maxi account. Changes from your other devices show up within a minute, or when you switch back to maxi.';$('#syncNote').textContent=syncMsg;
   await syncDown();

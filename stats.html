@@ -61,18 +61,20 @@ const SB_JS=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'/vendo
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sb=null,days=30;
 // Plain-language names for the things maxi logs
-const NAMES={event_add:'Added an event',event_edit:'Edited an event',event_delete:'Deleted an event',todo_add:'Added a to-do',todo_done:'Checked off a to-do',todo_undone:'Unchecked a to-do',drag:'Dragged an event',study_add:'Planned study time',pomo_done:'Finished a focus session',import_add:'Added imported events',shot_result:'Read a screenshot',cal_link:'Linked a calendar',cal_file:'Opened an .ics file',theme:'Changed theme',share_send:'Shared a picture',share_save:'Saved a picture',sign_in:'Signed in',sign_up:'Created an account',sign_out:'Signed out',auth_error:'Sign-in problem',stats_on:'Turned usage sharing on',stats_off:'Turned usage sharing off',sample_clear:'Cleared the sample data',error:'App error'};
+const NAMES={event_add:'Added an event',event_edit:'Edited an event',event_delete:'Deleted an event',todo_add:'Added a to-do',todo_done:'Checked off a to-do',todo_undone:'Unchecked a to-do',drag:'Dragged an event',study_add:'Planned study time',pomo_done:'Finished a focus session',import_add:'Added imported events',shot_result:'Read a screenshot',cal_link:'Linked a calendar',cal_file:'Opened an .ics file',theme:'Changed theme',share_send:'Shared a picture',share_save:'Saved a picture',sign_in:'Signed in',sign_up:'Created an account',sign_out:'Signed out',auth_error:'Sign-in problem',stats_on:'Turned usage sharing on',stats_off:'Turned usage sharing off',sample_clear:'Cleared the sample data',profile_make:'Made a profile',profile_edit:'Edited their profile',profile_later:'Put off making a profile',profile_photo:'Added a profile picture',error:'App error'};
 const VIEWS={day:'Day page',week:'Week page',month:'Month page',study:'Study',money:'Money',import:'Import',prefs:'Settings',style:'Personalize',privacy:'Privacy & terms',more:'More (phone)',timer:'Timer'};
 const HOME={hPlanner:'Planner',hStudy:'Study',hMoney:'Money',hImport:'Import',hYours:'Make it yours'};
 function rows(list,lab,val,sub){if(!list||!list.length)return'<p class="empty">Nothing yet.</p>';const mx=Math.max(...list.map(val),1);
   return'<table>'+list.map(x=>`<tr><td class="l">${esc(lab(x))}</td><td><div class="bw" data-tip="${esc(sub?sub(x):val(x))}"><i style="width:${(val(x)/mx*100).toFixed(1)}%"></i></div></td><td class="n">${val(x)}</td></tr>`).join('')+'</table>'}
 function card(t,s,h,w){return`<div class="card${w?' wide':''}"><h2>${t}</h2>${s?`<p class="sub">${s}</p>`:''}${h}</div>`}
-function render(r){
+const USES={school:'School',work:'Work',clinicals:'Clinicals',volunteer:'Volunteering',other:'Something else'};
+function render(r,pf){
   const d=r.daily||[],mx=Math.max(1,...d.map(x=>x.devices)),dev=r.by_device||{};
   const tiles=[[r.devices,'people (devices)'],[r.sessions,'visits'],[r.avg_session_min??'–','avg minutes per visit'],[r.signed_in_devices,'signed-in devices'],[r.accounts_new,'new accounts'],[r.accounts_total,'accounts in total'],[r.installed,'opened from home screen']];
   let h='<div class="tiles">'+tiles.map(([v,l])=>`<div class="tile"><b>${esc(v??0)}</b><span>${l}</span></div>`).join('')+'</div><div class="grid">';
   h+=card('People each day','Devices that opened maxi, by day (UTC)',d.length?`<div class="chart">${d.map(x=>`<div class="c" data-tip="${esc(x.day)}: ${x.devices} people, ${x.sessions} visits"><i style="height:${(x.devices/mx*100).toFixed(1)}%"></i></div>`).join('')}</div><div class="axis"><span>${esc(d[0].day)}</span><span>${esc(d[d.length-1].day)}</span></div>`:'<p class="empty">Nothing yet.</p>',1);
   h+=card('Devices','People by device',rows(Object.entries(dev).map(([k,c])=>({k,c})).sort((a,b)=>b.c-a.c),x=>({ipad:'iPad',phone:'Phone',desktop:'Laptop / desktop',tablet:'Other tablet'})[x.k]||x.k,x=>x.c,x=>x.c+' people'));
+  if(pf)h+=card('What people use maxi for',`From profiles: ${pf.profiles} of ${pf.accounts} accounts have made one${pf.no_answer?`, ${pf.no_answer} skipped this question`:''}. People can pick more than one.`,rows(Object.entries(pf.uses||{}).map(([k,c])=>({k,c})).sort((a,b)=>b.c-a.c),x=>USES[x.k]||x.k,x=>x.c,x=>x.c+' people'));
   h+=card('Pages opened','How often each page was opened',rows(r.views,x=>VIEWS[x.v]||x.v,x=>x.c,x=>`${x.c} times by ${x.devices} people`));
   h+=card('What people do','Main actions',rows(r.actions,x=>NAMES[x.n]||x.n,x=>x.c,x=>`${x.c} times by ${x.devices} people`));
   h+=card('Home page tour','How many visitors scrolled to each section',rows((r.home||[]).sort((a,b)=>Object.keys(HOME).indexOf(a.s)-Object.keys(HOME).indexOf(b.s)),x=>HOME[x.s]||x.s,x=>x.c,x=>x.c+' people'));
@@ -86,7 +88,8 @@ async function load(){$('#main').innerHTML='<div class="msg">Loading…</div>';
   if(!session){$('#main').innerHTML=NO;$('#seg').hidden=true;$('#h1').textContent='';return}
   const{data,error}=await sb.rpc('usage_summary',{days});
   if(error){if(/not_admin/.test(error.message)){$('#main').innerHTML=NO;$('#seg').hidden=true;$('#h1').textContent=''}else $('#main').innerHTML=`<div class="msg">Couldn't load the numbers: ${esc(error.message)}</div>`;return}
-  render(data)}
+  let pf=null;try{const q=await sb.rpc('profile_summary');if(!q.error)pf=q.data}catch(e){}
+  render(data,pf)}
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));days=+b.dataset.d;load()};
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]'),tp=$('#tip');if(!t){tp.style.display='none';return}tp.textContent=t.dataset.tip;tp.style.display='block';
   const w=tp.offsetWidth;tp.style.left=Math.min(innerWidth-w-8,e.clientX+12)+'px';tp.style.top=(e.clientY-36)+'px'});

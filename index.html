@@ -58,7 +58,8 @@
 :root[data-app-theme=light]{color-scheme:light}:root[data-app-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%;margin:0}
+html,body{height:var(--appH,100%);margin:0}
+html:has(body.phone){overflow:hidden;overscroll-behavior:none}
 :root{--fT:Figtree,system-ui,-apple-system,sans-serif;--fD:Figtree,system-ui,sans-serif;--dW:800;--dS:1;--fH:Caveat,cursive;--hW:700;--hS:1}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--fT);overflow:hidden;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -2704,6 +2705,10 @@ const phq=matchMedia('(max-width:599px),(max-height:499px) and (max-width:999px)
 let PH=false,calMode='week',tmr=false;
 function setPhone(){PH=phq.matches;document.body.classList.toggle('phone',PH)}
 setPhone();phq.addEventListener?.('change',()=>{setPhone();render()});
+/* iOS Home Screen apps keep a stale, short window after turning landscape and back (WebKit bug): the page ends up shifted up behind the status bar with a gap under the tabs. On an installed iPhone app, size the page from the screen itself and scroll back to the top after every turn. */
+function fitWin(){const r=document.documentElement;if(scrollX||scrollY)scrollTo(0,0);r.scrollTop=0;document.body.scrollTop=0;
+  if(navigator.standalone===true&&/iPhone|iPod/.test(navigator.userAgent)){const a=screen.width,b=screen.height,port=matchMedia('(orientation: portrait)').matches;r.style.setProperty('--appH',(port?Math.max(a,b):Math.min(a,b))+'px')}else r.style.removeProperty('--appH')}
+fitWin();['resize','orientationchange','pageshow'].forEach(t=>addEventListener(t,()=>{fitWin();[60,250,600].forEach(d=>setTimeout(fitWin,d))}));
 const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?' '+r+'m':''):r+'m'};
 function pRow(o,day,past){const e=o.ev,l=lab(e.label),ds=sod(day),de=addD(ds,1);
   if(e.due)return `<button class="prow2 due" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b><span>${esc(l.name)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
@@ -2942,7 +2947,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.12g';
+const APP_V='2026.12.12h';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

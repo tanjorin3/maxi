@@ -2696,6 +2696,8 @@ function shHead(x,C,F,big,sub,right,rsub){const H=210;x.fillStyle=C.cover;x.fill
   x.globalAlpha=.82;x.font=`600 34px ${F.t}`;x.fillText(sub,66,168);x.globalAlpha=1;
   x.textAlign='right';x.font=`800 54px ${F.d}`;x.fillText(right,SHW-64,rsub?114:136);x.globalAlpha=.82;x.font=`600 28px ${F.t}`;x.fillText(rsub,SHW-64,160);x.globalAlpha=1;return H}
 function shFoot(x,C,F){const Y=SHH-92;x.fillStyle=C.line;x.fillRect(0,Y,SHW,2);shLogo(x,C,F,56,Y+22);
+  x.font='800 34px Figtree,system-ui,sans-serif';const lx=56+46+14+x.measureText('maxi').width+22;x.fillStyle=C.line;x.fillRect(lx,Y+30,2,32);
+  x.textAlign='left';x.textBaseline='middle';x.font=`600 22px ${F.t}`;x.fillStyle=C.soft;const pl='Plan yours free at ',pw=x.measureText(pl).width;x.fillText(pl,lx+20,Y+46);x.font=`800 22px ${F.t}`;x.fillStyle=C.cover;x.fillText('maxicalendar.com',lx+20+pw,Y+46);
   const [f,t]=shWin();x.textAlign='right';x.textBaseline='middle';x.font=`600 24px ${F.t}`;x.fillStyle=SHFREE;
   const k=f===0&&t===24?'Free time counted all day':`Free time counted ${shHr(f)}–${shHr(t)}`;x.fillText(k,SHW-56,Y+46);const kw=x.measureText(k).width;
   x.fillStyle=shHatch(x);shRR(x,SHW-56-kw-40,Y+34,26,26,6);x.fill();x.strokeStyle='rgba(18,160,138,.55)';x.lineWidth=2;x.stroke()}
@@ -2780,7 +2782,7 @@ $('#shScrim').addEventListener('click',e=>{if(e.target.id==='shScrim')$('#shScri
 $('#shSeg').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;shMode=b.dataset.sm;shSeg();shRedraw()});
 $('#shNames').onchange=shRedraw;
 $('#shFrom').onchange=$('#shTo').onchange=()=>{let f=+$('#shFrom').value,t=+$('#shTo').value;if(t<=f){t=Math.min(24,f+1);$('#shTo').value=t}S.settings.shFrom=f;S.settings.shTo=t;save();shRedraw()};
-$('#shGo').onclick=async()=>{const f=shFile();if(!f)return;try{await navigator.share({files:[f],title:'My '+shMode+' in maxi'})}catch(e){if(e&&e.name!=='AbortError')toast('Couldn\'t open sharing here. Tap Save picture instead.')}};
+$('#shGo').onclick=async()=>{const f=shFile();if(!f)return;try{await navigator.share({files:[f]})}catch(e){if(e&&e.name!=='AbortError')toast('Couldn\'t open sharing here. Tap Save picture instead.')}};
 // Inside Claude the page can't download on its own: the downloads capability saves it (on the Claude iPhone app that opens the share sheet).
 let shDL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{shDL=d}).catch(()=>{})}catch(e){}
 $('#shSave').onclick=()=>{if(!shURL)return;if(shDL){shDL.save({filename:shTag()+'.png',data:shBlob}).then(r=>{if(r&&r.status==='saved')toast('Picture saved')}).catch(e=>{if(!e||e.code!=='declined')toast('Couldn\'t save here. Press and hold the picture instead.')});return}const a=document.createElement('a');a.href=shURL;a.download=shTag()+'.png';document.body.appendChild(a);a.click();a.remove();toast('Picture saved')};

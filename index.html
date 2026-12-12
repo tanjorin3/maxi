@@ -2694,7 +2694,7 @@ function shLogo(x,C,F,X,Y){const s=46;x.save();x.translate(X,Y);shRR(x,0,0,s,s,1
 function shHead(x,C,F,big,sub,right,rsub){const H=210;x.fillStyle=C.cover;x.fillRect(0,0,SHW,H);
   x.fillStyle='#fff';x.textBaseline='alphabetic';x.textAlign='left';x.font=`800 74px ${F.d}`;x.fillText(shFit(x,big,620),64,118);
   x.globalAlpha=.82;x.font=`600 34px ${F.t}`;x.fillText(sub,66,168);x.globalAlpha=1;
-  x.textAlign='right';x.font=`800 54px ${F.d}`;x.fillText(right,SHW-64,114);x.globalAlpha=.82;x.font=`600 28px ${F.t}`;x.fillText(rsub,SHW-64,160);x.globalAlpha=1;return H}
+  x.textAlign='right';x.font=`800 54px ${F.d}`;x.fillText(right,SHW-64,rsub?114:136);x.globalAlpha=.82;x.font=`600 28px ${F.t}`;x.fillText(rsub,SHW-64,160);x.globalAlpha=1;return H}
 function shFoot(x,C,F){const Y=SHH-92;x.fillStyle=C.line;x.fillRect(0,Y,SHW,2);shLogo(x,C,F,56,Y+22);
   const [f,t]=shWin();x.textAlign='right';x.textBaseline='middle';x.font=`600 24px ${F.t}`;x.fillStyle=SHFREE;
   const k=f===0&&t===24?'Free time counted all day':`Free time counted ${shHr(f)}–${shHr(t)}`;x.fillText(k,SHW-56,Y+46);const kw=x.measureText(k).width;
@@ -2727,7 +2727,7 @@ function shDrawDay(x,C,F){const d=sod(cur),os=occ(d,addD(d,1)),r=shDay(d,os);r.d
 const shOpen=n=>n?n+' open day'+(n>1?'s':''):'No open days';
 function shDrawWeek(x,C,F){const M=mon(cur),L=addD(M,6),os=occ(M,addD(M,7)),days=[...Array(7)].map((_,i)=>{const d=addD(M,i),r=shDay(d,os);r.d=d;return r});
   const open=days.filter(r=>!r.tm.length).length;
-  let Y=shHead(x,C,F,`${MON[M.getMonth()].slice(0,3)} ${M.getDate()} – ${M.getMonth()!==L.getMonth()?MON[L.getMonth()].slice(0,3)+' ':''}${L.getDate()}`,(dk(M)===dk(mon(new Date()))?'This week':dk(M)===dk(addD(mon(new Date()),7))?'Next week':'Week of '+MON[M.getMonth()].slice(0,3)+'. '+ord(M.getDate()))+', '+M.getFullYear(),shOpen(open),'with nothing planned');
+  let Y=shHead(x,C,F,`${MON[M.getMonth()].slice(0,3)} ${M.getDate()} – ${M.getMonth()!==L.getMonth()?MON[L.getMonth()].slice(0,3)+' ':''}${L.getDate()}`,(dk(M)===dk(mon(new Date()))?'This week':dk(M)===dk(addD(mon(new Date()),7))?'Next week':'Week of '+MON[M.getMonth()].slice(0,3)+'. '+ord(M.getDate()))+', '+M.getFullYear(),shOpen(open),'');
   const X0=84,X1=SHW-28,cw=(X1-X0)/7,t0=dk(new Date());Y+=22;
   days.forEach((r,i)=>{const X=X0+i*cw,isT=dk(r.d)===t0;if(isT){shRR(x,X+4,Y-6,cw-8,104,16);x.fillStyle=shAlpha(C.acc,.12);x.fill()}
     x.textAlign='center';x.textBaseline='alphabetic';x.font=`800 20px ${F.d}`;x.fillStyle=isT?C.acc:C.soft;x.fillText(DOW[r.d.getDay()].toUpperCase(),X+cw/2,Y+22);
@@ -2745,7 +2745,7 @@ function shWeekBlock(x,C,F,o,X,Y,W,H){const c=shCol(o);shRR(x,X,Y,W,H,8);x.fillS
 function shDrawMonth(x,C,F){const y=cur.getFullYear(),m=cur.getMonth(),st=mon(new Date(y,m,1)),rows=addD(st,35).getMonth()===m?6:5,os=occ(st,addD(st,rows*7));
   const days=[...Array(rows*7)].map((_,i)=>{const d=addD(st,i),r=shDay(d,os);r.d=d;r.all=os.filter(o=>o.s<addD(d,1)&&(o.ev.due?dk(o.s)===dk(d):o.e>d));return r}),inM=days.filter(r=>r.d.getMonth()===m);
   const open=inM.filter(r=>!r.tm.length).length;
-  let Y=shHead(x,C,F,MON[m],String(y),shOpen(open),'with nothing planned');
+  let Y=shHead(x,C,F,MON[m],String(y),shOpen(open),'');
   const X0=34,X1=SHW-34,cw=(X1-X0)/7;Y+=24;x.textAlign='center';x.textBaseline='alphabetic';x.font=`800 20px ${F.d}`;x.fillStyle=C.soft;
   wkDays().forEach((d,i)=>x.fillText(DOW[d].toUpperCase(),X0+i*cw+cw/2,Y+20));Y+=38;const Y1=SHH-112,rh=(Y1-Y)/rows,t0=dk(new Date());
   days.forEach((r,i)=>{const X=X0+(i%7)*cw,YY=Y+Math.floor(i/7)*rh,out=r.d.getMonth()!==m,isT=dk(r.d)===t0;
@@ -2765,7 +2765,7 @@ async function shDraw(){const n=++shN,F=shFont();
   if(shMode==='day')shDrawDay(x,C,F);else if(shMode==='week')shDrawWeek(x,C,F);else shDrawMonth(x,C,F);
   const b=await new Promise(r=>c.toBlob(r,'image/png'));if(n!==shN||!b)return;
   shBlob=b;if(shURL)URL.revokeObjectURL(shURL);shURL=URL.createObjectURL(b);$('#shImg').src=shURL;$('#shPv').classList.remove('busy');
-  const f=shFile();$('#shGo').hidden=!(navigator.canShare&&f&&navigator.canShare({files:[f]}));$('#shSave').classList.toggle('pri',$('#shGo').hidden)}
+  const f=shFile();$('#shGo').hidden=!!shDL||!(navigator.canShare&&f&&navigator.canShare({files:[f]}));$('#shSave').classList.toggle('pri',$('#shGo').hidden)}
 function shTag(){const d=shMode==='week'?mon(cur):shMode==='month'?new Date(cur.getFullYear(),cur.getMonth(),1):cur;return`maxi-${shMode}-${dk(d)}`}
 function shFile(){try{return shBlob&&new File([shBlob],shTag()+'.png',{type:'image/png'})}catch(e){return null}}
 function openShare(){shMode=mode;
@@ -2781,7 +2781,9 @@ $('#shSeg').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');i
 $('#shNames').onchange=shRedraw;
 $('#shFrom').onchange=$('#shTo').onchange=()=>{let f=+$('#shFrom').value,t=+$('#shTo').value;if(t<=f){t=Math.min(24,f+1);$('#shTo').value=t}S.settings.shFrom=f;S.settings.shTo=t;save();shRedraw()};
 $('#shGo').onclick=async()=>{const f=shFile();if(!f)return;try{await navigator.share({files:[f],title:'My '+shMode+' in maxi'})}catch(e){if(e&&e.name!=='AbortError')toast('Couldn\'t open sharing here. Tap Save picture instead.')}};
-$('#shSave').onclick=()=>{if(!shURL)return;const a=document.createElement('a');a.href=shURL;a.download=shTag()+'.png';document.body.appendChild(a);a.click();a.remove();toast('Picture saved')};
+// Inside Claude the page can't download on its own: the downloads capability saves it (on the Claude iPhone app that opens the share sheet).
+let shDL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{shDL=d}).catch(()=>{})}catch(e){}
+$('#shSave').onclick=()=>{if(!shURL)return;if(shDL){shDL.save({filename:shTag()+'.png',data:shBlob}).then(r=>{if(r&&r.status==='saved')toast('Picture saved')}).catch(e=>{if(!e||e.code!=='declined')toast('Couldn\'t save here. Press and hold the picture instead.')});return}const a=document.createElement('a');a.href=shURL;a.download=shTag()+'.png';document.body.appendChild(a);a.click();a.remove();toast('Picture saved')};
 $('#pages').addEventListener('click',e=>{if(!PH)return;
   const sh=e.target.closest('[data-pshift]');if(sh){const n=+sh.dataset.pshift;if(mode==='day'){cur=addD(cur,n);render()}else shift(n);return}
   const pm=e.target.closest('[data-pm]');if(pm){calMode=pm.dataset.pm;go(calMode);return}
@@ -2815,7 +2817,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.11';
+const APP_V='2026.12.12';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

@@ -2724,9 +2724,10 @@ function shDrawDay(x,C,F){const d=sod(cur),os=occ(d,addD(d,1)),r=shDay(d,os);r.d
   for(const [a,b] of r.free)shFreeBox(x,C,F,a,b,X0+10,yOf(a)+4,X1-X0-20,yOf(b)-yOf(a)-8,26,true);
   const L=layout(r.tm.map(o=>({...o})));for(const o of L){const s=Math.max(+o.s,+d),e=Math.min(+o.e,+addD(d,1)),w=(X1-X0-20)/o.n;shBlock(x,C,F,o,X0+10+o.col*w,yOf(s)+2,w-8,Math.max(yOf(e)-yOf(s)-4,20),27)}
   shFoot(x,C,F)}
+const shOpen=n=>n?n+' open day'+(n>1?'s':''):'No open days';
 function shDrawWeek(x,C,F){const M=mon(cur),L=addD(M,6),os=occ(M,addD(M,7)),days=[...Array(7)].map((_,i)=>{const d=addD(M,i),r=shDay(d,os);r.d=d;return r});
-  const fr=days.reduce((n,r)=>n+r.freeH,0),bu=days.reduce((n,r)=>n+r.busyH,0);
-  let Y=shHead(x,C,F,`${MON[M.getMonth()].slice(0,3)} ${M.getDate()} – ${M.getMonth()!==L.getMonth()?MON[L.getMonth()].slice(0,3)+' ':''}${L.getDate()}`,(dk(M)===dk(mon(new Date()))?'This week':dk(M)===dk(addD(mon(new Date()),7))?'Next week':'Week of '+MON[M.getMonth()].slice(0,3)+'. '+ord(M.getDate()))+', '+M.getFullYear(),shDur(fr)+' free',bu?shDur(bu)+' booked':'Wide open');
+  const open=days.filter(r=>!r.tm.length).length;
+  let Y=shHead(x,C,F,`${MON[M.getMonth()].slice(0,3)} ${M.getDate()} – ${M.getMonth()!==L.getMonth()?MON[L.getMonth()].slice(0,3)+' ':''}${L.getDate()}`,(dk(M)===dk(mon(new Date()))?'This week':dk(M)===dk(addD(mon(new Date()),7))?'Next week':'Week of '+MON[M.getMonth()].slice(0,3)+'. '+ord(M.getDate()))+', '+M.getFullYear(),shOpen(open),'with nothing planned');
   const X0=84,X1=SHW-28,cw=(X1-X0)/7,t0=dk(new Date());Y+=22;
   days.forEach((r,i)=>{const X=X0+i*cw,isT=dk(r.d)===t0;if(isT){shRR(x,X+4,Y-6,cw-8,104,16);x.fillStyle=shAlpha(C.acc,.12);x.fill()}
     x.textAlign='center';x.textBaseline='alphabetic';x.font=`800 20px ${F.d}`;x.fillStyle=isT?C.acc:C.soft;x.fillText(DOW[r.d.getDay()].toUpperCase(),X+cw/2,Y+22);
@@ -2743,8 +2744,8 @@ function shWeekBlock(x,C,F,o,X,Y,W,H){const c=shCol(o);shRR(x,X,Y,W,H,8);x.fillS
   else if(H>=18){x.fillStyle=C.ink;x.font=`700 14px ${F.t}`;x.textBaseline='middle';x.fillText(shFit(x,shName(o),tw),X+11,Y+H/2)}x.restore()}
 function shDrawMonth(x,C,F){const y=cur.getFullYear(),m=cur.getMonth(),st=mon(new Date(y,m,1)),rows=addD(st,35).getMonth()===m?6:5,os=occ(st,addD(st,rows*7));
   const days=[...Array(rows*7)].map((_,i)=>{const d=addD(st,i),r=shDay(d,os);r.d=d;r.all=os.filter(o=>o.s<addD(d,1)&&(o.ev.due?dk(o.s)===dk(d):o.e>d));return r}),inM=days.filter(r=>r.d.getMonth()===m);
-  const fr=inM.reduce((n,r)=>n+r.freeH,0),bu=inM.reduce((n,r)=>n+r.busyH,0),open=inM.filter(r=>!r.tm.length).length;
-  let Y=shHead(x,C,F,MON[m],String(y),shDur(fr)+' free',(bu?shDur(bu)+' booked':'Wide open')+(open?` · ${open} open day${open>1?'s':''}`:''));
+  const open=inM.filter(r=>!r.tm.length).length;
+  let Y=shHead(x,C,F,MON[m],String(y),shOpen(open),'with nothing planned');
   const X0=34,X1=SHW-34,cw=(X1-X0)/7;Y+=24;x.textAlign='center';x.textBaseline='alphabetic';x.font=`800 20px ${F.d}`;x.fillStyle=C.soft;
   wkDays().forEach((d,i)=>x.fillText(DOW[d].toUpperCase(),X0+i*cw+cw/2,Y+20));Y+=38;const Y1=SHH-112,rh=(Y1-Y)/rows,t0=dk(new Date());
   days.forEach((r,i)=>{const X=X0+(i%7)*cw,YY=Y+Math.floor(i/7)*rh,out=r.d.getMonth()!==m,isT=dk(r.d)===t0;

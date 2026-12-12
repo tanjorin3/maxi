@@ -11,7 +11,7 @@
 <style>
 /* Owner-only usage dashboard. Data comes from Supabase usage_summary(), which refuses anyone not in app_admins. */
 :root{color-scheme:light dark;--bg:light-dark(#e9ecf5,#0d0f17);--paper:light-dark(#fff,#171923);--ink:light-dark(#1b1d29,#e8e9f1);--soft:light-dark(#5d6275,#a2a6b8);--line:light-dark(#e3e6ef,#262938);--field:light-dark(#f3f5fa,#11131b);--cover:#2443c9;--bar:light-dark(#2443c9,#7f95ff);--bar2:light-dark(#c9d2f5,#2c3566)}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
 header{background:var(--cover);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 18px}
 header .in,main{max-width:1100px;margin:0 auto}
@@ -45,12 +45,13 @@ td.l{width:38%;padding-right:10px;overflow-wrap:anywhere}
 .chart .c:hover i{filter:brightness(1.15)}
 .axis{display:flex;justify-content:space-between;color:var(--soft);font-size:12px;margin-top:4px}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;padding:6px 9px;border-radius:8px;display:none;z-index:9;white-space:nowrap}
+.nope{text-align:center;padding:48px 24px;display:flex;flex-direction:column;align-items:center;gap:8px}.nope b{font-size:26px;font-weight:800;letter-spacing:-.02em}.nope span{color:var(--soft)}.nope a{color:var(--cover);font-weight:700;min-height:40px;line-height:40px}
 .empty{color:var(--soft);font-size:14px}
 code{font-size:13px;background:var(--field);padding:1px 5px;border-radius:5px}
 </style>
 </head>
 <body>
-<header><div class="in"><a class="logo" href="/">m<i>i</i> maxi</a><h1>How people use maxi</h1>
+<header><div class="in"><a class="logo" href="/">m<i>i</i> maxi</a><h1 id="h1">How people use maxi</h1>
 <div class="seg" id="seg"><button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30" class="on">30 days</button><button data-d="90">90 days</button></div></div></header>
 <main id="main"><div class="msg">Loading…</div></main>
 <div id="tip"></div>
@@ -81,9 +82,10 @@ function render(r){
   $('#main').innerHTML=h+'</div>'}
 async function load(){$('#main').innerHTML='<div class="msg">Loading…</div>';
   const{data:{session}}=await sb.auth.getSession();
-  if(!session){$('#main').innerHTML='<div class="msg">Sign in to maxi first, on this browser, with the owner account. Then come back to this page. <a href="/">Open maxi</a></div>';return}
+  const NO='<div class="msg nope"><b>Access forbidden</b><span>You don\'t have permission to see this page.</span><a href="/">Go to maxi</a></div>';
+  if(!session){$('#main').innerHTML=NO;$('#seg').hidden=true;$('#h1').textContent='';return}
   const{data,error}=await sb.rpc('usage_summary',{days});
-  if(error){$('#main').innerHTML=/not_admin/.test(error.message)?`<div class="msg">This page is only for maxi's owner. You're signed in as <b>${esc(session.user.email)}</b>.</div>`:`<div class="msg">Couldn't load the numbers: ${esc(error.message)}</div>`;return}
+  if(error){if(/not_admin/.test(error.message)){$('#main').innerHTML=NO;$('#seg').hidden=true;$('#h1').textContent=''}else $('#main').innerHTML=`<div class="msg">Couldn't load the numbers: ${esc(error.message)}</div>`;return}
   render(data)}
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));days=+b.dataset.d;load()};
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]'),tp=$('#tip');if(!t){tp.style.display='none';return}tp.textContent=t.dataset.tip;tp.style.display='block';

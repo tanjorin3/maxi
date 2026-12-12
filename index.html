@@ -651,6 +651,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .achk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink);cursor:pointer;margin:-2px 0 0}.achk[hidden]{display:none}
 .achk input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--cover)}.achk a{color:var(--acctext,#2443c9);font-weight:650}
 .achk.need span{color:#d9480f}.achk.need input{outline:2px solid #d9480f;outline-offset:2px;border-radius:4px}
+#cropScrim{z-index:96}.modal.crop{width:min(400px,100%);gap:14px;justify-items:center;text-align:center}.modal.crop h2{justify-self:start}.modal.crop .sub{margin:-6px 0 0;justify-self:start;text-align:left}
+#crCv{width:min(300px,78vw);aspect-ratio:1;border-radius:16px;touch-action:none;cursor:grab;background:#111;display:block}#crCv:active{cursor:grabbing}
+.crz{display:flex;align-items:center;gap:10px;width:min(300px,78vw)}.crz input{flex:1;accent-color:var(--cover);height:40px}.crz span{color:var(--soft);font-weight:700;width:20px}
+.modal.crop .mrow{width:100%}
 #profScrim{z-index:94}
 .modal.prof{width:min(480px,100%);gap:14px}.modal.prof .sub{margin:-6px 0 0;font-size:14.5px;line-height:1.45}.pfstep{display:grid;gap:14px}.pfstep[hidden],.modal.prof .fld[hidden]{display:none}
 .av{flex:none;width:44px;height:44px;border-radius:50%;background:light-dark(var(--cover),color-mix(in srgb,var(--acctext,#2443c9) 70%,#000));color:#fff;display:grid;place-items:center;font:800 22px/1 Figtree,system-ui,sans-serif;overflow:hidden;border:0;padding:0;text-transform:lowercase}
@@ -1582,11 +1586,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p class="status" id="fbStatus" role="status"></p>
   <div class="mrow"><button type="button" class="btn" id="fbNo">Cancel</button><button type="submit" class="btn pri" id="fbGo">Send</button></div>
 </form></div>
+<div class="scrim" id="cropScrim"><div class="modal crop" role="dialog" aria-modal="true" aria-labelledby="crH"><h2 id="crH">Move and zoom</h2><p class="sub">Drag to move. Pinch or use the slider to zoom.</p><canvas id="crCv" width="600" height="600" aria-label="Photo preview"></canvas><div class="crz"><span aria-hidden="true">−</span><input type="range" id="crZ" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></div><div class="mrow"><button type="button" class="btn" id="crNo">Cancel</button><button type="button" class="btn pri" id="crOk">Use photo</button></div></div></div>
 <div class="scrim" id="profScrim"><form class="modal prof" id="profForm" role="dialog" aria-modal="true" aria-labelledby="profH" novalidate>
   <div class="pfstep" id="pf1">
     <h2 id="profH">Make your profile</h2>
     <p class="sub" id="profSub">This is how friends will find you in Circles, coming soon to maxi. Only you can see it for now.</p>
-    <div class="pfpic"><button type="button" class="av big" id="pfAv" aria-label="Choose a profile picture"></button><div><button type="button" class="btn" id="pfPick">Add a photo</button><button type="button" class="btn" id="pfRm" hidden>Remove</button></div><input type="file" accept="image/*" id="pfFile" hidden></div>
+    <div class="pfpic"><button type="button" class="av big" id="pfAv" aria-label="Choose a profile picture"></button><div><button type="button" class="btn" id="pfPick">Add a photo</button><button type="button" class="btn" id="pfAdj" hidden>Adjust</button><button type="button" class="btn" id="pfRm" hidden>Remove</button></div><input type="file" accept="image/*" id="pfFile" hidden></div>
     <div class="grid2"><label class="fld" for="pfFirst">First name<input id="pfFirst" maxlength="40" autocomplete="given-name"></label><label class="fld" for="pfLast"><span>Last name <small class="opt">(optional)</small></span><input id="pfLast" maxlength="40" autocomplete="family-name"></label></div>
     <label class="fld" for="pfHandle">Username<div class="pfat"><span>@</span><input id="pfHandle" maxlength="20" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" inputmode="email"></div><small class="pfh" id="pfHMsg" role="status"></small></label>
     <label class="fld" for="pfBio"><span>Bio <small class="opt">(optional)</small></span><textarea id="pfBio" maxlength="160" rows="3" placeholder="Student, part-time barista, always studying"></textarea><small class="pfbio" id="pfBioN">0/160</small></label>
@@ -3018,7 +3023,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.12l';
+const APP_V='2026.12.12m';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -3227,7 +3232,7 @@ function pfMetaFirst(){const md=pfUser&&pfUser.user_metadata||{};const n=(md.giv
 function pfMetaLast(){const md=pfUser&&pfUser.user_metadata||{};if(md.family_name)return String(md.family_name).slice(0,40);const n=(md.full_name||md.name||'').trim().split(/\s+/);return n.length>1?n.slice(1).join(' ').slice(0,40):''}
 function openProf(m){pfMode=m;const p=m==='edit'&&prof?prof:null;
   $('#pfFirst').value=p?p.first_name:pfMetaFirst();$('#pfLast').value=p?p.last_name||'':pfMetaLast();$('#pfHandle').value=p?p.handle:'';$('#pfBio').value=p?p.bio||'':'';
-  pfAvData=p?p.avatar||null:null;pfHTouched=!!p;pfHOk=!!p;$('#pfHMsg').textContent='';$('#pfHMsg').className='pfh';
+  pfAvData=p?p.avatar||null:null;pfSrc=null;pfHTouched=!!p;pfHOk=!!p;$('#pfHMsg').textContent='';$('#pfHMsg').className='pfh';
   const us=p?p.uses||[]:[];$$('#pfUses .pfuse').forEach(b=>b.setAttribute('aria-pressed',us.includes(b.dataset.u)));$('#pfOther').value=p?p.uses_other||'':'';pfOtherShow();
   $('#profH').textContent=p?'Edit profile':'Make your profile';$('#profSub').hidden=!!p;
   $('#pf1').hidden=false;$('#pf2').hidden=!p;$('#pf2H').textContent=p?'What you use maxi for':'What are you using maxi for?';
@@ -3236,7 +3241,7 @@ function openProf(m){pfMode=m;const p=m==='edit'&&prof?prof:null;
   $('#sampScrim').classList.remove('on');$('#profScrim').classList.add('on');trk('profile_open',{m});
   if(!PH)setTimeout(()=>{try{$(p||$('#pfFirst').value?'#pfBio':'#pfFirst').focus({preventScroll:true})}catch(e){}},80)}
 function closeProf(){$('#profScrim').classList.remove('on');if(pfMode==='new'&&!prof){try{sessionStorage.setItem('maxi.profLater','1')}catch(e){}trk('profile_later')}sampNote()}
-function pfAv(){$('#pfAv').innerHTML=avHTML({first_name:$('#pfFirst').value,avatar:pfAvData},1);$('#pfPick').textContent=pfAvData?'Change photo':'Add a photo';$('#pfRm').hidden=!pfAvData}
+function pfAv(){$('#pfAv').innerHTML=avHTML({first_name:$('#pfFirst').value,avatar:pfAvData},1);$('#pfPick').textContent=pfAvData?'Change photo':'Add a photo';$('#pfRm').hidden=!pfAvData;$('#pfAdj').hidden=!pfAvData}
 function pfBioN(){$('#pfBioN').textContent=[...$('#pfBio').value].length+'/160'}
 function pfOtherShow(){$('#pfOtherF').hidden=$('#pfUses [data-u=other]').getAttribute('aria-pressed')!=='true'}
 const pfClean=v=>v.toLowerCase().replace(/^@+/,'').replace(/[^a-z0-9_.]/g,'').replace(/\.{2,}/g,'.').slice(0,20);
@@ -3258,15 +3263,38 @@ $('#pfLast').oninput=()=>{clearTimeout(pfHT);pfHT=setTimeout(pfSuggest,450)};
 $('#pfHandle').oninput=()=>{const i=$('#pfHandle'),v=pfClean(i.value);if(i.value!==v)i.value=v;pfHTouched=true;pfHOk=false;clearTimeout(pfHT);pfHMsg(v?'Checking…':'Letters, numbers, _ and . (3 to 20)');pfHT=setTimeout(()=>pfCheck(v),400)};
 $('#pfBio').oninput=pfBioN;
 $('#pfAv').onclick=$('#pfPick').onclick=()=>$('#pfFile').click();
-$('#pfRm').onclick=()=>{pfAvData=null;pfAv()};
-// Pictures are cropped to a square and shrunk to 320px on the device before they leave it.
-$('#pfFile').onchange=async()=>{const f=$('#pfFile').files[0];$('#pfFile').value='';if(!f)return;$('#pfMsg').textContent='';
-  try{const url=URL.createObjectURL(f),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
-    const n=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=320;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,320,320);
-    g.drawImage(im,(im.naturalWidth-n)/2,(im.naturalHeight-n)/2,n,n,0,0,320,320);URL.revokeObjectURL(url);
-    let q=.86,d=c.toDataURL('image/jpeg',q);while(d.length>140000&&q>.4){q-=.12;d=c.toDataURL('image/jpeg',q)}
-    if(d.length>140000)throw 0;pfAvData=d;pfAv();trk('profile_photo')}
-  catch(e){$('#pfMsg').textContent='That picture couldn\'t be opened. Try a JPEG or PNG.'}};
+$('#pfRm').onclick=()=>{pfAvData=null;pfSrc=null;pfAv()};
+// Pictures: after choosing one, a "Move and zoom" sheet lets people drag, pinch or slide to frame it in the circle.
+// Only the framed square, shrunk to 320px on the device, is saved. pfSrc keeps the full photo for re-adjusting during this visit.
+let pfSrc=null,cr=null;const CRW=600;
+function crClamp(){const w=cr.im.naturalWidth*cr.s,h=cr.im.naturalHeight*cr.s;cr.x=Math.min(0,Math.max(CRW-w,cr.x));cr.y=Math.min(0,Math.max(CRW-h,cr.y))}
+function crDraw(){const g=$('#crCv').getContext('2d');g.fillStyle='#111';g.fillRect(0,0,CRW,CRW);g.drawImage(cr.im,cr.x,cr.y,cr.im.naturalWidth*cr.s,cr.im.naturalHeight*cr.s);
+  g.save();g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.rect(0,0,CRW,CRW);g.arc(CRW/2,CRW/2,CRW/2-6,0,Math.PI*2,true);g.fill('evenodd');g.restore();
+  g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=3;g.beginPath();g.arc(CRW/2,CRW/2,CRW/2-6,0,Math.PI*2);g.stroke()}
+function crZoom(z,cx,cy){cx=cx??CRW/2;cy=cy??CRW/2;z=Math.max(1,Math.min(4,z));const ns=cr.min*z,k=ns/cr.s;cr.x=cx-(cx-cr.x)*k;cr.y=cy-(cy-cr.y)*k;cr.s=ns;cr.z=z;crClamp();$('#crZ').value=z;crDraw()}
+function openCrop(src){const im=new Image();im.onload=()=>{const n=Math.min(im.naturalWidth,im.naturalHeight);
+    cr={im,min:CRW/n,s:CRW/n,z:1,x:(CRW-im.naturalWidth*CRW/n)/2,y:(CRW-im.naturalHeight*CRW/n)/2,pts:new Map()};$('#crZ').value=1;crDraw();$('#cropScrim').classList.add('on')};
+  im.onerror=()=>{$('#pfMsg').textContent='That picture couldn\'t be opened. Try a JPEG or PNG.'};im.src=src}
+function crPos(e){const r=$('#crCv').getBoundingClientRect();return[(e.clientX-r.left)*CRW/r.width,(e.clientY-r.top)*CRW/r.height]}
+$('#crCv').addEventListener('pointerdown',e=>{if(!cr)return;$('#crCv').setPointerCapture(e.pointerId);cr.pts.set(e.pointerId,crPos(e));cr.pd=null});
+$('#crCv').addEventListener('pointermove',e=>{if(!cr||!cr.pts.has(e.pointerId))return;const p=crPos(e),o=cr.pts.get(e.pointerId);
+  if(cr.pts.size===1){cr.x+=p[0]-o[0];cr.y+=p[1]-o[1];crClamp();crDraw()}
+  else if(cr.pts.size===2){const q=[...cr.pts.entries()].find(([k])=>k!==e.pointerId)[1],d=Math.hypot(p[0]-q[0],p[1]-q[1]);
+    if(cr.pd){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;crZoom(cr.z*d/cr.pd,mx,my)}cr.pd=d}
+  cr.pts.set(e.pointerId,p)});
+['pointerup','pointercancel'].forEach(t=>$('#crCv').addEventListener(t,e=>{if(cr){cr.pts.delete(e.pointerId);cr.pd=null}}));
+$('#crCv').addEventListener('wheel',e=>{if(!cr)return;e.preventDefault();const p=crPos(e);crZoom(cr.z*Math.exp(-e.deltaY/300),p[0],p[1])},{passive:false});
+$('#crZ').oninput=()=>{if(cr)crZoom(+$('#crZ').value)};
+$('#crNo').onclick=()=>{$('#cropScrim').classList.remove('on');cr=null};
+$('#crOk').onclick=()=>{if(!cr)return;const c=document.createElement('canvas');c.width=c.height=320;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,320,320);
+  const sw=CRW/cr.s;g.drawImage(cr.im,-cr.x/cr.s,-cr.y/cr.s,sw,sw,0,0,320,320);
+  let q=.86,d=c.toDataURL('image/jpeg',q);while(d.length>140000&&q>.4){q-=.12;d=c.toDataURL('image/jpeg',q)}
+  $('#cropScrim').classList.remove('on');cr=null;if(d.length>140000){$('#pfMsg').textContent='That picture couldn\'t be used. Try another.';return}
+  pfAvData=d;pfAv();trk('profile_photo')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cropScrim').classList.contains('on')){e.stopImmediatePropagation();$('#crNo').click()}},true);
+$('#pfFile').onchange=()=>{const f=$('#pfFile').files[0];$('#pfFile').value='';if(!f)return;$('#pfMsg').textContent='';
+  const r=new FileReader();r.onload=()=>{pfSrc=r.result;openCrop(pfSrc)};r.onerror=()=>{$('#pfMsg').textContent='That picture couldn\'t be opened. Try a JPEG or PNG.'};r.readAsDataURL(f)};
+$('#pfAdj').onclick=()=>{if(pfSrc||pfAvData)openCrop(pfSrc||pfAvData)};
 $('#pfUses').onclick=e=>{const b=e.target.closest('.pfuse');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');pfOtherShow()};
 $('#pfNo').onclick=()=>{if(pfMode==='new'&&!$('#pf2').hidden&&$('#pf1').hidden){$('#pf2').hidden=true;$('#pf1').hidden=false;$('#pfNo').textContent='Not now';$('#pfGo').textContent='Next';return}closeProf()};
 $('#profScrim').addEventListener('click',e=>{if(e.target.id==='profScrim'&&pfMode==='edit')closeProf()});

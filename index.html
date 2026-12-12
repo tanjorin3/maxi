@@ -642,7 +642,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lgshort ul{margin:6px 0 0}
 .lgback{border:0;background:none;color:var(--acctext,#2443c9);font-weight:700;font-size:15px;min-height:40px;padding:0;margin:-6px 0 4px;cursor:pointer}
 .phone .lgback{display:none}
-.aterms{margin:-2px 0 0;text-align:center;color:var(--soft);font-size:13px;line-height:1.45}.aterms a{color:var(--acctext,#2443c9);font-weight:650}
+.achk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink);cursor:pointer;margin:-2px 0 0}.achk[hidden]{display:none}
+.achk input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--cover)}.achk a{color:var(--acctext,#2443c9);font-weight:650}
+.achk.need span{color:#d9480f}.achk.need input{outline:2px solid #d9480f;outline-offset:2px;border-radius:4px}
+#tosScrim{z-index:95}.asoc{display:grid;gap:10px}.asoc[hidden]{display:none}
+.aor{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;font-weight:600;margin:-2px 0}.aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--line)}
+.soc{height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650;font-size:16px;border:1px solid transparent;cursor:pointer}.soc[hidden]{display:none}.soc:disabled{opacity:.6}
+.sapple{background:light-dark(#000,#fff);color:light-dark(#fff,#000)}
+.sgoogle{background:light-dark(#fff,#131314);color:light-dark(#1f1f1f,#e3e3e3);border-color:light-dark(#747775,#8e918f)}
 .alegal{text-align:center;text-decoration:none;font-weight:600;font-size:13px;min-height:32px;line-height:32px}
 .hfoot{display:flex;flex-wrap:wrap;justify-content:center;column-gap:22px;margin-top:26px}.hlegal{display:inline-block;color:rgba(255,255,255,.75);font-size:14px;font-weight:600;min-height:40px;line-height:40px}
 .ahome{border:0;background:none;color:var(--soft);font-weight:650;font-size:14px;min-height:40px;padding:0;justify-self:center}
@@ -1164,7 +1171,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <h3 id="lg-privacy">Privacy policy</h3>
 <h4>What maxi keeps</h4>
 <ul>
-<li><b>Your account:</b> your email address and password. Passwords are stored scrambled (hashed) by our sign-in provider, so nobody, including us, can read them.</li>
+<li><b>Your account:</b> your email address and password. Passwords are stored scrambled (hashed) by our sign-in provider, so nobody, including us, can read them. If you sign in with Apple or Google instead, maxi gets your email address (with Apple you can hide it, and Apple then gives us a private relay address) and, from Google, your name and profile picture. maxi never sees your Apple or Google password. We also keep the date you agreed to these terms.</li>
 <li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, to-dos, study goals, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
 <li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and maxi version, so we can write back.</li>
 <li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
@@ -1177,6 +1184,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <li><b>Vercel</b> hosts the website and the small helpers that read screenshots, fetch the calendars you link and send feedback. Like any web host, it keeps short technical logs (such as IP addresses).</li>
 <li><b>Anthropic (Claude)</b> reads a screenshot when you use Snap shifts while signed in. The image goes to Claude, the shifts come back, and maxi doesn't store the image. Anthropic doesn't use it to train its models.</li>
 <li><b>Resend</b> sends sign-up and password emails, and passes your feedback to us by email.</li>
+<li><b>Apple and Google</b> confirm who you are when you choose “Continue with Apple” or “Continue with Google”. They see that you signed in to maxi.</li>
 <li><b>Calendars you link:</b> if you add a Canvas, Google Calendar, Apple Calendar or other calendar link, maxi's server fetches that calendar for you. The link is saved in your planner, not on the server.</li>
 <li><b>jsDelivr and Google Fonts</b> deliver code and fonts to your browser. They see your IP address, like any website you load.</li>
 </ul>
@@ -1466,8 +1474,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <label class="fld" for="aEmail" id="aEmailWrap">Email<input type="email" id="aEmail" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
   <label class="fld" for="aPw" id="aPwWrap">Password<input type="password" id="aPw" autocomplete="current-password" aria-describedby="aPwHint"><small class="ahint" id="aPwHint" hidden>At least 8 characters</small></label>
   <p class="amsg" id="aMsg" role="status"></p>
+  <label class="achk" id="aTerms" hidden><input type="checkbox" id="aAgree"><span>I agree to maxi's <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></span></label>
   <button class="btn pri" id="aGo">Sign in</button>
-  <p class="aterms" id="aTerms" hidden>By creating an account, you agree to maxi's <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+  <div class="asoc" id="aSoc" hidden><div class="aor"><span>or</span></div>
+    <button type="button" class="soc sapple" data-oauth="apple" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 17 20"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 2 5.8 1.1 7.3c-1.8 3.2-.5 7.9 1.3 10.4.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.3zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Continue with Apple</button>
+    <button type="button" class="soc sgoogle" data-oauth="google" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.2 5.6c4.2-3.9 7.1-9.7 7.1-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.2-5.6c-2 1.4-4.7 2.3-8.7 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button></div>
   <div class="alinks"><button type="button" id="aSwap">New here? Create an account</button><button type="button" id="aForgot">Forgot password?</button></div>
   <button type="button" class="ahome" id="aHome">← See how maxi works</button>
   <a class="ahome alegal" href="/privacy" target="_blank" rel="noopener">Privacy &amp; terms</a>
@@ -1543,6 +1554,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p class="status" id="fbStatus" role="status"></p>
   <div class="mrow"><button type="button" class="btn" id="fbNo">Cancel</button><button type="submit" class="btn pri" id="fbGo">Send</button></div>
 </form></div>
+<div class="scrim" id="tosScrim"><form class="modal" id="tosForm" role="dialog" aria-labelledby="tosH" novalidate style="width:min(440px,100%)"><h2 id="tosH">One last step</h2><p class="sub">Welcome to maxi. Before you start, please read and agree to how maxi works and what it keeps.</p><label class="achk"><input type="checkbox" id="tosAgree"><span>I agree to maxi's <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></span></label><p class="amsg" id="tosMsg" role="status"></p><div class="mrow"><button type="button" class="btn" id="tosNo">Cancel and sign out</button><button class="btn pri" id="tosGo" disabled>Continue</button></div></form></div>
 <div class="scrim" id="delScrim"><form class="modal" id="delForm" role="dialog" aria-labelledby="delH" novalidate style="width:min(440px,100%)"><h2 id="delH">Delete your account?</h2><p class="sub">This permanently deletes your maxi account and everything in it on every device: events, to-dos, study plans, handwriting, settings and any feedback you sent. It can't be undone.</p><label class="fld" for="delTxt"><span>Type <b>delete</b> to confirm</span><input id="delTxt" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="amsg" id="delMsg" role="status"></p><div class="mrow"><button type="button" class="btn" id="delNo">Cancel</button><button class="btn pri" id="delGo" style="background:#d9480f;border-color:#d9480f" disabled>Delete my account</button></div></form></div>
 <div class="scrim" id="calScrim"><div class="modal" role="dialog" aria-labelledby="calH" style="width:min(440px,100%)"><h2 id="calH">Remove this calendar?</h2><p class="sub" id="calTxt"></p><div class="calrm"><button type="button" class="btn pri" id="calRmAll" style="background:#d9480f;border-color:#d9480f">Remove it and its events</button><button type="button" class="btn" id="calRmKeep">Keep the events, stop updating</button><button type="button" class="btn" id="calRmNo">Cancel</button></div></div></div>
 <div class="scrim" id="guideScrim"><div class="modal guide" id="guideBox" role="dialog" aria-labelledby="guideH">
@@ -2948,7 +2960,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.12i';
+const APP_V='2026.12.12j';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -3031,7 +3043,7 @@ async function syncDown(){
 
 /* ---------- accounts (outside Claude: Supabase logins + cloud saving) ---------- */
 const SB_URL='https://bhuiqfgqppynxzcxmskz.supabase.co',SB_KEY='sb_publishable_NlvW_u9Ot91Pb71HV7K0aA_9h3h7GVT',SB_JS=API?'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js':'/vendor/supabase-js-2.120.0.js'; // self-hosted on maxi's site (see vendor/)
-let sb=null,aMode='in',aBusy=false;
+let sb=null,aMode='in',aBusy=false,oaOn=[];
 // Same shape as Claude's db, so save/ink code works unchanged. Row-level security keeps each person to their own rows.
 function sbDb(uid){return{collection:()=>({doc:k=>({
   get:async()=>{const{data,error}=await sb.from('planner_docs').select('v').eq('key',k).maybeSingle();if(error)throw error;return data},
@@ -3043,7 +3055,7 @@ const AUTH={
   reset:{t:'Choose a new password',s:'At least 8 characters.',b:'Save password',sw:'',pw:true,f:false}};
 function showAuth(m,msg,err){aMode=m;const a=AUTH[m];$('#auth').hidden=false;$('#app').inert=true;if(S.sample&&!(view==='planner'&&mode==='week'))go('week');
   $('#aTitle').textContent=a.t;$('#aSub').textContent=a.s;$('#aSub').hidden=!a.s;$('#aQuote').hidden=!a.q;$('#aGo').textContent=a.b;$('#aSwap').textContent=a.sw;$('#aSwap').hidden=!a.sw;
-  $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;$('#aTerms').hidden=m!=='up';$('#aPwHint').hidden=m!=='up';$('#aHome').hidden=!(m==='in'||m==='up');
+  $('#aPwWrap').hidden=!a.pw;$('#aEmailWrap').hidden=m==='reset';$('#aForgot').hidden=!a.f;$('#aTerms').hidden=m!=='up';$('#aTerms').classList.remove('need');$('#aSoc').hidden=!(m==='in'||m==='up')||!oaOn.length;$('#aPwHint').hidden=m!=='up';$('#aHome').hidden=!(m==='in'||m==='up');
   $('#aPw').value='';$('#aPw').autocomplete=m==='in'?'current-password':'new-password';$('#aPwWrap').firstChild.textContent=m==='reset'?'New password':'Password';
   aMsg(msg||'',err)}
 // /home always opens the tour, even on a signed-in device, so it can be shared as a link
@@ -3080,16 +3092,39 @@ $('#authForm').onsubmit=async e=>{e.preventDefault();if(aBusy||!sb)return;
   const em=$('#aEmail').value.trim(),pw=$('#aPw').value,here=location.origin+(HOME_URL?'/':location.pathname);
   if(aMode!=='reset'&&!/^\S+@\S+\.\S+$/.test(em))return aMsg('Enter your email address.',1);
   if(AUTH[aMode].pw&&pw.length<(aMode==='in'?6:8))return aMsg(aMode==='in'?'Passwords need at least 6 characters.':'Choose a password with at least 8 characters.',1);
+  if(aMode==='up'&&!agreeOk())return;
   aBusy=true;$('#aGo').disabled=true;aMsg('One moment…');
   try{
     if(aMode==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;trk('sign_in')}
-    else if(aMode==='up'){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here}});if(error)throw error;
+    else if(aMode==='up'){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here,data:{terms_ok:new Date().toISOString()}}});if(error)throw error;
       if(data.user&&data.user.identities&&!data.user.identities.length)throw{message:'already registered'};trk('sign_up');
       if(!data.session)showAuth('in','Almost done. We sent a link to '+em+'. Tap it to confirm your account, then sign in here.')}
     else if(aMode==='forgot'){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:here});if(error)throw error;showAuth('in','If there\'s an account for '+em+', a reset link is on its way.')}
     else if(aMode==='reset'){const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;hideAuth();toast('Password saved')}
   }catch(err){aMsg(aErr(err),1);trk('auth_error',{m:aMode,e:/invalid login/i.test(err&&err.message||'')?'wrong':/not confirmed/i.test(err&&err.message||'')?'unconfirmed':/already/i.test(err&&err.message||'')?'exists':'other'})}
   aBusy=false;$('#aGo').disabled=false};
+// Sign in with Apple / Google (Supabase OAuth). Buttons only show for providers switched on in Supabase.
+function agreeOk(){if($('#aAgree').checked)return true;$('#aTerms').classList.add('need');aMsg('Tick the box to agree to the Terms of Use and Privacy Policy first.',1);trk('terms_needed');return false}
+$('#aAgree').onchange=()=>{if($('#aAgree').checked){$('#aTerms').classList.remove('need');if($('#aMsg').classList.contains('err'))aMsg('')}};
+async function oaCheck(){try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}});const j=await r.json(),x=j&&j.external||{};
+  oaOn=['apple','google'].filter(p=>x[p]);$$('#aSoc [data-oauth]').forEach(b=>b.hidden=!oaOn.includes(b.dataset.oauth));if(aMode==='in'||aMode==='up')$('#aSoc').hidden=!oaOn.length}catch(e){}}
+$$('#aSoc [data-oauth]').forEach(b=>b.onclick=async()=>{if(aBusy||!sb)return;if(aMode==='up'&&!agreeOk())return;const p=b.dataset.oauth;
+  try{localStorage.setItem('maxi.oauth',p);if(aMode==='up')localStorage.setItem('maxi.agreed',new Date().toISOString())}catch(e){}
+  trk('oauth_start',{p,m:aMode});trkFlush();aBusy=true;b.disabled=true;aMsg('Opening '+(p==='apple'?'Apple':'Google')+'…');
+  const{error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+(HOME_URL?'/':location.pathname)}});
+  if(error){aBusy=false;b.disabled=false;aMsg(/not enabled|unsupported/i.test(error.message||'')?(p==='apple'?'Apple':'Google')+' sign-in isn\'t switched on yet. Use your email for now.':aErr(error),1);trk('auth_error',{m:'oauth',e:'other'})}});
+// Terms: everyone agrees once. Email sign-ups tick the box on the form; people who arrive new through Apple/Google get this sheet.
+async function tosCheck(u){const md=u.user_metadata||{},pr=(u.app_metadata||{}).provider||'email';if(md.terms_ok||pr==='email')return;
+  let at=null;try{at=localStorage.getItem('maxi.agreed');localStorage.removeItem('maxi.agreed')}catch(e){}
+  if(at){try{await sb.auth.updateUser({data:{terms_ok:at}})}catch(e){}return}
+  $('#tosAgree').checked=false;$('#tosGo').disabled=true;$('#tosMsg').textContent='';$('#tosScrim').classList.add('on')}
+$('#tosAgree').onchange=()=>{$('#tosGo').disabled=!$('#tosAgree').checked};
+$('#tosForm').onsubmit=async e=>{e.preventDefault();if(!$('#tosAgree').checked)return;$('#tosGo').disabled=true;$('#tosMsg').textContent='One moment…';
+  const{error}=await sb.auth.updateUser({data:{terms_ok:new Date().toISOString()}});
+  if(error){$('#tosGo').disabled=false;$('#tosMsg').textContent='Couldn\'t save that. Check your connection and try again.';return}
+  trk('terms_ok');$('#tosScrim').classList.remove('on')};
+$('#tosNo').onclick=async()=>{trk('terms_no');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.replace('/')};
 $('#signOut').onclick=()=>confirmBox('Sign out of maxi on this device?',async()=>{trk('sign_out');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
   ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
@@ -3107,7 +3142,7 @@ async function startCloud(u){
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
   if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};['rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});render()} // someone else used this device: never mix planners
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
-  db=sbDb(u.id);dbUser=u.id;
+  db=sbDb(u.id);dbUser=u.id;tosCheck(u);
   $('#acctRow').hidden=false;cloudEmail=u.email||'';$('#fbRow').hidden=false;$('#pFb').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';
   syncMsg='Saved to your maxi account. Changes from your other devices show up within a minute, or when you switch back to maxi.';$('#syncNote').textContent=syncMsg;
   await syncDown();
@@ -3115,8 +3150,10 @@ async function startCloud(u){
 function cloudBoot(){
   showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession()){showHome();splashDone()}
   const sc=document.createElement('script');sc.src=SB_JS;
-  sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('#aGo').disabled=false;
-    if(/error_description=/.test(location.href)){showAuth('in','That link has expired or was already used. Sign in, or ask for a new link.',1);history.replaceState(null,'',location.pathname)}
+  sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('#aGo').disabled=false;oaCheck();
+    let oa=null;try{oa=localStorage.getItem('maxi.oauth');localStorage.removeItem('maxi.oauth')}catch(e){}
+    if(/error_description=/.test(location.href)){showAuth('in',oa?'Signing in with '+(oa==='apple'?'Apple':'Google')+' didn\'t finish. Try again, or use your email.':'That link has expired or was already used. Sign in, or ask for a new link.',1);history.replaceState(null,'',location.pathname)}
+    else if(oa)trk('sign_in',{p:oa})
     sb.auth.onAuthStateChange((ev,ses)=>{Ttok=ses&&ses.access_token||'';setTimeout(splashDone,ses&&ses.user?150:0);
       if(ev==='PASSWORD_RECOVERY'){showAuth('reset');return}
       if(ses&&ses.user){if(aMode!=='reset')hideAuth();if(dbUser!==ses.user.id)setTimeout(()=>startCloud(ses.user))}

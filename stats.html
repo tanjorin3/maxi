@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Usage · maxi</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Owner-only usage dashboard. Data comes from Supabase usage_summary(), which refuses anyone not in app_admins. */
+:root{color-scheme:light dark;--bg:light-dark(#e9ecf5,#0d0f17);--paper:light-dark(#fff,#171923);--ink:light-dark(#1b1d29,#e8e9f1);--soft:light-dark(#5d6275,#a2a6b8);--line:light-dark(#e3e6ef,#262938);--field:light-dark(#f3f5fa,#11131b);--cover:#2443c9;--bar:light-dark(#2443c9,#7f95ff);--bar2:light-dark(#c9d2f5,#2c3566)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--cover);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 18px}
+header .in,main{max-width:1100px;margin:0 auto}
+header .in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{color:#fff;text-decoration:none;font-weight:800;font-size:24px;letter-spacing:-.03em}.logo i{color:#ff5a3c;font-style:normal}
+h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;flex:1}
+.seg{display:flex;background:rgba(255,255,255,.15);border-radius:12px;padding:3px}
+.seg button{font:inherit;font-weight:700;border:0;background:none;color:#fff;padding:0 14px;min-height:40px;border-radius:9px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--cover)}
+main{padding:18px 14px calc(30px + env(safe-area-inset-bottom))}
+.msg{background:var(--paper);border-radius:16px;padding:24px;font-size:16px;line-height:1.5}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.tile{background:var(--paper);border-radius:16px;padding:14px 16px}
+.tile b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tile span{color:var(--soft);font-size:13.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border-radius:16px;padding:16px 18px;min-width:0}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:17px;margin:0 0 2px;font-weight:800}
+.card p.sub{margin:0 0 12px;color:var(--soft);font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:5px 0;vertical-align:middle}
+td.n{text-align:right;font-variant-numeric:tabular-nums;width:56px;color:var(--soft)}
+td.l{width:38%;padding-right:10px;overflow-wrap:anywhere}
+.bw{height:14px;position:relative}
+.bw i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:160px;border-bottom:1px solid var(--line);position:relative}
+.chart .c{flex:1;height:100%;display:flex;align-items:flex-end;cursor:default;position:relative}
+.chart .c i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px}
+.chart .c:hover i{filter:brightness(1.15)}
+.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:12px;margin-top:4px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;padding:6px 9px;border-radius:8px;display:none;z-index:9;white-space:nowrap}
+.empty{color:var(--soft);font-size:14px}
+code{font-size:13px;background:var(--field);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="/">m<i>i</i> maxi</a><h1>How people use maxi</h1>
+<div class="seg" id="seg"><button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30" class="on">30 days</button><button data-d="90">90 days</button></div></div></header>
+<main id="main"><div class="msg">Loading…</div></main>
+<div id="tip"></div>
+<script>
+const SB_URL='https://bhuiqfgqppynxzcxmskz.supabase.co',SB_KEY='sb_publishable_NlvW_u9Ot91Pb71HV7K0aA_9h3h7GVT';
+const SB_JS=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'/vendor/supabase-js-2.120.0.js':'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sb=null,days=30;
+// Plain-language names for the things maxi logs
+const NAMES={event_add:'Added an event',event_edit:'Edited an event',event_delete:'Deleted an event',todo_add:'Added a to-do',todo_done:'Checked off a to-do',todo_undone:'Unchecked a to-do',drag:'Dragged an event',study_add:'Planned study time',pomo_done:'Finished a focus session',import_add:'Added imported events',shot_result:'Read a screenshot',cal_link:'Linked a calendar',cal_file:'Opened an .ics file',theme:'Changed theme',share_send:'Shared a picture',share_save:'Saved a picture',sign_in:'Signed in',sign_up:'Created an account',sign_out:'Signed out',auth_error:'Sign-in problem',stats_on:'Turned usage sharing on',stats_off:'Turned usage sharing off',error:'App error'};
+const VIEWS={day:'Day page',week:'Week page',month:'Month page',study:'Study',money:'Money',import:'Import',prefs:'Settings',style:'Personalize',privacy:'Privacy & terms',more:'More (phone)',timer:'Timer'};
+const HOME={hPlanner:'Planner',hStudy:'Study',hMoney:'Money',hImport:'Import',hYours:'Make it yours'};
+function rows(list,lab,val,sub){if(!list||!list.length)return'<p class="empty">Nothing yet.</p>';const mx=Math.max(...list.map(val),1);
+  return'<table>'+list.map(x=>`<tr><td class="l">${esc(lab(x))}</td><td><div class="bw" data-tip="${esc(sub?sub(x):val(x))}"><i style="width:${(val(x)/mx*100).toFixed(1)}%"></i></div></td><td class="n">${val(x)}</td></tr>`).join('')+'</table>'}
+function card(t,s,h,w){return`<div class="card${w?' wide':''}"><h2>${t}</h2>${s?`<p class="sub">${s}</p>`:''}${h}</div>`}
+function render(r){
+  const d=r.daily||[],mx=Math.max(1,...d.map(x=>x.devices)),dev=r.by_device||{};
+  const tiles=[[r.devices,'people (devices)'],[r.sessions,'visits'],[r.avg_session_min??'–','avg minutes per visit'],[r.signed_in_devices,'signed-in devices'],[r.accounts_new,'new accounts'],[r.accounts_total,'accounts in total'],[r.installed,'opened from home screen']];
+  let h='<div class="tiles">'+tiles.map(([v,l])=>`<div class="tile"><b>${esc(v??0)}</b><span>${l}</span></div>`).join('')+'</div><div class="grid">';
+  h+=card('People each day','Devices that opened maxi, by day (UTC)',d.length?`<div class="chart">${d.map(x=>`<div class="c" data-tip="${esc(x.day)}: ${x.devices} people, ${x.sessions} visits"><i style="height:${(x.devices/mx*100).toFixed(1)}%"></i></div>`).join('')}</div><div class="axis"><span>${esc(d[0].day)}</span><span>${esc(d[d.length-1].day)}</span></div>`:'<p class="empty">Nothing yet.</p>',1);
+  h+=card('Devices','People by device',rows(Object.entries(dev).map(([k,c])=>({k,c})).sort((a,b)=>b.c-a.c),x=>({ipad:'iPad',phone:'Phone',desktop:'Laptop / desktop',tablet:'Other tablet'})[x.k]||x.k,x=>x.c,x=>x.c+' people'));
+  h+=card('Pages opened','How often each page was opened',rows(r.views,x=>VIEWS[x.v]||x.v,x=>x.c,x=>`${x.c} times by ${x.devices} people`));
+  h+=card('What people do','Main actions',rows(r.actions,x=>NAMES[x.n]||x.n,x=>x.c,x=>`${x.c} times by ${x.devices} people`));
+  h+=card('Home page tour','How many visitors scrolled to each section',rows((r.home||[]).sort((a,b)=>Object.keys(HOME).indexOf(a.s)-Object.keys(HOME).indexOf(b.s)),x=>HOME[x.s]||x.s,x=>x.c,x=>x.c+' people'));
+  h+=card('Where visitors came from','The site that linked them, or ?ref= / utm_source in the link',rows(r.sources,x=>x.s,x=>x.c,x=>x.c+' people'));
+  h+=card('Buttons tapped','Each button by its code name, and the page it was on',rows(r.clicks,x=>x.t+(x.v?'  ·  '+x.v:''),x=>x.c,x=>`${x.c} taps by ${x.devices} people`),1);
+  h+=card('Errors','Problems maxi hit in people\'s browsers',(r.errors&&r.errors.length)?'<table>'+r.errors.map(x=>`<tr><td class="l" style="width:auto">${esc(x.m)}</td><td class="n">${x.c}</td></tr>`).join('')+'</table>':'<p class="empty">No errors. Nice.</p>',1);
+  $('#main').innerHTML=h+'</div>'}
+async function load(){$('#main').innerHTML='<div class="msg">Loading…</div>';
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session){$('#main').innerHTML='<div class="msg">Sign in to maxi first, on this browser, with the owner account. Then come back to this page. <a href="/">Open maxi</a></div>';return}
+  const{data,error}=await sb.rpc('usage_summary',{days});
+  if(error){$('#main').innerHTML=/not_admin/.test(error.message)?`<div class="msg">This page is only for maxi's owner. You're signed in as <b>${esc(session.user.email)}</b>.</div>`:`<div class="msg">Couldn't load the numbers: ${esc(error.message)}</div>`;return}
+  render(data)}
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));days=+b.dataset.d;load()};
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]'),tp=$('#tip');if(!t){tp.style.display='none';return}tp.textContent=t.dataset.tip;tp.style.display='block';
+  const w=tp.offsetWidth;tp.style.left=Math.min(innerWidth-w-8,e.clientX+12)+'px';tp.style.top=(e.clientY-36)+'px'});
+const sc=document.createElement('script');sc.src=SB_JS;sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true}});load()};
+sc.onerror=()=>{$('#main').innerHTML='<div class="msg">Can\'t reach maxi right now.</div>'};document.head.appendChild(sc);
+</script>
+</body>
+</html>

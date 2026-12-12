@@ -1119,6 +1119,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="prow"><div><b>Your data</b><small id="syncNote">Saved on this device.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="prefSample" hidden>Clear sample data</button><button class="btn" id="prefErase" style="color:#d9480f">Erase everything</button></div></div>
           <div class="prow" id="fbRow" hidden><div><b>Send feedback</b><small>Report a problem, ask a question or tell us what you think</small></div><button class="btn" id="fbOpen">Send feedback</button></div>
           <div class="prow"><div><b>Privacy &amp; terms</b><small>What maxi keeps, who helps run it, and the rules</small></div><button class="btn" id="prefPriv">Read</button></div>
+          <div class="prow" id="statsRow" hidden><div><b>Share anonymous usage</b><small>Helps make maxi better. Counts which pages and buttons get used, never your account, events or anything you type.</small></div><label class="chk" style="margin:0"><input type="checkbox" id="statsOn">On</label></div>
           <div class="prow"><div><b>About</b><small id="aboutTxt">maxi · student calendar/planner for school, work, and life</small></div></div>
         </div>
         </div>
@@ -1143,9 +1144,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div class="card legal" style="max-width:760px">
           <button type="button" class="lgback" id="privBack">‹ Settings</button>
 <!-- legal:start (same text as privacy.html; keep both in sync) -->
-<p class="lgdate">Last updated December 9, 2026</p>
+<p class="lgdate">Last updated December 12, 2026</p>
 <p>maxi is a planner made by a student, for students. This page explains, in plain language, what maxi keeps about you, where it goes, and the few rules for using it.</p>
-<div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it.</li><li>Right now maxi is free to try and use: no ads, no tracking, and your data isn't sold or shared.</li><li>You can erase everything, or delete your account, at any time.</li></ul></div>
+<div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it.</li><li>Right now maxi is free to try and use: no ads, and your data isn't sold or shared.</li><li>maxi counts how its pages and buttons get used, anonymously, to get better. You can turn that off.</li><li>You can erase everything, or delete your account, at any time.</li></ul></div>
 
 <h3 id="lg-privacy">Privacy policy</h3>
 <h4>What maxi keeps</h4>
@@ -1154,11 +1155,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, to-dos, study goals, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
 <li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and maxi version, so we can write back.</li>
 <li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
+<li><b>Anonymous usage counts (website only):</b> which pages you open, which buttons you tap, how long maxi is open, whether you're signed in, your device type and screen size, the site that sent you, and error messages. They're tied to a random code made on your device, not to your account or email, and never include your events, to-dos, labels or anything you type. We keep them for up to a year. Turn them off in Settings under <b>Share anonymous usage</b>. They're off automatically if your browser sends Do Not Track or Global Privacy Control.</li>
 </ul>
 <h4>Who helps run maxi</h4>
 <p>maxi uses a few services to work. Each one only gets what it needs:</p>
 <ul>
-<li><b>Supabase</b> stores your account and planner and handles sign-in.</li>
+<li><b>Supabase</b> stores your account and planner, handles sign-in, and holds the anonymous usage counts.</li>
 <li><b>Vercel</b> hosts the website and the small helpers that read screenshots, fetch the calendars you link and send feedback. Like any web host, it keeps short technical logs (such as IP addresses).</li>
 <li><b>Anthropic (Claude)</b> reads a screenshot when you use Snap shifts while signed in. The image goes to Claude, the shifts come back, and maxi doesn't store the image. Anthropic doesn't use it to train its models.</li>
 <li><b>Resend</b> sends sign-up and password emails, and passes your feedback to us by email.</li>
@@ -1169,7 +1171,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <h4>Ads and selling data</h4>
 <p>This version of maxi is free, so people can try it and make use of it. Right now:</p>
 <ul>
-<li>There are no ads, no analytics trackers and no advertising cookies.</li>
+<li>There are no ads, no outside analytics or advertising trackers, and no advertising cookies. maxi's own anonymous usage counts stay with maxi.</li>
 <li>Your data isn't sold, or shared with your school, employer or anyone else, except if the law requires it.</li>
 <li>We don't look at your planner. We'd only open your data to fix a problem you asked us about.</li>
 </ul>
@@ -1546,6 +1548,44 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---------- usage stats (website only; see CLAUDE.md "Usage stats") ----------
+   Anonymous: a random id per device, never the account, names or anything typed. Sent in small batches to Supabase log_usage(). */
+var TQ=[],TV='',TT=null,Ttok='',Tact=0,Tlast=Date.now(),TSEC=0;
+function trkOn(){try{if(window.claude&&window.claude.use)return false;if(!/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)&&!window.__trk)return false;
+  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||localStorage.getItem('maxi.noStats'))return false;return true}catch(e){return false}}
+function trkId(k){try{let v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}return v}catch(e){return 'nostore00'}}
+var TDEV=null,TSES=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+function trkKind(){const ua=navigator.userAgent;if(matchMedia('(max-width:599px),(max-height:499px) and (max-width:999px)').matches)return'phone';
+  if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return'ipad';if(/Android|Tablet/.test(ua)&&navigator.maxTouchPoints>1)return'tablet';return'desktop'}
+function trk(n,p){if(!trkOn())return;TDEV=TDEV||trkId('maxi.dev');
+  let v='';try{v=typeof view==='string'?(view==='planner'?mode:view):''}catch(e){}
+  if(document.getElementById('home')&&!document.getElementById('home').hidden)v='home';else if(document.getElementById('auth')&&!document.getElementById('auth').hidden)v='auth';
+  let av='';try{av=APP_V}catch(e){}TQ.push({d:TDEV,s:TSES,n:n,p:p||{},v:v,k:trkKind(),a:av});
+  if(TQ.length>=40)trkFlush();else if(!TT)TT=setTimeout(trkFlush,12000)}
+function trkFlush(){clearTimeout(TT);TT=null;if(!TQ.length)return;const b=TQ.splice(0,60);
+  try{fetch('https://bhuiqfgqppynxzcxmskz.supabase.co/rest/v1/rpc/log_usage',{method:'POST',keepalive:true,
+    headers:{'Content-Type':'application/json',apikey:'sb_publishable_NlvW_u9Ot91Pb71HV7K0aA_9h3h7GVT',Authorization:'Bearer '+(Ttok||'sb_publishable_NlvW_u9Ot91Pb71HV7K0aA_9h3h7GVT')},
+    body:JSON.stringify({evs:b})}).catch(()=>{})}catch(e){}}
+function trkView(){let v='';try{v=view==='planner'?mode:view}catch(e){}const hm=document.getElementById('home'),au=document.getElementById('auth');if((hm&&!hm.hidden)||(au&&!au.hidden))return;if(v&&v!==TV){TV=v;trk('view',{v})}}
+// Time actually spent with maxi in front (counted in 15s steps while the page is visible and touched in the last 2 minutes)
+setInterval(()=>{if(!document.hidden&&Date.now()-Tlast<120000)TSEC+=15},15000);
+['pointerdown','keydown','scroll','wheel'].forEach(t=>addEventListener(t,()=>{Tlast=Date.now()},{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(TSEC)trk('hide',{secs:TSEC});TSEC=0;trkFlush()}else Tlast=Date.now()});
+addEventListener('pagehide',()=>{if(TSEC)trk('hide',{secs:TSEC});TSEC=0;trkFlush()});
+// Every tap on a button, link, tab or chip: logs only its id or a code name (never the words on it, which can be personal)
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('button,a,[role=button],summary,select,input[type=checkbox],.chip,.ev,.mtheme,.skin');if(!el)return;
+  let t=el.id||(el.dataset&&(el.dataset.tr||(el.dataset.auth&&'auth-'+el.dataset.auth)||(el.dataset.to&&'to-'+el.dataset.to)||(el.dataset.skin&&'skin')))||'';
+  if(!t&&el.closest('[id]')){const host=el.closest('[id]').id;const c=(el.getAttribute('class')||el.tagName.toLowerCase()).split(/\s+/)[0];t=host+'>'+c}
+  if(!t)t=(el.getAttribute('class')||el.tagName.toLowerCase()).split(/\s+/)[0];
+  t=String(t).replace(/[^\w>.:-]/g,'').slice(0,48);if(t)trk('click',{t})},true);
+addEventListener('error',e=>{trk('error',{m:String((e&&e.message)||'error').slice(0,140),l:e&&e.lineno||0})});
+addEventListener('unhandledrejection',e=>{const r=e&&e.reason;trk('error',{m:('promise: '+String((r&&r.message)||r||'')).slice(0,140)})});
+function trkStart(){if(!trkOn())return;let ref='';try{if(document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)ref=h.replace(/^www\./,'')}}catch(e){}
+  const q=new URLSearchParams(location.search),src=(q.get('utm_source')||q.get('ref')||'').replace(/[^\w.-]/g,'').slice(0,30);
+  const app=(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'1':'0';
+  let nw='0';try{nw=localStorage.getItem('maxi.dev')?'0':'1'}catch(e){}
+  trk('session',{ref,src,app,new:nw,w:innerWidth,h:innerHeight,dark:matchMedia('(prefers-color-scheme: dark)').matches?'1':'0'})}
+trkStart();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const dk=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -1696,7 +1736,7 @@ function hoursBy(a,b){const r={};for(const o of occ(a,b,true)){if(!timed(o))cont
 
 /* ---------- routing ---------- */
 let view='planner',mode='day',cur=sod(new Date()),miniM=new Date(cur.getFullYear(),cur.getMonth(),1);
-function route(){const h=location.hash.slice(1);tmr=false;if(['day','week','month'].includes(h)){view='planner';mode=h;if(h!=='day')calMode=h}else if(['study','money','import','prefs','privacy','style'].includes(h))view=h;else if(h==='timer'){view='study';tmr=PH}else if(h==='more'){view=PH?'more':'prefs'}else{view='planner'}render();if(PH)$('.content').scrollTop=0}
+function route(){const h=location.hash.slice(1);tmr=false;if(['day','week','month'].includes(h)){view='planner';mode=h;if(h!=='day')calMode=h}else if(['study','money','import','prefs','privacy','style'].includes(h))view=h;else if(h==='timer'){view='study';tmr=PH}else if(h==='more'){view=PH?'more':'prefs'}else{view='planner'}render();if(PH)$('.content').scrollTop=0;trkView()}
 window.addEventListener('hashchange',route);
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
@@ -1997,6 +2037,7 @@ function dApply(ev,os,ns,ne){
   const what=+ns!==+os?'Moved to '+tipTxt(ns,ev.due?null:ne):'Now ends '+tipTxt(ne);
   const all=()=>{const s0=new Date(+pd(ev.start)+(ns-os));ev.start=iso(s0);ev.end=iso(new Date(+s0+(ne-ns)));
     const dd=Math.round((sod(ns)-sod(os))/864e5);if(ev.repeat){if(ev.repeat.days&&dd%7)ev.repeat.days=ev.repeat.days.map(d=>((d+dd)%7+7)%7).sort();ev.repeat.skip=undefined}};
+  trk('drag',{what:String(what).split(' ')[0].toLowerCase().replace(/[^a-z]/g,''),rep:ev.repeat?1:0});
   if(!ev.repeat){all();save();render();toast(what,undo);return}
   render();
   $('#rpTxt').textContent=`“${ev.title}” repeats (${(REP[ev.repeat.every||'week']||'custom').toLowerCase()}). Change just ${DOW[os.getDay()]} ${MON[os.getMonth()].slice(0,3)} ${os.getDate()}, or every one?`;
@@ -2023,9 +2064,9 @@ function togPri(s){const r=tdRef(s);if(!r)return;const here=dk(cur);
   save();render()}
 $('#pages').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.tt){const r=tdRef(t.dataset.tt);if(r){r.x.t=t.value;save()}}
-  else if(t.dataset.td){const r=tdRef(t.dataset.td);if(!r)return;r.x.d=t.checked;if(t.checked&&r.x.p)r.x.dd=dk(cur);else delete r.x.dd;save();t.closest('label').classList.toggle('done',t.checked);if(PH)render()}
+  else if(t.dataset.td){const r=tdRef(t.dataset.td);if(!r)return;r.x.d=t.checked;trk(t.checked?'todo_done':'todo_undone',{pin:r.x.p?1:0});if(t.checked&&r.x.p)r.x.dd=dk(cur);else delete r.x.dd;save();t.closest('label').classList.toggle('done',t.checked);if(PH)render()}
 });
-$('#pages').addEventListener('keydown',e=>{if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({i:uid(),t:e.target.value.trim(),d:false});save();render();$('#tdNew')?.focus()}});
+$('#pages').addEventListener('keydown',e=>{if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({i:uid(),t:e.target.value.trim(),d:false});trk('todo_add');save();render();$('#tdNew')?.focus()}});
 const shift=n=>{if(mode==='day')cur=addD(cur,n);else if(mode==='week')cur=addD(cur,7*n);else cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
 $('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);
 $('#today').onclick=()=>{cur=sod(new Date());miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
@@ -2073,10 +2114,10 @@ $('#evForm').onsubmit=e=>{e.preventDefault();
   if($('#eLabel').value==='__newlab'){if($('#eNlName').value.trim())nlCreate();else{$('#eLabel').value=evLabPrev||(S.labels[0]||{}).id||''}}
   const s=pd($('#eDate').value+'T'+($('#eStart').value||'09:00'));let en=pd($('#eDate').value+'T'+($('#eEnd').value||$('#eStart').value||'10:00'));if(en<=s&&!$('#eDue').checked)en=addD(en,1);
   const o={title:$('#eTitle').value.trim()||'Untitled',label:$('#eLabel').value,start:iso(s),end:$('#eDue').checked?iso(s):iso(en),due:$('#eDue').checked||undefined,allday:$('#eDue').checked&&editing&&editing.allday||undefined,repeat:repOf(s),loc:$('#eLoc').value.trim()||undefined,notes:$('#eNotes').value.trim()||undefined};
-  if(editing)Object.assign(editing,o);else S.events.push({id:uid(),...o});
+  trk(editing?'event_edit':'event_add',{due:o.due?1:0,rep:o.repeat?(o.repeat.every||'week'):'',notes:o.notes?1:0,loc:o.loc?1:0,src:editing&&editing.src||''});if(editing)Object.assign(editing,o);else S.events.push({id:uid(),...o});
   $('#evScrim').classList.remove('on');save();render();toast(editing?'Event updated':'Event added');
 };
-$('#eDel').onclick=()=>{const e=editing;if(!e)return;const i=S.events.indexOf(e);S.events.splice(i,1);$('#evScrim').classList.remove('on');save();render();toast('Deleted “'+e.title+'”',()=>{S.events.splice(i,0,e);save();render()})};
+$('#eDel').onclick=()=>{const e=editing;if(!e)return;trk('event_delete',{src:e.src||''});const i=S.events.indexOf(e);S.events.splice(i,1);$('#evScrim').classList.remove('on');save();render();toast('Deleted “'+e.title+'”',()=>{S.events.splice(i,0,e);save();render()})};
 $('#newEv').onclick=()=>openEv(null);
 $$('.scrim').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)s.classList.remove('on')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.scrim.on').forEach(s=>s.classList.remove('on'))});
@@ -2228,6 +2269,7 @@ $('#pkGo').onclick=()=>{
   S.events=S.events.filter(e=>!PK.rm.has(e.id));
   // merge back-to-back picks into one session
   const picks=[...PK.sel].sort((a,b)=>a[0]-b[0]),blocks=[];for(const[t,l]of picks){const last=blocks[blocks.length-1];if(last&&last.e===t)last.e=t+l*6e4;else blocks.push({s:t,e:t+l*6e4})}
+  trk('study_add',{n:blocks.length,rm:PK.rm.size,mins:picks.reduce((a,x)=>a+x[1],0)});
   const c=courseOf(g.label);for(const b of blocks)S.events.push({id:uid(),title:'Study: '+g.title+(c&&!g.title.includes(c)?' · '+c:''),label:studyLabel(),start:iso(new Date(b.s)),end:iso(new Date(b.e)),goal:g.id});
   g.hours=goalMins(g).need/60;
   const n=blocks.length,r=PK.rm.size;$('#pkScrim').classList.remove('on');save();render();
@@ -2268,7 +2310,7 @@ function renderPomo(){
 function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.4);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.45)})}catch(e){}}
 function setMode(m){P={...P,m,left:PM[m][0]*60,run:false};renderPomo()}
 function finish(){
-  if(P.m==='focus'){P.count++;const sub=$('#psub').value||'Study';S.pomo.log.push({d:dk(new Date()),min:25,s:sub});
+  if(P.m==='focus'){P.count++;trk('pomo_done',{full:focusOn?1:0});const sub=$('#psub').value||'Study';S.pomo.log.push({d:dk(new Date()),min:25,s:sub});
     if(pcalOn()){const e=new Date(),s=new Date(+e-25*6e4);S.events.push({id:uid(),title:'Pomodoro: '+sub,label:studyLabel(),start:iso(s),end:iso(e)})}save();setMode(P.count%4?'short':'long')}
   else setMode('focus');chime();toast(P.m==='focus'?'Break over. Ready to focus?':'Nice work. Take a break.');if(view==='planner')render();
 }
@@ -2358,6 +2400,7 @@ $('#rvAdd').onclick=()=>{const add=pending.filter(p=>p.on&&p.date&&p.start);cons
   if(add.some(p=>p.label==='__new')){const nm=(newLab&&newLab.name.trim())||'Work';let l=S.labels.find(x=>x.name.toLowerCase()===nm.toLowerCase());
     if(!l){l={id:uid(),name:nm,color:newLab.color,rate:parseFloat(String(newLab.rate).replace(/[^\d.]/g,''))||0,track:true};S.labels.push(l)}add.forEach(p=>{if(p.label==='__new')p.label=l.id})}newLab=null;
   if(pendCal&&add.some(p=>p.cal===pendCal.id)&&!cals().includes(pendCal))cals().push(pendCal);pendCal=null;
+  trk('import_add',{n:add.length,of:pending.length,cal:pendCal||add.some(p=>p.cal)?1:0});
   for(const p of add){const o=evOf(p);
     const ex=p.uid&&S.events.find(x=>x.uid===p.uid);if(ex){Object.assign(ex,o);upd++}else{const id=uid();S.events.push({id,...o});ids.push(id)}}
   if(S.sample&&add.length)S.sample=S.sample;
@@ -2369,7 +2412,7 @@ $('#rvAdd').onclick=()=>{const add=pending.filter(p=>p.on&&p.date&&p.start);cons
 
 /* ---------- import: screenshots via Claude ---------- */
 let sampleFn=null,imgOK=false,shotBlob=null;
-function setShotStatus(t,busy){$('#shotStatus').innerHTML=(busy?'<span class="spin"></span>':'')+esc(t)}
+function setShotStatus(t,busy){if(!busy)trk('shot_result',{r:/^Found|Found \d/.test(t)?'found':/No shifts|Couldn.t find/.test(t)?'none':/not an image/.test(t)?'notimg':'error',via:/on your device|this device/.test(t)?'device':'claude',lim:/5 Claude/.test(t)?1:0});$('#shotStatus').innerHTML=(busy?'<span class="spin"></span>':'')+esc(t)}
 async function shrink(file){const url=URL.createObjectURL(file);const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url});const k=Math.min(1,2000/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);$('#shotImg').src=url;$('#shotImg').hidden=false;return new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.9))}
 // Free reader: Tesseract OCR runs on the device (nothing leaves it), then ocrShifts() turns the text into shifts.
 // On maxi's own site the library is served from maxi itself (vendor/), so no outside server runs code next to people's sign-in.
@@ -2574,7 +2617,7 @@ function runICS(txt){
   save();renderSide();reviewICS(items,courses,canvas,null);
 }
 $('#icsPick').onclick=()=>$('#icsFile').click();
-$('#icsFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(runICS);e.target.value=''};
+$('#icsFile').onchange=e=>{const f=e.target.files[0];if(!f)return;trk('cal_file');f.text().then(runICS);e.target.value=''};
 $('#icsGo').onclick=()=>runICS($('#icsTxt').value);
 $('#icsPer').onchange=e=>{S.settings.icsPer=e.target.checked;save()};
 const feedUrl=u=>{u=String(u||'').trim().replace(/^webcals?:\/\//i,'https://');return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:null};
@@ -2589,7 +2632,7 @@ $('#icsLink').onclick=async()=>{
   const kind=kindOf(u),who=KINDS[kind][0];
   $('#icsStatus').innerHTML=`<span class="spin"></span>Connecting to ${kind==='other'?'your calendar':esc(who)}…`;
   try{const t=await getFeed(u),had=cals().find(c=>c.url===u),c=had||{id:uid(),kind,name:'',url:u,synced:0};
-    const{items,courses,canvas}=prepICS(t,c);c.synced=Date.now();c.err=0;
+    const{items,courses,canvas}=prepICS(t,c);c.synced=Date.now();c.err=0;trk('cal_link',{kind,new:had?0:1,n:items.length});
     if(!had){pendCal=c;if(!items.length){cals().push(c);pendCal=null;save();renderCals();$('#icsStatus').textContent=`Added ${c.name}. It has no upcoming events yet; maxi will check it every hour.`;$('#icsUrl').value='';return}}
     else pendCal=null;
     save();renderSide();renderCals();if(!items.length){$('#icsStatus').textContent=`${c.name} is already in your list and has no upcoming events.`;return}
@@ -2844,10 +2887,10 @@ $('#shScrim').addEventListener('click',e=>{if(e.target.id==='shScrim')$('#shScri
 $('#shSeg').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;shMode=b.dataset.sm;shSeg();shRedraw()});
 $('#shNames').onchange=shRedraw;
 $('#shFrom').onchange=$('#shTo').onchange=()=>{let f=+$('#shFrom').value,t=+$('#shTo').value;if(t<=f){t=Math.min(24,f+1);$('#shTo').value=t}S.settings.shFrom=f;S.settings.shTo=t;save();shRedraw()};
-$('#shGo').onclick=async()=>{const f=shFile();if(!f)return;try{await navigator.share({files:[f]})}catch(e){if(e&&e.name!=='AbortError')toast('Couldn\'t open sharing here. Tap Save picture instead.')}};
+$('#shGo').onclick=async()=>{const f=shFile();if(!f)return;trk('share_send',{m:shMode||'',names:$('#shNames').checked?1:0});try{await navigator.share({files:[f]})}catch(e){if(e&&e.name!=='AbortError')toast('Couldn\'t open sharing here. Tap Save picture instead.')}};
 // Inside Claude the page can't download on its own: the downloads capability saves it (on the Claude iPhone app that opens the share sheet).
 let shDL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{shDL=d}).catch(()=>{})}catch(e){}
-$('#shSave').onclick=()=>{if(!shURL)return;if(shDL){shDL.save({filename:shTag()+'.png',data:shBlob}).then(r=>{if(r&&r.status==='saved')toast('Picture saved')}).catch(e=>{if(!e||e.code!=='declined')toast('Couldn\'t save here. Press and hold the picture instead.')});return}const a=document.createElement('a');a.href=shURL;a.download=shTag()+'.png';document.body.appendChild(a);a.click();a.remove();toast('Picture saved')};
+$('#shSave').onclick=()=>{if(!shURL)return;trk('share_save',{m:shMode||'',names:$('#shNames').checked?1:0});if(shDL){shDL.save({filename:shTag()+'.png',data:shBlob}).then(r=>{if(r&&r.status==='saved')toast('Picture saved')}).catch(e=>{if(!e||e.code!=='declined')toast('Couldn\'t save here. Press and hold the picture instead.')});return}const a=document.createElement('a');a.href=shURL;a.download=shTag()+'.png';document.body.appendChild(a);a.click();a.remove();toast('Picture saved')};
 $('#pages').addEventListener('click',e=>{if(!PH)return;
   const sh=e.target.closest('[data-pshift]');if(sh){const n=+sh.dataset.pshift;if(mode==='day'){cur=addD(cur,n);render()}else shift(n);return}
   const pm=e.target.closest('[data-pm]');if(pm){calMode=pm.dataset.pm;go(calMode);return}
@@ -2940,7 +2983,7 @@ function renderPrefs(){$('#title').textContent=view==='style'?'Personalize':'Set
   $('#dayFrom').innerHTML=[0,1,2,3,4,5,6,7,8,9,10].map(h=>`<option value="${h}" ${h===H0?'selected':''}>${hl(h)}</option>`).join('');
   $('#dayTo').innerHTML=[18,19,20,21,22,23,24].map(h=>`<option value="${h}" ${h===H1?'selected':''}>${hl(h)}</option>`).join('');
   $('#prefSample').hidden=!S.sample;renderFonts()}
-$('#skinGrid').onclick=e=>{const b=e.target.closest('.skin');if(!b)return;S.settings.skin=b.dataset.skin;save();applyTheme();renderPrefs()};
+$('#skinGrid').onclick=e=>{const b=e.target.closest('.skin');if(!b)return;S.settings.skin=b.dataset.skin;trk('theme',{skin:b.dataset.skin});save();applyTheme();renderPrefs()};
 $('#themeSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.settings.theme=b.dataset.t;save();applyTheme();renderPrefs()};
 $('#wsSeg').onclick=e=>{const b=e.target.closest('[data-ws]');if(!b)return;S.settings.weekStart=+b.dataset.ws;save();render()};
 $('#dayFrom').onchange=e=>{S.settings.dayFrom=+e.target.value;save();render()};
@@ -2981,7 +3024,7 @@ function showAuth(m,msg,err){aMode=m;const a=AUTH[m];$('#auth').hidden=false;$('
   aMsg(msg||'',err)}
 // /home always opens the tour, even on a signed-in device, so it can be shared as a link
 const HOME_URL=/^\/home\/?$/.test(location.pathname);let homeHold=HOME_URL;
-function hideAuth(){$('#auth').hidden=true;if(homeHold&&!$('#home').hidden)return;$('#home').hidden=true;$('#app').inert=false}
+function hideAuth(){$('#auth').hidden=true;if(homeHold&&!$('#home').hidden)return;$('#home').hidden=true;$('#app').inert=false;trkView()}
 // Home page: the "how it works" tour people see before signing in on the website
 function showHome(){$('#home').hidden=false;$('#auth').hidden=true;$('#app').inert=true;$('#home').scrollTop=0}
 function leaveHome(m){homeHold=false;$('#home').hidden=true;if(HOME_URL)history.replaceState(null,'','/'+location.hash);
@@ -2990,6 +3033,12 @@ function leaveHome(m){homeHold=false;$('#home').hidden=true;if(HOME_URL)history.
 document.querySelectorAll('#home [data-auth]').forEach(b=>b.onclick=()=>leaveHome(b.dataset.auth));
 document.querySelectorAll('#home [data-to]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.to);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('#aHome').onclick=showHome;
+// Usage stats: which home-page sections people scroll to, and the Settings switch
+if('IntersectionObserver' in window){const hs=new Set(),io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!hs.has(x.target.id)&&!$('#home').hidden){hs.add(x.target.id);trk('home_section',{s:x.target.id})}}),{threshold:.4});$$('#home .hsec').forEach(x=>io.observe(x))}
+(function(){const gpc=navigator.globalPrivacyControl||navigator.doNotTrack==='1',site=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)||window.__trk;if(!site||(window.claude&&window.claude.use))return;
+  $('#statsRow').hidden=false;let off=false;try{off=!!localStorage.getItem('maxi.noStats')}catch(e){}$('#statsOn').checked=!off&&!gpc;$('#statsOn').disabled=!!gpc;
+  if(gpc)$('#statsRow small').textContent='Off, because your browser asks sites not to track you.';
+  $('#statsOn').onchange=()=>{try{if($('#statsOn').checked){localStorage.removeItem('maxi.noStats');trk('stats_on')}else{trk('stats_off');trkFlush();localStorage.setItem('maxi.noStats','1')}}catch(e){}}})();
 function hadSession(){try{if(localStorage.getItem('maxi.owner'))return true;for(let i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))return true}catch(e){}
   return /[?&#](code|error_description|access_token|token_hash|type)=/.test(location.href)}
 function aMsg(t,err){$('#aMsg').textContent=t;$('#aMsg').classList.toggle('err',!!err)}
@@ -3009,15 +3058,15 @@ $('#authForm').onsubmit=async e=>{e.preventDefault();if(aBusy||!sb)return;
   if(AUTH[aMode].pw&&pw.length<(aMode==='in'?6:8))return aMsg(aMode==='in'?'Passwords need at least 6 characters.':'Choose a password with at least 8 characters.',1);
   aBusy=true;$('#aGo').disabled=true;aMsg('One moment…');
   try{
-    if(aMode==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
+    if(aMode==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;trk('sign_in')}
     else if(aMode==='up'){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here}});if(error)throw error;
-      if(data.user&&data.user.identities&&!data.user.identities.length)throw{message:'already registered'};
+      if(data.user&&data.user.identities&&!data.user.identities.length)throw{message:'already registered'};trk('sign_up');
       if(!data.session)showAuth('in','Almost done. We sent a link to '+em+'. Tap it to confirm your account, then sign in here.')}
     else if(aMode==='forgot'){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:here});if(error)throw error;showAuth('in','If there\'s an account for '+em+', a reset link is on its way.')}
     else if(aMode==='reset'){const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;hideAuth();toast('Password saved')}
-  }catch(err){aMsg(aErr(err),1)}
+  }catch(err){aMsg(aErr(err),1);trk('auth_error',{m:aMode,e:/invalid login/i.test(err&&err.message||'')?'wrong':/not confirmed/i.test(err&&err.message||'')?'unconfirmed':/already/i.test(err&&err.message||'')?'exists':'other'})}
   aBusy=false;$('#aGo').disabled=false};
-$('#signOut').onclick=()=>confirmBox('Sign out of maxi on this device?',async()=>{try{await sb.auth.signOut({scope:'local'})}catch(e){}
+$('#signOut').onclick=()=>confirmBox('Sign out of maxi on this device?',async()=>{trk('sign_out');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
   ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
@@ -3044,7 +3093,7 @@ function cloudBoot(){
   const sc=document.createElement('script');sc.src=SB_JS;
   sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('#aGo').disabled=false;
     if(/error_description=/.test(location.href)){showAuth('in','That link has expired or was already used. Sign in, or ask for a new link.',1);history.replaceState(null,'',location.pathname)}
-    sb.auth.onAuthStateChange((ev,ses)=>{setTimeout(splashDone,ses&&ses.user?150:0);
+    sb.auth.onAuthStateChange((ev,ses)=>{Ttok=ses&&ses.access_token||'';setTimeout(splashDone,ses&&ses.user?150:0);
       if(ev==='PASSWORD_RECOVERY'){showAuth('reset');return}
       if(ses&&ses.user){if(aMode!=='reset')hideAuth();if(dbUser!==ses.user.id)setTimeout(()=>startCloud(ses.user))}
       else if(ev!=='TOKEN_REFRESHED'){db=null;dbUser=null;if(aMode==='reset'||($('#auth').hidden&&$('#home').hidden))showAuth('in');else if($('#aMsg').textContent==='Loading…')aMsg('')}})};

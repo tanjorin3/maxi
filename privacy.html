@@ -33,9 +33,9 @@ a{color:var(--acctext)}
 <header><div class="in"><a class="logo" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<i>i</i></span></a><h1>Privacy &amp; terms</h1></div></header>
 <div class="wrap"><main class="legal">
 <!-- legal:start (same text as the #privacy view in index.html; keep both in sync) -->
-<p class="lgdate">Last updated December 9, 2026</p>
+<p class="lgdate">Last updated December 12, 2026</p>
 <p>maxi is a planner made by a student, for students. This page explains, in plain language, what maxi keeps about you, where it goes, and the few rules for using it.</p>
-<div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it.</li><li>Right now maxi is free to try and use: no ads, no tracking, and your data isn't sold or shared.</li><li>You can erase everything, or delete your account, at any time.</li></ul></div>
+<div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it.</li><li>Right now maxi is free to try and use: no ads, and your data isn't sold or shared.</li><li>maxi counts how its pages and buttons get used, anonymously, to get better. You can turn that off.</li><li>You can erase everything, or delete your account, at any time.</li></ul></div>
 
 <h3 id="lg-privacy">Privacy policy</h3>
 <h4>What maxi keeps</h4>
@@ -44,11 +44,12 @@ a{color:var(--acctext)}
 <li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, to-dos, study goals, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
 <li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and maxi version, so we can write back.</li>
 <li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
+<li><b>Anonymous usage counts (website only):</b> which pages you open, which buttons you tap, how long maxi is open, whether you're signed in, your device type and screen size, the site that sent you, and error messages. They're tied to a random code made on your device, not to your account or email, and never include your events, to-dos, labels or anything you type. We keep them for up to a year. Turn them off in Settings under <b>Share anonymous usage</b>. They're off automatically if your browser sends Do Not Track or Global Privacy Control.</li>
 </ul>
 <h4>Who helps run maxi</h4>
 <p>maxi uses a few services to work. Each one only gets what it needs:</p>
 <ul>
-<li><b>Supabase</b> stores your account and planner and handles sign-in.</li>
+<li><b>Supabase</b> stores your account and planner, handles sign-in, and holds the anonymous usage counts.</li>
 <li><b>Vercel</b> hosts the website and the small helpers that read screenshots, fetch the calendars you link and send feedback. Like any web host, it keeps short technical logs (such as IP addresses).</li>
 <li><b>Anthropic (Claude)</b> reads a screenshot when you use Snap shifts while signed in. The image goes to Claude, the shifts come back, and maxi doesn't store the image. Anthropic doesn't use it to train its models.</li>
 <li><b>Resend</b> sends sign-up and password emails, and passes your feedback to us by email.</li>
@@ -59,7 +60,7 @@ a{color:var(--acctext)}
 <h4>Ads and selling data</h4>
 <p>This version of maxi is free, so people can try it and make use of it. Right now:</p>
 <ul>
-<li>There are no ads, no analytics trackers and no advertising cookies.</li>
+<li>There are no ads, no outside analytics or advertising trackers, and no advertising cookies. maxi's own anonymous usage counts stay with maxi.</li>
 <li>Your data isn't sold, or shared with your school, employer or anyone else, except if the law requires it.</li>
 <li>We don't look at your planner. We'd only open your data to fix a problem you asked us about.</li>
 </ul>

@@ -243,6 +243,11 @@ button{cursor:pointer}
 .wh .n{font:var(--dW) calc(27px*var(--dS))/1 var(--fD);letter-spacing:-.02em}
 .wh .w{font-size:12.5px;color:var(--soft);font-weight:600}
 .wh.t .n{color:var(--acctext)}
+/* To-do marker on Week and Month (Dec 12 2026): open to-dos for that day, tap the day to see them */
+.tdm{display:inline-flex;align-items:center;gap:3px;font:700 12px/1 var(--fT);color:var(--acctext);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:999px;padding:3px 6px 3px 4px;white-space:nowrap;flex:none}
+.tdm svg{width:13px;height:13px;flex:none}
+.wh{position:relative}.wh .tdm{position:absolute;right:5px;bottom:7px}
+.mcell{position:relative}.mcell .tdm{position:absolute;right:5px;top:5px}
 .wad{border-left:1px solid var(--line);padding:2px 4px 6px;display:grid;gap:3px;align-content:start;min-height:30px;border-bottom:1px solid var(--line);max-height:34vh;overflow-y:auto;grid-auto-rows:max-content}
 .wmore{border:0;background:none;color:var(--soft);font-weight:700;font-size:12px;text-align:left;padding:3px 6px;border-radius:6px;min-height:26px}
 .wmore:hover{background:var(--field);color:var(--ink)}
@@ -715,7 +720,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pstrip .n{font:var(--dW) calc(19px*var(--dS))/1.1 var(--fD)}
 .pstrip .t .n{color:var(--acctext)}
 .pstrip .s{background:var(--ink)}.pstrip .s .n,.pstrip .s .w{color:var(--paper)}.pstrip .s.t{background:var(--accent)}.pstrip .s.t .n,.pstrip .s.t .w{color:var(--onacc)}
-.pdots{display:flex;gap:3px;height:6px}.pdots i{width:5px;height:5px;border-radius:50%;background:var(--c)}
+.pdots{display:flex;gap:3px;height:6px;align-items:center}.pdots i{width:5px;height:5px;border-radius:50%;background:var(--c)}.pdots b{width:6px;height:6px;border-radius:1.5px;border:1.5px solid var(--acctext);box-sizing:border-box;margin-left:1px}
+.pwk .dh .tdm{font-size:12.5px;padding:4px 7px 4px 5px}.pwk .dh .tdm+em{margin-left:8px}.pwk .dh .tdm{margin-left:auto}
+.ptdrow{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:12px 14px;min-height:50px;color:var(--ink);font-weight:700;font-size:15px}.ptdrow .tdm{font-size:13px}.ptdrow>span:last-child{color:var(--soft);font-weight:600;font-size:13.5px;margin-left:auto}
 .pcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
 .pnow{display:grid;gap:10px}
 .pnow>div{display:grid;grid-template-columns:4px minmax(0,1fr);gap:12px}
@@ -1752,7 +1759,8 @@ const GUIDE={
     ['Add','tap an empty time, or <span class="gk">+ Event</span>.'],
     ['Move','hold an event and drag it. Pull its corner to resize.'],
     ['Write','tap the pen button, then use Apple Pencil.'],
-    ['Pin','a to-do to carry it to the next day.']]},
+    ['Pin','a to-do to carry it to the next day.'],
+    ['Spot','to-dos in Week and Month: a small check with a number. Tap the day to see them.']]},
   study:{t:'Study',k:'#7c4dff',steps:[
     ['Pick','an exam under Coming up, or type your own.'],
     ['Choose','open times, then tap <span class="gk">Add</span>.'],
@@ -1907,7 +1915,7 @@ function weekView(pg){
   let head='<div></div>',ad=dueOpen?'<div><button class="wmore" data-wmore="0" aria-label="Show fewer due items" title="Show fewer" style="width:100%;text-align:center;font-size:16px">⌃</button></div>':'<div></div>',cols='';
   let hl='';for(let h=H0;h<H1;h++)hl+=`<span style="top:${(h-H0)/(H1-H0)*100}%">${h%12||12}${h<12?'a':'p'}</span>`;
   for(let i=0;i<7;i++){const d=addD(M,i),k=dk(d),de=addD(d,1);
-    head+=`<div class="wh ${k===t?'t':''}" data-dropday="${k}" data-day="${k}" data-go="day"><div class="w">${DOW[d.getDay()]}</div><div class="n">${d.getDate()}</div></div>`;
+    head+=`<div class="wh ${k===t?'t':''}" data-dropday="${k}" data-day="${k}" data-go="day"><div class="w">${DOW[d.getDay()]}</div><div class="n">${d.getDate()}</div>${tdMark(k)}</div>`;
     const dl=os.filter(o=>o.ev.due&&dk(o.s)===k),cut=dueOpen?dl.length:(dl.length>3?2:dl.length);
     ad+=`<div class="wad" data-dropday="${k}">${dl.slice(0,cut).map(o=>`<button class="chip${isX(o)?' x':''}" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${narrow||o.ev.allday?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${dl.length>cut?`<button class="wmore" data-wmore="1">+${dl.length-cut} more</button>`:''}${dueOpen&&dl.length>3?`<button class="wmore" data-wmore="0">Show less</button>`:''}</div>`;
     const tm=layout(os.filter(o=>timed(o)&&o.s<de&&o.e>d));
@@ -1926,7 +1934,7 @@ function monthView(pg){
   const os=occ(st,addD(st,42));
   let h=wkDays().map(i=>`<div class="dh">${DOW[i]}</div>`).join('');
   for(let i=0;i<42;i++){const d=addD(st,i),k=dk(d),de=addD(d,1);const list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===k:o.e>d));
-    h+=`<div class="mcell ${d.getMonth()!==m?'o ':''}${k===t?'t':''}" data-dropday="${k}" data-day="${k}" data-go="day"><span class="n">${d.getDate()}</span>${list.slice(0,list.length>3?2:3).map(o=>`<button class="chip${o.ev.due&&isX(o)?' x':''}" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${o.ev.due?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${list.length>3?`<span class="more">+${list.length-2} more</span>`:''}</div>`}
+    h+=`<div class="mcell ${d.getMonth()!==m?'o ':''}${k===t?'t':''}" data-dropday="${k}" data-day="${k}" data-go="day"><span class="n">${d.getDate()}</span>${tdMark(k)}${list.slice(0,list.length>3?2:3).map(o=>`<button class="chip${o.ev.due&&isX(o)?' x':''}" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${o.ev.due?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${list.length>3?`<span class="more">+${list.length-2} more</span>`:''}</div>`}
   pg.className='';pg.innerHTML=`<div class="month">${h}</div>`;
 }
 
@@ -2062,6 +2070,10 @@ function todoRows(k){const rows=[];
 const PIN='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
 function todoHTML(k){return todoRows(k).map(r=>{const id=r.k+'|'+r.i,x=r.x;
   return `<label class="${r.done?'done':''}${x.p?' pri':''}"><input type="checkbox" data-td="${id}" ${r.done?'checked':''}><input class="line-in" data-tt="${id}" value="${esc(x.t)}" aria-label="To-do">${r.c?`<small class="since">since ${MON[pd(r.k).getMonth()].slice(0,3)} ${pd(r.k).getDate()}</small>`:''}<button type="button" class="tpri${x.p?' on':''}" data-tp="${id}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Pinned: stays on your list until done':'Pin to keep on my list'}" title="${x.p?'Pinned: stays on your list each day until checked off':'Pin to keep this on my list until it’s done'}">${PIN}</button><button type="button" class="x" data-tx="${id}" aria-label="Remove">×</button></label>`}).join('')}
+/* open to-dos for a day, for the Week/Month marker. Pinned ones carried from earlier days count only up to today, so future days aren't all marked. */
+function tdOpen(k){const t=dk(new Date());return todoRows(k).filter(r=>!r.done&&(!r.c||k<=t)).length}
+const TDI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5"/><path d="M4.8 8.2l2.2 2.2 4.2-4.6"/></svg>';
+const tdMark=k=>{const n=tdOpen(k);return n?`<span class="tdm" title="${n} to-do${n>1?'s':''} left" aria-label="${n} to-do${n>1?'s':''} left">${TDI}${n}</span>`:''};
 function tdRef(s){const [k,i]=String(s).split('|'),list=S.days[k]&&S.days[k].todo;return list&&list[+i]?{k,i:+i,list,x:list[+i]}:null}
 function togPri(s){const r=tdRef(s);if(!r)return;const here=dk(cur);
   if(!r.x.p){r.x.p=true;delete r.x.dd;if(r.x.d)r.x.dd=r.k}
@@ -2697,13 +2709,13 @@ function pRow(o,day,past){const e=o.ev,l=lab(e.label),ds=sod(day),de=addD(ds,1);
   if(e.due)return `<button class="prow2 due" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b><span>${esc(l.name)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
   const s=o.s<ds?null:o.s,en=o.e>de?null:o.e;
   return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b><span>${esc([e.loc,l.name].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
-function pDots(list){const c=[...new Set(list.map(o=>o.c))].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}</span>`}
+function pDots(list,k){const c=[...new Set(list.map(o=>o.c))].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}${k&&tdOpen(k)?'<b title="Has to-dos"></b>':''}</span>`}
 function pDay(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1),now=new Date(),isT=k===dk(now),W=mon(d),t=dk(now);
   $('#pTitle').innerHTML=(dk(d)===dk(new Date())?'Today':DOWL[d.getDay()])+' <em>|</em> '+longDate(d);
   const wk=occ(W,addD(W,7));
   let strip='<button class="ar" data-pshift="-7" aria-label="Previous week">‹</button>';
-  for(let i=0;i<7;i++){const x=addD(W,i),xk=dk(x),xe=addD(x,1);strip+=`<button class="${xk===t?'t ':''}${xk===k?'s':''}" data-day="${xk}" aria-label="${DOWL[x.getDay()]} ${x.getDate()}"><span class="w">${'SMTWTFS'[x.getDay()]}</span><span class="n">${x.getDate()}</span>${pDots(wk.filter(o=>o.s<xe&&(o.ev.due?dk(o.s)===xk:o.e>x)))}</button>`}
+  for(let i=0;i<7;i++){const x=addD(W,i),xk=dk(x),xe=addD(x,1);strip+=`<button class="${xk===t?'t ':''}${xk===k?'s':''}" data-day="${xk}" aria-label="${DOWL[x.getDay()]} ${x.getDate()}"><span class="w">${'SMTWTFS'[x.getDay()]}</span><span class="n">${x.getDate()}</span>${pDots(wk.filter(o=>o.s<xe&&(o.ev.due?dk(o.s)===xk:o.e>x)),xk)}</button>`}
   strip+='<button class="ar" data-pshift="7" aria-label="Next week">›</button>';
   const os=occ(ds,de),tm=os.filter(timed),dues=os.filter(o=>o.ev.due);
   let card='';
@@ -2730,7 +2742,7 @@ function pWeek(pg){
   const os=occ(M,E);let h=pSeg();
   for(let i=0;i<7;i++){const d=addD(M,i),k=dk(d),de=addD(d,1);const list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===k:o.e>d));
     const hrs=list.filter(timed).reduce((n,o)=>n+(Math.min(o.e,de)-Math.max(o.s,d))/36e5,0);
-    h+=`<div class="pwk ${k===t?'t':''}"><button class="dh" data-day="${k}" data-go="day"><b>${d.getDate()}</b><span>${k===t?'Today':DOWL[d.getDay()]}</span><em>${hrs?fH(hrs)+' booked':'Free'}</em></button>${list.length?`<div class="plist">${list.map(o=>pRow(o,d)).join('')}</div>`:''}</div>`}
+    h+=`<div class="pwk ${k===t?'t':''}"><button class="dh" data-day="${k}" data-go="day"><b>${d.getDate()}</b><span>${k===t?'Today':DOWL[d.getDay()]}</span>${tdMark(k)}<em>${hrs?fH(hrs)+' booked':'Free'}</em></button>${list.length?`<div class="plist">${list.map(o=>pRow(o,d)).join('')}</div>`:''}</div>`}
   pg.innerHTML=h;
 }
 function pMonth(pg){
@@ -2738,9 +2750,9 @@ function pMonth(pg){
   $('#pTitle').textContent=MON[m]+' '+y;
   const os=occ(st,addD(st,42));let g=wkDays().map(i=>`<div class="dh">${'SMTWTFS'[i]}</div>`).join('');
   for(let i=0;i<42;i++){const d=addD(st,i),k=dk(d),de=addD(d,1);if(i===35&&d.getMonth()!==m)break;const list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===k:o.e>d));
-    g+=`<button class="${d.getMonth()!==m?'o ':''}${k===t?'t ':''}${k===sel?'s':''}" data-msel="${k}" aria-label="${DOWL[d.getDay()]} ${d.getDate()}"><span class="n">${d.getDate()}</span>${pDots(list)}</button>`}
+    g+=`<button class="${d.getMonth()!==m?'o ':''}${k===t?'t ':''}${k===sel?'s':''}" data-msel="${k}" aria-label="${DOWL[d.getDay()]} ${d.getDate()}"><span class="n">${d.getDate()}</span>${pDots(list,k)}</button>`}
   const ds=sod(cur),de=addD(ds,1),list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===sel:o.e>ds));
-  pg.innerHTML=pSeg()+`<div class="pmon">${g}</div><div class="phd"><h3>${sel===t?'Today':DOWL[cur.getDay()]}, ${MON[cur.getMonth()].slice(0,3)}. ${ord(cur.getDate())}</h3><small><button class="pill" data-day="${sel}" data-go="day" style="border:0;background:none;color:var(--h3);font-weight:700;font-size:14px;padding:6px 0">Open day ›</button></small></div><div class="plist">${list.length?list.map(o=>pRow(o,cur)).join(''):'<p class="pempty">Nothing on this day.</p>'}</div>`;
+  pg.innerHTML=pSeg()+`<div class="pmon">${g}</div><div class="phd"><h3>${sel===t?'Today':DOWL[cur.getDay()]}, ${MON[cur.getMonth()].slice(0,3)}. ${ord(cur.getDate())}</h3><small><button class="pill" data-day="${sel}" data-go="day" style="border:0;background:none;color:var(--h3);font-weight:700;font-size:14px;padding:6px 0">Open day ›</button></small></div><div class="plist">${(n=>n?`<button class="ptdrow" data-day="${sel}" data-go="day">${tdMark(sel)} To-do<span>Open ›</span></button>`:'')(tdOpen(sel))}${list.length?list.map(o=>pRow(o,cur)).join(''):(tdOpen(sel)?'':'<p class="pempty">Nothing on this day.</p>')}</div>`;
 }
 function renderPhone(){
   const sub=['study','money','import','prefs','privacy','style'].includes(view)&&!tmr;
@@ -2930,7 +2942,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.12d';
+const APP_V='2026.12.12e';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

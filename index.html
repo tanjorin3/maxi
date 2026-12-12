@@ -158,9 +158,15 @@ button{cursor:pointer}
 .view{display:none}.view.on{display:block}
 .sampnote{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(600px,calc(100vw - 190px));padding:10px 10px 10px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 34px -14px rgba(0,0,0,.35);font-size:14px;line-height:1.35}
 .sampnote[hidden]{display:none}
+#sampScrim{z-index:45}
+.sampcard{width:min(440px,100%);text-align:center;padding:26px 24px 22px;gap:10px}
+.sampcard h2{margin:0;font-size:22px;line-height:1.2}.sampcard .sub{margin:0;font-size:15px;line-height:1.45}
+.samptag{justify-self:center;font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--acctext,var(--accent));background:color-mix(in srgb,var(--accent) 14%,transparent);padding:5px 10px;border-radius:999px}
+.sampbtns{display:grid;gap:8px;margin-top:8px}.sampbtns .btn{height:46px;font-size:16px;justify-content:center;width:100%}
 .sampnote b{font-weight:750}.sampnote .btn{flex:none;height:40px;white-space:nowrap}
 .sampnote .x{flex:none;width:40px;height:40px;border:0;background:none;color:var(--soft);font-size:20px;border-radius:10px}
 @media(max-width:900px){.sampnote{left:18px;transform:none;max-width:calc(100vw - 110px)}}
+.phone #sampScrim{place-items:center;padding:16px}.phone .sampcard{border-radius:20px!important;width:100%!important;max-height:calc(100% - 32px);padding:24px 20px 20px}
 .phone .sampnote{left:12px;transform:none;bottom:calc(74px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);width:calc(100vw - 24px);font-size:13.5px}
 #v-planner.on{display:flex;flex-direction:column;height:100%;gap:10px}
 .spread{position:relative;flex:1;min-height:600px;background:var(--paper);border-radius:16px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(20,30,80,.35);overflow:hidden}
@@ -1018,7 +1024,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       </div>
     </div>
     <nav class="mnav" id="mnav"><a href="#day" data-v="planner">Planner</a><a href="#study" data-v="study">Study</a><a href="#money" data-v="money">Money</a><a href="#import" data-v="import">Import</a><a href="#style" data-v="style">Personalize</a><a href="#prefs" data-v="prefs">Settings</a></nav>
-    <div class="sampnote" id="sampNote" hidden role="note"><div><b>This is sample data.</b> <span id="sampHow">When you're ready, tap Settings, then Erase everything, to start with a clean planner.</span></div><button class="btn" id="sampGo">Settings</button><button class="x" id="sampX" aria-label="Hide this note">×</button></div>
+    <div class="sampnote" id="sampNote" hidden role="note"><div><b>This is sample data.</b> <span id="sampHow">It's a pretend week to show how maxi works.</span></div><button class="btn pri" id="sampGo">Clear it</button><button class="x" id="sampX" aria-label="Hide this note">×</button></div>
+    <div class="scrim" id="sampScrim"><div class="modal sampcard" role="dialog" aria-modal="true" aria-labelledby="sampH"><div class="samptag">Sample week</div><h2 id="sampH">This planner is just an example</h2><p class="sub">Every class, shift and to-do you see here is made up, so you can look around and see how maxi works. When you're ready, clear it and start your own planner. Your labels stay so you can rename them.</p><div class="sampbtns"><button class="btn pri" id="sampClear">Clear sample data</button><button class="btn" id="sampLook">Look around first</button></div></div></div>
     <div class="content">
       <section class="view" id="v-planner">
         <div class="spread" id="spread"><div id="pages"></div><canvas class="ink" id="ink"></canvas></div>
@@ -1868,11 +1875,23 @@ function render(){
   if(PH)renderPhone();else renderA2hs();
 }
 
-// Signed-in people still looking at the sample planner: tell them how to clear it (hidden once they tap ×).
+// Signed-in people still looking at the sample planner: a centered card once per visit says it's made up and offers to clear it;
+// after "Look around first" a small bar at the bottom keeps the Clear button handy (its × hides the bar for good).
+let sampSeen=false;try{sampSeen=sessionStorage.getItem('maxi.sampSeen')==='1'}catch(e){}
 function sampNote(){let off=false;try{off=localStorage.getItem('maxi.sampnote')==='off'}catch(e){}
-  const show=!!(S.sample&&dbUser&&!off&&view!=='prefs');$('#sampNote').hidden=!show;
+  const on=!!(S.sample&&dbUser&&$('#auth').hidden&&$('#home').hidden);
+  const card=on&&!sampSeen&&view==='planner'&&!$('.scrim.on:not(#sampScrim)');
+  $('#sampScrim').classList.toggle('on',card);
+  $('#sampNote').hidden=!(on&&sampSeen&&!off&&view!=='prefs');
 }
-$('#sampGo').onclick=()=>{go('prefs');setTimeout(()=>{const b=$('#prefErase');if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.focus({preventScroll:true})}},80)};
+function sampDone(){sampSeen=true;try{sessionStorage.setItem('maxi.sampSeen','1')}catch(e){}$('#sampScrim').classList.remove('on');sampNote()}
+function clearSample(){const old=JSON.stringify(S),oi=JSON.parse(JSON.stringify(ink));
+  S.events=[];S.days={};S.goals=[];S.sample=false;const ks=Object.keys(ink);ink={};ks.forEach(saveInk);save();sampDone();render();trk('sample_clear');
+  toast('Sample data cleared',()=>{S=JSON.parse(old);ink=oi;Object.keys(ink).forEach(saveInk);save();render()})}
+$('#sampClear').onclick=clearSample;$('#sampLook').onclick=sampDone;
+$('#sampScrim').addEventListener('click',e=>{if(e.target.id==='sampScrim')sampDone()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sampScrim').classList.contains('on'))sampDone()});
+$('#sampGo').onclick=clearSample;
 $('#sampX').onclick=()=>{try{localStorage.setItem('maxi.sampnote','off')}catch(e){}$('#sampNote').hidden=true};
 
 /* ---------- sidebar ---------- */
@@ -2183,7 +2202,7 @@ $('#cwNo').onclick=()=>{$('#labWheel').hidden=true};
 $('#cwOk').onclick=()=>{if(swFor==null)return;S.labels[swFor].color=hsv2hex(cw.h,cw.s,cw.v);save();renderLabList();$('#labWheel').hidden=true;$('#labSw').hidden=true;render()};
 $('#labAdd').onclick=()=>{S.labels.push({id:uid(),name:'New label',color:SW[S.labels.length%SW.length],rate:0,track:false});save();renderLabList();$('#labList').lastElementChild.querySelector('input').select()};
 $('#labDone').onclick=()=>{$('#labScrim').classList.remove('on');render()};
-$('#clearSample').onclick=()=>confirmBox('Remove all sample events, labels stay?',()=>{S.events=[];S.days={};S.goals=[];S.sample=false;const ks=Object.keys(ink);ink={};ks.forEach(saveInk);save();render();toast('Sample data cleared')});
+$('#clearSample').onclick=()=>confirmBox('Remove all sample events, labels stay?',clearSample);
 
 /* ---------- confirm + toast ---------- */
 let cfFn=null;function confirmBox(t,fn){$('#cfTxt').textContent=t;cfFn=fn;$('#cfScrim').classList.add('on')}
@@ -2960,7 +2979,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.12j';
+const APP_V='2026.12.12k';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

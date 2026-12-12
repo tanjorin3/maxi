@@ -436,6 +436,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .status{font-size:14px;font-weight:600;color:var(--soft);min-height:20px}
 .spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
+/* share as a picture */
+.modal.shm{width:min(560px,100%)}
+.shhd{display:flex;align-items:center;gap:10px}.shhd h2{flex:1}
+#shSeg{justify-self:start}
+.shpv{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;place-items:center;transition:opacity .15s}
+.shpv.busy{opacity:.55}
+.shpv img{display:block;max-width:100%;max-height:min(52vh,520px);aspect-ratio:1080/1350;border-radius:8px;box-shadow:0 6px 20px -8px rgba(0,0,0,.3);background:#fff;-webkit-touch-callout:default}
+#shHint{margin:-4px 0 0;font-size:13px;color:var(--soft);text-align:center}
+.shm .chk small{color:var(--soft);font-weight:500}
+.shfree{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--soft);font-weight:600}
+.shfree select{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 10px;font-size:16px;color:var(--ink)}
+#shX{width:40px;height:40px;border:0;background:none;color:var(--soft);font-size:24px;border-radius:10px}
+#shareB svg{margin-right:2px}
+.phone .shpv img{max-height:max(36vh,220px)}
+.phone .shfree{flex-wrap:nowrap;gap:6px}.phone .shfree select{flex:1;min-width:0;padding:0 6px}.phone .shm .chk small{display:none}
+@media(max-width:400px){.shlong{display:none}}
 .scrim{position:fixed;inset:0;background:rgba(10,14,30,.45);display:none;place-items:center;z-index:50;padding:16px}
 .scrim.on{display:grid}
 .modal{background:var(--paper);border-radius:18px;width:min(520px,100%);max-height:calc(100% - 24px);overflow:auto;padding:20px;display:grid;gap:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
@@ -603,7 +619,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:1100px){.cols,.cols.wide{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.app,.app.slim{grid-template-columns:minmax(0,1fr)}.side{display:none}.mnav{display:flex}.top h1{font-size:20px}.inkbar{max-width:calc(100vw - 110px)}}
 @media(min-width:701px){.top{flex-wrap:nowrap}.top>*{flex-shrink:0}.top h1{flex-shrink:1}}
-@media(max-width:1000px){#newEv span{display:none}#newEv{width:40px;padding:0;justify-content:center}}
+@media(max-width:1000px){#newEv span,#shareB span{display:none}#newEv,#shareB{width:40px;padding:0;justify-content:center}#shareB svg{margin:0}}
 @media(max-width:700px){
   .daygrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
   .ring{display:none}
@@ -933,6 +949,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <h1 id="pTitle">Today</h1>
       <button class="pchip" id="pPomo" aria-label="Timer running"></button>
       <button class="pill" id="pToday" hidden>Today</button>
+      <button class="ib" id="pShare" aria-label="Share as a picture" title="Share as a picture"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
       <button class="ib snapb" id="pSnap" aria-label="Snap shifts from a screenshot" title="Snap shifts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
     </header>
     <div class="top" id="top">
@@ -946,6 +963,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       </span>
       <span class="sp"></span>
       <button class="pchip" id="pchip"></button>
+      <button class="btn" id="shareB" aria-label="Share as a picture" title="Share as a picture"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button>
       <button class="btn" id="newEv" aria-label="New event"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg><span>Event</span></button>
       <button class="btn pri" id="snap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Snap shifts</button>
       <div class="hdrop" id="helpDrop" hidden role="dialog" aria-labelledby="hdH">
@@ -1480,6 +1498,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="ghd"><div><h2 id="guideH">How to use maxi</h2><button type="button" class="x" id="guideX" aria-label="Close">×</button></div><div class="seg gtabs" id="gTabs"></div></div>
   <div class="gbody" id="gBody"></div>
 </div></div>
+<div class="scrim" id="shScrim"><div class="modal shm" role="dialog" aria-labelledby="shH">
+  <div class="shhd"><h2 id="shH">Share your day</h2><button type="button" class="x" id="shX" aria-label="Close">×</button></div>
+  <div class="seg" id="shSeg"><button type="button" data-sm="day">Day</button><button type="button" data-sm="week">Week</button><button type="button" data-sm="month">Month</button></div>
+  <div class="shpv" id="shPv"><img id="shImg" alt="Picture of your schedule"></div>
+  <p class="note" id="shHint">You can also press and hold the picture to save it.</p>
+  <label class="chk"><input type="checkbox" id="shNames" checked>Show what each event is <small>(off shows them as Busy)</small></label>
+  <div class="shfree"><span>Free <span class="shlong">time </span>between</span><select id="shFrom" aria-label="Free time starts"></select><span>and</span><select id="shTo" aria-label="Free time ends"></select></div>
+  <div class="mrow"><button type="button" class="btn" id="shSave">Save picture</button><button type="button" class="btn pri" id="shGo" hidden>Share</button></div>
+</div></div>
 <div class="scrim" id="cfScrim"><div class="modal" style="width:min(400px,100%)"><h2 id="cfTxt"></h2><div class="mrow"><button class="btn" id="cfNo">Cancel</button><button class="btn pri" id="cfYes">Yes</button></div></div></div>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn" hidden>Undo</button></div>
 
@@ -1715,7 +1742,7 @@ function render(){
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   $$('.nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(view==='privacy'?'prefs':view)));
   $('#navCtl').style.display=view==='planner'?'contents':'none';
-  $('#newEv').hidden=$('#snap').hidden=view!=='planner';
+  $('#newEv').hidden=$('#snap').hidden=$('#shareB').hidden=$('#pShare').hidden=view!=='planner';
   $$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   $('#clearSample').hidden=!S.sample;
   sampNote();
@@ -2634,6 +2661,129 @@ $('#addScrim').addEventListener('click',e=>{const b=e.target.closest('[data-add]
   else if(a==='snap')$('#snap').click();
   else if(a==='todo'){cur=sod(new Date());go('day');setTimeout(()=>{const i=$('#tdNew');if(i){i.scrollIntoView({block:'center'});i.focus()}},60)}
   else if(a==='study'){go('study');setTimeout(()=>$('#gTitle')?.focus(),60)}});
+/* ---------- share as a picture (Dec 12 2026, owner's request) ----------
+   The share button (iPad top bar #shareB, phone header #pShare) opens #shScrim: pick Day, Week or Month, see a preview,
+   then Share (the system share sheet, with the PNG) or Save picture. The picture is drawn on a canvas in the theme's light colors:
+   events with their times, and the free time between them (counted between "Free between" hours, S.settings.shFrom/shTo,
+   defaulting to the study earliest/latest times). "Show what each event is" off turns every event into "Busy". */
+let shMode='day',shBlob=null,shURL='',shN=0;
+const SHW=1080,SHH=1350;
+function shCols(){const t=document.createElement('i');t.style.cssText='position:absolute;visibility:hidden;color-scheme:light';document.body.appendChild(t);
+  const c=v=>{t.style.color='var('+v+')';return getComputedStyle(t).color};
+  const o={paper:c('--paper'),ink:c('--ink'),soft:c('--soft'),line:c('--line'),line2:c('--line2'),cover:c('--cover'),acc:c('--accent'),logo:c('--logo'),brandi:c('--brandi')};t.remove();return o}
+const shFont=()=>{const r=getComputedStyle(document.documentElement);return{t:(r.getPropertyValue('--fT')||'').trim()||'Figtree,system-ui,sans-serif',d:(r.getPropertyValue('--fD')||'').trim()||'Figtree,system-ui,sans-serif'}};
+const shHr=h=>{h=((h%24)+24)%24;return (h%12||12)+(h<12?'a':'p')};
+function shWin(){const s=S.settings,f=s.shFrom??parseInt((s.from||'08:00'),10),t=s.shTo??(parseInt((s.to||'22:00'),10)||22);return[f,t>f?t:Math.min(24,f+1)]}
+// Busy and free time for one day: busy = timed events merged; free = the gaps inside the window that last 30 minutes or more.
+function shDay(d,os){const [f,t]=shWin(),ds=sod(d),de=addD(ds,1),w0=new Date(+ds+f*36e5),w1=new Date(+ds+t*36e5);
+  const tm=os.filter(o=>timed(o)&&o.s<de&&o.e>ds),iv=tm.map(o=>[Math.max(+o.s,+ds),Math.min(+o.e,+de)]).sort((a,b)=>a[0]-b[0]),m=[];
+  for(const x of iv){const l=m[m.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else m.push([...x])}
+  const free=[];let c=+w0;for(const [a,b] of m){if(b<=c)continue;if(a>=+w1)break;if(a-c>=18e5)free.push([c,Math.min(a,+w1)]);c=Math.max(c,b)}if(+w1-c>=18e5)free.push([c,+w1]);
+  return{tm,dues:os.filter(o=>o.ev.due&&dk(o.s)===dk(d)),free,freeH:free.reduce((n,[a,b])=>n+(b-a)/36e5,0),busyH:m.reduce((n,[a,b])=>n+(b-a)/36e5,0)}}
+const shDur=h=>{const m=Math.round(h*60),hh=Math.floor(m/60),mm=m%60;return hh?hh+'h'+(mm?' '+mm+'m':''):mm+'m'};
+function shRR(x,X,Y,W,H,r){r=Math.max(0,Math.min(r,W/2,H/2));x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function shFit(x,s,w){s=String(s);if(x.measureText(s).width<=w)return s;while(s.length>1&&x.measureText(s+'…').width>w)s=s.slice(0,-1);return s.length>1?s.trimEnd()+'…':''}
+function shAlpha(c,a){const m=String(c).match(/\d+(\.\d+)?/g);if(!m)return c;return`rgba(${m[0]},${m[1]},${m[2]},${a})`}
+function shHex(c){const t=document.createElement('i');t.style.color=c;document.body.appendChild(t);const v=getComputedStyle(t).color;t.remove();return v}
+const SHFREE='#12a08a';
+function shHatch(x){const p=document.createElement('canvas');p.width=p.height=18;const g=p.getContext('2d');g.fillStyle='rgba(18,160,138,.07)';g.fillRect(0,0,18,18);g.strokeStyle='rgba(18,160,138,.22)';g.lineWidth=3;g.beginPath();g.moveTo(-4,22);g.lineTo(22,-4);g.moveTo(-4,4);g.lineTo(4,-4);g.moveTo(14,22);g.lineTo(22,14);g.stroke();return x.createPattern(p,'repeat')}
+function shLogo(x,C,F,X,Y){const s=46;x.save();x.translate(X,Y);shRR(x,0,0,s,s,13);x.fillStyle=C.logo;x.fill();
+  x.scale(s/34,s/34);x.strokeStyle='#fff';x.lineWidth=3.3;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(6.5,25);x.lineTo(6.5,15.6);x.arc(10.1,15.6,3.6,Math.PI,0);x.lineTo(13.7,25);x.moveTo(13.7,15.6);x.arc(17.3,15.6,3.6,Math.PI,0);x.lineTo(20.9,25);x.stroke();
+  x.fillStyle=C.brandi===C.logo?'#fff':C.brandi;x.beginPath();x.arc(26.2,10.6,2.4,0,7);x.fill();x.beginPath();x.moveTo(25.5,14.6);x.lineTo(26.9,14.6);x.lineTo(28.5,24.2);x.quadraticCurveTo(28.6,26,26.9,26);x.lineTo(25.5,26);x.quadraticCurveTo(23.8,26,23.9,24.2);x.closePath();x.fill();x.restore();
+  x.font=`800 34px Figtree,system-ui,sans-serif`;x.textBaseline='middle';x.textAlign='left';x.fillStyle=C.ink;x.fillText('max',X+s+14,Y+s/2+1);const w=x.measureText('max').width;x.fillStyle=C.brandi;x.fillText('i',X+s+14+w,Y+s/2+1)}
+function shHead(x,C,F,big,sub,right,rsub){const H=210;x.fillStyle=C.cover;x.fillRect(0,0,SHW,H);
+  x.fillStyle='#fff';x.textBaseline='alphabetic';x.textAlign='left';x.font=`800 74px ${F.d}`;x.fillText(shFit(x,big,620),64,118);
+  x.globalAlpha=.82;x.font=`600 34px ${F.t}`;x.fillText(sub,66,168);x.globalAlpha=1;
+  x.textAlign='right';x.font=`800 54px ${F.d}`;x.fillText(right,SHW-64,rsub?114:136);x.globalAlpha=.82;x.font=`600 28px ${F.t}`;x.fillText(rsub,SHW-64,160);x.globalAlpha=1;return H}
+function shFoot(x,C,F){const Y=SHH-92;x.fillStyle=C.line;x.fillRect(0,Y,SHW,2);shLogo(x,C,F,56,Y+22);
+  const [f,t]=shWin();x.textAlign='right';x.textBaseline='middle';x.font=`600 24px ${F.t}`;x.fillStyle=SHFREE;
+  const k=f===0&&t===24?'Free time counted all day':`Free time counted ${shHr(f)}–${shHr(t)}`;x.fillText(k,SHW-56,Y+46);const kw=x.measureText(k).width;
+  x.fillStyle=shHatch(x);shRR(x,SHW-56-kw-40,Y+34,26,26,6);x.fill();x.strokeStyle='rgba(18,160,138,.55)';x.lineWidth=2;x.stroke()}
+const shName=o=>$('#shNames').checked?o.ev.title:'Busy';
+const shCol=o=>$('#shNames').checked?o.c:'#7b8194';
+// Timeline used by the day and week pictures: hours from the earlier of the window and the first event to the later of the window and the last one.
+function shRange(days){let [f,t]=shWin();for(const r of days)for(const o of r.tm){const s=sod(o.s)<sod(r.d)?0:o.s.getHours(),e=o.e>=addD(sod(r.d),1)?24:o.e.getHours()+(o.e.getMinutes()?1:0);f=Math.min(f,s);t=Math.max(t,e)}return[f,t]}
+function shGrid(x,C,F,X0,X1,Y0,Y1,f,t,lab){const ph=(Y1-Y0)/(t-f);x.textBaseline='middle';x.textAlign='right';x.font=`600 ${lab}px ${F.t}`;
+  for(let h=f;h<=t;h++){const y=Y0+(h-f)*ph;x.fillStyle=h===f||h===t?C.line:C.line2;x.fillRect(X0,y-1,X1-X0,2);if(h<t||t<24){x.fillStyle=C.soft;if(h<t)x.fillText(shHr(h),X0-12,h===f?y+Math.min(lab*.6,ph*.3):y)}}return ph}
+function shBlock(x,C,F,o,X,Y,W,H,sz){const c=shCol(o);shRR(x,X,Y,W,H,Math.min(12,sz*.5));x.fillStyle=shAlpha(shHex(c),.16);x.fill();
+  x.save();shRR(x,X,Y,W,H,Math.min(12,sz*.5));x.clip();x.fillStyle=c;x.fillRect(X,Y,Math.max(6,sz*.3),H);x.restore();
+  const px=X+Math.max(6,sz*.3)+sz*.45,tw=W-(px-X)-sz*.4,tm=`${fT(o.s)}–${fT(o.e)}`;x.textAlign='left';x.textBaseline='top';
+  if(H>=sz*3){x.fillStyle=C.ink;x.font=`700 ${sz}px ${F.t}`;x.fillText(shFit(x,shName(o),tw),px,Y+sz*.45);x.fillStyle=C.soft;x.font=`600 ${sz*.82}px ${F.t}`;x.fillText(shFit(x,tm+($('#shNames').checked&&o.ev.loc?' · '+o.ev.loc:''),tw),px,Y+sz*1.65)}
+  else if(H>=sz*1.3){x.textBaseline='middle';x.fillStyle=C.ink;x.font=`700 ${sz}px ${F.t}`;const n=shFit(x,shName(o),tw);x.fillText(n,px,Y+H/2);const nw=x.measureText(n+'  ').width;x.font=`600 ${sz*.82}px ${F.t}`;x.fillStyle=C.soft;if(nw+40<tw)x.fillText(shFit(x,tm,tw-nw),px+nw,Y+H/2)}
+  else if(H>=sz*.8){x.textBaseline='middle';x.fillStyle=C.ink;x.font=`700 ${sz*.75}px ${F.t}`;x.fillText(shFit(x,shName(o),tw),px,Y+H/2)}}
+function shFreeBox(x,C,F,a,b,X,Y,W,H,sz,full){if(H<6)return;x.fillStyle=shHatch(x);shRR(x,X,Y,W,H,10);x.fill();x.setLineDash([8,6]);x.strokeStyle='rgba(18,160,138,.5)';x.lineWidth=2;x.stroke();x.setLineDash([]);
+  if(H<sz*1.25)return;x.fillStyle=SHFREE;x.textBaseline='middle';x.textAlign='left';const da=new Date(a),db=new Date(b),h=(b-a)/36e5;
+  if(full){x.font=`800 ${sz}px ${F.t}`;const s='Free',w=x.measureText(s+'  ').width;x.fillText(s,X+sz*.8,Y+H/2);x.font=`600 ${sz*.82}px ${F.t}`;x.fillText(shFit(x,`${fT(da)}–${fT(db)} · ${shDur(h)}`,W-w-sz*1.6),X+sz*.8+w,Y+H/2)}
+  else{x.font=`800 ${sz}px ${F.t}`;x.textAlign='center';if(H>=sz*2.6){x.fillText('Free',X+W/2,Y+H/2-sz*.55);x.font=`600 ${sz*.85}px ${F.t}`;x.fillText(shDur(h),X+W/2,Y+H/2+sz*.55)}else x.fillText(shDur(h),X+W/2,Y+H/2)}}
+function shDrawDay(x,C,F){const d=sod(cur),os=occ(d,addD(d,1)),r=shDay(d,os);r.d=d;const isT=dk(d)===dk(new Date());
+  let Y=shHead(x,C,F,isT?'Today':DOWL[d.getDay()],`${MON[d.getMonth()].slice(0,3)}. ${ord(d.getDate())}, ${d.getFullYear()}`,shDur(r.freeH)+' free',r.busyH?shDur(r.busyH)+' booked':'Wide open');
+  Y+=30;if(r.dues.length){x.textBaseline='middle';x.textAlign='left';let X=64;x.font=`700 24px ${F.t}`;x.fillStyle=C.soft;x.fillText('DUE',X,Y+22);X+=x.measureText('DUE').width+18;
+    for(const o of r.dues){const s=`${tD(o)}  ${$('#shNames').checked?o.ev.title:'Something due'}`;x.font=`600 24px ${F.t}`;const w=Math.min(x.measureText(s).width+40,SHW-64-X);if(w<120)break;shRR(x,X,Y,w,44,22);x.fillStyle=shAlpha(shHex(shCol(o)),.16);x.fill();x.fillStyle=C.ink;x.fillText(shFit(x,s,w-36),X+20,Y+22);X+=w+12}
+    Y+=70}
+  const [f,t]=shRange([r]),X0=140,X1=SHW-60,Y1=SHH-130,ph=shGrid(x,C,F,X0,X1,Y,Y1,f,t,24),yOf=ms=>Y+((ms-+d)/36e5-f)*ph;
+  for(const [a,b] of r.free)shFreeBox(x,C,F,a,b,X0+10,yOf(a)+4,X1-X0-20,yOf(b)-yOf(a)-8,26,true);
+  const L=layout(r.tm.map(o=>({...o})));for(const o of L){const s=Math.max(+o.s,+d),e=Math.min(+o.e,+addD(d,1)),w=(X1-X0-20)/o.n;shBlock(x,C,F,o,X0+10+o.col*w,yOf(s)+2,w-8,Math.max(yOf(e)-yOf(s)-4,20),27)}
+  shFoot(x,C,F)}
+const shOpen=n=>n?n+' open day'+(n>1?'s':''):'No open days';
+function shDrawWeek(x,C,F){const M=mon(cur),L=addD(M,6),os=occ(M,addD(M,7)),days=[...Array(7)].map((_,i)=>{const d=addD(M,i),r=shDay(d,os);r.d=d;return r});
+  const open=days.filter(r=>!r.tm.length).length;
+  let Y=shHead(x,C,F,`${MON[M.getMonth()].slice(0,3)} ${M.getDate()} – ${M.getMonth()!==L.getMonth()?MON[L.getMonth()].slice(0,3)+' ':''}${L.getDate()}`,(dk(M)===dk(mon(new Date()))?'This week':dk(M)===dk(addD(mon(new Date()),7))?'Next week':'Week of '+MON[M.getMonth()].slice(0,3)+'. '+ord(M.getDate()))+', '+M.getFullYear(),shOpen(open),'');
+  const X0=84,X1=SHW-28,cw=(X1-X0)/7,t0=dk(new Date());Y+=22;
+  days.forEach((r,i)=>{const X=X0+i*cw,isT=dk(r.d)===t0;if(isT){shRR(x,X+4,Y-6,cw-8,104,16);x.fillStyle=shAlpha(C.acc,.12);x.fill()}
+    x.textAlign='center';x.textBaseline='alphabetic';x.font=`800 20px ${F.d}`;x.fillStyle=isT?C.acc:C.soft;x.fillText(DOW[r.d.getDay()].toUpperCase(),X+cw/2,Y+22);
+    x.font=`800 40px ${F.d}`;x.fillStyle=isT?C.acc:C.ink;x.fillText(r.d.getDate(),X+cw/2,Y+64);x.font=`700 19px ${F.t}`;x.fillStyle=SHFREE;x.fillText(shDur(r.freeH)+' free',X+cw/2,Y+90)});
+  Y+=120;const [f,t]=shRange(days),Y1=SHH-120,ph=shGrid(x,C,F,X0,X1,Y,Y1,f,t,19);
+  for(let i=1;i<7;i++){x.fillStyle=C.line2;x.fillRect(X0+i*cw-1,Y,2,Y1-Y)}
+  days.forEach((r,i)=>{const X=X0+i*cw,yOf=ms=>Y+((ms-+r.d)/36e5-f)*ph;
+    for(const [a,b] of r.free)if(b-a>=36e5)shFreeBox(x,C,F,a,b,X+5,yOf(a)+3,cw-10,yOf(b)-yOf(a)-6,19,false);
+    const de=addD(r.d,1);for(const o of layout(r.tm.map(o=>({...o})))){const s=Math.max(+o.s,+r.d),e=Math.min(+o.e,+de),w=(cw-10)/o.n;shWeekBlock(x,C,F,o,X+5+o.col*w,yOf(s)+1,w-3,Math.max(yOf(e)-yOf(s)-2,14))}});
+  shFoot(x,C,F)}
+function shWeekBlock(x,C,F,o,X,Y,W,H){const c=shCol(o);shRR(x,X,Y,W,H,8);x.fillStyle=shAlpha(shHex(c),.18);x.fill();x.save();shRR(x,X,Y,W,H,8);x.clip();x.fillStyle=c;x.fillRect(X,Y,5,H);
+  x.textAlign='left';x.textBaseline='top';const tw=W-16;
+  if(H>=30){x.fillStyle=C.ink;x.font=`700 18px ${F.t}`;x.fillText(shFit(x,shName(o),tw),X+11,Y+6);if(H>=54){x.fillStyle=C.soft;x.font=`600 15px ${F.t}`;x.fillText(shFit(x,fT(o.s),tw),X+11,Y+28);if(H>=74)x.fillText(shFit(x,'to '+fT(o.e),tw),X+11,Y+46)}}
+  else if(H>=18){x.fillStyle=C.ink;x.font=`700 14px ${F.t}`;x.textBaseline='middle';x.fillText(shFit(x,shName(o),tw),X+11,Y+H/2)}x.restore()}
+function shDrawMonth(x,C,F){const y=cur.getFullYear(),m=cur.getMonth(),st=mon(new Date(y,m,1)),rows=addD(st,35).getMonth()===m?6:5,os=occ(st,addD(st,rows*7));
+  const days=[...Array(rows*7)].map((_,i)=>{const d=addD(st,i),r=shDay(d,os);r.d=d;r.all=os.filter(o=>o.s<addD(d,1)&&(o.ev.due?dk(o.s)===dk(d):o.e>d));return r}),inM=days.filter(r=>r.d.getMonth()===m);
+  const open=inM.filter(r=>!r.tm.length).length;
+  let Y=shHead(x,C,F,MON[m],String(y),shOpen(open),'');
+  const X0=34,X1=SHW-34,cw=(X1-X0)/7;Y+=24;x.textAlign='center';x.textBaseline='alphabetic';x.font=`800 20px ${F.d}`;x.fillStyle=C.soft;
+  wkDays().forEach((d,i)=>x.fillText(DOW[d].toUpperCase(),X0+i*cw+cw/2,Y+20));Y+=38;const Y1=SHH-112,rh=(Y1-Y)/rows,t0=dk(new Date());
+  days.forEach((r,i)=>{const X=X0+(i%7)*cw,YY=Y+Math.floor(i/7)*rh,out=r.d.getMonth()!==m,isT=dk(r.d)===t0;
+    shRR(x,X+3,YY+3,cw-6,rh-6,14);x.fillStyle=out?C.line2:C.paper;x.fill();x.strokeStyle=isT?C.acc:C.line;x.lineWidth=isT?3:2;x.stroke();if(out)return;
+    x.textAlign='left';x.textBaseline='top';x.font=`800 28px ${F.d}`;x.fillStyle=isT?C.acc:C.ink;x.fillText(r.d.getDate(),X+14,YY+12);
+    x.textAlign='right';x.font=`700 16px ${F.t}`;x.fillStyle=SHFREE;x.fillText(r.freeH?shDur(r.freeH):'',X+cw-12,YY+18);
+    const fits=Math.max(0,Math.floor((rh-60)/25)),list=r.all,show=list.length>fits?Math.max(0,fits-1):list.length;x.textAlign='left';
+    list.slice(0,show).forEach((o,j)=>{const ly=YY+52+j*25;x.fillStyle=shCol(o);x.beginPath();x.arc(X+18,ly+9,5,0,7);x.fill();x.fillStyle=C.ink;x.font=`600 15px ${F.t}`;
+      const tm=o.ev.allday?'':fT(o.s)+' ';x.fillText(shFit(x,tm+($('#shNames').checked?o.ev.title:o.ev.due?'Due':'Busy'),cw-40),X+28,ly)});
+    if(list.length>show){x.fillStyle=C.soft;x.font=`700 15px ${F.t}`;x.fillText(`+${list.length-show} more`,X+28,YY+52+show*25)}
+    if(!list.length&&rh>90){x.fillStyle=SHFREE;x.globalAlpha=.8;x.font=`700 15px ${F.t}`;x.fillText('Open day',X+14,YY+56);x.globalAlpha=1}});
+  shFoot(x,C,F)}
+async function shDraw(){const n=++shN,F=shFont();
+  try{await Promise.all([`800 40px ${F.d}`,`700 20px ${F.t}`,`600 20px ${F.t}`,'800 34px Figtree'].map(f=>document.fonts.load(f)))}catch(e){}
+  if(n!==shN)return;const c=document.createElement('canvas');c.width=SHW;c.height=SHH;const x=c.getContext('2d'),C=shCols();
+  x.fillStyle=C.paper;x.fillRect(0,0,SHW,SHH);
+  if(shMode==='day')shDrawDay(x,C,F);else if(shMode==='week')shDrawWeek(x,C,F);else shDrawMonth(x,C,F);
+  const b=await new Promise(r=>c.toBlob(r,'image/png'));if(n!==shN||!b)return;
+  shBlob=b;if(shURL)URL.revokeObjectURL(shURL);shURL=URL.createObjectURL(b);$('#shImg').src=shURL;$('#shPv').classList.remove('busy');
+  const f=shFile();$('#shGo').hidden=!!shDL||!(navigator.canShare&&f&&navigator.canShare({files:[f]}));$('#shSave').classList.toggle('pri',$('#shGo').hidden)}
+function shTag(){const d=shMode==='week'?mon(cur):shMode==='month'?new Date(cur.getFullYear(),cur.getMonth(),1):cur;return`maxi-${shMode}-${dk(d)}`}
+function shFile(){try{return shBlob&&new File([shBlob],shTag()+'.png',{type:'image/png'})}catch(e){return null}}
+function openShare(){shMode=mode;
+  const [f,t]=shWin(),o=(a,b,v)=>{let h='';for(let i=a;i<=b;i++)h+=`<option value="${i}" ${i===v?'selected':''}>${i===24?'12a (midnight)':shHr(i)}</option>`;return h};
+  $('#shFrom').innerHTML=o(0,23,f);$('#shTo').innerHTML=o(1,24,t);
+  $('#shHint').hidden=!matchMedia('(pointer:coarse)').matches;shSeg();$('#shScrim').classList.add('on');shRedraw()}
+function shSeg(){$$('#shSeg button').forEach(b=>b.classList.toggle('on',b.dataset.sm===shMode));$('#shH').textContent='Share your '+shMode}
+function shRedraw(){$('#shPv').classList.add('busy');shDraw()}
+$('#shareB').onclick=$('#pShare').onclick=openShare;
+$('#shX').onclick=()=>$('#shScrim').classList.remove('on');
+$('#shScrim').addEventListener('click',e=>{if(e.target.id==='shScrim')$('#shScrim').classList.remove('on')});
+$('#shSeg').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;shMode=b.dataset.sm;shSeg();shRedraw()});
+$('#shNames').onchange=shRedraw;
+$('#shFrom').onchange=$('#shTo').onchange=()=>{let f=+$('#shFrom').value,t=+$('#shTo').value;if(t<=f){t=Math.min(24,f+1);$('#shTo').value=t}S.settings.shFrom=f;S.settings.shTo=t;save();shRedraw()};
+$('#shGo').onclick=async()=>{const f=shFile();if(!f)return;try{await navigator.share({files:[f],title:'My '+shMode+' in maxi'})}catch(e){if(e&&e.name!=='AbortError')toast('Couldn\'t open sharing here. Tap Save picture instead.')}};
+// Inside Claude the page can't download on its own: the downloads capability saves it (on the Claude iPhone app that opens the share sheet).
+let shDL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{shDL=d}).catch(()=>{})}catch(e){}
+$('#shSave').onclick=()=>{if(!shURL)return;if(shDL){shDL.save({filename:shTag()+'.png',data:shBlob}).then(r=>{if(r&&r.status==='saved')toast('Picture saved')}).catch(e=>{if(!e||e.code!=='declined')toast('Couldn\'t save here. Press and hold the picture instead.')});return}const a=document.createElement('a');a.href=shURL;a.download=shTag()+'.png';document.body.appendChild(a);a.click();a.remove();toast('Picture saved')};
 $('#pages').addEventListener('click',e=>{if(!PH)return;
   const sh=e.target.closest('[data-pshift]');if(sh){const n=+sh.dataset.pshift;if(mode==='day'){cur=addD(cur,n);render()}else shift(n);return}
   const pm=e.target.closest('[data-pm]');if(pm){calMode=pm.dataset.pm;go(calMode);return}
@@ -2667,7 +2817,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.11';
+const APP_V='2026.12.12';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

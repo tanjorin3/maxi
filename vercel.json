@@ -2,7 +2,8 @@
   "rewrites": [
     { "source": "/home", "destination": "/index.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/privacy.html" }
+    { "source": "/terms", "destination": "/privacy.html" },
+    { "source": "/stats", "destination": "/stats.html" }
   ],
   "headers": [
     {

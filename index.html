@@ -755,6 +755,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .phone .cper{flex-wrap:wrap}.phone .cper .cact{width:100%;justify-content:flex-start;padding-left:62px}
 .pldot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--onc) 35%,transparent)}
 .plban{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px 10px 16px;border-radius:14px;background:color-mix(in srgb,var(--pc) 14%,var(--paper));border:1.5px solid color-mix(in srgb,var(--pc) 45%,transparent)}
+.sptag{display:inline-flex;align-items:center;gap:3px;color:var(--acctext,#2443c9);font-weight:800;margin-right:4px}.spi{flex:none;vertical-align:-2px}
+.plmems{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.plm{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:20px;border:1px solid var(--line);font-weight:700;font-size:14px}.plm .av{width:28px;height:28px;font-size:14px}.plm small{color:var(--soft);font-weight:600}.plm.inv{opacity:.7}
+#plLeave{margin-top:10px;align-self:flex-start}.plmem:not([hidden]){display:flex;flex-direction:column}
+.plban.shared small{color:var(--acctext,#2443c9)}
 .plban .pldot{width:14px;height:14px;box-shadow:none}.plban span{flex:1;min-width:0}.plban b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plban small{display:block;color:var(--soft);font-size:12.5px;font-weight:600}.plban .btn{min-height:40px;flex:none}
 .pllist{display:grid;gap:8px;margin:12px 0 4px}.plrow{display:flex;align-items:center;gap:8px}
 .plrow>button.plpick{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:15.5px;line-height:1.2;text-align:left;cursor:pointer;min-width:0}
@@ -1200,7 +1204,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="scrim" id="sampScrim"><div class="modal sampcard" role="dialog" aria-modal="true" aria-labelledby="sampH"><div class="samptag">Sample week</div><h2 id="sampH">This planner is just an example</h2><p class="sub">Every class, shift and to-do you see here is made up, so you can look around and see how maxi works. When you're ready, clear it and start your own planner. Your labels stay so you can rename them.</p><div class="sampbtns"><button class="btn pri" id="sampClear">Clear sample data</button><button class="btn" id="sampLook">Look around first</button></div></div></div>
     <div class="content">
       <section class="view" id="v-planner">
-        <div class="plban" id="plBan" hidden><i class="pldot"></i><span><b id="plBanName"></b><small>A separate planner. Your main planner isn't changed.</small></span><button type="button" class="btn" id="plBanEdit">Edit</button><button type="button" class="btn" id="plBanBack">Back to main</button></div>
+        <div class="plban" id="plBan" hidden><i class="pldot"></i><span><b id="plBanName"></b><small id="plBanTxt">A separate planner. Your main planner isn't changed.</small></span><button type="button" class="btn" id="plBanEdit">Edit</button><button type="button" class="btn" id="plBanBack">Back to main</button></div>
         <div class="spread" id="spread"><div id="pages"></div><canvas class="ink" id="ink"></canvas></div>
         <div class="inkbar" id="inkbar">
           <button class="tool on" data-tool="pen" title="Pen" aria-label="Pen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
@@ -1842,8 +1846,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <label class="fld">Name<input id="plNm" maxlength="40" placeholder="Spring break trip" required></label>
 <div class="fld"><span>Color</span><div class="plcols" id="plCols"></div></div>
 <div class="fld" id="plLabW"><span>Bring in labels from your main planner</span><small class="plhint">None are picked to start. Picked labels are copied, so changing them here won't change your main planner.</small><div class="pllabs" id="plLabs"></div></div>
+<div class="fld plmem" id="plMemW" hidden><span>Shared with</span><small class="plhint" id="plMemTxt"></small><div class="plmems" id="plMem"></div><button type="button" class="btn" id="plLeave"></button></div>
 <p class="status" id="plMsg"></p>
-<div class="mrow"><button type="button" class="btn cdanger" id="plDel" hidden>Delete</button><button type="button" class="btn" id="plSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send</button><span style="flex:1"></span><button type="button" class="btn" id="plNo">Cancel</button><button class="btn pri" id="plGo">Create</button></div></form></div>
+<div class="mrow"><button type="button" class="btn cdanger" id="plDel" hidden>Delete</button><button type="button" class="btn" id="plSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Share</button><span style="flex:1"></span><button type="button" class="btn" id="plNo">Cancel</button><button class="btn pri" id="plGo">Create</button></div></form></div>
 <div class="scrim" id="sfScrim"><div class="modal sfm" role="dialog" aria-labelledby="sfH" style="width:min(420px,100%)"><h2 id="sfH">Send to a friend</h2><p class="sub" id="sfSub"></p><div class="sflist" id="sfList"></div><div class="mrow"><button type="button" class="btn" id="sfNo">Cancel</button></div></div></div>
 <div id="imgView" hidden role="dialog" aria-label="Picture"><button type="button" class="ivx" aria-label="Close picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt=""></div>
 <div class="scrim" id="srScrim"><form class="modal srm" id="srForm" role="dialog" aria-labelledby="srH" style="width:min(480px,100%)"><p class="srfrom" id="srFrom"></p><h2 id="srH"></h2><p class="sub" id="srSub"></p><button type="button" class="srimg" id="srImg" hidden aria-label="See the picture bigger"><img alt=""><span class="zh" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><div class="srlist" id="srList"></div>
@@ -1951,7 +1956,7 @@ try{S=JSON.parse(localStorage.getItem('rounds.v1'))}catch(e){S=null}
 if(!S||!S.labels){S=seed();fresh=true}
 try{ink=JSON.parse(localStorage.getItem('rounds.ink'))||{}}catch(e){ink={}}
 let saveT=null;
-function save(){fresh=false;S.saved=Date.now();try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,800)}
+function save(){fresh=false;S.saved=Date.now();try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,800);spSoon()}
 // Handwriting: each page carries the time it was last changed, so the newest copy wins (erasing syncs too).
 let inkT={},inkDirty={};try{inkT=JSON.parse(localStorage.getItem('rounds.inkT'))||{};inkDirty=JSON.parse(localStorage.getItem('rounds.inkDirty'))||{}}catch(e){}
 const inkDoc=k=>'ink_'+k.replace(':','_');
@@ -3499,7 +3504,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15n';
+const APP_V='2026.12.15o';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -3663,9 +3668,9 @@ $('#tosForm').onsubmit=async e=>{e.preventDefault();if(!$('#tosAgree').checked)r
   if(error){$('#tosGo').disabled=false;$('#tosMsg').textContent='Couldn\'t save that. Check your connection and try again.';return}
   trk('terms_ok');$('#tosScrim').classList.remove('on')};
 $('#tosNo').onclick=async()=>{trk('terms_no');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.replace('/')};
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.replace('/')};
 $('#signOut').onclick=()=>confirmBox('Sign out of maxi on this device?',async()=>{trk('sign_out');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()});
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
 $('#delTxt').oninput=()=>{$('#delGo').disabled=$('#delTxt').value.trim().toLowerCase()!=='delete'};
@@ -3674,7 +3679,7 @@ $('#delForm').onsubmit=async e=>{e.preventDefault();if($('#delTxt').value.trim()
   const {error}=await sb.rpc('delete_my_account');
   if(error){db=keep;$('#delGo').disabled=false;$('#delMsg').textContent='Couldn\'t delete your account. Check your connection and try again.';return}
   try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();
   $('#delMsg').textContent='Your account has been deleted.';setTimeout(()=>location.replace('/'),1500)};
 /* ---------- Profiles (website only; Supabase table public.profiles, see CLAUDE.md "Profiles") ----------
    First name, optional last name, a unique @, bio, picture (a small JPEG kept in the row) and what they use maxi for.
@@ -3798,7 +3803,7 @@ $('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
    picture, name, @ and bio (owner's choice); "what you use maxi for" is never shown. All reads go through security-definer RPCs. */
 async function ciBoot(uid){let f=[];try{const r=await sb.rpc('my_features');if(!r.error&&Array.isArray(r.data))f=r.data}catch(e){}
   if(dbUser!==uid)return;PLN.on=f.includes('planners');FOC.on=f.includes('focus');$('#focRow').hidden=!FOC.on;render();CIR.on=f.includes('circles');ciNav();if(!CIR.on)return;
-  if(location.hash==='#circles')route();await ciLoad();setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
+  if(location.hash==='#circles')route();await ciLoad();spAll();setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(!RT_OK&&CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
 function ciNav(){$('#navCirc').hidden=$('#mnavCirc').hidden=$('#pCircL').hidden=!CIR.on;const ns=$('.navsoon');if(ns)ns.hidden=CIR.on;
   const n=CIR.list.filter(x=>x.rel==='received').length+Object.entries(CIR.un||{}).reduce((a,[k,v])=>a+(k===CIR.th?0:v),0);[$('#cBadge'),$('#pCBadge')].forEach(b=>{b.hidden=!n;b.textContent=n})}
 async function ciLoad(){if(!CIR.on||!sb)return;let r;try{r=await sb.rpc('circle_list')}catch(e){return}
@@ -3872,14 +3877,15 @@ function plSet(id){PL=id||'';try{localStorage.setItem('maxi.pl',PL)}catch(e){}in
 function plUI(){const v=PLV(),cur=plOf(v),c=cur?cur.color:'';
   $('#plBtn').hidden=$('#mPlBtn').hidden=!PLN.on;$('#mPlName').textContent=cur?cur.name:'Main planner';$('#mPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');$('#pPlBtn').hidden=!PLN.on||view!=='planner';
   $('#plName').hidden=!cur;if(cur)$('#plName').innerHTML=`<i style="--pc:${esc(c)}"></i>${esc(cur.name)}`;$('#pPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');
-  $('#plBan').hidden=!cur;if(cur){$('#plBan').style.setProperty('--pc',cur.color);$('#plBan .pldot').style.setProperty('--pc',cur.color);$('#plBanName').textContent=cur.name}}
+  $('#plBan').hidden=!cur;if(cur){$('#plBan').style.setProperty('--pc',cur.color);$('#plBan .pldot').style.setProperty('--pc',cur.color);$('#plBanName').innerHTML=esc(cur.name)+(cur.sp?' <span class="sptag" title="Shared">'+SPI+'</span>':'');$('#plBanTxt').textContent=cur.sp?spWith(cur.id)+' · changes show up for everyone right away':'A separate planner. Your main planner isn\'t changed.';$('#plBan').classList.toggle('shared',!!cur.sp)}
+  $('#plName').classList.toggle('sp',!!(cur&&cur.sp))}
 function plCount(id){return S.events.filter(e=>e.pl===id).length}
 function plOpen(e){const btn=e&&e.currentTarget,dd=$('#plDrop');if(!dd.hidden){plClose();return}const v=PLV();dd.innerHTML=`<div class="plrow"><button type="button" class="plpick" data-plgo="" aria-current="${!v}"><i class="pldot" style="--pc:var(--cover)"></i><span>Main planner<small>Classes, work and everything else</small></span></button></div>`+
-  SETS().map(x=>`<div class="plrow"><button type="button" class="plpick" data-plgo="${esc(x.id)}" aria-current="${v===x.id}"><i class="pldot" style="--pc:${esc(x.color)}"></i><span>${esc(x.name)}<small>${plCount(x.id)} event${plCount(x.id)===1?'':'s'}</small></span></button><button type="button" class="ib" data-pled="${esc(x.id)}" aria-label="Edit ${esc(x.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>`).join('')+`<button type="button" class="plnew" data-plnew="1">+ New planner</button>`;
+  SETS().map(x=>`<div class="plrow"><button type="button" class="plpick" data-plgo="${esc(x.id)}" aria-current="${v===x.id}"><i class="pldot" style="--pc:${esc(x.color)}"></i><span>${esc(x.name)}<small>${x.sp?`<b class="sptag">${SPI}Shared</b> `:''}${plCount(x.id)} event${plCount(x.id)===1?'':'s'}</small></span></button><button type="button" class="ib" data-pled="${esc(x.id)}" aria-label="Edit ${esc(x.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>`).join('')+`<button type="button" class="plnew" data-plnew="1">+ New planner</button>`;
   dd.hidden=false;plAnchor=btn;if(btn)btn.setAttribute('aria-expanded','true');plPlace()}
 function plEdit(id){plEd=id?plOf(id):null;plCol=plEd?plEd.color:PLCOL[(SETS().length+1)%PLCOL.length];plPick=new Set();
   $('#plEdH').textContent=plEd?'Edit planner':'New planner';$('#plEdSub').hidden=!!plEd;$('#plNm').value=plEd?plEd.name:'';$('#plGo').textContent=plEd?'Save':'Create';$('#plDel').hidden=!plEd;$('#plSend').hidden=!plEd||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#plMsg').textContent='';
-  $('#plLabW').hidden=!!plEd||!MLABS().length;plCols();plLabs();$('#plEdScrim').classList.add('on');setTimeout(()=>{if(!PH)$('#plNm').focus()},60)}
+  $('#plLabW').hidden=!!plEd||!MLABS().length;plCols();plLabs();spEdUI();$('#plEdScrim').classList.add('on');setTimeout(()=>{if(!PH)$('#plNm').focus()},60)}
 function plCols(){$('#plCols').innerHTML=PLCOL.map(c=>`<button type="button" data-plc="${c}" style="background:${c}" aria-label="Color" aria-pressed="${c===plCol}"></button>`).join('')}
 function plLabs(){$('#plLabs').innerHTML=MLABS().map(l=>`<button type="button" data-pll="${esc(l.id)}" aria-pressed="${plPick.has(l.id)}"><i class="pldot" style="--pc:${esc(l.color)}"></i>${esc(l.name)}</button>`).join('')}
 $('#plBtn').onclick=$('#pPlBtn').onclick=$('#mPlBtn').onclick=e=>{e.preventDefault();e.stopPropagation();plOpen(e)};
@@ -3900,8 +3906,9 @@ $('#plForm').onsubmit=e=>{e.preventDefault();const nm=$('#plNm').value.trim();if
   const id=uid(),x={id,name:nm,color:plCol,made:Date.now()};SETS().push(x);
   MLABS().filter(l=>plPick.has(l.id)).forEach(l=>S.labels.push({...l,id:uid(),pl:id,from:l.id}));
   save();$('#plEdScrim').classList.remove('on');trk('planner_make',{labs:plPick.size});plSet(id);toast('Made '+nm+'. You\'re in it now.')};
-$('#plDel').onclick=()=>{const x=plEd;if(!x)return;const n=plCount(x.id);
-  confirmBox(`Delete “${x.name}”${n?` and its ${n} event${n===1?'':'s'}`:''}? Your main planner stays the same.`,()=>{
+$('#plDel').onclick=()=>{const x=plEd;if(!x)return;const n=plCount(x.id),own=x.sp&&spOwn(x.id);
+  confirmBox(`Delete “${x.name}”${n?` and its ${n} event${n===1?'':'s'}`:''}?${x.sp?(own?' It stops being shared, and everyone else keeps their own copy.':' You leave the shared planner. Everyone else keeps it.'):''} Your main planner stays the same.`,async()=>{
+    if(x.sp){let r;try{r=await sb.rpc('splan_leave',{sid:x.id})}catch(e){r={error:e}}if(r.error){toast('Couldn\'t reach maxi. Try again.');return}spDrop(x.id)}
     const old=JSON.stringify({sets:S.sets,events:S.events,labels:S.labels,pdays:S.pdays||{}});
     S.sets=SETS().filter(y=>y.id!==x.id);S.events=S.events.filter(e=>e.pl!==x.id);S.labels=S.labels.filter(l=>l.pl!==x.id);if(S.pdays)delete S.pdays[x.id];
     if(PL===x.id)PL='';save();$('#plEdScrim').classList.remove('on');render();trk('planner_delete');
@@ -3928,7 +3935,7 @@ function bubHTML(it){const p=it.payload||{},me=it.mine,sid=esc(it.id);let inner=
   if(it.kind==='event'){const o=p.ev||{},s0=pd(o.start),col=o.lab&&o.lab.color||'#ff5a3c';
     inner=`<button type="button" class="bcal" data-ci="sopen" data-sid="${sid}" style="--pc:${esc(col)}"><span class="bdt"><small>${MON[s0.getMonth()].slice(0,3)}</small><b>${s0.getDate()}</b></span><span class="bin"><b>${esc(o.title||it.title)}</b><span>${DOWL[s0.getDay()]} · ${esc(evWhen(o))}${o.repeat?' · repeats':''}</span>${o.loc?`<span>${esc(o.loc)}</span>`:''}</span></button>`}
   else{const ev=Array.isArray(p.events)?p.events:[],td=it.kind==='planner'?Object.values(p.todos||{}).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0):0;
-    const cap=it.kind==='planner'?`<span class="bcap"><i style="--pc:${esc(/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#2443c9')}"></i><b>${esc(it.title)}</b><span>Planner · ${ev.length} event${ev.length===1?'':'s'}${td?` · ${td} to-do${td===1?'':'s'}`:''}</span></span>`:`<span class="bcap"><b>${esc(it.title)}</b><span>${ev.length} event${ev.length===1?'':'s'}${p.busy?' · times only':''}</span></span>`;
+    const cap=it.kind==='planner'?`<span class="bcap"><i style="--pc:${esc(/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#2443c9')}"></i><b>${esc(it.title)}</b><span>${p.live?`${SPI}Shared planner · you both can edit`:`Planner · ${ev.length} event${ev.length===1?'':'s'}${td?` · ${td} to-do${td===1?'':'s'}`:''}`}</span></span>`:`<span class="bcap"><b>${esc(it.title)}</b><span>${ev.length} event${ev.length===1?'':'s'}${p.busy?' · times only':''}</span></span>`;
     inner=(okImg(p.img)?`<button type="button" class="bimg" data-ci="sopen" data-sid="${sid}" aria-label="Open ${esc(it.title)}"><img src="${p.img}" alt=""></button>`:'')+cap}
   const rx=[it.their_react,it.my_react].filter(r=>RX[r]),bar=Object.entries(RX).map(([k,e])=>`<button type="button" data-ci="rx" data-r="${k}" data-sid="${sid}" aria-label="React ${RXN[k]}" aria-pressed="${it.my_react===k}">${e}</button>`).join('');
   return `<div class="bub${me?' me':''}"><div class="bwrap">${inner}${rx.length?`<span class="rxs" aria-label="Reactions">${rx.map(r=>`<i>${RX[r]}</i>`).join('')}</span>`:''}<button type="button" class="rxo" data-ci="rxo" aria-label="React"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg></button><div class="rxbar" role="group" aria-label="Reactions">${bar}</div></div>${act?`<div class="bact">${act}</div>`:''}<span class="bt">${me?'Sent ':''}${esc(shWhen(it.created_at))}</span></div>`}
@@ -3948,10 +3955,11 @@ function cFit(){const b=$('#cThread .cbub'),cont=$('.content');if(!b||!cont)retu
 addEventListener('resize',()=>{if(view==='circles'&&CIR.th)cFit()});
 /* sending */
 let sfJob=null;
-function sendShare(kind,title,payload,to){$('#sfH').textContent='Send to a friend';$('#sfList').onclick=null;sfJob={kind,title:String(title).slice(0,80)||'Shared',payload};if(to){sfSend(to);return}
+function sendShare(kind,title,payload,to,pre){$('#sfH').textContent=pre?'Share with a friend':'Send to a friend';$('#sfList').onclick=null;sfJob={kind,title:String(title).slice(0,80)||'Shared',payload,pre};if(to){sfSend(to);return}
   const fr=CIR.list.filter(x=>x.rel==='friends');$('#sfSub').textContent=fr.length?'“'+sfJob.title+'” goes to their Circles. They choose whether to add it.':'Add friends in Circles first. Then you can send them events, weeks and planners.';
   $('#sfList').innerHTML=fr.map(p=>`<button type="button" data-sf="${esc(p.id)}"><span class="av">${avHTML(p)}</span><span>${esc(profName(p)||p.handle)}<small>@${esc(p.handle)}</small></span></button>`).join('');$('#sfScrim').classList.add('on')}
 async function sfSend(id){const j=sfJob;if(!j||!sb)return;const f=CIR.list.find(x=>x.id===id);$('#sfScrim').classList.remove('on');
+  if(j.pre){try{if(!(await j.pre(id)))return}catch(e){toast('Couldn\'t share that. Check your connection and try again.');return}}
   let r;try{r=await sb.rpc('share_send',{other:id,k:j.kind,t:j.title,p:j.payload})}catch(e){r={error:e}}
   if(r.error){toast('Couldn\'t send that. Check your connection and try again.');return}
   trk('share_friend',{k:j.kind});toast('Sent to '+(f?f.first_name||'@'+f.handle:'your friend'));if(CIR.th===id)thLoad()}
@@ -3965,12 +3973,12 @@ async function plSnap(id){const now=sod(new Date()),ev=S.events.filter(e=>e.pl==
 function plPay(id){const x=plOf(id);const ev=S.events.filter(e=>e.pl===id).slice(0,1000).map(e=>{const o=evPay(e);if(e.repeat)o.repeat=JSON.parse(JSON.stringify(e.repeat));return o});
   const td={};Object.entries((S.pdays||{})[id]||{}).forEach(([k,d])=>{const l=(d.todo||[]).filter(t=>!t.d).map(t=>({t:String(t.t).slice(0,300)}));if(l.length)td[k]=l});
   return{name:x.name,color:x.color,labels:S.labels.filter(l=>l.pl===id).map(l=>({name:l.name,color:l.color})),events:ev,todos:td}}
-function spPick(){const to=CIR.th;$('#sfH').textContent='Send a planner';$('#sfSub').textContent='They get a copy. Nothing you change later changes theirs.';
+function spPick(){const to=CIR.th;$('#sfH').textContent='Share a planner';$('#sfSub').textContent='You edit it together: when either of you changes it, the other sees it right away.';
   $('#sfList').innerHTML=(S.sets||[]).map(x=>`<button type="button" data-spp="${esc(x.id)}"><i class="pldot" style="--pc:${esc(x.color)};box-shadow:none"></i><span>${esc(x.name)}<small>${plCount(x.id)} events</small></span></button>`).join('');
-  $('#sfList').onclick=async e=>{const b=e.target.closest('[data-spp]');if(!b)return;$('#sfList').onclick=null;$('#sfH').textContent='Send to a friend';const x=plOf(b.dataset.spp);$('#sfScrim').classList.remove('on');sendShare('planner',x.name,{...plPay(x.id),img:await plSnap(x.id)},to)};$('#sfScrim').classList.add('on')}
+  $('#sfList').onclick=e=>{const b=e.target.closest('[data-spp]');if(!b)return;$('#sfList').onclick=null;$('#sfH').textContent='Send to a friend';$('#sfScrim').classList.remove('on');spShare(b.dataset.spp,to)};$('#sfScrim').classList.add('on')}
 $('#eSend').onclick=()=>{const e=editing;if(!e)return;const o=evPay(e);if(e.repeat)o.repeat=JSON.parse(JSON.stringify(e.repeat));sendShare('event',e.title,{ev:o})};
 $('#shFriend').onclick=()=>{$('#shScrim').classList.remove('on');shSendDays(shMode)};
-$('#plSend').onclick=async()=>{const x=plEd;if(!x)return;$('#plEdScrim').classList.remove('on');sendShare('planner',x.name,{...plPay(x.id),img:await plSnap(x.id)})};
+$('#plSend').onclick=()=>{const x=plEd;if(!x)return;$('#plEdScrim').classList.remove('on');spShare(x.id)};
 function sePick(){const to=CIR.th,a=sod(new Date()),P0=PL;PL='';const os=occ(a,addD(a,21)).filter(o=>!o.ev.due||true).slice(0,60);PL=P0;
   $('#sfH').textContent='Send an event';$('#sfSub').textContent=os.length?'Your next three weeks. Tap one to send it.':'Nothing on your calendar in the next three weeks.';
   $('#sfList').innerHTML=os.map((o,i)=>`<button type="button" data-sei="${i}"><i class="pldot" style="--pc:${esc(o.c)};box-shadow:none"></i><span>${esc(o.ev.title)}<small>${DOW[o.s.getDay()]} ${dShort(o.s)} · ${esc(evWhen({start:iso(o.s),end:iso(o.e),due:o.ev.due,allday:o.ev.allday}))}</small></span></button>`).join('');
@@ -3987,7 +3995,11 @@ function srOpen(it){srIt=it;srPick=new Set();const p=it.payload||{},ev=srEvents(
   $('#srTo').innerHTML=opts.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('');$('#srTo').value=it.kind==='planner'&&PLN.on?'new':PLV();
   $('#srNm').value=String(p.name||it.title).slice(0,40);srTo();
   const labs=[...new Map(ev.filter(o=>o.lab&&o.lab.name).map(o=>[String(o.lab.name).toLowerCase(),o.lab])).values()];srLabs=labs;srLabDraw();$('#srLabW').hidden=me||!labs.length;
-  $('#srTo').closest('.fld').hidden=me;$('#srGo').hidden=me||!ev.length&&!td.length;$('#srGo').textContent=it.added_at?'Add again':'Add';$('#srMsg').textContent='';$('#srScrim').classList.add('on')}
+  $('#srTo').closest('.fld').hidden=me;$('#srGo').hidden=me||!ev.length&&!td.length;$('#srGo').textContent=it.added_at?'Add again':'Add';$('#srMsg').textContent='';
+  $('#srList').hidden=false;
+  if(p.live){const x=plOf(p.live),inIt=x&&x.sp;$('#srSub').textContent='A shared planner. When anyone in it makes a change, everyone sees it right away. It stays separate from your main planner.';
+    $('#srList').innerHTML='';$('#srList').hidden=true;$('#srTo').closest('.fld').hidden=true;$('#srNmW').hidden=true;$('#srLabW').hidden=true;$('#srGo').hidden=me&&!inIt;$('#srGo').textContent=inIt?'Open planner':'Join planner'}
+  $('#srScrim').classList.add('on')}
 let srLabs=[];
 function srLabDraw(){$('#srLabs').innerHTML=srLabs.map((l,i)=>`<button type="button" data-srl="${i}" aria-pressed="${srPick.has(i)}"><i class="pldot" style="--pc:${esc(l.color)}"></i>${esc(l.name)}</button>`).join('')}
 function srTo(){$('#srNmW').hidden=$('#srTo').value!=='new'}
@@ -3999,7 +4011,7 @@ const okDate=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d?:\d\d/.test(v)&&!isN
 function srRepeat(r){if(!r||typeof r!=='object')return null;const o={};if(['day','weekday','week','2week','month','year','custom'].includes(r.every))o.every=r.every;else if(r.every!==undefined)return null;
   if(r.n)o.n=Math.max(1,Math.min(99,+r.n||1));if(['d','w','m'].includes(r.unit))o.unit=r.unit;if(Array.isArray(r.days))o.days=r.days.filter(d=>Number.isInteger(d)&&d>=0&&d<7);
   if(typeof r.until==='string'&&/^\d{4}-\d\d-\d\d/.test(r.until))o.until=r.until.slice(0,10);if(Array.isArray(r.skip))o.skip=r.skip.filter(x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)).slice(0,500);return o}
-$('#srForm').onsubmit=async e=>{e.preventDefault();const it=srIt;if(!it||it.mine)return;const p=it.payload||{};let T=$('#srTo').value;
+$('#srForm').onsubmit=async e=>{e.preventDefault();const it=srIt;if(!it)return;const p=it.payload||{};if(p.live){spJoin(it);return}if(it.mine)return;let T=$('#srTo').value;
   const old=JSON.stringify({sets:S.sets||[],events:S.events,labels:S.labels,days:S.days,pdays:S.pdays||{}}),PL0=PL;
   if(T==='new'){const nm=$('#srNm').value.trim()||String(p.name||it.title).slice(0,40);const id=uid();SETS().push({id,name:nm,color:/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:PLCOL[(SETS().length+1)%PLCOL.length],made:Date.now()});T=id}
   const keep=new Map();srLabs.forEach((l,i)=>{if(!srPick.has(i))return;const nm=String(l.name).slice(0,40),col=/^#[0-9a-f]{6}$/i.test(l.color||'')?l.color:'#888888';
@@ -4012,14 +4024,97 @@ $('#srForm').onsubmit=async e=>{e.preventDefault();const it=srIt;if(!it||it.mine
   save();$('#srScrim').classList.remove('on');try{await sb.rpc('share_added',{sid:it.id})}catch(er){}trk('share_add',{k:it.kind,n,labs:srPick.size,to:T?($('#srTo').value==='new'?'new':'set'):'main'});
   if(T!==PLV()&&PLN.on)plSet(T);else render();
   toast(`Added ${n} event${n===1?'':'s'}${t?` and ${t} to-do${t===1?'':'s'}`:''}`,()=>{const o=JSON.parse(old);Object.assign(S,o);PL=PL0;try{localStorage.setItem('maxi.pl',PL)}catch(er){}save();render()});thLoad()};
+/* ---------- Live updates (Dec 15 2026, owner: "why not have all the updates be live?") ----------
+   Each signed-in person listens to their own private Realtime topic 'u:<id>' (database policy on realtime.messages).
+   Database triggers ping it with no content, only what changed: 'share' (a share, reaction or removal; from = the friend),
+   'friend' (requests), 'doc' (your planner or handwriting saved on any of your devices) and 'splan' (a shared planner changed).
+   The app then reloads just that piece. The old timers stay as a fallback when the connection drops. */
+let RT=null,RT_OK=false;const rtT={};
+function rtLater(k,fn,ms){clearTimeout(rtT[k]);rtT[k]=setTimeout(fn,ms==null?250:ms)}
+async function rtStart(u){if(!sb||RT||!sb.channel)return;try{await sb.realtime.setAuth()}catch(e){}
+  RT=sb.channel('u:'+u,{config:{private:true}}).on('broadcast',{event:'*'},m=>rtGot(m.event,m.payload||{})).subscribe(st=>{const was=RT_OK;RT_OK=st==='SUBSCRIBED';if(RT_OK&&!was&&dbUser){ciLoad();spAll()}})}
+function rtStop(){if(RT&&sb){try{sb.removeChannel(RT)}catch(e){}}RT=null;RT_OK=false}
+function uiBusy(){return!!(stroke||document.querySelector('.scrim.on')||document.activeElement?.matches('input,textarea,select'))}
+function rtGot(ev,p){if(!dbUser)return;
+  if(ev==='share')rtLater('sh',()=>{if(CIR.th&&view==='circles'&&(!p.from||p.from===CIR.th))thLoad();ciLoad()});
+  else if(ev==='friend')rtLater('fr',ciLoad);
+  else if(ev==='doc'){if(p.k==='ink')rtLater('ink',()=>{const k=inkKey();inkLoaded.delete(k);loadInk(k)},600);else rtLater('doc',docPing,700)}
+  else if(ev==='splan'&&typeof p.id==='string')rtLater('sp'+p.id,()=>spPing(p),200)}
+function docPing(){if(document.hidden)return;if(uiBusy()){rtLater('doc',docPing,2500);return}pullCloud()}
+/* ---------- Live shared planners (Dec 15 2026, owner: "collaborated playlist type of thing") ----------
+   A separate planner can be shared live with friends. Its contents (events, labels, to-dos of that planner) live in Supabase
+   table splans (one jsonb doc + a revision number), members in splan_members; every read and write goes through the splan_*
+   RPCs. The planner keeps the same id for everyone, so its events keep their pl tag. Each device remembers the last copy it
+   agreed on (localStorage maxi.spb.<id>: rev + doc). Saving uploads only if nobody saved in between; otherwise it merges with
+   the same item-by-item merge as device sync (m3) and tries again. Pings ('splan') bring others' changes in right away.
+   Handwriting stays personal. The owner stopping sharing (or deleting) leaves everyone with their own copy. */
+const SP={},spBusy={};let spT=null;
+const SPI='<svg class="spi" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11.2a3 3 0 100-6M18 14.3c1.8.8 3 2.6 3 4.7"/></svg>';
+function spBase(id){try{return JSON.parse(localStorage.getItem('maxi.spb.'+id))}catch(e){return null}}
+function spSetBase(id,rev,doc,n,c){try{localStorage.setItem('maxi.spb.'+id,JSON.stringify({rev,doc,n,c}))}catch(e){}}
+function spDoc(id){return{events:S.events.filter(e=>e.pl===id),labels:S.labels.filter(l=>l.pl===id),todos:(S.pdays||{})[id]||{}}}
+function spApply(id,d,meta){d=isO(d)?d:{};const ev=(Array.isArray(d.events)?d.events:[]).filter(e=>isO(e)&&typeof e.id==='string'&&okDate(e.start)).slice(0,3000).map(e=>{const o={...e,pl:id};delete o.cal;delete o.uid;delete o.goal;delete o.proj;if(!okDate(o.end))o.end=o.start;if(o.repeat){const r=srRepeat(o.repeat);if(r)o.repeat=r;else delete o.repeat}return o});
+  const lb=(Array.isArray(d.labels)?d.labels:[]).filter(l=>isO(l)&&typeof l.id==='string'&&typeof l.name==='string').slice(0,200).map(l=>({...l,pl:id,color:/^#[0-9a-f]{6}$/i.test(l.color||'')?l.color:'#888888'}));
+  const td={};if(isO(d.todos))for(const[k,v]of Object.entries(d.todos)){if(/^\d{4}-\d\d-\d\d$/.test(k)&&isO(v)&&Array.isArray(v.todo))td[k]={...v,todo:v.todo.filter(t=>isO(t)&&typeof t.t==='string').slice(0,200)}}
+  S.events=S.events.filter(e=>e.pl!==id).concat(ev);S.labels=S.labels.filter(l=>l.pl!==id).concat(lb);S.pdays=S.pdays||{};S.pdays[id]=td;
+  const x=plOf(id);if(x&&meta){if(typeof meta.name==='string'&&meta.name)x.name=meta.name.slice(0,60);if(/^#[0-9a-f]{6}$/i.test(meta.color||''))x.color=meta.color}}
+function spMeta(id,R){if(R&&Array.isArray(R.members))SP[id]={owner:R.owner,members:R.members,rev:R.rev}}
+function spOwn(id){const m=SP[id];return!m||m.owner===dbUser}
+function spWith(id){const m=SP[id];if(!m)return'Shared';const o=m.members.filter(x=>x.id!==dbUser),j=o.filter(x=>x.status==='joined'),nm=x=>x.first_name||(x.handle?'@'+x.handle:'a friend');
+  if(!j.length)return o.length?'Shared · waiting for '+nm(o[0])+' to join':'Shared · only you so far';return'Shared with '+(j.length<3?j.map(nm).join(' and '):nm(j[0])+' and '+(j.length-1)+' others')}
+function spSoon(){if(!(S.sets||[]).some(x=>x.sp))return;clearTimeout(spT);spT=setTimeout(()=>SETS().filter(x=>x.sp).forEach(x=>spPush(x.id)),500)}
+async function spPush(id){if(!sb||!CIR.on)return;if(spBusy[id]){spBusy[id]=2;return}spBusy[id]=1;
+  try{for(let i=0;i<4;i++){const b=spBase(id),x=plOf(id);if(!b||!x||!x.sp)return;const loc=spDoc(id);
+      if(sj(loc)===sj(b.doc)&&x.name===b.n&&x.color===b.c)return;
+      let r;try{r=await sb.rpc('splan_save',{sid:id,base:b.rev,n:x.name,c:x.color,d:loc})}catch(e){return}
+      if(r.error){if(/not a member/.test(r.error.message||''))spGone(id);return}
+      const R=r.data||{};if(R.ok){spSetBase(id,R.rev,loc,x.name,x.color);if(SP[id])SP[id].rev=R.rev;return}
+      if(uiBusy()){setTimeout(()=>spPull(id),2500);return} // someone else saved first: merge once you're done editing
+      spMeta(id,R);spApply(id,m3(b.doc,loc,R.doc,true),R);spSetBase(id,R.rev,R.doc,R.name,R.color);spLocal()}}
+  finally{const again=spBusy[id]===2;spBusy[id]=0;if(again)spPush(id)}}
+function spLocal(){S.saved=Date.now();try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,800);render()}
+async function spPull(id){if(!sb||!CIR.on)return;if(uiBusy()||spBusy[id]){rtLater('sp'+id,()=>spPull(id),2500);return}
+  let r;try{r=await sb.rpc('splan_get',{sid:id})}catch(e){return}if(r.error)return;if(!r.data){spGone(id);return}
+  const R=r.data,b=spBase(id),x=plOf(id),had=JSON.stringify(SP[id]||null);spMeta(id,R);
+  if(x&&b&&b.rev===R.rev){if(had!==JSON.stringify(SP[id]))plUI();return}
+  if(uiBusy()){rtLater('sp'+id,()=>spPull(id),2500);return}
+  if(!x)SETS().push({id,name:R.name,color:R.color,made:Date.now(),sp:true});else x.sp=true;
+  const loc=spDoc(id);spApply(id,b&&sj(loc)===sj(b.doc)?R.doc:m3(b?b.doc:undefined,loc,R.doc,true),R);spSetBase(id,R.rev,R.doc,R.name,R.color);spLocal();spPush(id)}
+function spPing(p){const b=spBase(p.id),x=plOf(p.id);if(p.gone){if(x&&x.sp&&!spOwn(p.id))spGone(p.id);return}if(!x||!x.sp)return;if(p.by===dbUser&&b&&p.rev&&b.rev>=p.rev)return;spPull(p.id)}
+function spClear(){try{Object.keys(localStorage).filter(k=>k.startsWith('maxi.spb.')).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+function spDrop(id){const x=plOf(id);if(x)delete x.sp;delete SP[id];try{localStorage.removeItem('maxi.spb.'+id)}catch(e){}}
+function spGone(id){const x=plOf(id);if(!x||!x.sp)return;spDrop(id);save();render();toast(`“${x.name}” isn't shared anymore. Your copy stays in your planners.`)}
+async function spAll(){if(!sb||!CIR.on||!PLN.on)return;let r;try{r=await sb.rpc('splan_mine')}catch(e){return}if(r.error||!Array.isArray(r.data))return;
+  const ids=new Set(r.data.map(x=>x.id));SETS().filter(x=>x.sp&&!ids.has(x.id)).forEach(x=>spGone(x.id));
+  for(const R of r.data){const b=spBase(R.id),x=plOf(R.id);if(!x||!x.sp||!b||b.rev!==R.rev||!SP[R.id])await spPull(R.id)}}
+async function spShare(id,to){const x=plOf(id);if(!x)return;
+  const pre=async fid=>{if(!x.sp){const d=spDoc(id);const r=await sb.rpc('splan_make',{sid:id,n:x.name,c:x.color,d});if(r.error)throw r.error;x.sp=true;spSetBase(id,r.data.rev,d,x.name,x.color);spMeta(id,r.data);save()}
+    const r2=await sb.rpc('splan_invite',{sid:id,other:fid});if(r2.error)throw r2.error;sfJob.payload.img=await plSnap(id);sfJob.payload.n=plCount(id);sfJob.payload.name=x.name;sfJob.payload.color=x.color;
+    setTimeout(()=>spPull(id),1500);render();return true};
+  sendShare('planner',x.name,{live:id,name:x.name,color:x.color},to,pre)}
+async function spJoin(it){const id=it.payload.live,x0=plOf(id);if(x0&&x0.sp){$('#srScrim').classList.remove('on');plSet(id);return}
+  let r;try{r=await sb.rpc('splan_join',{sid:id})}catch(e){r={error:e}}
+  if(r.error||!r.data){$('#srMsg').textContent=r.error&&/not invited/.test(r.error.message||'')?'This invite isn\'t open anymore. Ask them to share it again.':'Couldn\'t join right now. Check your connection and try again.';return}
+  const R=r.data;let x=plOf(id);if(!x){x={id,name:R.name,color:R.color,made:Date.now()};SETS().push(x)}x.sp=true;
+  spMeta(id,R);spApply(id,R.doc,R);spSetBase(id,R.rev,R.doc,R.name,R.color);save();$('#srScrim').classList.remove('on');
+  try{await sb.rpc('share_added',{sid:it.id})}catch(e){}trk('splan_join');plSet(id);toast(`You're in “${x.name}”. Changes show up for everyone right away.`);thLoad()}
+function spEdUI(){const x=plEd,on=!!(x&&x.sp);$('#plMemW').hidden=!on;$('#plSend').hidden=!x||!CIR.on||!CIR.list.some(f=>f.rel==='friends');if(!on)return;
+  const m=SP[x.id],own=spOwn(x.id);$('#plMemTxt').textContent='Everyone here can add, change and remove things. Handwriting stays yours.';
+  $('#plMem').innerHTML=(m?m.members:[]).map(p=>`<span class="plm${p.status==='joined'?'':' inv'}"><span class="av">${avHTML(p)}</span>${esc(p.id===dbUser?'You':p.first_name||'@'+(p.handle||''))}${m.owner===p.id?' <small>owner</small>':p.status==='joined'?'':' <small>invited</small>'}</span>`).join('');
+  $('#plLeave').textContent=own?'Stop sharing':'Leave shared planner'}
+$('#plLeave').onclick=()=>{const x=plEd;if(!x||!x.sp)return;const own=spOwn(x.id);
+  confirmBox(own?`Stop sharing “${x.name}”? Everyone else keeps their own copy, but changes won't sync anymore.`:`Leave “${x.name}”? You keep your own copy, but changes won't sync anymore.`,async()=>{
+    let r;try{r=await sb.rpc('splan_leave',{sid:x.id})}catch(e){r={error:e}}if(r.error){toast('Couldn\'t reach maxi. Try again.');return}
+    spDrop(x.id);save();$('#plEdScrim').classList.remove('on');render();trk(own?'splan_stop':'splan_leave');toast(own?'Stopped sharing '+x.name:'You left '+x.name)})};
+setInterval(()=>{if(!RT_OK&&dbUser&&!document.hidden)spAll()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dbUser)spAll()});
 async function startCloud(u){
   document.querySelectorAll('#home [data-auth=up]').forEach(b=>b.textContent='Open my planner');document.querySelectorAll('#home [data-auth=in]').forEach(b=>b.hidden=true);
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
-  if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};['rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});render()} // someone else used this device: never mix planners
+  if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};['rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();render()} // someone else used this device: never mix planners
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
-  db=sbDb(u.id);dbUser=u.id;tosCheck(u);profLoad(u);ciBoot(u.id);
+  db=sbDb(u.id);dbUser=u.id;tosCheck(u);profLoad(u);ciBoot(u.id);rtStart(u.id);
   $('#acctRow').hidden=false;cloudEmail=u.email||'';$('#fbRow').hidden=false;$('#pFb').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';
-  syncMsg='Saved to your maxi account. Changes from your other devices show up within a minute, or when you switch back to maxi.';$('#syncNote').textContent=syncMsg;
+  syncMsg='Saved to your maxi account. Changes from your other devices show up right away.';$('#syncNote').textContent=syncMsg;
   await syncDown();
 }
 function cloudBoot(){

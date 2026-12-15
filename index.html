@@ -250,6 +250,7 @@ button{cursor:pointer}
 .todo input[type=checkbox]{margin-top:8px}
 .todo .x,.todo .tpri{margin-top:3px}
 .todo .since{margin-top:11px}
+label[for=eEnd]{position:relative}.enxt{position:absolute;right:2px;top:0;font-size:12px;font-weight:700;color:var(--acctext);text-transform:none;letter-spacing:0}
 .todo .tdt{resize:none;overflow:hidden;display:block;white-space:pre-wrap;overflow-wrap:anywhere;height:36px;color:inherit}
 .todo .since{flex:none;font-size:11px;color:var(--soft);white-space:nowrap}
 .notes{flex:1;min-height:110px;border-radius:10px;background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/20px 20px}
@@ -1718,7 +1719,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <label class="fld" for="eLabel">Label<select id="eLabel"></select></label>
     <label class="fld" for="eDate">Date<input id="eDate" type="date" required></label>
     <label class="fld" for="eStart">Start<input id="eStart" type="time"></label>
-    <label class="fld" for="eEnd">End<input id="eEnd" type="time"></label>
+    <label class="fld" for="eEnd">End <span class="enxt" id="eNext" hidden>next day</span><input id="eEnd" type="time"></label>
   </div>
   <div class="enl" id="eNewLab" hidden><button type="button" class="dotc" id="eNlCol" aria-label="Change color" title="Tap to change color"></button><input class="in" id="eNlName" placeholder="New label name" aria-label="New label name" maxlength="40"><button type="button" class="btn pri" id="eNlAdd">Add</button><button type="button" class="btn" id="eNlX" aria-label="Cancel new label">✕</button></div>
   <div style="display:flex;gap:18px;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="eDue">Due date (no duration)</label></div>
@@ -2431,7 +2432,7 @@ function openEv(id,at){
   const e=id?S.events.find(x=>x.id===id):null;editing=e;
   const s=e?pd(e.start):at||newAt(cur),en=e?pd(e.end||e.start):new Date(+s+36e5);
   $('#evH').textContent=e?'Edit event':'New event';$('#eTitle').value=e?.title||'';evLabOpts(e?.label||(LABS()[0]||{}).id||'');
-  $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);$('#eDue').checked=!!e?.due;
+  $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);eS0=tk(s);eNextChk();$('#eDue').checked=!!e?.due;
   const r=e?.repeat;$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
   $('#eUntil').value=r?.until||dk(addD(s,70));$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
   $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();$('#evScrim').classList.add('on');setTimeout(()=>$('#eTitle').focus(),50);
@@ -2449,8 +2450,17 @@ $('#eNlCol').onclick=nlNextCol;
 $('#eNlAdd').onclick=()=>{const l=nlCreate();if(l)toast(`Label “${l.name}” added`)};
 $('#eNlName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#eNlAdd').click()}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('#eNlX').click()}};
 $('#eNlX').onclick=()=>{$('#eNewLab').hidden=true;$('#eLabel').value=evLabPrev||(LABS()[0]||{}).id||'';};
-let cDays=[];
-function syncEvForm(){const r=$('#eRep').value;$('#eUntilW').style.visibility=r?'':'hidden';$('#eEnd').disabled=$('#eDue').checked;
+// End follows Start (owner, Dec 15 2026): moving Start moves End by the same amount, keeping the event's length.
+// An End earlier than Start means the event runs past midnight (night shifts), so the form says "next day" rather than silently allowing it.
+let cDays=[],eS0='';
+const tMin=v=>{const m=/^(\d\d):(\d\d)/.exec(v||'');return m?+m[1]*60+ +m[2]:null},mTk=m=>{m=((m%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function eNextChk(){const a=tMin($('#eStart').value),b=tMin($('#eEnd').value);$('#eNext').hidden=$('#eDue').checked||a==null||b==null||b>a}
+function eStartMoved(){const a0=tMin(eS0),a=tMin($('#eStart').value),b=tMin($('#eEnd').value);
+  if(a!=null&&a0!=null&&b!=null&&a!==a0){let len=b-a0;if(len<=0)len+=1440;$('#eEnd').value=mTk(a+len)}
+  if(a!=null)eS0=$('#eStart').value;eNextChk()}
+$('#eStart').addEventListener('input',eStartMoved);$('#eStart').addEventListener('change',eStartMoved);
+$('#eEnd').addEventListener('input',eNextChk);$('#eEnd').addEventListener('change',eNextChk);
+function syncEvForm(){const r=$('#eRep').value;$('#eUntilW').style.visibility=r?'':'hidden';$('#eEnd').disabled=$('#eDue').checked;eNextChk();
   $('#eCust').hidden=r!=='custom';const w=$('#eCu').value==='w';$('#eCd').hidden=!w;
   if(w)$('#eCd').innerHTML=[0,1,2,3,4,5,6].map(i=>`<button type="button" data-cd="${i}" class="${cDays.includes(i)?'on':''}" aria-pressed="${cDays.includes(i)}" aria-label="${DOWL[i]}">${'SMTWTFS'[i]}</button>`).join('')}
 $('#eRep').onchange=()=>{if($('#eRep').value==='custom'&&!cDays.length)cDays=[pd($('#eDate').value||dk(new Date())).getDay()];syncEvForm()};$('#eDue').onchange=syncEvForm;$('#eCu').onchange=syncEvForm;
@@ -3483,7 +3493,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15l';
+const APP_V='2026.12.15m';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

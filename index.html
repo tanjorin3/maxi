@@ -159,7 +159,7 @@ button{cursor:pointer}
 .top{grid-row:1}.mnav{grid-row:2}.content{grid-row:3;overflow:auto;min-height:0;padding:0 max(18px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) 18px;position:relative}
 .view{display:none}.view.on{display:block}
 .sampnote{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(600px,calc(100vw - 190px));padding:10px 10px 10px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 34px -14px rgba(0,0,0,.35);font-size:14px;line-height:1.35}
-.sampnote[hidden]{display:none}
+.sampnote[hidden]{display:none}.updbar{z-index:41}
 #sampScrim{z-index:45}
 .sampcard{width:min(440px,100%);text-align:center;padding:26px 24px 22px;gap:10px}
 .sampcard h2{margin:0;font-size:22px;line-height:1.2}.sampcard .sub{margin:0;font-size:15px;line-height:1.45}
@@ -755,6 +755,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .phone .cper{flex-wrap:wrap}.phone .cper .cact{width:100%;justify-content:flex-start;padding-left:62px}
 .pldot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--onc) 35%,transparent)}
 .plban{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px 10px 16px;border-radius:14px;background:color-mix(in srgb,var(--pc) 14%,var(--paper));border:1.5px solid color-mix(in srgb,var(--pc) 45%,transparent)}
+.newb{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:2px 8px;border-radius:99px;background:#ff5a3c;color:#fff;line-height:1.3;flex:none}#navCirc .newb+.cbadge{margin-left:6px}.slim #navCirc .newb{display:none}.plist .newb{margin-left:4px;vertical-align:2px}
+.evby{display:block;font-size:11px;font-weight:700;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prow2 .evby{font-size:12px;color:var(--soft);opacity:1}
+.phone .spown{display:none}.phone .plban.shared small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spown{font-style:normal;font-size:12px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--pc) 22%,transparent);vertical-align:2px}
 .sptag{display:inline-flex;align-items:center;gap:3px;color:var(--acctext,#2443c9);font-weight:800;margin-right:4px}.spi{flex:none;vertical-align:-2px}
 .plmems{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.plm{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:20px;border:1px solid var(--line);font-weight:700;font-size:14px}.plm .av{width:28px;height:28px;font-size:14px}.plm small{color:var(--soft);font-weight:600}.plm.inv{opacity:.7}
 #plLeave{margin-top:10px;align-self:flex-start}.plmem:not([hidden]){display:flex;flex-direction:column}
@@ -1163,7 +1167,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <a href="#import" data-v="import"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Import</span></a>
       <a href="#style" data-v="style" class="brush" title="Personalize"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 114.03 4.03l-8.06 8.08"/><path class="tip" d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 00-3-3.02z"/></svg><span>Personalize</span></a>
       <div class="navsoon" aria-disabled="true" title="Circles is coming soon"><svg class="crl" width="20" height="20" viewBox="55 53 403 403" fill="none" stroke-width="46" aria-hidden="true"><defs><mask id="crm0" maskUnits="userSpaceOnUse" x="55" y="53" width="403" height="403"><rect x="55" y="53" width="403" height="403" fill="#fff"/><path d="M299 259A116 116 0 0 1 303 348M328 192A116 116 0 0 1 407 234" stroke="#000" stroke-width="72" fill="none"/></mask><mask id="crm1" maskUnits="userSpaceOnUse" x="55" y="53" width="403" height="403"><rect x="55" y="53" width="403" height="403" fill="#fff"/><path d="M151 249A116 116 0 0 1 147 160M223 242A116 116 0 0 1 298 194" stroke="#000" stroke-width="72" fill="none"/></mask><mask id="crm2" maskUnits="userSpaceOnUse" x="55" y="53" width="403" height="403"><rect x="55" y="53" width="403" height="403" fill="#fff"/><path d="M289 374A116 116 0 0 1 214 422M246 316A116 116 0 0 1 167 274" stroke="#000" stroke-width="72" fill="none"/></mask></defs><circle cx="256" cy="200" r="116" stroke="currentColor" mask="url(#crm0)"/><circle cx="194" cy="308" r="116" stroke="currentColor" mask="url(#crm1)"/><circle cx="318" cy="308" r="116" stroke="currentColor" mask="url(#crm2)"/></svg><span>Circles</span><em class="soonb">Coming soon</em></div>
-      <a href="#circles" data-v="circles" id="navCirc" title="Circles" hidden><svg class="crl" width="20" height="20" viewBox="55 53 403 403" fill="none" stroke-width="46" aria-hidden="true"><circle cx="256" cy="200" r="116" stroke="currentColor" mask="url(#crm0)"/><circle cx="194" cy="308" r="116" stroke="currentColor" mask="url(#crm1)"/><circle cx="318" cy="308" r="116" stroke="currentColor" mask="url(#crm2)"/></svg><span>Circles</span><b class="cbadge" id="cBadge" hidden></b></a>
+      <a href="#circles" data-v="circles" id="navCirc" title="Circles" hidden><svg class="crl" width="20" height="20" viewBox="55 53 403 403" fill="none" stroke-width="46" aria-hidden="true"><circle cx="256" cy="200" r="116" stroke="currentColor" mask="url(#crm0)"/><circle cx="194" cy="308" r="116" stroke="currentColor" mask="url(#crm1)"/><circle cx="318" cy="308" r="116" stroke="currentColor" mask="url(#crm2)"/></svg><span>Circles</span><em class="newb">New</em><b class="cbadge" id="cBadge" hidden></b></a>
     </nav>
     <div class="hide-slim"><div class="mhead"><button id="mPrev" aria-label="Previous month">‹</button><span id="mTitle"></span><button id="mNext" aria-label="Next month">›</button></div><div class="mini" id="mini"></div></div>
     <div class="hide-slim"><p class="sh">Labels · hours this week</p><div class="labs" id="labs"></div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="sbtn" id="editLabels">Edit labels</button><button class="sbtn" id="clearSample" hidden>Clear sample data</button></div></div>
@@ -1200,6 +1204,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       </div>
     </div>
     <nav class="mnav" id="mnav"><button type="button" class="mpl" id="mPlBtn" hidden aria-label="Switch planner"><i class="pldot"></i><span id="mPlName">Main planner</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#day" data-v="planner">Planner</a><a href="#study" data-v="study" class="stuN">Study</a><a href="#money" data-v="money">Money</a><a href="#import" data-v="import">Import</a><a href="#style" data-v="style">Personalize</a><a href="#circles" data-v="circles" id="mnavCirc" hidden>Circles</a><a href="#prefs" data-v="prefs">Settings</a></nav>
+    <div class="sampnote updbar" id="updBar" hidden role="status"><div><b>maxi just got an update.</b> <span>Reload to get the newest version.</span></div><button class="btn pri" id="updGo">Reload</button><button class="x" id="updX" aria-label="Later">×</button></div>
     <div class="sampnote" id="sampNote" hidden role="note"><div><b>This is sample data.</b> <span id="sampHow">It's a pretend week to show how maxi works.</span></div><button class="btn pri" id="sampGo">Clear it</button><button class="x" id="sampX" aria-label="Hide this note">×</button></div>
     <div class="scrim" id="sampScrim"><div class="modal sampcard" role="dialog" aria-modal="true" aria-labelledby="sampH"><div class="samptag">Sample week</div><h2 id="sampH">This planner is just an example</h2><p class="sub">Every class, shift and to-do you see here is made up, so you can look around and see how maxi works. When you're ready, clear it and start your own planner. Your labels stay so you can rename them.</p><div class="sampbtns"><button class="btn pri" id="sampClear">Clear sample data</button><button class="btn" id="sampLook">Look around first</button></div></div></div>
     <div class="content">
@@ -1320,7 +1325,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <ol id="a2hsSteps"></ol>
           </div>
           <div class="plist" id="pProfL" hidden><button type="button" class="pprof" id="pProf"></button></div>
-          <div class="plist" id="pCircL" hidden><a href="#circles"><i class="ic" style="--c:#ff5a3c"><svg class="crl" width="20" height="20" viewBox="55 53 403 403" fill="none" stroke-width="46" aria-hidden="true"><circle cx="256" cy="200" r="116" stroke="currentColor" mask="url(#crm0)"/><circle cx="194" cy="308" r="116" stroke="currentColor" mask="url(#crm1)"/><circle cx="318" cy="308" r="116" stroke="currentColor" mask="url(#crm2)"/></svg></i><span>Circles<small>Your friends on maxi</small></span><b class="cbadge" id="pCBadge" hidden></b><b class="go">›</b></a></div>
+          <div class="plist" id="pCircL" hidden><a href="#circles"><i class="ic" style="--c:#ff5a3c"><svg class="crl" width="20" height="20" viewBox="55 53 403 403" fill="none" stroke-width="46" aria-hidden="true"><circle cx="256" cy="200" r="116" stroke="currentColor" mask="url(#crm0)"/><circle cx="194" cy="308" r="116" stroke="currentColor" mask="url(#crm1)"/><circle cx="318" cy="308" r="116" stroke="currentColor" mask="url(#crm2)"/></svg></i><span>Circles <em class="newb">New</em><small>Your friends on maxi</small></span><b class="cbadge" id="pCBadge" hidden></b><b class="go">›</b></a></div>
           <div class="plist">
             <a href="#study"><i class="ic" style="--c:#7c4dff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.5 3 3 6 3s6-1.5 6-3V9"/></svg></i><span><span class="stuN">Study plan</span><small id="stuSm">Pick times to study for exams</small></span><b class="go">›</b></a>
             <a href="#money"><i class="ic" style="--c:#10b981"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.8"/></svg></i><span>Money<small>Hours and pay from your shifts</small></span><b class="go">›</b></a>
@@ -2216,7 +2221,7 @@ function evHTML(o,day,narrow){
   const ds=sod(day),de=addD(ds,1);const s=o.s<ds?ds:o.s,e=o.e>de?de:o.e;
   const top=yPct(s),bot=e>=de?100:yPct(e),h=Math.max(bot-top,2.6);
   const w=100/o.n;
-  return `<button class="ev" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)};top:${top}%;height:${h}%;left:calc(${o.col*w}% + 2px);width:calc(${w}% - 4px)"><span class="evi"><b>${esc(o.ev.title)}</b>${narrow?'':`<small>${fT(o.s)}–${fT(o.e)}${o.ev.loc?' · '+esc(o.ev.loc):''}</small>`}${o.ev.notes?`<span class="evn">${esc(o.ev.notes)}</span>`:''}</span>${e<de?GRIP:''}</button>`;
+  return `<button class="ev" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)};top:${top}%;height:${h}%;left:calc(${o.col*w}% + 2px);width:calc(${w}% - 4px)"><span class="evi"><b>${esc(o.ev.title)}</b>${spBy(o.ev)}${narrow?'':`<small>${fT(o.s)}–${fT(o.e)}${o.ev.loc?' · '+esc(o.ev.loc):''}</small>`}${o.ev.notes?`<span class="evn">${esc(o.ev.notes)}</span>`:''}</span>${e<de?GRIP:''}</button>`;
 }
 function renderPlanner(){tdKeep();
   const sp=$('#spread'),pg=$('#pages');
@@ -3242,9 +3247,9 @@ function fitWin(){if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scr
 fitWin();['resize','orientationchange','pageshow'].forEach(t=>addEventListener(t,()=>{fitWin();[60,250,600].forEach(d=>setTimeout(fitWin,d))}));
 const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?' '+r+'m':''):r+'m'};
 function pRow(o,day,past){const e=o.ev,l=lab(e.label),ds=sod(day),de=addD(ds,1);
-  if(e.due)return `<button class="prow2 due" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b><span>${esc(l.name)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
+  if(e.due)return `<button class="prow2 due" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc(l.name)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
   const s=o.s<ds?null:o.s,en=o.e>de?null:o.e;
-  return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b><span>${esc([e.loc,l.name].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
+  return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc([e.loc,l.name].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
 function pDots(list,k){const c=[...new Set(list.map(o=>o.c))].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}${k&&tdOpen(k)?'<b title="Has to-dos"></b>':''}</span>`}
 function pDay(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1),now=new Date(),isT=k===dk(now),W=mon(d),t=dk(now);
@@ -3504,7 +3509,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15p';
+const APP_V='2026.12.15q';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -3877,7 +3882,7 @@ function plSet(id){PL=id||'';try{localStorage.setItem('maxi.pl',PL)}catch(e){}in
 function plUI(){const v=PLV(),cur=plOf(v),c=cur?cur.color:'';
   $('#plBtn').hidden=$('#mPlBtn').hidden=!PLN.on;$('#mPlName').textContent=cur?cur.name:'Main planner';$('#mPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');$('#pPlBtn').hidden=!PLN.on||view!=='planner';
   $('#plName').hidden=!cur;if(cur)$('#plName').innerHTML=`<i style="--pc:${esc(c)}"></i>${esc(cur.name)}`;$('#pPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');
-  $('#plBan').hidden=!cur;if(cur){$('#plBan').style.setProperty('--pc',cur.color);$('#plBan .pldot').style.setProperty('--pc',cur.color);$('#plBanName').innerHTML=esc(cur.name)+(cur.sp?' <span class="sptag" title="Shared">'+SPI+'</span>':'');$('#plBanTxt').textContent=cur.sp?spWith(cur.id)+' · changes show up for everyone right away':'A separate planner. Your main planner isn\'t changed.';$('#plBan').classList.toggle('shared',!!cur.sp)}
+  $('#plBan').hidden=!cur;if(cur){$('#plBan').style.setProperty('--pc',cur.color);$('#plBan .pldot').style.setProperty('--pc',cur.color);$('#plBanName').innerHTML=esc(cur.name)+(cur.sp?' <span class="sptag" title="Shared">'+SPI+'</span>'+(spOwner(cur.id)?`<em class="spown">${esc(spOwner(cur.id))}</em>`:''):'');$('#plBanTxt').textContent=cur.sp?(PH?[spOwner(cur.id),spWith(cur.id).replace(/^Shared with/,'with')]:[spWith(cur.id),'changes show up for everyone right away']).filter(Boolean).join(' · '):'A separate planner. Your main planner isn\'t changed.';$('#plBan').classList.toggle('shared',!!cur.sp)}
   $('#plName').classList.toggle('sp',!!(cur&&cur.sp))}
 function plCount(id){return S.events.filter(e=>e.pl===id).length}
 function plOpen(e){const btn=e&&e.currentTarget,dd=$('#plDrop');if(!dd.hidden){plClose();return}const v=PLV();dd.innerHTML=`<div class="plrow"><button type="button" class="plpick" data-plgo="" aria-current="${!v}"><i class="pldot" style="--pc:var(--cover)"></i><span>Main planner<small>Classes, work and everything else</small></span></button></div>`+
@@ -4052,6 +4057,9 @@ const SP={},spBusy={};let spT=null;
 const SPI='<svg class="spi" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11.2a3 3 0 100-6M18 14.3c1.8.8 3 2.6 3 4.7"/></svg>';
 function spBase(id){try{return JSON.parse(localStorage.getItem('maxi.spb.'+id))}catch(e){return null}}
 function spSetBase(id,rev,doc,n,c){try{localStorage.setItem('maxi.spb.'+id,JSON.stringify({rev,doc,n,c}))}catch(e){}}
+function spWho(u){const m=SP[Object.keys(SP).find(k=>SP[k].members.some(x=>x.id===u))];const x=m&&m.members.find(y=>y.id===u);return x&&x.handle?'@'+x.handle:u===dbUser&&typeof prof!=='undefined'&&prof&&prof.handle?'@'+prof.handle:''}
+function spBy(e){if(!e||!e.by||!e.pl)return'';const x=plOf(e.pl);if(!x||!x.sp)return'';const h=spWho(e.by);return h?`<small class="evby">${esc(h)}</small>`:''}
+function spStamp(id){if(!dbUser)return;for(const e of S.events)if(e.pl===id&&!e.by)e.by=dbUser}
 function spDoc(id){return{events:S.events.filter(e=>e.pl===id),labels:S.labels.filter(l=>l.pl===id),todos:(S.pdays||{})[id]||{}}}
 function spApply(id,d,meta){d=isO(d)?d:{};const ev=(Array.isArray(d.events)?d.events:[]).filter(e=>isO(e)&&typeof e.id==='string'&&okDate(e.start)).slice(0,3000).map(e=>{const o={...e,pl:id};delete o.cal;delete o.uid;delete o.goal;delete o.proj;if(!okDate(o.end))o.end=o.start;if(o.repeat){const r=srRepeat(o.repeat);if(r)o.repeat=r;else delete o.repeat}return o});
   const lb=(Array.isArray(d.labels)?d.labels:[]).filter(l=>isO(l)&&typeof l.id==='string'&&typeof l.name==='string').slice(0,200).map(l=>({...l,pl:id,color:/^#[0-9a-f]{6}$/i.test(l.color||'')?l.color:'#888888'}));
@@ -4060,11 +4068,12 @@ function spApply(id,d,meta){d=isO(d)?d:{};const ev=(Array.isArray(d.events)?d.ev
   const x=plOf(id);if(x&&meta){if(typeof meta.name==='string'&&meta.name)x.name=meta.name.slice(0,60);if(/^#[0-9a-f]{6}$/i.test(meta.color||''))x.color=meta.color}}
 function spMeta(id,R){if(R&&Array.isArray(R.members))SP[id]={owner:R.owner,members:R.members,rev:R.rev}}
 function spOwn(id){const m=SP[id];return!m||m.owner===dbUser}
+function spOwner(id){const m=SP[id];if(!m)return'';if(m.owner===dbUser)return'Your planner';const o=m.members.find(x=>x.id===m.owner);return o?(o.handle?'@'+o.handle+"'s planner":(o.first_name||'Their')+"'s planner"):''}
 function spWith(id){const m=SP[id];if(!m)return'Shared';const o=m.members.filter(x=>x.id!==dbUser),j=o.filter(x=>x.status==='joined'),nm=x=>x.first_name||(x.handle?'@'+x.handle:'a friend');
   if(!j.length)return o.length?'Shared · waiting for '+nm(o[0])+' to join':'Shared · only you so far';return'Shared with '+(j.length<3?j.map(nm).join(' and '):nm(j[0])+' and '+(j.length-1)+' others')}
 function spSoon(){if(!(S.sets||[]).some(x=>x.sp))return;clearTimeout(spT);spT=setTimeout(()=>SETS().filter(x=>x.sp).forEach(x=>spPush(x.id)),500)}
 async function spPush(id){if(!sb||!CIR.on)return;if(spBusy[id]){spBusy[id]=2;return}spBusy[id]=1;
-  try{for(let i=0;i<4;i++){const b=spBase(id),x=plOf(id);if(!b||!x||!x.sp)return;const loc=spDoc(id);
+  try{for(let i=0;i<4;i++){const b=spBase(id),x=plOf(id);if(!b||!x||!x.sp)return;spStamp(id);const loc=spDoc(id);
       if(sj(loc)===sj(b.doc)&&x.name===b.n&&x.color===b.c)return;
       let r;try{r=await sb.rpc('splan_save',{sid:id,base:b.rev,n:x.name,c:x.color,d:loc})}catch(e){return}
       if(r.error){if(/not a member/.test(r.error.message||''))spGone(id);return}
@@ -4088,7 +4097,7 @@ async function spAll(){if(!sb||!CIR.on||!PLN.on)return;let r;try{r=await sb.rpc(
   const ids=new Set(r.data.map(x=>x.id));SETS().filter(x=>x.sp&&!ids.has(x.id)).forEach(x=>spGone(x.id));
   for(const R of r.data){const b=spBase(R.id),x=plOf(R.id);if(!x||!x.sp||!b||b.rev!==R.rev||!SP[R.id])await spPull(R.id)}}
 async function spShare(id,to){const x=plOf(id);if(!x)return;
-  const pre=async fid=>{if(!x.sp){const d=spDoc(id);const r=await sb.rpc('splan_make',{sid:id,n:x.name,c:x.color,d});if(r.error)throw r.error;x.sp=true;spSetBase(id,r.data.rev,d,x.name,x.color);spMeta(id,r.data);save()}
+  const pre=async fid=>{if(!x.sp){spStamp(id);const d=spDoc(id);const r=await sb.rpc('splan_make',{sid:id,n:x.name,c:x.color,d});if(r.error)throw r.error;x.sp=true;spSetBase(id,r.data.rev,d,x.name,x.color);spMeta(id,r.data);save()}
     const r2=await sb.rpc('splan_invite',{sid:id,other:fid});if(r2.error)throw r2.error;sfJob.payload.img=await plSnap(id);sfJob.payload.n=plCount(id);sfJob.payload.name=x.name;sfJob.payload.color=x.color;
     setTimeout(()=>spPull(id),1500);render();return true};
   sendShare('planner',x.name,{live:id,name:x.name,color:x.color},to,pre)}
@@ -4112,7 +4121,7 @@ setInterval(()=>{if(!RT_OK&&dbUser&&!document.hidden)spAll()},20000);document.ad
 function evCopyTo(e,T){const from=e.pl||'';if(T===from)return;const old=JSON.stringify({events:S.events,labels:S.labels});
   const l=S.labels.find(x=>x.id===e.label);let lid='';
   if(l){let x=S.labels.find(y=>(y.pl||'')===T&&y.name.toLowerCase()===l.name.toLowerCase());if(!x){x={id:uid(),name:l.name,color:l.color,rate:T?0:l.rate||0,track:T?false:!!l.track,...(T?{pl:T}:{})};S.labels.push(x)}lid=x.id}
-  const c=JSON.parse(JSON.stringify(e));['cal','uid','goal','proj','xo','tdone','pl'].forEach(k=>delete c[k]);if(c.src==='ics'||c.src==='canvas')delete c.src;
+  const c=JSON.parse(JSON.stringify(e));['cal','uid','goal','proj','xo','tdone','pl','by'].forEach(k=>delete c[k]);if(c.src==='ics'||c.src==='canvas')delete c.src;
   Object.assign(c,{id:uid(),label:lid},T?{pl:T}:{});S.events.push(c);save();render();trk('event_copy',{to:T?'set':'main'});
   const nm=T?(plOf(T)||{}).name||'that planner':'your main planner';
   toast('Copied to '+nm,()=>{const o=JSON.parse(old);S.events=o.events;S.labels=o.labels;save();render()})}
@@ -4121,6 +4130,15 @@ $('#eCopy').onclick=()=>{const e=editing;if(!e)return;const from=e.pl||'';const 
   $('#sfList').innerHTML=opts.map(([id,n,c])=>`<button type="button" data-cpy="${esc(id)}"><i class="pldot" style="--pc:${esc(c)};box-shadow:none"></i><span>${esc(n)}${id&&plOf(id).sp?`<small>${SPI} Shared</small>`:''}</span></button>`).join('');
   $('#sfList').onclick=ev=>{const b=ev.target.closest('[data-cpy]');if(!b)return;$('#sfList').onclick=null;$('#sfScrim').classList.remove('on');$('#evScrim').classList.remove('on');evCopyTo(e,b.dataset.cpy)};
   $('#sfScrim').classList.add('on')};
+/* New version check (Dec 15 2026): pages left open kept running the old version after an update (a friend shared a planner
+   as a copy from an old page). On the website, maxi checks the live page's APP_V when it comes back to the front and every
+   10 minutes. If it changed: reload right away when coming back to the app and nothing is being edited, else show #updBar. */
+let verNewV='';
+async function verCheck(){if(window.claude&&window.claude.use)return;if(!/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname))return;
+  try{const r=await fetch('/?vc='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const APP_V='([^']+)'/);if(m&&m[1]!==APP_V){verNewV=m[1];$('#updBar').hidden=false}}catch(e){}}
+$('#updGo').onclick=()=>location.reload();$('#updX').onclick=()=>$('#updBar').hidden=true;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(verNewV&&!uiBusy()){location.reload();return}verCheck()});
+setInterval(()=>{if(!document.hidden)verCheck()},6e5);setTimeout(verCheck,20000);
 async function startCloud(u){
   document.querySelectorAll('#home [data-auth=up]').forEach(b=>b.textContent='Open my planner');document.querySelectorAll('#home [data-auth=in]').forEach(b=>b.hidden=true);
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}

@@ -739,8 +739,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .btn.cdanger{color:#d9480f}
 .phone .cper{flex-wrap:wrap}.phone .cper .cact{width:100%;justify-content:flex-start;padding-left:62px}
 .pldot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--onc) 35%,transparent)}
-.plsw{display:flex;align-items:center;gap:8px;width:100%;margin:2px 0 10px;padding:9px 12px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--onc) 30%,transparent);background:color-mix(in srgb,var(--onc) 10%,transparent);color:var(--onc);font-family:inherit;font-weight:700;font-size:14.5px;line-height:1.2;cursor:pointer;min-height:42px;text-align:left}
-.plsw span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slim .plsw{justify-content:center;padding:9px 0}.slim .plsw span,.slim .plsw svg{display:none}
 .plban{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px 10px 16px;border-radius:14px;background:color-mix(in srgb,var(--pc) 14%,var(--paper));border:1.5px solid color-mix(in srgb,var(--pc) 45%,transparent)}
 .plban .pldot{width:14px;height:14px;box-shadow:none}.plban span{flex:1;min-width:0}.plban b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plban small{display:block;color:var(--soft);font-size:12.5px;font-weight:600}.plban .btn{min-height:40px;flex:none}
 .pllist{display:grid;gap:8px;margin:12px 0 4px}.plrow{display:flex;align-items:center;gap:8px}
@@ -759,17 +757,50 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cthead{display:flex;align-items:center;gap:12px;padding:12px 14px}.cthead .av{width:44px;height:44px;font-size:22px}.cthead .pci{flex:1;min-width:0}.cthead b{display:block;font-size:17px}.cthead .ph{color:var(--soft);font-weight:600;font-size:14px}
 .phone .cthead .back{display:none}.cthead .back{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .cbub{display:flex;flex-direction:column;gap:12px;padding:16px}.cbub .cday{align-self:center;font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
-.bub{max-width:min(380px,85%);align-self:flex-start;border-radius:18px 18px 18px 6px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);display:grid;gap:8px}
-.bub.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:color-mix(in srgb,var(--acctext,#2443c9) 10%,var(--paper));border-color:color-mix(in srgb,var(--acctext,#2443c9) 30%,transparent)}
-.bub .bk{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}.bub .bk i{width:10px;height:10px;border-radius:50%;background:var(--pc,var(--acctext,#2443c9))}
-.bub b{font-size:16px;overflow-wrap:anywhere}.bub .bs{font-size:13.5px;color:var(--soft);font-weight:600}.bub .bt{font-size:11.5px;color:var(--soft);font-weight:600;justify-self:end}
-.bub .bev{font-size:13.5px;display:grid;gap:3px}.bub .bev span{display:flex;gap:6px;align-items:baseline;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.bub .bev em{font-style:normal;color:var(--soft);font-weight:700;flex:none;min-width:58px}
-.bub .btn{min-height:40px;justify-self:start}.bub .bdone{font-size:13px;font-weight:800;color:#14894e}
+.bub{max-width:min(340px,82%);align-self:flex-start;display:grid;gap:6px;padding:0;background:none;border:0;border-radius:0}.bub.me{align-self:flex-end;justify-items:end}
+.bub .bimg{display:block;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:0 1px 0 var(--line),0 6px 18px rgba(0,0,0,.10);cursor:pointer;width:100%}.bub .bimg img{display:block;width:100%;height:auto}
+.bub.me .bimg{border-bottom-right-radius:6px}.bub:not(.me) .bimg{border-bottom-left-radius:6px}
+.bub .bcap{display:grid;gap:1px;padding:0 4px}.bub.me .bcap{text-align:right}.bub .bcap b{font-size:15px;overflow-wrap:anywhere}.bub .bcap span{font-size:13px;color:var(--soft);font-weight:600}.bub .bcap i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);margin-right:6px;vertical-align:1px}
+.bub .bcap:has(i){grid-template-columns:auto 1fr;align-items:center}.bub .bcap:has(i) i{grid-row:1}.bub .bcap:has(i) span{grid-column:1/-1}
+.bub .bcal{display:flex;gap:12px;align-items:center;text-align:left;width:min(320px,100%);padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.bub.me .bcal{border-bottom-right-radius:6px}.bub:not(.me) .bcal{border-bottom-left-radius:6px}
+.bcal .bdt{flex:none;width:54px;border-radius:12px;overflow:hidden;text-align:center;border:1px solid var(--line);background:var(--paper)}.bcal .bdt small{display:block;background:var(--pc);color:#fff;font-size:11.5px;font-weight:800;text-transform:uppercase;padding:3px 0;letter-spacing:.04em}.bcal .bdt b{display:block;font:800 24px/1.35 var(--fD,Figtree),system-ui,sans-serif}
+.bcal .bin{display:grid;gap:2px;min-width:0}.bcal .bin b{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bcal .bin span{font-size:13px;color:var(--soft);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bub .bdone{font-size:13px;font-weight:800;color:#14894e}.bub .bact{display:flex;gap:8px;align-items:center;padding:0 2px}.bub .bact .btn{min-height:40px}.bub .bt{font-size:11.5px;color:var(--soft);font-weight:600;padding:0 4px}
+.srimg{display:block;width:min(260px,70%);margin:10px auto 0;border-radius:14px;border:1px solid var(--line)}
 .csend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px}.csend>span{font-weight:700;font-size:14px;color:var(--soft);margin-right:auto}.cempty.cnone{text-align:center;padding:20px 8px}
 .sflist{display:grid;gap:6px;margin:10px 0 0;max-height:50vh;overflow:auto}.sflist button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:15.5px;text-align:left;cursor:pointer;min-height:56px}.sflist button small{display:block;color:var(--soft);font-weight:600;font-size:13px}.sflist .av{width:40px;height:40px;font-size:20px}
 .srfrom{margin:0;font-size:13px;font-weight:700;color:var(--soft)}.srm h2{margin:2px 0 0}.srlist{display:grid;gap:4px;max-height:34vh;overflow:auto;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 30%,transparent)}
 .srlist .sr{display:flex;align-items:baseline;gap:8px;font-size:14px}.srlist .sr i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--pc,#888);align-self:center}.srlist .sr em{font-style:normal;color:var(--soft);font-weight:700;min-width:96px;flex:none}.srlist .sr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srlist h4{margin:6px 0 2px;font-size:12.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
 .modal.srm .fld{margin-top:12px}.modal.srm .mrow{display:flex;gap:8px;margin-top:16px}
+.navpl{position:relative}.navpl>a{padding-right:44px}.navpl>a span small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;opacity:.85;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}.navpl>a span small i{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:none}
+.plchev{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:9px;border:0;background:transparent;color:var(--onc);display:grid;place-items:center;cursor:pointer;opacity:.85}.plchev:hover{background:color-mix(in srgb,var(--onc) 16%,transparent);opacity:1}
+.navpl:has(a.on) .plchev{color:var(--navonink)}.navpl:has(a.on) .plchev:hover{background:color-mix(in srgb,var(--navonink) 10%,transparent)}.plchev[aria-expanded=true] svg{transform:rotate(180deg)}
+.slim .navpl>a span{display:none}.slim .navpl>a{padding-right:12px}.slim .plchev{position:static;transform:none;margin:-6px auto 0;width:100%;height:20px}
+.pldrop{position:fixed;z-index:80;width:290px;max-width:calc(100vw - 16px);max-height:70vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.22);padding:6px}
+.pldrop .plrow>button.plpick{border:0;background:none;min-height:46px;padding:8px 10px}.pldrop .plrow>button.plpick[aria-current=true]{background:color-mix(in srgb,var(--acctext,#2443c9) 10%,transparent)}
+.pldrop .plrow{display:flex;align-items:center;gap:4px}.pldrop .plpick{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 10px;border-radius:10px;border:0;background:none;color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;text-align:left;cursor:pointer;min-width:0}
+.pldrop .plpick:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}.pldrop .plpick span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pldrop .plpick small{display:block;font-weight:600;font-size:12px;color:var(--soft)}
+.pldrop .plpick[aria-current=true]::after{content:"✓";color:var(--acctext,#2443c9);font-weight:800}.pldrop .pldot{box-shadow:none}.pldrop .ib{width:40px;height:40px;flex:none}
+.pldrop .plnew{width:100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border-radius:10px;border:0;border-top:1px solid var(--line);margin-top:4px;background:none;color:var(--acctext,#2443c9);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}.pldrop .plnew:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.cwrap.wide{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;align-items:start;max-width:1240px}.cwrap.wide .cside{position:sticky;top:0}
+.cwrap.wide #cMain{max-width:none}.cside .pgrid{max-width:none}.cwrap:not(.wide) .cside{max-width:760px}
+.ctabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}.ctabs:empty{display:none}.ctabs::-webkit-scrollbar{display:none}
+.ctab{display:flex;align-items:center;gap:8px;flex:none;max-width:200px;min-height:44px;padding:4px 6px 4px 5px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;position:relative}
+.ctab .av{width:32px;height:32px;font-size:16px}.ctab>span.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctab.on{border-color:var(--acctext,#2443c9);background:color-mix(in srgb,var(--acctext,#2443c9) 12%,var(--paper))}
+.ctab .ctx{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--soft);font-size:18px;line-height:1;flex:none}.ctab .ctx:hover{background:color-mix(in srgb,var(--line) 60%,transparent);color:var(--ink)}
+.ctab .cdot{position:absolute;top:2px;left:28px;width:10px;height:10px;border-radius:50%;background:#ff5a3c;border:2px solid var(--paper)}
+.cper.cgo.on{background:color-mix(in srgb,var(--acctext,#2443c9) 10%,transparent);border-radius:12px}.cwrap.wide .cper.cgo{padding-left:8px;padding-right:8px;margin:0 -8px}
+.cwrap.wide .cthead .back{display:none}.cpick{text-align:center;padding:40px 24px;color:var(--soft)}.cpick b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.phone .ctabs{padding-bottom:8px}
+.csug{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:8px;padding-top:12px;border-top:1px dashed var(--line)}.csug>span{width:100%;text-align:right;font-size:12px;font-weight:700;color:var(--soft)}
+.csug button{min-height:40px;padding:8px 14px;border-radius:18px 18px 6px 18px;border:1.5px solid var(--acctext,#2443c9);background:transparent;color:var(--acctext,#2443c9);font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer}.csug button:hover{background:color-mix(in srgb,var(--acctext,#2443c9) 10%,transparent)}
+.bwrap{position:relative;display:grid;gap:6px}.bub.me .bwrap{justify-items:end}
+.rxs{position:absolute;top:-12px;display:flex;gap:2px;padding:3px 6px;border-radius:99px;background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:15px;line-height:1;z-index:2}.bub:not(.me) .rxs{right:-10px}.bub.me .rxs{left:-10px}.rxs i{font-style:normal}
+.rxo{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--soft);display:grid;place-items:center;cursor:pointer;opacity:.75}.bub:not(.me) .rxo{right:-42px}.bub.me .rxo{left:-42px}.rxo:hover{opacity:1;color:var(--ink)}
+.rxbar{display:none;position:absolute;bottom:calc(100% + 8px);gap:2px;padding:5px;border-radius:99px;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:5}.bub:not(.me) .rxbar{left:0}.bub.me .rxbar{right:0}.bub.rxon .rxbar{display:flex}
+.rxbar button{width:40px;height:40px;border-radius:50%;border:0;background:none;font-size:21px;cursor:pointer;display:grid;place-items:center}.rxbar button:hover{background:color-mix(in srgb,var(--line) 50%,transparent)}.rxbar button[aria-pressed=true]{background:color-mix(in srgb,var(--acctext,#2443c9) 18%,transparent)}
+.bub{max-width:min(340px,calc(100% - 52px))}.cbub{padding-top:22px}
 #tosScrim{z-index:95}.asoc{display:grid;gap:10px}.asoc[hidden]{display:none}
 .aor{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;font-weight:600;margin:-2px 0}.aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--line)}
 .soc{height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650;font-size:16px;border:1px solid transparent;cursor:pointer}.soc[hidden]{display:none}.soc:disabled{opacity:.6}
@@ -1102,9 +1133,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="app" id="app">
   <aside class="side">
     <div class="brand"><button class="logo" id="sideTog" aria-label="Collapse sidebar" title="Collapse sidebar"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg></button><span>max<span class="i">i</span></span></div>
-    <button type="button" class="plsw" id="plBtn" hidden aria-haspopup="dialog"><i class="pldot"></i><span id="plName">Main planner</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <nav class="nav" id="nav">
-      <a href="#day" data-v="planner"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Planner</span></a>
+      <div class="navpl"><a href="#day" data-v="planner"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Planner<small id="plName" hidden></small></span></a><button type="button" class="plchev" id="plBtn" hidden aria-label="Choose a planner" aria-haspopup="menu" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
       <a href="#study" data-v="study"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="stuN">Study</span></a>
       <a href="#money" data-v="money"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.8"/><path d="M6 10v5M18 10v5"/></svg><span>Money</span></a>
       <a href="#import" data-v="import"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Import</span></a>
@@ -1302,7 +1332,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         </div>
       </section>
       <section class="view" id="v-circles">
-        <div class="pgrid pone circ cthread" id="cThread" hidden></div>
+        <div class="cwrap" id="cWrap">
         <div class="pgrid pone circ" id="cMain">
           <p class="ctest">Only your account can see Circles while it's being built.</p>
           <div class="card cme" id="cMe"></div>
@@ -1318,6 +1348,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <h2>Coming to Circles</h2>
             <ul><li><b>Focus together</b><span>Start a timer with friends and see who's studying.</span></li><li><b>Study groups and streaks</b><span>Make a group for a class and keep a streak going together.</span></li><li><b>Group chats</b><span>Talk with your group without leaving maxi.</span></li></ul>
           </div>
+        </div>
+        <div class="circ cside" id="cSide" hidden><div class="ctabs" id="cTabs" role="tablist" aria-label="Open conversations"></div><div class="pgrid pone circ" id="cThread"></div></div>
         </div>
       </section>
       <section class="view" id="v-style">
@@ -1782,7 +1814,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="shfree"><span>Free <span class="shlong">time </span>between</span><select id="shFrom" aria-label="Free time starts"></select><span>and</span><select id="shTo" aria-label="Free time ends"></select></div>
   <div class="mrow"><button type="button" class="btn" id="shFriend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send to a friend on maxi</button><button type="button" class="btn" id="shSave">Save picture</button><button type="button" class="btn pri" id="shGo" hidden>Save or share</button></div>
 </div></div>
-<div class="scrim" id="plScrim"><div class="modal pl" role="dialog" aria-labelledby="plH" style="width:min(440px,100%)"><h2 id="plH">Your planners</h2><p class="sub">Each planner has its own events, to-dos, labels and pages. Study, Money and Import use your main planner.</p><div class="pllist" id="plList"></div><div class="mrow"><button class="btn" id="plClose">Done</button><button class="btn pri" id="plNew">+ New planner</button></div></div></div>
+<div class="pldrop" id="plDrop" role="menu" hidden></div>
 <div class="scrim" id="plEdScrim"><form class="modal pl" id="plForm" role="dialog" aria-labelledby="plEdH" style="width:min(460px,100%)" autocomplete="off"><h2 id="plEdH">New planner</h2><p class="sub" id="plEdSub">For a trip, a move, an event or a project. It stays separate, so your main planner doesn't change.</p>
 <label class="fld">Name<input id="plNm" maxlength="40" placeholder="Spring break trip" required></label>
 <div class="fld"><span>Color</span><div class="plcols" id="plCols"></div></div>
@@ -1790,7 +1822,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <p class="status" id="plMsg"></p>
 <div class="mrow"><button type="button" class="btn cdanger" id="plDel" hidden>Delete</button><button type="button" class="btn" id="plSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send</button><span style="flex:1"></span><button type="button" class="btn" id="plNo">Cancel</button><button class="btn pri" id="plGo">Create</button></div></form></div>
 <div class="scrim" id="sfScrim"><div class="modal sfm" role="dialog" aria-labelledby="sfH" style="width:min(420px,100%)"><h2 id="sfH">Send to a friend</h2><p class="sub" id="sfSub"></p><div class="sflist" id="sfList"></div><div class="mrow"><button type="button" class="btn" id="sfNo">Cancel</button></div></div></div>
-<div class="scrim" id="srScrim"><form class="modal srm" id="srForm" role="dialog" aria-labelledby="srH" style="width:min(480px,100%)"><p class="srfrom" id="srFrom"></p><h2 id="srH"></h2><p class="sub" id="srSub"></p><div class="srlist" id="srList"></div>
+<div class="scrim" id="srScrim"><form class="modal srm" id="srForm" role="dialog" aria-labelledby="srH" style="width:min(480px,100%)"><p class="srfrom" id="srFrom"></p><h2 id="srH"></h2><p class="sub" id="srSub"></p><img class="srimg" id="srImg" alt="" hidden><div class="srlist" id="srList"></div>
 <label class="fld">Add to<select id="srTo"></select></label>
 <label class="fld" id="srNmW" hidden>Name of the new planner<input id="srNm" maxlength="40"></label>
 <div class="fld" id="srLabW"><span>Keep their labels</span><small class="plhint">None are picked to start, so their events come in gray. Pick a label to bring its name and color with it.</small><div class="pllabs" id="srLabs"></div></div>
@@ -3316,6 +3348,15 @@ async function shDraw(){const n=++shN,F=shFont();
   const b=await new Promise(r=>c.toBlob(r,'image/png'));if(n!==shN||!b)return;
   shBlob=b;if(shURL)URL.revokeObjectURL(shURL);shURL=URL.createObjectURL(b);$('#shImg').src=shURL;$('#shPv').classList.remove('busy');
   const f=shFile(),can=!shDL&&!!(navigator.canShare&&f&&navigator.canShare({files:[f]}));$('#shGo').hidden=!can;$('#shSave').hidden=can;$('#shSave').classList.toggle('pri',!can)}
+// The same picture as Share, small, for a bubble in Circles: m day/week/month around c, in planner pl ('' main).
+async function shSnap(m,c,pl){const F=shFont();try{await Promise.all([`800 40px ${F.d}`,`700 20px ${F.t}`,`600 20px ${F.t}`,'800 34px Figtree'].map(f=>document.fonts.load(f)))}catch(e){}
+  shAv=null;const pa=typeof prof!=='undefined'&&prof&&prof.avatar;if(pa&&/^data:image\/(jpeg|png|webp);base64,/.test(pa)){const im=new Image();im.src=pa;try{await im.decode();shAv=im}catch(e){}}
+  const s0=[shMode,cur,PL,view];let url='';
+  try{shMode=m;cur=sod(c);PL=pl||'';view='planner';const cv=document.createElement('canvas');cv.width=SHW;cv.height=SHH;const x=cv.getContext('2d'),C=shCols();x.fillStyle=C.paper;x.fillRect(0,0,SHW,SHH);
+    if(m==='day')shDrawDay(x,C,F);else if(m==='week')shDrawWeek(x,C,F);else shDrawMonth(x,C,F);
+    const h=document.createElement('canvas');h.width=SHW/2;h.height=SHH/2;const hx=h.getContext('2d');hx.imageSmoothingQuality='high';hx.drawImage(cv,0,0,h.width,h.height);url=h.toDataURL('image/jpeg',.82)}
+  catch(e){url=''}finally{[shMode,cur,PL,view]=s0}return url}
+const okImg=v=>typeof v==='string'&&v.length<360000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v);
 function shTag(){const d=shMode==='week'?mon(cur):shMode==='month'?new Date(cur.getFullYear(),cur.getMonth(),1):cur;return`maxi-${shMode}-${dk(d)}`}
 function shFile(){try{return shBlob&&new File([shBlob],shTag()+'.png',{type:'image/png'})}catch(e){return null}}
 function openShare(){shMode=mode;$('#shFriend').hidden=!CIR.on||!CIR.list.some(x=>x.rel==='friends');
@@ -3367,7 +3408,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15b';
+const APP_V='2026.12.15c';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -3680,7 +3721,13 @@ function ciActs(p,where){const id=esc(p.id),r=p.rel;
   if(r==='received')return `<button class="btn pri" data-ci="add" data-id="${id}">Accept</button><button class="btn" data-ci="drop" data-id="${id}">Decline</button>`;
   if(r==='sent')return `<span class="cnote">Requested</span><button class="btn" data-ci="drop" data-id="${id}">Cancel</button>`;
   return `<button class="btn pri" data-ci="add" data-id="${id}">Add friend</button>`}
-function renderCircles(){$('#title').textContent='Circles';const thOn=!!(CIR.th&&CIR.list.some(x=>x.id===CIR.th&&x.rel==='friends'));if(!thOn)CIR.th=null;$('#cMain').hidden=thOn;$('#cThread').hidden=!thOn;if(thOn){renderThread();return}const me=prof&&prof.id===dbUser?prof:null;
+function renderCircles(){$('#title').textContent='Circles';const isF=id=>CIR.list.some(x=>x.id===id&&x.rel==='friends');
+  CIR.tabs=(CIR.tabs||[]).filter(isF);if(CIR.th&&!isF(CIR.th))CIR.th=null;
+  const wide=!PH&&($('.content')?.clientWidth||innerWidth)>=860,thOn=!!CIR.th;$('#cWrap').classList.toggle('wide',wide);
+  $('#cMain').hidden=!wide&&thOn;$('#cSide').hidden=!wide&&!thOn;ciTabs();
+  if(thOn)renderThread();else $('#cThread').innerHTML=wide?`<div class="card cpick"><b>${CIR.list.some(x=>x.rel==='friends')?'Pick a friend':'Your conversations show up here'}</b>${CIR.list.some(x=>x.rel==='friends')?'Tap a friend on the left to see what you\'ve shared with each other.':'Add a friend first. Then you can send each other events, weeks and planners.'}</div>`:'';
+  if(!wide&&thOn){if(Date.now()-CIR.t>20000)ciLoad();return}
+  const me=prof&&prof.id===dbUser?prof:null;
   $('#cMe').innerHTML=me?`<span class="av">${avHTML(me)}</span><div class="pci"><b>${esc(profName(me))}</b><span class="ph">Friends add you with @${esc(me.handle)}</span></div><button class="btn" type="button" data-ci="copy">Copy my @</button>`
     :`<span class="av">${PF_CAM}</span><div class="pci"><b>Make your profile first</b><span class="ph">Friends find you by your @.</span></div><button class="btn pri" type="button" data-ci="prof">Make profile</button>`;
   $('#ciForm').querySelectorAll('input,button').forEach(x=>x.disabled=!me||CIR.busy);
@@ -3690,7 +3737,7 @@ function renderCircles(){$('#title').textContent='Circles';const thOn=!!(CIR.th&
   const inc=CIR.list.filter(x=>x.rel==='received'),out=CIR.list.filter(x=>x.rel==='sent'),fr=CIR.list.filter(x=>x.rel==='friends').sort((a,b)=>profName(a).localeCompare(profName(b)));
   $('#cReq').hidden=!inc.length&&!out.length;
   $('#cReq').innerHTML=(inc.length?`<h3 class="chd">Friend requests · ${inc.length}</h3>`+inc.map(p=>ciPer(p,ciActs(p))).join(''):'')+(out.length?`<h3 class="chd">Waiting on them · ${out.length}</h3>`+out.map(p=>ciPer(p,ciActs(p))).join(''):'');
-  $('#cFr').innerHTML=`<h2>Friends${fr.length?' · '+fr.length:''}</h2>`+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them yours.</p>');
+  $('#cFr').innerHTML=`<h2>Friends${fr.length?' · '+fr.length:''}</h2>`+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo${CIR.th===p.id?' on':''}" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them yours.</p>');
   if(Date.now()-CIR.t>20000)ciLoad()}
 $('#ciQ').oninput=()=>{const v=$('#ciQ').value,c=v.replace(/^@+/,'').toLowerCase().replace(/[^a-z0-9_.]/g,'');if(c!==v)$('#ciQ').value=c};
 $('#ciForm').onsubmit=async e=>{e.preventDefault();const h=$('#ciQ').value.trim().toLowerCase();if(!h||CIR.busy||!sb)return;
@@ -3701,10 +3748,16 @@ $('#ciForm').onsubmit=async e=>{e.preventDefault();const h=$('#ciQ').value.trim(
   else if(!r.data||!r.data.length){CIR.msg='No one on Circles has @'+h+' yet. Check the spelling, or send them yours.';CIR.msgBad=0}
   else{CIR.res=r.data[0];CIR.msg=''}
   renderCircles()};
-$('#v-circles').addEventListener('click',async e=>{const b=e.target.closest('[data-ci]');if(!b){const t=e.target.closest('[data-cth]');if(t)thOpen(t.dataset.cth);return}const a=b.dataset.ci,id=b.dataset.id;
+$('#v-circles').addEventListener('click',async e=>{const x=e.target.closest('[data-ctx]');if(x){const id=x.dataset.ctx,i=CIR.tabs.indexOf(id);CIR.tabs=CIR.tabs.filter(y=>y!==id);if(CIR.th===id){const n=CIR.tabs[Math.min(i,CIR.tabs.length-1)];CIR.th=null;CIR.items=[];if(n)thOpen(n);else{renderCircles();ciNav()}}else ciTabs();return}
+  const tb=e.target.closest('[data-ctab]');if(tb){thOpen(tb.dataset.ctab);return}
+  const b=e.target.closest('[data-ci]');if(!b){const t=e.target.closest('[data-cth]');if(t)thOpen(t.dataset.cth);return}const a=b.dataset.ci,id=b.dataset.id;
   if(a==='thback'){CIR.th=null;CIR.items=[];renderCircles();ciNav();return}
   if(a==='sopen'){const it=(CIR.items||[]).find(x=>x.id===b.dataset.sid);if(it)srOpen(it);return}
-  if(a==='sw'){shSendDays('week',CIR.th);return}
+  if(a==='sw'||a==='sd'||a==='sm'){shSendDays(a==='sw'?'week':a==='sd'?'day':'month',CIR.th);return}
+  if(a==='se'){sePick();return}
+  if(a==='rxo'){const w=b.closest('.bub');const open=w.classList.contains('rxon');$$('#cThread .bub.rxon').forEach(x=>x.classList.remove('rxon'));if(!open)w.classList.add('rxon');return}
+  if(a==='rx'){const it=(CIR.items||[]).find(x=>x.id===b.dataset.sid);if(!it)return;const r=b.dataset.r,nr=it.my_react===r?null:r;it.my_react=nr;renderCircles();
+    let q;try{q=await sb.rpc('share_react',{sid:it.id,r:nr})}catch(er){q={error:er}}if(q.error){toast('Couldn\'t react just now.');thLoad()}else trk('share_react',{r:nr||'off'});return}
   if(a==='sp'){spPick();return}
   if(a==='prof'){openProf('new');return}
   if(a==='copy'){const t='@'+(prof&&prof.handle||'');try{await navigator.clipboard.writeText(t);toast('Copied '+t)}catch(er){toast('Your @ is '+t)}return}
@@ -3718,7 +3771,7 @@ $('#v-circles').addEventListener('click',async e=>{const b=e.target.closest('[da
   else{trk(was==='friends'?'friend_remove':was==='received'?'friend_decline':'friend_cancel');toast(was==='friends'?'Removed '+nm+' from your friends':was==='received'?'Request declined':'Request cancelled')}
   await ciLoad();renderCircles()});
 /* ---------- Separate planners (Dec 15 2026, owner's request; 'planners' feature) ----------
-   The switcher (#plBtn in the sidebar, #pPlBtn in the phone header) opens #plScrim: Main planner, each planner, + New planner.
+   The switcher (#plBtn, the chevron on the sidebar's Planner row; #mPlBtn in the narrow-iPad strip; #pPlBtn in the phone header) drops down #plDrop: Main planner, each planner (with an edit pencil), + New planner.
    #plEdScrim makes or edits one: name, color, and which main labels to copy in (none picked to start). While you're in one,
    #plBan sits at the top of the planner with Edit and Back to main. Deleting removes its events, labels, to-dos (with Undo). */
 const PLCOL=['#2443c9','#ff5a3c','#7c4dff','#10b981','#e0457b','#f59e0b','#0ea5e9','#8b5e3c','#5b6475'];
@@ -3727,22 +3780,27 @@ function plOf(id){return(S.sets||[]).find(x=>x.id===id)}
 function plSet(id){PL=id||'';try{localStorage.setItem('maxi.pl',PL)}catch(e){}inkLoaded.clear();if(view!=='planner')go(mode);else render();trk('planner_switch',{main:PL?0:1})}
 function plUI(){const v=PLV(),cur=plOf(v),c=cur?cur.color:'';
   $('#plBtn').hidden=$('#mPlBtn').hidden=!PLN.on;$('#mPlName').textContent=cur?cur.name:'Main planner';$('#mPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');$('#pPlBtn').hidden=!PLN.on||view!=='planner';
-  $('#plName').textContent=cur?cur.name:'Main planner';
-  [$('#plBtn'),$('#pPlBtn')].forEach(b=>b.querySelector('.pldot').style.setProperty('--pc',c||'#fff'));$('#pPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');
+  $('#plName').hidden=!cur;if(cur)$('#plName').innerHTML=`<i style="--pc:${esc(c)}"></i>${esc(cur.name)}`;$('#pPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');
   $('#plBan').hidden=!cur;if(cur){$('#plBan').style.setProperty('--pc',cur.color);$('#plBan .pldot').style.setProperty('--pc',cur.color);$('#plBanName').textContent=cur.name}}
 function plCount(id){return S.events.filter(e=>e.pl===id).length}
-function plOpen(){const v=PLV();$('#plList').innerHTML=`<div class="plrow"><button type="button" class="plpick" data-plgo="" aria-current="${!v}"><i class="pldot" style="--pc:var(--cover)"></i><span>Main planner<small>Classes, work and everything else</small></span></button></div>`+
-  SETS().map(x=>`<div class="plrow"><button type="button" class="plpick" data-plgo="${esc(x.id)}" aria-current="${v===x.id}"><i class="pldot" style="--pc:${esc(x.color)}"></i><span>${esc(x.name)}<small>${plCount(x.id)} event${plCount(x.id)===1?'':'s'}</small></span></button><button type="button" class="ib" data-pled="${esc(x.id)}" aria-label="Edit ${esc(x.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>`).join('');
-  $('#plScrim').classList.add('on')}
+function plOpen(e){const btn=e&&e.currentTarget,dd=$('#plDrop');if(!dd.hidden){plClose();return}const v=PLV();dd.innerHTML=`<div class="plrow"><button type="button" class="plpick" data-plgo="" aria-current="${!v}"><i class="pldot" style="--pc:var(--cover)"></i><span>Main planner<small>Classes, work and everything else</small></span></button></div>`+
+  SETS().map(x=>`<div class="plrow"><button type="button" class="plpick" data-plgo="${esc(x.id)}" aria-current="${v===x.id}"><i class="pldot" style="--pc:${esc(x.color)}"></i><span>${esc(x.name)}<small>${plCount(x.id)} event${plCount(x.id)===1?'':'s'}</small></span></button><button type="button" class="ib" data-pled="${esc(x.id)}" aria-label="Edit ${esc(x.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>`).join('')+`<button type="button" class="plnew" data-plnew="1">+ New planner</button>`;
+  dd.hidden=false;plAnchor=btn;if(btn)btn.setAttribute('aria-expanded','true');plPlace()}
 function plEdit(id){plEd=id?plOf(id):null;plCol=plEd?plEd.color:PLCOL[(SETS().length+1)%PLCOL.length];plPick=new Set();
   $('#plEdH').textContent=plEd?'Edit planner':'New planner';$('#plEdSub').hidden=!!plEd;$('#plNm').value=plEd?plEd.name:'';$('#plGo').textContent=plEd?'Save':'Create';$('#plDel').hidden=!plEd;$('#plSend').hidden=!plEd||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#plMsg').textContent='';
-  $('#plLabW').hidden=!!plEd||!MLABS().length;plCols();plLabs();$('#plScrim').classList.remove('on');$('#plEdScrim').classList.add('on');setTimeout(()=>{if(!PH)$('#plNm').focus()},60)}
+  $('#plLabW').hidden=!!plEd||!MLABS().length;plCols();plLabs();$('#plEdScrim').classList.add('on');setTimeout(()=>{if(!PH)$('#plNm').focus()},60)}
 function plCols(){$('#plCols').innerHTML=PLCOL.map(c=>`<button type="button" data-plc="${c}" style="background:${c}" aria-label="Color" aria-pressed="${c===plCol}"></button>`).join('')}
 function plLabs(){$('#plLabs').innerHTML=MLABS().map(l=>`<button type="button" data-pll="${esc(l.id)}" aria-pressed="${plPick.has(l.id)}"><i class="pldot" style="--pc:${esc(l.color)}"></i>${esc(l.name)}</button>`).join('')}
-$('#plBtn').onclick=$('#pPlBtn').onclick=$('#mPlBtn').onclick=plOpen;$('#plClose').onclick=()=>$('#plScrim').classList.remove('on');$('#plNew').onclick=()=>plEdit(null);
+$('#plBtn').onclick=$('#pPlBtn').onclick=$('#mPlBtn').onclick=e=>{e.preventDefault();e.stopPropagation();plOpen(e)};
+let plAnchor=null;
+function plPlace(){const dd=$('#plDrop'),b=plAnchor;if(dd.hidden||!b)return;const r=(b.closest('.navpl')||b).getBoundingClientRect(),w=Math.min(290,innerWidth-16);
+  let x=r.left;if(x+w>innerWidth-8)x=Math.max(8,r.right-w);dd.style.left=x+'px';dd.style.top=Math.min(r.bottom+6,innerHeight-120)+'px'}
+function plClose(){$('#plDrop').hidden=true;if(plAnchor)plAnchor.setAttribute('aria-expanded','false');plAnchor=null}
+document.addEventListener('click',e=>{if(!$('#plDrop').hidden&&!e.target.closest('#plDrop'))plClose()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#plDrop').hidden)plClose()});addEventListener('resize',plClose);$('.content')?.addEventListener('scroll',plClose,{passive:true});
 $('#plBanBack').onclick=()=>plSet('');$('#plBanEdit').onclick=()=>plEdit(PLV());
-$('#plList').addEventListener('click',e=>{const g=e.target.closest('[data-plgo]'),ed=e.target.closest('[data-pled]');
-  if(g){$('#plScrim').classList.remove('on');if(g.dataset.plgo!==PLV())plSet(g.dataset.plgo);else if(view!=='planner')go(mode)}else if(ed)plEdit(ed.dataset.pled)});
+$('#plDrop').addEventListener('click',e=>{const g=e.target.closest('[data-plgo]'),ed=e.target.closest('[data-pled]');if(e.target.closest('[data-plnew]')){plClose();plEdit(null);return}if(g||ed)plClose();
+  if(g){if(g.dataset.plgo!==PLV())plSet(g.dataset.plgo);else if(view!=='planner')go(mode)}else if(ed)plEdit(ed.dataset.pled)});
 $('#plCols').addEventListener('click',e=>{const b=e.target.closest('[data-plc]');if(b){plCol=b.dataset.plc;plCols()}});
 $('#plLabs').addEventListener('click',e=>{const b=e.target.closest('[data-pll]');if(!b)return;const id=b.dataset.pll;plPick.has(id)?plPick.delete(id):plPick.add(id);plLabs()});
 $('#plNo').onclick=()=>$('#plEdScrim').classList.remove('on');
@@ -3765,25 +3823,32 @@ $('#plDel').onclick=()=>{const x=plEd;if(!x)return;const n=plCount(x.id);
 CIR.un={};CIR.th=null;CIR.items=[];
 const evPay=(e,s,en)=>{const o={title:String(e.title||'').slice(0,200),start:s?iso(s):e.start,end:en?iso(en):e.end};['loc','notes'].forEach(k=>{if(e[k])o[k]=String(e[k]).slice(0,1000)});if(e.due)o.due=true;if(e.allday)o.allday=true;
   const l=e.label&&S.labels.find(x=>x.id===e.label);if(l)o.lab={name:l.name,color:l.color};return o};
-async function thOpen(id){CIR.th=id;CIR.items=[];renderCircles();await thLoad();const c=$('#cThread .csend');if(c&&CIR.items.length>1)c.scrollIntoView({block:'end'});trk('share_thread')}
+addEventListener('resize',()=>{if(view==='circles'&&CIR.on){const w=!PH&&($('.content')?.clientWidth||innerWidth)>=860;if(w!==$('#cWrap').classList.contains('wide'))renderCircles()}});
+function ciTabs(){const t=CIR.tabs||[];$('#cTabs').innerHTML=t.map(id=>{const f=CIR.list.find(x=>x.id===id);if(!f)return'';const u=CIR.un&&CIR.un[id]&&id!==CIR.th;
+  return`<button type="button" role="tab" class="ctab${id===CIR.th?' on':''}" data-ctab="${esc(id)}" aria-selected="${id===CIR.th}"><span class="av">${avHTML(f)}</span>${u?'<i class="cdot" aria-label="New"></i>':''}<span class="nm">${esc(f.first_name||f.handle)}</span><span class="ctx" data-ctx="${esc(id)}" role="button" aria-label="Close ${esc(f.first_name||f.handle)}">×</span></button>`}).join('')}
+async function thOpen(id){if(CIR.th===id&&CIR.items.length)return;CIR.tabs=CIR.tabs||[];if(!CIR.tabs.includes(id)){CIR.tabs.push(id);if(CIR.tabs.length>6)CIR.tabs.splice(CIR.tabs.findIndex(x=>x!==id),1)}CIR.th=id;CIR.items=[];renderCircles();await thLoad();const c=$('#cThread .csend');if(c&&CIR.items.length>1)c.scrollIntoView({block:'end'});trk('share_thread')}
 async function thLoad(){const id=CIR.th;if(!id||!sb)return;let r;try{r=await sb.rpc('share_thread',{other:id})}catch(e){return}
   if(r.error||CIR.th!==id)return;CIR.items=r.data||[];if(CIR.un)delete CIR.un[id];ciNav();if(view==='circles')renderCircles()}
 const shWhen=d=>{const t=new Date(d),n=new Date();return (dk(t)===dk(n)?'':DOW[t.getDay()]+' '+MON[t.getMonth()].slice(0,3)+' '+t.getDate()+' · ')+fT(t)};
 const evWhen=o=>{const s=pd(o.start),e=pd(o.end||o.start);return o.allday?'All day':o.due?'Due '+fT(s):fT(s)+(+e>+s?'–'+fT(e):'')};
 const dShort=d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate();
-function bubHTML(it){const p=it.payload||{},me=it.mine;let k,body='',col='';
-  if(it.kind==='event'){const o=p.ev||{};col=o.lab&&o.lab.color||'';k='Event';const s=pd(o.start);body=`<span class="bs">${DOW[s.getDay()]} ${dShort(s)} · ${esc(evWhen(o))}${o.loc?' · '+esc(o.loc):''}</span>`}
-  else{const ev=Array.isArray(p.events)?p.events:[];k=it.kind==='planner'?'Planner':'Schedule';col=it.kind==='planner'?p.color||'':'';
-    const td=it.kind==='planner'?Object.values(p.todos||{}).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0):0;
-    body=`<span class="bs">${ev.length} event${ev.length===1?'':'s'}${td?` · ${td} to-do${td===1?'':'s'}`:''}</span>`+(ev.length?`<div class="bev">${ev.slice(0,4).map(o=>{const s=pd(o.start);return`<span><em>${DOW[s.getDay()]} ${s.getDate()}</em>${esc(o.title)}</span>`}).join('')}${ev.length>4?`<span><em></em>+${ev.length-4} more</span>`:''}</div>`:'')}
-  const act=me?`<button type="button" class="btn" data-ci="sopen" data-sid="${esc(it.id)}">Open</button>`:it.added_at?`<span class="bdone">Added to your planner ✓</span><button type="button" class="btn" data-ci="sopen" data-sid="${esc(it.id)}">Look again</button>`:`<button type="button" class="btn pri" data-ci="sopen" data-sid="${esc(it.id)}">Look and add</button>`;
-  return `<div class="bub${me?' me':''}"><span class="bk"><i style="${col?'--pc:'+esc(col):''}"></i>${k}</span><b>${esc(it.title)}</b>${body}${act}<span class="bt">${me?'Sent ':''}${esc(shWhen(it.created_at))}</span></div>`}
+function bubHTML(it){const p=it.payload||{},me=it.mine,sid=esc(it.id);let inner='';
+  const act=me?'':it.added_at?`<span class="bdone">Added ✓</span><button type="button" class="btn" data-ci="sopen" data-sid="${sid}">Look again</button>`:`<button type="button" class="btn pri" data-ci="sopen" data-sid="${sid}">Look and add</button>`;
+  if(it.kind==='event'){const o=p.ev||{},s0=pd(o.start),col=o.lab&&o.lab.color||'#ff5a3c';
+    inner=`<button type="button" class="bcal" data-ci="sopen" data-sid="${sid}" style="--pc:${esc(col)}"><span class="bdt"><small>${MON[s0.getMonth()].slice(0,3)}</small><b>${s0.getDate()}</b></span><span class="bin"><b>${esc(o.title||it.title)}</b><span>${DOWL[s0.getDay()]} · ${esc(evWhen(o))}${o.repeat?' · repeats':''}</span>${o.loc?`<span>${esc(o.loc)}</span>`:''}</span></button>`}
+  else{const ev=Array.isArray(p.events)?p.events:[],td=it.kind==='planner'?Object.values(p.todos||{}).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0):0;
+    const cap=it.kind==='planner'?`<span class="bcap"><i style="--pc:${esc(/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#2443c9')}"></i><b>${esc(it.title)}</b><span>Planner · ${ev.length} event${ev.length===1?'':'s'}${td?` · ${td} to-do${td===1?'':'s'}`:''}</span></span>`:`<span class="bcap"><b>${esc(it.title)}</b><span>${ev.length} event${ev.length===1?'':'s'}${p.busy?' · times only':''}</span></span>`;
+    inner=(okImg(p.img)?`<button type="button" class="bimg" data-ci="sopen" data-sid="${sid}" aria-label="Open ${esc(it.title)}"><img src="${p.img}" alt=""></button>`:'')+cap}
+  const rx=[it.their_react,it.my_react].filter(r=>RX[r]),bar=Object.entries(RX).map(([k,e])=>`<button type="button" data-ci="rx" data-r="${k}" data-sid="${sid}" aria-label="React ${RXN[k]}" aria-pressed="${it.my_react===k}">${e}</button>`).join('');
+  return `<div class="bub${me?' me':''}"><div class="bwrap">${inner}${rx.length?`<span class="rxs" aria-label="Reactions">${rx.map(r=>`<i>${RX[r]}</i>`).join('')}</span>`:''}<button type="button" class="rxo" data-ci="rxo" aria-label="React"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg></button><div class="rxbar" role="group" aria-label="Reactions">${bar}</div></div>${act?`<div class="bact">${act}</div>`:''}<span class="bt">${me?'Sent ':''}${esc(shWhen(it.created_at))}</span></div>`}
+document.addEventListener('click',e=>{if(!e.target.closest('.rxbar,.rxo'))$$('#cThread .bub.rxon').forEach(x=>x.classList.remove('rxon'))});
+const RX={heart:'❤️',up:'👍',down:'👎',bang:'‼️',check:'✅',no:'🚫'},RXN={heart:'heart',up:'thumbs up',down:'thumbs down',bang:'exclamation',check:'check',no:'no'};
 function renderThread(){const f=CIR.list.find(x=>x.id===CIR.th);if(!f)return;const its=(CIR.items||[]).slice().reverse();let last='',h='';
   for(const it of its){const d=dk(new Date(it.created_at));if(d!==last){last=d;const t=new Date(it.created_at);h+=`<span class="cday">${d===dk(new Date())?'Today':DOWL[t.getDay()]+', '+dShort(t)}</span>`}h+=bubHTML(it)}
   const sets=PLN.on&&(S.sets||[]).length;
   $('#cThread').innerHTML=`<div class="card cthead"><button type="button" class="back" data-ci="thback" aria-label="Back to Circles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="av">${avHTML(f)}</span><div class="pci"><b>${esc(profName(f)||f.handle)}</b><span class="ph">@${esc(f.handle)}</span></div></div>
-  <div class="card cbub">${h||`<p class="cempty cnone">Nothing shared yet. Send ${esc(f.first_name||'them')} your week, a planner, or an event (open it and tap Send).</p>`}</div>
-  <div class="card csend"><span>Send ${esc(f.first_name||'them')}</span><button type="button" class="btn" data-ci="sw">This week</button>${sets?'<button type="button" class="btn" data-ci="sp">A planner</button>':''}</div>`;
+  <div class="card cbub">${h||`<p class="cempty cnone">Nothing shared yet. Tap one of these to send ${esc(f.first_name||'them')} your plans.</p>`}
+  <div class="csug" aria-label="Send ${esc(f.first_name||'them')}"><span>Send ${esc(f.first_name||'them')}</span><button type="button" data-ci="sd">Today</button><button type="button" data-ci="sw">This week</button><button type="button" data-ci="sm">This month</button><button type="button" data-ci="se">An event</button>${sets?'<button type="button" data-ci="sp">A planner</button>':''}</div></div>`;
   const c=$('#cThread .cbub');if(c&&!CIR.scrolled){CIR.scrolled=1}}
 /* sending */
 let sfJob=null;
@@ -3796,18 +3861,24 @@ async function sfSend(id){const j=sfJob;if(!j||!sb)return;const f=CIR.list.find(
   trk('share_friend',{k:j.kind});toast('Sent to '+(f?f.first_name||'@'+f.handle:'your friend'));if(CIR.th===id)thLoad()}
 $('#sfList').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b)sfSend(b.dataset.sf)});$('#sfNo').onclick=()=>$('#sfScrim').classList.remove('on');
 function shRangeOf(m,c){c=c||cur;const a=m==='week'?mon(c):m==='month'?new Date(c.getFullYear(),c.getMonth(),1):sod(c);const b=m==='week'?addD(a,7):m==='month'?new Date(a.getFullYear(),a.getMonth()+1,1):addD(a,1);return[a,b]}
-function shSendDays(m,to){const P0=PL;if(to)PL='';const[a,b]=shRangeOf(m,to?new Date():cur);const os=occ(a,b);PL=P0; // from a conversation: this week of the main planner
+async function shSendDays(m,to){const P0=PL,c=to?new Date():cur,pl=to?'':PLV();if(to)PL='';const[a,b]=shRangeOf(m,c);const os=occ(a,b);PL=P0; // from a conversation: this week of the main planner
   const t=m==='week'?'Week of '+dShort(a):m==='month'?MON[a.getMonth()]+' '+a.getFullYear():DOWL[a.getDay()]+', '+dShort(a);
-  sendShare('days',t,{from:dk(a),to:dk(addD(b,-1)),events:os.slice(0,500).map(o=>evPay(o.ev,o.s,o.e))},to)}
+  const nm=to||$('#shNames').checked,img=await shSnap(m,c,pl);
+  sendShare('days',t,{from:dk(a),to:dk(addD(b,-1)),mode:m,img,busy:nm?undefined:true,events:os.slice(0,500).map(o=>{const p=evPay(o.ev,o.s,o.e);if(!nm){p.title=o.ev.due?'Something due':'Busy';delete p.loc;delete p.notes;delete p.lab}return p})},to)}
+async function plSnap(id){const now=sod(new Date()),ev=S.events.filter(e=>e.pl===id).map(e=>pd(e.start)).sort((a,b)=>a-b);const d=ev.find(t=>t>=now)||ev[ev.length-1]||now;return shSnap('week',d,id)}
 function plPay(id){const x=plOf(id);const ev=S.events.filter(e=>e.pl===id).slice(0,1000).map(e=>{const o=evPay(e);if(e.repeat)o.repeat=JSON.parse(JSON.stringify(e.repeat));return o});
   const td={};Object.entries((S.pdays||{})[id]||{}).forEach(([k,d])=>{const l=(d.todo||[]).filter(t=>!t.d).map(t=>({t:String(t.t).slice(0,300)}));if(l.length)td[k]=l});
   return{name:x.name,color:x.color,labels:S.labels.filter(l=>l.pl===id).map(l=>({name:l.name,color:l.color})),events:ev,todos:td}}
 function spPick(){const to=CIR.th;$('#sfH').textContent='Send a planner';$('#sfSub').textContent='They get a copy. Nothing you change later changes theirs.';
   $('#sfList').innerHTML=(S.sets||[]).map(x=>`<button type="button" data-spp="${esc(x.id)}"><i class="pldot" style="--pc:${esc(x.color)};box-shadow:none"></i><span>${esc(x.name)}<small>${plCount(x.id)} events</small></span></button>`).join('');
-  $('#sfList').onclick=e=>{const b=e.target.closest('[data-spp]');if(!b)return;$('#sfList').onclick=null;$('#sfH').textContent='Send to a friend';const x=plOf(b.dataset.spp);sendShare('planner',x.name,plPay(x.id),to)};$('#sfScrim').classList.add('on')}
+  $('#sfList').onclick=async e=>{const b=e.target.closest('[data-spp]');if(!b)return;$('#sfList').onclick=null;$('#sfH').textContent='Send to a friend';const x=plOf(b.dataset.spp);$('#sfScrim').classList.remove('on');sendShare('planner',x.name,{...plPay(x.id),img:await plSnap(x.id)},to)};$('#sfScrim').classList.add('on')}
 $('#eSend').onclick=()=>{const e=editing;if(!e)return;const o=evPay(e);if(e.repeat)o.repeat=JSON.parse(JSON.stringify(e.repeat));sendShare('event',e.title,{ev:o})};
 $('#shFriend').onclick=()=>{$('#shScrim').classList.remove('on');shSendDays(shMode)};
-$('#plSend').onclick=()=>{const x=plEd;if(!x)return;$('#plEdScrim').classList.remove('on');sendShare('planner',x.name,plPay(x.id))};
+$('#plSend').onclick=async()=>{const x=plEd;if(!x)return;$('#plEdScrim').classList.remove('on');sendShare('planner',x.name,{...plPay(x.id),img:await plSnap(x.id)})};
+function sePick(){const to=CIR.th,a=sod(new Date()),P0=PL;PL='';const os=occ(a,addD(a,21)).filter(o=>!o.ev.due||true).slice(0,60);PL=P0;
+  $('#sfH').textContent='Send an event';$('#sfSub').textContent=os.length?'Your next three weeks. Tap one to send it.':'Nothing on your calendar in the next three weeks.';
+  $('#sfList').innerHTML=os.map((o,i)=>`<button type="button" data-sei="${i}"><i class="pldot" style="--pc:${esc(o.c)};box-shadow:none"></i><span>${esc(o.ev.title)}<small>${DOW[o.s.getDay()]} ${dShort(o.s)} · ${esc(evWhen({start:iso(o.s),end:iso(o.e),due:o.ev.due,allday:o.ev.allday}))}</small></span></button>`).join('');
+  $('#sfList').onclick=e=>{const b=e.target.closest('[data-sei]');if(!b)return;$('#sfList').onclick=null;const o=os[+b.dataset.sei];$('#sfScrim').classList.remove('on');const p=evPay(o.ev,o.s,o.e);sendShare('event',o.ev.title,{ev:p},to)};$('#sfScrim').classList.add('on')}
 /* receiving */
 let srIt=null,srPick=new Set();
 function srEvents(it){const p=it.payload||{};return it.kind==='event'?(p.ev?[p.ev]:[]):Array.isArray(p.events)?p.events:[]}
@@ -3815,7 +3886,7 @@ function srOpen(it){srIt=it;srPick=new Set();const p=it.payload||{},ev=srEvents(
   $('#srFrom').textContent=me?'You sent this · '+shWhen(it.created_at):'From '+(f?profName(f)||'@'+f.handle:'a friend')+' · '+shWhen(it.created_at);$('#srH').textContent=it.title;
   const td=it.kind==='planner'?Object.entries(p.todos||{}).filter(([k,a])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(a)):[];
   $('#srSub').textContent=it.kind==='planner'?'A planner with '+ev.length+' event'+(ev.length===1?'':'s')+(td.length?' and its to-dos':'')+'.':it.kind==='days'?ev.length+' event'+(ev.length===1?'':'s')+'.':'';
-  let last='';$('#srList').innerHTML=ev.slice(0,300).map(o=>{const s=pd(o.start),d=dk(s),hd=d!==last&&ev.length>1?`<h4>${DOW[s.getDay()]} ${dShort(s)}</h4>`:'';last=d;return hd+`<div class="sr"><i style="--pc:${esc(o.lab&&o.lab.color||'#888')}"></i><em>${ev.length>1?esc(evWhen(o)):DOW[s.getDay()]+' '+dShort(s)+' · '+esc(evWhen(o))}</em><span>${esc(o.title)}${o.repeat?' (repeats)':''}</span></div>`}).join('')+(td.length?`<h4>To-do</h4>`+td.flatMap(([k,a])=>a.slice(0,50).map(x=>`<div class="sr"><i style="--pc:var(--line)"></i><span>${esc(x&&x.t||'')}</span></div>`)).join(''):'')||'<p class="note">Nothing in it.</p>';
+  let last='';$('#srImg').hidden=!okImg(p.img);if(okImg(p.img))$('#srImg').src=p.img;$('#srList').innerHTML=ev.slice(0,300).map(o=>{const s=pd(o.start),d=dk(s),hd=d!==last&&ev.length>1?`<h4>${DOW[s.getDay()]} ${dShort(s)}</h4>`:'';last=d;return hd+`<div class="sr"><i style="--pc:${esc(o.lab&&o.lab.color||'#888')}"></i><em>${ev.length>1?esc(evWhen(o)):DOW[s.getDay()]+' '+dShort(s)+' · '+esc(evWhen(o))}</em><span>${esc(o.title)}${o.repeat?' (repeats)':''}</span></div>`}).join('')+(td.length?`<h4>To-do</h4>`+td.flatMap(([k,a])=>a.slice(0,50).map(x=>`<div class="sr"><i style="--pc:var(--line)"></i><span>${esc(x&&x.t||'')}</span></div>`)).join(''):'')||'<p class="note">Nothing in it.</p>';
   const opts=[['','Main planner'],...(PLN.on?(S.sets||[]).map(x=>[x.id,x.name]):[]),...(PLN.on?[['new','+ New planner']]:[])];
   $('#srTo').innerHTML=opts.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('');$('#srTo').value=it.kind==='planner'&&PLN.on?'new':PLV();
   $('#srNm').value=String(p.name||it.title).slice(0,40);srTo();

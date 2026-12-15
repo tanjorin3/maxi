@@ -2532,7 +2532,7 @@ const hm=m=>m<60?m+'m':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'');
 const pcalOn=()=>!!(S.settings.pcal&&S.settings.pcalOk);
 function renderStudy(){
   const fm=focMode();$('#title').textContent=FOCN[fm][0];
-  $('#studyCard').hidden=fm==='focus';$('#focCard').hidden=$('#habCard').hidden=$('#shiftCard').hidden=fm==='study';if(fm!=='study')renderFocus();
+  $('#studyCard').hidden=fm==='focus';$('#focCard').hidden=$('#shiftCard').hidden=fm==='study';$('#habCard').hidden=!FOC.on;if(fm!=='study')renderFocus();else if(FOC.on)renderHabits();
   S.goals=S.goals||[];S.dismissed=S.dismissed||[];S.goals.forEach(g=>{if(!g.label&&g.ev){const e=S.events.find(e=>e.id===g.ev.split("@")[0]);if(e)g.label=e.label}});
   const st=S.settings,now=new Date();$('#sTarget').value=st.target;$('#sBlock').value=st.block;$('#sFrom').value=st.from;$('#sTo').value=st.to;$('#pcal').checked=pcalOn();
   const M=mon(now),sl=studyLabel(),done=hoursBy(M,now)[sl]||0,plan=hoursBy(now,addD(M,7))[sl]||0;
@@ -2691,7 +2691,7 @@ function habTog(id,k){const h=habs().find(x=>x.id===id);if(!h)return;h.done=h.do
   const cut=dk(addD(new Date(),-400));h.done=h.done.filter(x=>x>=cut).sort();trk('habit_tick',{on:on?1:0});save();render()}
 const HWN={all:'Every day',work:'Work days',off:'Days off'};
 // the row of habit checkboxes at the top of a day (iPad day page, phone Today)
-function habRow(k){if(!focShow())return '';const l=habs().filter(h=>habOn(h,k)||habDone(h,k));if(!l.length)return '';
+function habRow(k){if(!FOC.on)return '';const l=habs().filter(h=>habOn(h,k)||habDone(h,k));if(!l.length)return '';
   return `<div class="habrow" role="group" aria-label="Habits">${l.map(h=>{const on=habDone(h,k);return `<button type="button" class="${on?'on':''}" data-htg="${h.id}|${k}" aria-pressed="${on}"><i>${HTICK}</i><span>${esc(h.name)}</span></button>`}).join('')}</div>`}
 // shifts with a task list
 const shiftOcc=(a,b)=>occ(a,b,true).filter(o=>timed(o)&&o.ev.tasks&&o.ev.tasks.length);
@@ -2713,6 +2713,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-htg]');if(
 const shToasted=new Set();
 setInterval(()=>{if(!focShow()||document.hidden)return;const now=new Date();for(const o of shiftOcc(new Date(+now-3*6e4),new Date(+now+6e4))){const key=o.ev.id+dk(o.s);if(o.s>now||now-o.s>3*6e4||shToasted.has(key))continue;shToasted.add(key);const n=o.ev.tasks.length-taskDone(o).length;if(n)toast(`${o.ev.title} started · ${n} task${n>1?'s':''} on your list`)}},30000);
 
+// habits card (shows on Study, Focus and Both for accounts with Focus on; owner's request)
+function renderHabits(){const now=new Date();
+  // habits: today's box, the last 7 days, streak
+  const t=sod(now),tk=dk(t);
+  $('#habList').innerHTML=habs().length?habs().map(h=>{const on=habDone(h,tk),na=!habOn(h,tk),stk=habStreak(h);
+    const days=Array.from({length:7},(_,i)=>{const d=addD(t,i-6),k=dk(d),dn=habDone(h,k),ap=habOn(h,k);return `<button type="button" class="${dn?'on':ap?'':'na'}${k===tk?' t':''}" data-htg="${h.id}|${k}" aria-pressed="${dn}" aria-label="${esc(h.name)}, ${DOWL[d.getDay()]}${ap?'':' (doesn\'t count that day)'}" title="${DOWL[d.getDay()]} ${longDate(d)}">${'SMTWTFS'[d.getDay()]}</button>`}).join('');
+    return `<div class="hab"><button type="button" class="hchk${on?' on':''}${na&&!on?' na':''}" data-htg="${h.id}|${tk}" aria-pressed="${on}" aria-label="${esc(h.name)} today">${HTICK}</button><div class="hn"><b data-hedit="${h.id}" title="Edit">${esc(h.name)}</b><small>${HWN[h.when||'all']}${na?' · not today':''}${stk?` · <span class="hstk">${FLAME}${stk}</span>`:''}</small></div><div class="hweek">${days}</div></div>`}).join('')
+    :`<p class="empty" style="padding:12px 0 0">No habits yet. Add one, like "Drink water" or "Gym".</p>`;
+}
 function renderFocus(){
   const now=new Date(),M=mon(now),list=projs().slice().sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:(a.made||0)-(b.made||0)),st=soloStreak();
   const wk=list.reduce((n,p)=>n+projMins(p,M).done,0),sl=S.labels.find(l=>/study/i.test(l.name)),sw=sl?(hoursBy(M,now)[sl.id]||0)*60:0;
@@ -2728,12 +2737,7 @@ function renderFocus(){
     :`<ol class="how"><li><span><b>Add a project.</b> Anything you're working toward, with a goal in hours and a deadline if it has one.</span></li><li><span><b>Pick your times.</b> maxi shows when you're free around shifts and everything else. You choose, or ask it to suggest.</span></li><li><span><b>Work on it.</b> Use the timer or your sessions. Every day you do builds your streak.</span></li></ol>`;
   const ss=occ(now,addD(now,14),true).filter(o=>o.ev.proj&&timed(o)),by={};ss.forEach(o=>(by[dk(o.s)]=by[dk(o.s)]||[]).push(o));
   $('#fsess').innerHTML=ss.length?`<p class="h3s">Your focus sessions (${ss.length})</p>`+Object.entries(by).map(([k,l])=>`<div class="sday"><h4>${dayHead(pd(k))}</h4>${l.map(o=>{const p=projOf(o.ev.proj);return `<div class="srow" data-ev="${o.ev.id}" style="cursor:pointer;--c:${esc(p?p.color:FCOL)}"><time>${fT(o.s)}–${fT(o.e)}</time><span style="display:flex;align-items:center;gap:8px;min-width:0"><i class="dot"></i><span>${esc(p?p.title:o.ev.title.replace(/^Focus: /,''))}</span></span><button class="xb trash" data-sdel="${o.ev.id}" aria-label="Delete this focus session"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`}).join('')}</div>`).join(''):'';
-  // habits: today's box, the last 7 days, streak
-  const t=sod(now),tk=dk(t);
-  $('#habList').innerHTML=habs().length?habs().map(h=>{const on=habDone(h,tk),na=!habOn(h,tk),stk=habStreak(h);
-    const days=Array.from({length:7},(_,i)=>{const d=addD(t,i-6),k=dk(d),dn=habDone(h,k),ap=habOn(h,k);return `<button type="button" class="${dn?'on':ap?'':'na'}${k===tk?' t':''}" data-htg="${h.id}|${k}" aria-pressed="${dn}" aria-label="${esc(h.name)}, ${DOWL[d.getDay()]}${ap?'':' (doesn\'t count that day)'}" title="${DOWL[d.getDay()]} ${longDate(d)}">${'SMTWTFS'[d.getDay()]}</button>`}).join('');
-    return `<div class="hab"><button type="button" class="hchk${on?' on':''}${na&&!on?' na':''}" data-htg="${h.id}|${tk}" aria-pressed="${on}" aria-label="${esc(h.name)} today">${HTICK}</button><div class="hn"><b data-hedit="${h.id}" title="Edit">${esc(h.name)}</b><small>${HWN[h.when||'all']}${na?' · not today':''}${stk?` · <span class="hstk">${FLAME}${stk}</span>`:''}</small></div><div class="hweek">${days}</div></div>`}).join('')
-    :`<p class="empty" style="padding:12px 0 0">No habits yet. Add one, like "Drink water" or "Gym".</p>`;
+  const t=sod(now);renderHabits();
   // shift tasks: the next week's shifts (with or without a list yet), each with a box to add tasks
   const sh=upShifts(t,addD(t,8)).filter(o=>o.e>now).slice(0,6);
   $('#shiftList').innerHTML=sh.length?sh.map(o=>shiftHTML(o,true,true)).join(''):`<p class="empty" style="padding:12px 0 0">No shifts in the next week. Shifts, clinicals and volunteering show here (any label with Track on), so you can give them a task list.</p>`;
@@ -3466,7 +3470,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15h';
+const APP_V='2026.12.15i';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

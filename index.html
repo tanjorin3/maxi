@@ -754,6 +754,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .modal.pl .fld{margin-top:12px}.modal.pl .mrow{display:flex;gap:8px;margin-top:16px}
 .pplsw{display:flex;align-items:center;gap:4px;height:34px;padding:0 8px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);margin-left:4px}.pplsw .pldot{box-shadow:none}
 .phone .plban{margin:0 0 10px}.phone .plban small{display:none}
+#eSend svg,#shFriend svg,#plSend svg{margin-right:6px;vertical-align:-3px}
+.cper.cgo{cursor:pointer;border-radius:12px}.cper.cgo:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}.cper .cun{min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:#ff5a3c;color:#fff;font:800 12.5px/22px Figtree,system-ui,sans-serif;text-align:center;align-self:center}
+.cthead{display:flex;align-items:center;gap:12px;padding:12px 14px}.cthead .av{width:44px;height:44px;font-size:22px}.cthead .pci{flex:1;min-width:0}.cthead b{display:block;font-size:17px}.cthead .ph{color:var(--soft);font-weight:600;font-size:14px}
+.phone .cthead .back{display:none}.cthead .back{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.cbub{display:flex;flex-direction:column;gap:12px;padding:16px}.cbub .cday{align-self:center;font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.bub{max-width:min(380px,85%);align-self:flex-start;border-radius:18px 18px 18px 6px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);display:grid;gap:8px}
+.bub.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:color-mix(in srgb,var(--acctext,#2443c9) 10%,var(--paper));border-color:color-mix(in srgb,var(--acctext,#2443c9) 30%,transparent)}
+.bub .bk{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}.bub .bk i{width:10px;height:10px;border-radius:50%;background:var(--pc,var(--acctext,#2443c9))}
+.bub b{font-size:16px;overflow-wrap:anywhere}.bub .bs{font-size:13.5px;color:var(--soft);font-weight:600}.bub .bt{font-size:11.5px;color:var(--soft);font-weight:600;justify-self:end}
+.bub .bev{font-size:13.5px;display:grid;gap:3px}.bub .bev span{display:flex;gap:6px;align-items:baseline;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.bub .bev em{font-style:normal;color:var(--soft);font-weight:700;flex:none;min-width:58px}
+.bub .btn{min-height:40px;justify-self:start}.bub .bdone{font-size:13px;font-weight:800;color:#14894e}
+.csend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px}.csend>span{font-weight:700;font-size:14px;color:var(--soft);margin-right:auto}.cempty.cnone{text-align:center;padding:20px 8px}
+.sflist{display:grid;gap:6px;margin:10px 0 0;max-height:50vh;overflow:auto}.sflist button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:15.5px;text-align:left;cursor:pointer;min-height:56px}.sflist button small{display:block;color:var(--soft);font-weight:600;font-size:13px}.sflist .av{width:40px;height:40px;font-size:20px}
+.srfrom{margin:0;font-size:13px;font-weight:700;color:var(--soft)}.srm h2{margin:2px 0 0}.srlist{display:grid;gap:4px;max-height:34vh;overflow:auto;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 30%,transparent)}
+.srlist .sr{display:flex;align-items:baseline;gap:8px;font-size:14px}.srlist .sr i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--pc,#888);align-self:center}.srlist .sr em{font-style:normal;color:var(--soft);font-weight:700;min-width:96px;flex:none}.srlist .sr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srlist h4{margin:6px 0 2px;font-size:12.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.modal.srm .fld{margin-top:12px}.modal.srm .mrow{display:flex;gap:8px;margin-top:16px}
 #tosScrim{z-index:95}.asoc{display:grid;gap:10px}.asoc[hidden]{display:none}
 .aor{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;font-weight:600;margin:-2px 0}.aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--line)}
 .soc{height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650;font-size:16px;border:1px solid transparent;cursor:pointer}.soc[hidden]{display:none}.soc:disabled{opacity:.6}
@@ -1286,7 +1302,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         </div>
       </section>
       <section class="view" id="v-circles">
-        <div class="pgrid pone circ">
+        <div class="pgrid pone circ cthread" id="cThread" hidden></div>
+        <div class="pgrid pone circ" id="cMain">
           <p class="ctest">Only your account can see Circles while it's being built.</p>
           <div class="card cme" id="cMe"></div>
           <div class="card" id="cFind">
@@ -1662,7 +1679,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <label class="fld" for="eNotes">Notes<textarea id="eNotes"></textarea></label>
   <div class="etasks" id="eTasksW" hidden><div class="fld" style="margin:0">Tasks for this shift</div><div id="eTasks"></div><input class="in" id="eTaskNew" placeholder="Add a task, then press Enter" maxlength="120" enterkeyhint="done" aria-label="Add a task"></div>
   <p class="note" id="eSeries" hidden>This event repeats: changes here apply to every one. To change just one, hold it on the calendar and move it.</p>
-  <div class="mrow"><button type="button" class="btn" id="eDel" style="margin-right:auto;color:#d9480f">Delete</button><button type="button" class="btn" id="eCancel">Cancel</button><button class="btn pri" type="submit">Save</button></div>
+  <div class="mrow"><button type="button" class="btn" id="eDel" style="color:#d9480f">Delete</button><button type="button" class="btn" id="eSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send</button><span style="margin-right:auto"></span><button type="button" class="btn" id="eCancel">Cancel</button><button class="btn pri" type="submit">Save</button></div>
 </form></div>
 
 <div class="scrim" id="rpScrim"><div class="modal" style="width:min(400px,100%)" role="dialog" aria-labelledby="rpH">
@@ -1763,7 +1780,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p class="note" id="shHint">You can also press and hold the picture to save it.</p>
   <label class="chk"><input type="checkbox" id="shNames" checked>Show what each event is <small>(off shows them as Busy)</small></label>
   <div class="shfree"><span>Free <span class="shlong">time </span>between</span><select id="shFrom" aria-label="Free time starts"></select><span>and</span><select id="shTo" aria-label="Free time ends"></select></div>
-  <div class="mrow"><button type="button" class="btn" id="shSave">Save picture</button><button type="button" class="btn pri" id="shGo" hidden>Save or share</button></div>
+  <div class="mrow"><button type="button" class="btn" id="shFriend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send to a friend on maxi</button><button type="button" class="btn" id="shSave">Save picture</button><button type="button" class="btn pri" id="shGo" hidden>Save or share</button></div>
 </div></div>
 <div class="scrim" id="plScrim"><div class="modal pl" role="dialog" aria-labelledby="plH" style="width:min(440px,100%)"><h2 id="plH">Your planners</h2><p class="sub">Each planner has its own events, to-dos, labels and pages. Study, Money and Import use your main planner.</p><div class="pllist" id="plList"></div><div class="mrow"><button class="btn" id="plClose">Done</button><button class="btn pri" id="plNew">+ New planner</button></div></div></div>
 <div class="scrim" id="plEdScrim"><form class="modal pl" id="plForm" role="dialog" aria-labelledby="plEdH" style="width:min(460px,100%)" autocomplete="off"><h2 id="plEdH">New planner</h2><p class="sub" id="plEdSub">For a trip, a move, an event or a project. It stays separate, so your main planner doesn't change.</p>
@@ -1771,7 +1788,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="fld"><span>Color</span><div class="plcols" id="plCols"></div></div>
 <div class="fld" id="plLabW"><span>Bring in labels from your main planner</span><small class="plhint">None are picked to start. Picked labels are copied, so changing them here won't change your main planner.</small><div class="pllabs" id="plLabs"></div></div>
 <p class="status" id="plMsg"></p>
-<div class="mrow"><button type="button" class="btn cdanger" id="plDel" hidden>Delete planner</button><span style="flex:1"></span><button type="button" class="btn" id="plNo">Cancel</button><button class="btn pri" id="plGo">Create</button></div></form></div>
+<div class="mrow"><button type="button" class="btn cdanger" id="plDel" hidden>Delete</button><button type="button" class="btn" id="plSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send</button><span style="flex:1"></span><button type="button" class="btn" id="plNo">Cancel</button><button class="btn pri" id="plGo">Create</button></div></form></div>
+<div class="scrim" id="sfScrim"><div class="modal sfm" role="dialog" aria-labelledby="sfH" style="width:min(420px,100%)"><h2 id="sfH">Send to a friend</h2><p class="sub" id="sfSub"></p><div class="sflist" id="sfList"></div><div class="mrow"><button type="button" class="btn" id="sfNo">Cancel</button></div></div></div>
+<div class="scrim" id="srScrim"><form class="modal srm" id="srForm" role="dialog" aria-labelledby="srH" style="width:min(480px,100%)"><p class="srfrom" id="srFrom"></p><h2 id="srH"></h2><p class="sub" id="srSub"></p><div class="srlist" id="srList"></div>
+<label class="fld">Add to<select id="srTo"></select></label>
+<label class="fld" id="srNmW" hidden>Name of the new planner<input id="srNm" maxlength="40"></label>
+<div class="fld" id="srLabW"><span>Keep their labels</span><small class="plhint">None are picked to start, so their events come in gray. Pick a label to bring its name and color with it.</small><div class="pllabs" id="srLabs"></div></div>
+<p class="status" id="srMsg"></p>
+<div class="mrow"><button type="button" class="btn cdanger" id="srRm">Remove</button><span style="flex:1"></span><button type="button" class="btn" id="srNo">Close</button><button class="btn pri" id="srGo">Add</button></div></form></div>
 <div class="scrim" id="cfScrim"><div class="modal" style="width:min(400px,100%)"><h2 id="cfTxt"></h2><div class="mrow"><button class="btn" id="cfNo">Cancel</button><button class="btn pri" id="cfYes">Yes</button></div></div></div>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn" hidden>Undo</button></div>
 
@@ -2349,7 +2373,7 @@ function openEv(id,at){
   $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);$('#eDue').checked=!!e?.due;
   const r=e?.repeat;$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
   $('#eUntil').value=r?.until||dk(addD(s,70));$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
-  $('#eDel').hidden=!e;$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();$('#evScrim').classList.add('on');setTimeout(()=>$('#eTitle').focus(),50);
+  $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();$('#evScrim').classList.add('on');setTimeout(()=>$('#eTitle').focus(),50);
 }
 // Label dropdown on the event form ends with "+ New label…", which opens a small row to name it right there.
 let evLabPrev=null,nlCol=null;
@@ -3160,7 +3184,7 @@ function renderPhone(){
   renderA2hs();
   if(view==='more')$('#pLabs').innerHTML=LABS().map(l=>`<button class="${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" aria-pressed="${!S.hidden.includes(l.id)}"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span></button>`).join('')||'<span class="note">No labels yet.</span>';
 }
-$('#pBack').onclick=()=>go(view==='privacy'?'prefs':'more');
+$('#pBack').onclick=()=>{if(view==='circles'&&CIR.th){CIR.th=null;CIR.items=[];renderCircles();ciNav();return}go(view==='privacy'?'prefs':'more')};
 $('#prefPriv').onclick=()=>go('privacy');$('#prefStyle').onclick=()=>go('style');$('#privBack').onclick=()=>go('prefs');
 $('#tabs [data-tab=today]').addEventListener('click',e=>{e.preventDefault();cur=sod(new Date());go('day')});
 $('#pToday').onclick=()=>{cur=sod(new Date());render()};
@@ -3294,7 +3318,7 @@ async function shDraw(){const n=++shN,F=shFont();
   const f=shFile(),can=!shDL&&!!(navigator.canShare&&f&&navigator.canShare({files:[f]}));$('#shGo').hidden=!can;$('#shSave').hidden=can;$('#shSave').classList.toggle('pri',!can)}
 function shTag(){const d=shMode==='week'?mon(cur):shMode==='month'?new Date(cur.getFullYear(),cur.getMonth(),1):cur;return`maxi-${shMode}-${dk(d)}`}
 function shFile(){try{return shBlob&&new File([shBlob],shTag()+'.png',{type:'image/png'})}catch(e){return null}}
-function openShare(){shMode=mode;
+function openShare(){shMode=mode;$('#shFriend').hidden=!CIR.on||!CIR.list.some(x=>x.rel==='friends');
   const [f,t]=shWin(),o=(a,b,v)=>{let h='';for(let i=a;i<=b;i++)h+=`<option value="${i}" ${i===v?'selected':''}>${i===24?'12a (midnight)':shHr(i)}</option>`;return h};
   $('#shFrom').innerHTML=o(0,23,f);$('#shTo').innerHTML=o(1,24,t);
   $('#shHint').hidden=!matchMedia('(pointer:coarse)').matches;shSeg();$('#shScrim').classList.add('on');shRedraw()}
@@ -3642,11 +3666,13 @@ $('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
    picture, name, @ and bio (owner's choice); "what you use maxi for" is never shown. All reads go through security-definer RPCs. */
 async function ciBoot(uid){let f=[];try{const r=await sb.rpc('my_features');if(!r.error&&Array.isArray(r.data))f=r.data}catch(e){}
   if(dbUser!==uid)return;PLN.on=f.includes('planners');FOC.on=f.includes('focus');$('#focRow').hidden=!FOC.on;render();CIR.on=f.includes('circles');ciNav();if(!CIR.on)return;
-  if(location.hash==='#circles')route();await ciLoad();setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000)}
+  if(location.hash==='#circles')route();await ciLoad();setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
 function ciNav(){$('#navCirc').hidden=$('#mnavCirc').hidden=$('#pCircL').hidden=!CIR.on;const ns=$('.navsoon');if(ns)ns.hidden=CIR.on;
-  const n=CIR.list.filter(x=>x.rel==='received').length;[$('#cBadge'),$('#pCBadge')].forEach(b=>{b.hidden=!n;b.textContent=n})}
+  const n=CIR.list.filter(x=>x.rel==='received').length+Object.entries(CIR.un||{}).reduce((a,[k,v])=>a+(k===CIR.th?0:v),0);[$('#cBadge'),$('#pCBadge')].forEach(b=>{b.hidden=!n;b.textContent=n})}
 async function ciLoad(){if(!CIR.on||!sb)return;let r;try{r=await sb.rpc('circle_list')}catch(e){return}
-  if(r.error)return;CIR.list=r.data||[];CIR.t=Date.now();ciNav();if(view==='circles')renderCircles()}
+  if(r.error)return;CIR.list=r.data||[];CIR.t=Date.now();
+  try{const u=await sb.rpc('share_unread');if(!u.error){CIR.un={};(u.data||[]).forEach(x=>CIR.un[x.sender]=+x.n)}}catch(e){}
+  ciNav();if(view==='circles')renderCircles()}
 function ciPer(p,act){const nm=profName(p)||p.handle;return `<div class="cper"><span class="av">${avHTML(p)}</span><div class="pci"><b>${esc(nm)}</b><span class="ph">@${esc(p.handle)}</span>${p.bio?`<p>${esc(p.bio)}</p>`:''}</div><div class="cact">${act}</div></div>`}
 function ciActs(p,where){const id=esc(p.id),r=p.rel;
   if(r==='self')return '<span class="cnote">That\'s you</span>';
@@ -3654,7 +3680,7 @@ function ciActs(p,where){const id=esc(p.id),r=p.rel;
   if(r==='received')return `<button class="btn pri" data-ci="add" data-id="${id}">Accept</button><button class="btn" data-ci="drop" data-id="${id}">Decline</button>`;
   if(r==='sent')return `<span class="cnote">Requested</span><button class="btn" data-ci="drop" data-id="${id}">Cancel</button>`;
   return `<button class="btn pri" data-ci="add" data-id="${id}">Add friend</button>`}
-function renderCircles(){$('#title').textContent='Circles';const me=prof&&prof.id===dbUser?prof:null;
+function renderCircles(){$('#title').textContent='Circles';const thOn=!!(CIR.th&&CIR.list.some(x=>x.id===CIR.th&&x.rel==='friends'));if(!thOn)CIR.th=null;$('#cMain').hidden=thOn;$('#cThread').hidden=!thOn;if(thOn){renderThread();return}const me=prof&&prof.id===dbUser?prof:null;
   $('#cMe').innerHTML=me?`<span class="av">${avHTML(me)}</span><div class="pci"><b>${esc(profName(me))}</b><span class="ph">Friends add you with @${esc(me.handle)}</span></div><button class="btn" type="button" data-ci="copy">Copy my @</button>`
     :`<span class="av">${PF_CAM}</span><div class="pci"><b>Make your profile first</b><span class="ph">Friends find you by your @.</span></div><button class="btn pri" type="button" data-ci="prof">Make profile</button>`;
   $('#ciForm').querySelectorAll('input,button').forEach(x=>x.disabled=!me||CIR.busy);
@@ -3664,7 +3690,7 @@ function renderCircles(){$('#title').textContent='Circles';const me=prof&&prof.i
   const inc=CIR.list.filter(x=>x.rel==='received'),out=CIR.list.filter(x=>x.rel==='sent'),fr=CIR.list.filter(x=>x.rel==='friends').sort((a,b)=>profName(a).localeCompare(profName(b)));
   $('#cReq').hidden=!inc.length&&!out.length;
   $('#cReq').innerHTML=(inc.length?`<h3 class="chd">Friend requests · ${inc.length}</h3>`+inc.map(p=>ciPer(p,ciActs(p))).join(''):'')+(out.length?`<h3 class="chd">Waiting on them · ${out.length}</h3>`+out.map(p=>ciPer(p,ciActs(p))).join(''):'');
-  $('#cFr').innerHTML=`<h2>Friends${fr.length?' · '+fr.length:''}</h2>`+(fr.length?fr.map(p=>ciPer(p,ciActs(p))).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them yours.</p>');
+  $('#cFr').innerHTML=`<h2>Friends${fr.length?' · '+fr.length:''}</h2>`+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them yours.</p>');
   if(Date.now()-CIR.t>20000)ciLoad()}
 $('#ciQ').oninput=()=>{const v=$('#ciQ').value,c=v.replace(/^@+/,'').toLowerCase().replace(/[^a-z0-9_.]/g,'');if(c!==v)$('#ciQ').value=c};
 $('#ciForm').onsubmit=async e=>{e.preventDefault();const h=$('#ciQ').value.trim().toLowerCase();if(!h||CIR.busy||!sb)return;
@@ -3675,7 +3701,11 @@ $('#ciForm').onsubmit=async e=>{e.preventDefault();const h=$('#ciQ').value.trim(
   else if(!r.data||!r.data.length){CIR.msg='No one on Circles has @'+h+' yet. Check the spelling, or send them yours.';CIR.msgBad=0}
   else{CIR.res=r.data[0];CIR.msg=''}
   renderCircles()};
-$('#v-circles').addEventListener('click',async e=>{const b=e.target.closest('[data-ci]');if(!b)return;const a=b.dataset.ci,id=b.dataset.id;
+$('#v-circles').addEventListener('click',async e=>{const b=e.target.closest('[data-ci]');if(!b){const t=e.target.closest('[data-cth]');if(t)thOpen(t.dataset.cth);return}const a=b.dataset.ci,id=b.dataset.id;
+  if(a==='thback'){CIR.th=null;CIR.items=[];renderCircles();ciNav();return}
+  if(a==='sopen'){const it=(CIR.items||[]).find(x=>x.id===b.dataset.sid);if(it)srOpen(it);return}
+  if(a==='sw'){shSendDays('week',CIR.th);return}
+  if(a==='sp'){spPick();return}
   if(a==='prof'){openProf('new');return}
   if(a==='copy'){const t='@'+(prof&&prof.handle||'');try{await navigator.clipboard.writeText(t);toast('Copied '+t)}catch(er){toast('Your @ is '+t)}return}
   if(a==='ask'){CIR.sure=id;renderCircles();return}
@@ -3705,7 +3735,7 @@ function plOpen(){const v=PLV();$('#plList').innerHTML=`<div class="plrow"><butt
   SETS().map(x=>`<div class="plrow"><button type="button" class="plpick" data-plgo="${esc(x.id)}" aria-current="${v===x.id}"><i class="pldot" style="--pc:${esc(x.color)}"></i><span>${esc(x.name)}<small>${plCount(x.id)} event${plCount(x.id)===1?'':'s'}</small></span></button><button type="button" class="ib" data-pled="${esc(x.id)}" aria-label="Edit ${esc(x.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>`).join('');
   $('#plScrim').classList.add('on')}
 function plEdit(id){plEd=id?plOf(id):null;plCol=plEd?plEd.color:PLCOL[(SETS().length+1)%PLCOL.length];plPick=new Set();
-  $('#plEdH').textContent=plEd?'Edit planner':'New planner';$('#plEdSub').hidden=!!plEd;$('#plNm').value=plEd?plEd.name:'';$('#plGo').textContent=plEd?'Save':'Create';$('#plDel').hidden=!plEd;$('#plMsg').textContent='';
+  $('#plEdH').textContent=plEd?'Edit planner':'New planner';$('#plEdSub').hidden=!!plEd;$('#plNm').value=plEd?plEd.name:'';$('#plGo').textContent=plEd?'Save':'Create';$('#plDel').hidden=!plEd;$('#plSend').hidden=!plEd||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#plMsg').textContent='';
   $('#plLabW').hidden=!!plEd||!MLABS().length;plCols();plLabs();$('#plScrim').classList.remove('on');$('#plEdScrim').classList.add('on');setTimeout(()=>{if(!PH)$('#plNm').focus()},60)}
 function plCols(){$('#plCols').innerHTML=PLCOL.map(c=>`<button type="button" data-plc="${c}" style="background:${c}" aria-label="Color" aria-pressed="${c===plCol}"></button>`).join('')}
 function plLabs(){$('#plLabs').innerHTML=MLABS().map(l=>`<button type="button" data-pll="${esc(l.id)}" aria-pressed="${plPick.has(l.id)}"><i class="pldot" style="--pc:${esc(l.color)}"></i>${esc(l.name)}</button>`).join('')}
@@ -3727,6 +3757,94 @@ $('#plDel').onclick=()=>{const x=plEd;if(!x)return;const n=plCount(x.id);
     S.sets=SETS().filter(y=>y.id!==x.id);S.events=S.events.filter(e=>e.pl!==x.id);S.labels=S.labels.filter(l=>l.pl!==x.id);if(S.pdays)delete S.pdays[x.id];
     if(PL===x.id)PL='';save();$('#plEdScrim').classList.remove('on');render();trk('planner_delete');
     toast('Deleted '+x.name,()=>{const o=JSON.parse(old);Object.assign(S,o);save();render()})})};
+/* ---------- Sharing with a friend (Dec 15 2026, owner's request). No texting: only things from the planner, shown as bubbles.
+   Kinds: 'event' (one event), 'days' (a day, week or month of events, repeats expanded), 'planner' (a separate planner: its events,
+   labels and to-dos). Sent with share_send (friends only), read with share_thread (marks theirs seen), share_unread for badges.
+   Tapping their bubble opens #srScrim: a preview, "Add to" (main, a planner, or a new planner) and "Keep their labels" (none
+   picked, so events come in gray). Adding copies; nothing stays linked (owner chose copies first, live shared planners later). */
+CIR.un={};CIR.th=null;CIR.items=[];
+const evPay=(e,s,en)=>{const o={title:String(e.title||'').slice(0,200),start:s?iso(s):e.start,end:en?iso(en):e.end};['loc','notes'].forEach(k=>{if(e[k])o[k]=String(e[k]).slice(0,1000)});if(e.due)o.due=true;if(e.allday)o.allday=true;
+  const l=e.label&&S.labels.find(x=>x.id===e.label);if(l)o.lab={name:l.name,color:l.color};return o};
+async function thOpen(id){CIR.th=id;CIR.items=[];renderCircles();await thLoad();const c=$('#cThread .csend');if(c&&CIR.items.length>1)c.scrollIntoView({block:'end'});trk('share_thread')}
+async function thLoad(){const id=CIR.th;if(!id||!sb)return;let r;try{r=await sb.rpc('share_thread',{other:id})}catch(e){return}
+  if(r.error||CIR.th!==id)return;CIR.items=r.data||[];if(CIR.un)delete CIR.un[id];ciNav();if(view==='circles')renderCircles()}
+const shWhen=d=>{const t=new Date(d),n=new Date();return (dk(t)===dk(n)?'':DOW[t.getDay()]+' '+MON[t.getMonth()].slice(0,3)+' '+t.getDate()+' · ')+fT(t)};
+const evWhen=o=>{const s=pd(o.start),e=pd(o.end||o.start);return o.allday?'All day':o.due?'Due '+fT(s):fT(s)+(+e>+s?'–'+fT(e):'')};
+const dShort=d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate();
+function bubHTML(it){const p=it.payload||{},me=it.mine;let k,body='',col='';
+  if(it.kind==='event'){const o=p.ev||{};col=o.lab&&o.lab.color||'';k='Event';const s=pd(o.start);body=`<span class="bs">${DOW[s.getDay()]} ${dShort(s)} · ${esc(evWhen(o))}${o.loc?' · '+esc(o.loc):''}</span>`}
+  else{const ev=Array.isArray(p.events)?p.events:[];k=it.kind==='planner'?'Planner':'Schedule';col=it.kind==='planner'?p.color||'':'';
+    const td=it.kind==='planner'?Object.values(p.todos||{}).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0):0;
+    body=`<span class="bs">${ev.length} event${ev.length===1?'':'s'}${td?` · ${td} to-do${td===1?'':'s'}`:''}</span>`+(ev.length?`<div class="bev">${ev.slice(0,4).map(o=>{const s=pd(o.start);return`<span><em>${DOW[s.getDay()]} ${s.getDate()}</em>${esc(o.title)}</span>`}).join('')}${ev.length>4?`<span><em></em>+${ev.length-4} more</span>`:''}</div>`:'')}
+  const act=me?`<button type="button" class="btn" data-ci="sopen" data-sid="${esc(it.id)}">Open</button>`:it.added_at?`<span class="bdone">Added to your planner ✓</span><button type="button" class="btn" data-ci="sopen" data-sid="${esc(it.id)}">Look again</button>`:`<button type="button" class="btn pri" data-ci="sopen" data-sid="${esc(it.id)}">Look and add</button>`;
+  return `<div class="bub${me?' me':''}"><span class="bk"><i style="${col?'--pc:'+esc(col):''}"></i>${k}</span><b>${esc(it.title)}</b>${body}${act}<span class="bt">${me?'Sent ':''}${esc(shWhen(it.created_at))}</span></div>`}
+function renderThread(){const f=CIR.list.find(x=>x.id===CIR.th);if(!f)return;const its=(CIR.items||[]).slice().reverse();let last='',h='';
+  for(const it of its){const d=dk(new Date(it.created_at));if(d!==last){last=d;const t=new Date(it.created_at);h+=`<span class="cday">${d===dk(new Date())?'Today':DOWL[t.getDay()]+', '+dShort(t)}</span>`}h+=bubHTML(it)}
+  const sets=PLN.on&&(S.sets||[]).length;
+  $('#cThread').innerHTML=`<div class="card cthead"><button type="button" class="back" data-ci="thback" aria-label="Back to Circles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="av">${avHTML(f)}</span><div class="pci"><b>${esc(profName(f)||f.handle)}</b><span class="ph">@${esc(f.handle)}</span></div></div>
+  <div class="card cbub">${h||`<p class="cempty cnone">Nothing shared yet. Send ${esc(f.first_name||'them')} your week, a planner, or an event (open it and tap Send).</p>`}</div>
+  <div class="card csend"><span>Send ${esc(f.first_name||'them')}</span><button type="button" class="btn" data-ci="sw">This week</button>${sets?'<button type="button" class="btn" data-ci="sp">A planner</button>':''}</div>`;
+  const c=$('#cThread .cbub');if(c&&!CIR.scrolled){CIR.scrolled=1}}
+/* sending */
+let sfJob=null;
+function sendShare(kind,title,payload,to){$('#sfH').textContent='Send to a friend';$('#sfList').onclick=null;sfJob={kind,title:String(title).slice(0,80)||'Shared',payload};if(to){sfSend(to);return}
+  const fr=CIR.list.filter(x=>x.rel==='friends');$('#sfSub').textContent=fr.length?'“'+sfJob.title+'” goes to their Circles. They choose whether to add it.':'Add friends in Circles first. Then you can send them events, weeks and planners.';
+  $('#sfList').innerHTML=fr.map(p=>`<button type="button" data-sf="${esc(p.id)}"><span class="av">${avHTML(p)}</span><span>${esc(profName(p)||p.handle)}<small>@${esc(p.handle)}</small></span></button>`).join('');$('#sfScrim').classList.add('on')}
+async function sfSend(id){const j=sfJob;if(!j||!sb)return;const f=CIR.list.find(x=>x.id===id);$('#sfScrim').classList.remove('on');
+  let r;try{r=await sb.rpc('share_send',{other:id,k:j.kind,t:j.title,p:j.payload})}catch(e){r={error:e}}
+  if(r.error){toast('Couldn\'t send that. Check your connection and try again.');return}
+  trk('share_friend',{k:j.kind});toast('Sent to '+(f?f.first_name||'@'+f.handle:'your friend'));if(CIR.th===id)thLoad()}
+$('#sfList').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b)sfSend(b.dataset.sf)});$('#sfNo').onclick=()=>$('#sfScrim').classList.remove('on');
+function shRangeOf(m,c){c=c||cur;const a=m==='week'?mon(c):m==='month'?new Date(c.getFullYear(),c.getMonth(),1):sod(c);const b=m==='week'?addD(a,7):m==='month'?new Date(a.getFullYear(),a.getMonth()+1,1):addD(a,1);return[a,b]}
+function shSendDays(m,to){const P0=PL;if(to)PL='';const[a,b]=shRangeOf(m,to?new Date():cur);const os=occ(a,b);PL=P0; // from a conversation: this week of the main planner
+  const t=m==='week'?'Week of '+dShort(a):m==='month'?MON[a.getMonth()]+' '+a.getFullYear():DOWL[a.getDay()]+', '+dShort(a);
+  sendShare('days',t,{from:dk(a),to:dk(addD(b,-1)),events:os.slice(0,500).map(o=>evPay(o.ev,o.s,o.e))},to)}
+function plPay(id){const x=plOf(id);const ev=S.events.filter(e=>e.pl===id).slice(0,1000).map(e=>{const o=evPay(e);if(e.repeat)o.repeat=JSON.parse(JSON.stringify(e.repeat));return o});
+  const td={};Object.entries((S.pdays||{})[id]||{}).forEach(([k,d])=>{const l=(d.todo||[]).filter(t=>!t.d).map(t=>({t:String(t.t).slice(0,300)}));if(l.length)td[k]=l});
+  return{name:x.name,color:x.color,labels:S.labels.filter(l=>l.pl===id).map(l=>({name:l.name,color:l.color})),events:ev,todos:td}}
+function spPick(){const to=CIR.th;$('#sfH').textContent='Send a planner';$('#sfSub').textContent='They get a copy. Nothing you change later changes theirs.';
+  $('#sfList').innerHTML=(S.sets||[]).map(x=>`<button type="button" data-spp="${esc(x.id)}"><i class="pldot" style="--pc:${esc(x.color)};box-shadow:none"></i><span>${esc(x.name)}<small>${plCount(x.id)} events</small></span></button>`).join('');
+  $('#sfList').onclick=e=>{const b=e.target.closest('[data-spp]');if(!b)return;$('#sfList').onclick=null;$('#sfH').textContent='Send to a friend';const x=plOf(b.dataset.spp);sendShare('planner',x.name,plPay(x.id),to)};$('#sfScrim').classList.add('on')}
+$('#eSend').onclick=()=>{const e=editing;if(!e)return;const o=evPay(e);if(e.repeat)o.repeat=JSON.parse(JSON.stringify(e.repeat));sendShare('event',e.title,{ev:o})};
+$('#shFriend').onclick=()=>{$('#shScrim').classList.remove('on');shSendDays(shMode)};
+$('#plSend').onclick=()=>{const x=plEd;if(!x)return;$('#plEdScrim').classList.remove('on');sendShare('planner',x.name,plPay(x.id))};
+/* receiving */
+let srIt=null,srPick=new Set();
+function srEvents(it){const p=it.payload||{};return it.kind==='event'?(p.ev?[p.ev]:[]):Array.isArray(p.events)?p.events:[]}
+function srOpen(it){srIt=it;srPick=new Set();const p=it.payload||{},ev=srEvents(it),f=CIR.list.find(x=>x.id===CIR.th),me=it.mine;
+  $('#srFrom').textContent=me?'You sent this · '+shWhen(it.created_at):'From '+(f?profName(f)||'@'+f.handle:'a friend')+' · '+shWhen(it.created_at);$('#srH').textContent=it.title;
+  const td=it.kind==='planner'?Object.entries(p.todos||{}).filter(([k,a])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(a)):[];
+  $('#srSub').textContent=it.kind==='planner'?'A planner with '+ev.length+' event'+(ev.length===1?'':'s')+(td.length?' and its to-dos':'')+'.':it.kind==='days'?ev.length+' event'+(ev.length===1?'':'s')+'.':'';
+  let last='';$('#srList').innerHTML=ev.slice(0,300).map(o=>{const s=pd(o.start),d=dk(s),hd=d!==last&&ev.length>1?`<h4>${DOW[s.getDay()]} ${dShort(s)}</h4>`:'';last=d;return hd+`<div class="sr"><i style="--pc:${esc(o.lab&&o.lab.color||'#888')}"></i><em>${ev.length>1?esc(evWhen(o)):DOW[s.getDay()]+' '+dShort(s)+' · '+esc(evWhen(o))}</em><span>${esc(o.title)}${o.repeat?' (repeats)':''}</span></div>`}).join('')+(td.length?`<h4>To-do</h4>`+td.flatMap(([k,a])=>a.slice(0,50).map(x=>`<div class="sr"><i style="--pc:var(--line)"></i><span>${esc(x&&x.t||'')}</span></div>`)).join(''):'')||'<p class="note">Nothing in it.</p>';
+  const opts=[['','Main planner'],...(PLN.on?(S.sets||[]).map(x=>[x.id,x.name]):[]),...(PLN.on?[['new','+ New planner']]:[])];
+  $('#srTo').innerHTML=opts.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('');$('#srTo').value=it.kind==='planner'&&PLN.on?'new':PLV();
+  $('#srNm').value=String(p.name||it.title).slice(0,40);srTo();
+  const labs=[...new Map(ev.filter(o=>o.lab&&o.lab.name).map(o=>[String(o.lab.name).toLowerCase(),o.lab])).values()];srLabs=labs;srLabDraw();$('#srLabW').hidden=me||!labs.length;
+  $('#srTo').closest('.fld').hidden=me;$('#srGo').hidden=me||!ev.length&&!td.length;$('#srGo').textContent=it.added_at?'Add again':'Add';$('#srMsg').textContent='';$('#srScrim').classList.add('on')}
+let srLabs=[];
+function srLabDraw(){$('#srLabs').innerHTML=srLabs.map((l,i)=>`<button type="button" data-srl="${i}" aria-pressed="${srPick.has(i)}"><i class="pldot" style="--pc:${esc(l.color)}"></i>${esc(l.name)}</button>`).join('')}
+function srTo(){$('#srNmW').hidden=$('#srTo').value!=='new'}
+$('#srTo').onchange=srTo;$('#srLabs').addEventListener('click',e=>{const b=e.target.closest('[data-srl]');if(!b)return;const i=+b.dataset.srl;srPick.has(i)?srPick.delete(i):srPick.add(i);srLabDraw()});
+$('#srNo').onclick=()=>$('#srScrim').classList.remove('on');
+$('#srRm').onclick=()=>{const it=srIt;if(!it)return;confirmBox('Remove this from your conversation? It\'s removed for both of you. Anything already added stays in your planner.',async()=>{
+  let r;try{r=await sb.rpc('share_remove',{sid:it.id})}catch(e){r={error:e}}if(r.error){toast('Couldn\'t remove it. Try again.');return}$('#srScrim').classList.remove('on');thLoad()})};
+const okDate=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d?:\d\d/.test(v)&&!isNaN(+pd(v));
+function srRepeat(r){if(!r||typeof r!=='object')return null;const o={};if(['day','weekday','week','2week','month','year','custom'].includes(r.every))o.every=r.every;else if(r.every!==undefined)return null;
+  if(r.n)o.n=Math.max(1,Math.min(99,+r.n||1));if(['d','w','m'].includes(r.unit))o.unit=r.unit;if(Array.isArray(r.days))o.days=r.days.filter(d=>Number.isInteger(d)&&d>=0&&d<7);
+  if(typeof r.until==='string'&&/^\d{4}-\d\d-\d\d/.test(r.until))o.until=r.until.slice(0,10);if(Array.isArray(r.skip))o.skip=r.skip.filter(x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)).slice(0,500);return o}
+$('#srForm').onsubmit=async e=>{e.preventDefault();const it=srIt;if(!it||it.mine)return;const p=it.payload||{};let T=$('#srTo').value;
+  const old=JSON.stringify({sets:S.sets||[],events:S.events,labels:S.labels,days:S.days,pdays:S.pdays||{}}),PL0=PL;
+  if(T==='new'){const nm=$('#srNm').value.trim()||String(p.name||it.title).slice(0,40);const id=uid();SETS().push({id,name:nm,color:/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:PLCOL[(SETS().length+1)%PLCOL.length],made:Date.now()});T=id}
+  const keep=new Map();srLabs.forEach((l,i)=>{if(!srPick.has(i))return;const nm=String(l.name).slice(0,40),col=/^#[0-9a-f]{6}$/i.test(l.color||'')?l.color:'#888888';
+    let x=S.labels.find(y=>(y.pl||'')===T&&y.name.toLowerCase()===nm.toLowerCase());if(!x){x={id:uid(),name:nm,color:col,rate:0,track:false,...(T?{pl:T}:{})};S.labels.push(x)}keep.set(nm.toLowerCase(),x.id)});
+  let n=0;for(const o of srEvents(it)){if(!o||!okDate(o.start))continue;const ev={id:uid(),title:String(o.title||'Untitled').slice(0,200),label:o.lab&&keep.get(String(o.lab.name).slice(0,40).toLowerCase())||'',start:o.start,end:okDate(o.end)?o.end:o.start,src:'share',...(T?{pl:T}:{})};
+    if(o.loc)ev.loc=String(o.loc).slice(0,1000);if(o.notes)ev.notes=String(o.notes).slice(0,1000);if(o.due)ev.due=true;if(o.allday)ev.allday=true;if(it.kind!=='days'){const r=srRepeat(o.repeat);if(r)ev.repeat=r}
+    S.events.push(ev);n++}
+  let t=0;if(it.kind==='planner'&&p.todos&&typeof p.todos==='object'){const D=T?((S.pdays=S.pdays||{})[T]=(S.pdays[T]||{})):S.days;
+    for(const[k,a]of Object.entries(p.todos)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!Array.isArray(a))continue;const r=(D[k]=D[k]||{todo:[]});r.todo=r.todo||[];for(const x of a.slice(0,100)){if(x&&x.t){r.todo.push({i:uid(),t:String(x.t).slice(0,300),d:false});t++}}}}
+  save();$('#srScrim').classList.remove('on');try{await sb.rpc('share_added',{sid:it.id})}catch(er){}trk('share_add',{k:it.kind,n,labs:srPick.size,to:T?($('#srTo').value==='new'?'new':'set'):'main'});
+  if(T!==PLV()&&PLN.on)plSet(T);else render();
+  toast(`Added ${n} event${n===1?'':'s'}${t?` and ${t} to-do${t===1?'':'s'}`:''}`,()=>{const o=JSON.parse(old);Object.assign(S,o);PL=PL0;try{localStorage.setItem('maxi.pl',PL)}catch(er){}save();render()});thLoad()};
 async function startCloud(u){
   document.querySelectorAll('#home [data-auth=up]').forEach(b=>b.textContent='Open my planner');document.querySelectorAll('#home [data-auth=in]').forEach(b=>b.hidden=true);
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}

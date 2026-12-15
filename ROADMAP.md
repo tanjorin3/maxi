@@ -47,7 +47,7 @@ Notes: the reminder needs notifications (web push works once maxi is added to th
 
 Profiles (name, @username, bio, picture) are built and live. Circles is the one page for everything social. Everyone else still sees the grayed "Coming soon" row; Circles is switched on only for the owner's account (and testers they add) while it's built.
 
-Order (Dec 15 2026): friends, then focus together, then groups with streaks (group chat last). Planner sets/folders are separate and can go any time.
+Order (Dec 15 2026, owner): friends, then one-on-one sharing with separate planners (built Dec 15: send an event, a day/week/month or a planner as bubbles; no texting anywhere, ever), then live shared planners you both edit, then groups (their "chat" is the same bubbles, no free text) with streaks.
 
 - **Friends:** add by exact @username is built (Dec 15 2026, owner-only for now). Still to do: QR code or invite link. Requests must be accepted.
 - **Groups:** study groups, coworkers, roommates, a family, a club. Anyone can start one and invite people.

@@ -2135,7 +2135,15 @@ function phoneGuide(two){
   const intro=`<div class="gintro"><span>Same planner as your iPad, made for one hand. The <b style="color:var(--acctext)">outlines</b> show what matches.</span></div>`;
   return intro+`<div class="gsecs${two?' two':''}">${S.map(sec).join('')}${only}</div>`;
 }
-function render(){
+// Keep to-do typing that wasn't finished with Enter (owner, Dec 15 2026): before the page is redrawn (another day, tab or page) or the app is hidden,
+// a half-typed new to-do is added to its own day, and edits to existing ones are saved.
+function tdKeep(){let ch=0;const n=$('#tdNew'),t=n&&n.value.trim();
+  if(t&&n.dataset.k){const v=n.dataset.pl||'';let D=S.days;if(v){S.pdays=S.pdays||{};D=S.pdays[v]=S.pdays[v]||{}}
+    (D[n.dataset.k]=D[n.dataset.k]||{todo:[]}).todo.push({i:uid(),t,d:false});n.value='';trk('todo_add');ch=1}
+  if(!n||(n.dataset.pl||'')===PLV())for(const a of $$('#pages .tdt[data-dirty]')){delete a.dataset.dirty;const r=tdRef(a.dataset.tt);if(r&&r.x.t!==a.value){r.x.t=a.value;ch=1}}
+  if(ch)save();return ch}
+addEventListener('pagehide',()=>{if(tdKeep())render()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&tdKeep())render()});
+function render(){tdKeep();
   H0=S.settings.dayFrom??6;H1=S.settings.dayTo??23;wdC.clear();focNav();
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   $$('.nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(view==='privacy'?'prefs':view)));
@@ -2199,7 +2207,7 @@ function evHTML(o,day,narrow){
   const w=100/o.n;
   return `<button class="ev" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)};top:${top}%;height:${h}%;left:calc(${o.col*w}% + 2px);width:calc(${w}% - 4px)"><span class="evi"><b>${esc(o.ev.title)}</b>${narrow?'':`<small>${fT(o.s)}–${fT(o.e)}${o.ev.loc?' · '+esc(o.ev.loc):''}</small>`}${o.ev.notes?`<span class="evn">${esc(o.ev.notes)}</span>`:''}</span>${e<de?GRIP:''}</button>`;
 }
-function renderPlanner(){
+function renderPlanner(){tdKeep();
   const sp=$('#spread'),pg=$('#pages');
   $('#v-planner').classList.toggle('mo',mode==='month');
   sp.style.background=mode==='month'?'none':'';sp.style.boxShadow=mode==='month'?'none':'';
@@ -2219,7 +2227,7 @@ function dayView(pg){
   pg.innerHTML=`<section class="pg left"><header class="ph"><div class="dnum">${d.getDate()}</div><div><div class="dname">${DOWL[d.getDay()]}</div><div class="dmeta">${MON[d.getMonth()]} ${d.getFullYear()} · week ${weekNo(d)}</div></div><div class="dsum">${sum||'Open day'}</div></header>${habRow(k)}
   <div class="tl" id="tl">${hrs}${nl}${tm.map(o=>evHTML(o,d)).join('')}</div></section><div class="ring"></div>
   <section class="pg right"><h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="dgo" data-ev="${o.ev.id}"><time>${dk(o.s)===k?tD(o):DOW[o.s.getDay()]+' '+tD(o)}</time><span>${esc(o.ev.title)}</span></button>${dxBtn(o)}</div>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
-  ${(x=>x?`<h3>Shift tasks</h3><div class="shbox">${x}</div>`:'')(shiftBox(ds))}<h3>To-do</h3><div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" placeholder="Add a to-do…"></label></div>
+  ${(x=>x?`<h3>Shift tasks</h3><div class="shbox">${x}</div>`:'')(shiftBox(ds))}<h3>To-do</h3><div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" data-k="${k}" data-pl="${PLV()}" placeholder="Add a to-do…"></label></div>
   <h3>Notes</h3><div class="notes"></div></section>`;
 }
 let dueOpen=false;
@@ -2396,15 +2404,15 @@ function togPri(s){const r=tdRef(s);if(!r)return;const here=dk(cur);
   else{r.x.p=false;delete r.x.dd}
   save();render()}
 $('#pages').addEventListener('change',e=>{const t=e.target;
-  if(t.dataset.tt){const r=tdRef(t.dataset.tt);if(r){r.x.t=t.value;save()}}
+  if(t.dataset.tt){delete t.dataset.dirty;const r=tdRef(t.dataset.tt);if(r){r.x.t=t.value;save()}}
   else if(t.dataset.td){const r=tdRef(t.dataset.td);if(!r)return;r.x.d=t.checked;trk(t.checked?'todo_done':'todo_undone',{pin:r.x.p?1:0});if(t.checked&&r.x.p)r.x.dd=dk(cur);else delete r.x.dd;save();t.closest('label').classList.toggle('done',t.checked);if(PH)render()}
 });
 /* to-dos wrap onto more lines (owner, Dec 12 2026): each one is a one-row textarea that grows to fit; Enter finishes editing instead of adding a line break */
 function tdFit(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 function tdFitAll(){for(const t of $$('#pages .tdt'))tdFit(t)}
 new ResizeObserver(()=>{if(view==='planner'&&mode==='day')tdFitAll()}).observe($('#pages'));
-$('#pages').addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('tdt'))return;if(/\n/.test(t.value)){const c=t.selectionStart;t.value=t.value.replace(/\s*\n\s*/g,' ');t.selectionStart=t.selectionEnd=Math.min(c,t.value.length)}tdFit(t)});
-$('#pages').addEventListener('keydown',e=>{if(e.target.classList.contains('tdt')&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({i:uid(),t:e.target.value.trim(),d:false});trk('todo_add');save();render();$('#tdNew')?.focus()}});
+$('#pages').addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('tdt'))return;t.dataset.dirty=1;if(/\n/.test(t.value)){const c=t.selectionStart;t.value=t.value.replace(/\s*\n\s*/g,' ');t.selectionStart=t.selectionEnd=Math.min(c,t.value.length)}tdFit(t)});
+$('#pages').addEventListener('keydown',e=>{if(e.target.classList.contains('tdt')&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({i:uid(),t:e.target.value.trim(),d:false});e.target.value='';trk('todo_add');save();render();$('#tdNew')?.focus()}});
 const shift=n=>{if(mode==='day')cur=addD(cur,n);else if(mode==='week')cur=addD(cur,7*n);else cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
 $('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);
 $('#today').onclick=()=>{cur=sod(new Date());miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
@@ -3236,7 +3244,7 @@ function pDay(pg){
   <div class="phd"><h3>Due soon</h3><small>next 7 days</small></div>
   <div class="plist">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="prow2 due" data-ev="${o.ev.id}"><time>${DOW[o.s.getDay()]}<small>${tD(o)}</small></time><i></i><span><b>${esc(o.ev.title)}</b><span>${esc(lab(o.ev.label).name)}</span></span></button>${dxBtn(o)}</div>`).join(''):'<p class="pempty">Nothing due this week.</p>'}</div>
   <div class="phd"><h3>To-do</h3><small>${(n=>n?n+' left':'')(todoRows(k).filter(r=>!r.done).length)}</small></div>
-  <div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" placeholder="Add a to-do…" enterkeyhint="done"></label></div>`;
+  <div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" data-k="${k}" data-pl="${PLV()}" placeholder="Add a to-do…" enterkeyhint="done"></label></div>`;
 }
 function pSeg(lbl){return `<div class="pseg"><button class="ar" data-pshift="-1" aria-label="Previous">‹</button><div class="seg"><button data-pm="week" class="${mode==='week'?'on':''}">Week</button><button data-pm="month" class="${mode==='month'?'on':''}">Month</button></div><button class="ar" data-pshift="1" aria-label="Next">›</button></div>`}
 function pWeek(pg){

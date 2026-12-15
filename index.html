@@ -768,7 +768,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cper.cgo{cursor:pointer;border-radius:12px}.cper.cgo:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}.cper .cun{min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:#ff5a3c;color:#fff;font:800 12.5px/22px Figtree,system-ui,sans-serif;text-align:center;align-self:center}
 .cthead{display:flex;align-items:center;gap:12px;padding:12px 14px}.cthead .av{width:44px;height:44px;font-size:22px}.cthead .pci{flex:1;min-width:0}.cthead b{display:block;font-size:17px}.cthead .ph{color:var(--soft);font-weight:600;font-size:14px}
 .phone .cthead .back{display:none}.cthead .back{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
-.cbub{display:flex;flex-direction:column;gap:12px;padding:16px}.cbub .cday{align-self:center;font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.cbub{display:flex;flex-direction:column;padding:0;overflow:hidden;min-height:340px}.cmsgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;padding:16px}.cmsgs>:first-child{margin-top:auto}.cbub>.csug{flex:none;margin:0;padding:12px 16px 14px}.cbub .cday{align-self:center;font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
 .bub{max-width:min(340px,82%);align-self:flex-start;display:grid;gap:6px;padding:0;background:none;border:0;border-radius:0}.bub.me{align-self:flex-end;justify-items:end}
 .bub .bimg{display:block;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:0 1px 0 var(--line),0 6px 18px rgba(0,0,0,.10);cursor:pointer;width:100%}.bub .bimg img{display:block;width:100%;height:auto}
 .bub.me .bimg{border-bottom-right-radius:6px}.bub:not(.me) .bimg{border-bottom-left-radius:6px}
@@ -816,7 +816,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rxo{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--soft);display:grid;place-items:center;cursor:pointer;opacity:.75}.bub:not(.me) .rxo{right:-42px}.bub.me .rxo{left:-42px}.rxo:hover{opacity:1;color:var(--ink)}
 .rxbar{display:none;position:absolute;bottom:calc(100% + 8px);gap:2px;padding:5px;border-radius:99px;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:5}.bub:not(.me) .rxbar{left:0}.bub.me .rxbar{right:0}.bub.rxon .rxbar{display:flex}
 .rxbar button{width:40px;height:40px;border-radius:50%;border:0;background:none;font-size:21px;cursor:pointer;display:grid;place-items:center}.rxbar button:hover{background:color-mix(in srgb,var(--line) 50%,transparent)}.rxbar button[aria-pressed=true]{background:color-mix(in srgb,var(--acctext,#2443c9) 18%,transparent)}
-.bub{max-width:min(340px,calc(100% - 52px))}.cbub{padding-top:22px}
+.bub{max-width:min(340px,calc(100% - 52px))}.cmsgs{padding-top:22px}
 #tosScrim{z-index:95}.asoc{display:grid;gap:10px}.asoc[hidden]{display:none}
 .aor{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;font-weight:600;margin:-2px 0}.aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--line)}
 .soc{height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650;font-size:16px;border:1px solid transparent;cursor:pointer}.soc[hidden]{display:none}.soc:disabled{opacity:.6}
@@ -3483,7 +3483,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15k';
+const APP_V='2026.12.15l';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -3901,7 +3901,7 @@ const evPay=(e,s,en)=>{const o={title:String(e.title||'').slice(0,200),start:s?i
 addEventListener('resize',()=>{if(view==='circles'&&CIR.on){const w=!PH&&($('.content')?.clientWidth||innerWidth)>=860;if(w!==$('#cWrap').classList.contains('wide'))renderCircles()}});
 function ciTabs(){const t=CIR.tabs||[];$('#cTabs').innerHTML=t.map(id=>{const f=CIR.list.find(x=>x.id===id);if(!f)return'';const u=CIR.un&&CIR.un[id]&&id!==CIR.th;
   return`<button type="button" role="tab" class="ctab${id===CIR.th?' on':''}" data-ctab="${esc(id)}" aria-selected="${id===CIR.th}"><span class="av">${avHTML(f)}</span>${u?'<i class="cdot" aria-label="New"></i>':''}<span class="nm">${esc(f.first_name||f.handle)}</span><span class="ctx" data-ctx="${esc(id)}" role="button" aria-label="Close ${esc(f.first_name||f.handle)}">×</span></button>`}).join('')}
-async function thOpen(id){if(CIR.th===id&&CIR.items.length)return;CIR.tabs=CIR.tabs||[];if(!CIR.tabs.includes(id)){CIR.tabs.push(id);if(CIR.tabs.length>6)CIR.tabs.splice(CIR.tabs.findIndex(x=>x!==id),1)}CIR.th=id;CIR.items=[];renderCircles();await thLoad();const c=$('#cThread .csend');if(c&&CIR.items.length>1)c.scrollIntoView({block:'end'});trk('share_thread')}
+async function thOpen(id){if(CIR.th===id&&CIR.items.length)return;CIR.tabs=CIR.tabs||[];if(!CIR.tabs.includes(id)){CIR.tabs.push(id);if(CIR.tabs.length>6)CIR.tabs.splice(CIR.tabs.findIndex(x=>x!==id),1)}CIR.th=id;CIR.items=[];renderCircles();await thLoad();const m=$('#cMsgs');if(m)m.scrollTop=m.scrollHeight;trk('share_thread')}
 async function thLoad(){const id=CIR.th;if(!id||!sb)return;let r;try{r=await sb.rpc('share_thread',{other:id})}catch(e){return}
   if(r.error||CIR.th!==id)return;CIR.items=r.data||[];if(CIR.un)delete CIR.un[id];ciNav();if(view==='circles')renderCircles()}
 const shWhen=d=>{const t=new Date(d),n=new Date();return (dk(t)===dk(n)?'':DOW[t.getDay()]+' '+MON[t.getMonth()].slice(0,3)+' '+t.getDate()+' · ')+fT(t)};
@@ -3920,11 +3920,16 @@ document.addEventListener('click',e=>{if(!e.target.closest('.rxbar,.rxo'))$$('#c
 const RX={heart:'❤️',up:'👍',down:'👎',bang:'‼️',check:'✅',no:'🚫'},RXN={heart:'heart',up:'thumbs up',down:'thumbs down',bang:'exclamation',check:'check',no:'no'};
 function renderThread(){const f=CIR.list.find(x=>x.id===CIR.th);if(!f)return;const its=(CIR.items||[]).slice().reverse();let last='',h='';
   for(const it of its){const d=dk(new Date(it.created_at));if(d!==last){last=d;const t=new Date(it.created_at);h+=`<span class="cday">${d===dk(new Date())?'Today':DOWL[t.getDay()]+', '+dShort(t)}</span>`}h+=bubHTML(it)}
-  const sets=PLN.on&&(S.sets||[]).length;
+  const sets=PLN.on&&(S.sets||[]).length,o=$('#cMsgs'),same=o&&CIR.thR===CIR.th,keep=same?o.scrollTop:0,atEnd=!same||o.scrollHeight-o.scrollTop-o.clientHeight<60;
   $('#cThread').innerHTML=`<div class="card cthead"><button type="button" class="back" data-ci="thback" aria-label="Back to Circles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="av">${avHTML(f)}</span><div class="pci"><b>${esc(profName(f)||f.handle)}</b><span class="ph">@${esc(f.handle)}</span></div></div>
-  <div class="card cbub">${h||`<p class="cempty cnone">Nothing shared yet. Tap one of these to send ${esc(f.first_name||'them')} your plans.</p>`}
+  <div class="card cbub"><div class="cmsgs" id="cMsgs">${h||`<p class="cempty cnone">Nothing shared yet. Tap one of these to send ${esc(f.first_name||'them')} your plans.</p>`}</div>
   <div class="csug" aria-label="Send ${esc(f.first_name||'them')}"><span>Send ${esc(f.first_name||'them')}</span><button type="button" data-ci="sd">Today</button><button type="button" data-ci="sw">This week</button><button type="button" data-ci="sm">This month</button><button type="button" data-ci="se">An event</button>${sets?'<button type="button" data-ci="sp">A planner</button>':''}</div></div>`;
-  const c=$('#cThread .cbub');if(c&&!CIR.scrolled){CIR.scrolled=1}}
+  CIR.thR=CIR.th;cFit();const m=$('#cMsgs');if(m)m.scrollTop=atEnd?m.scrollHeight:keep}
+/* the conversation is a window that scrolls inside itself, sized to fit the screen */
+function cFit(){const b=$('#cThread .cbub'),cont=$('.content');if(!b||!cont)return;const cr=cont.getBoundingClientRect(),top=b.getBoundingClientRect().top-cr.top+cont.scrollTop;
+  let bot=cr.bottom;const tb=PH&&$('#tabs');if(tb&&!tb.hidden){const r=tb.getBoundingClientRect();if(r.height&&r.top<bot)bot=r.top}
+  b.style.height=Math.max(340,Math.round(bot-cr.top-top-16))+'px'}
+addEventListener('resize',()=>{if(view==='circles'&&CIR.th)cFit()});
 /* sending */
 let sfJob=null;
 function sendShare(kind,title,payload,to){$('#sfH').textContent='Send to a friend';$('#sfList').onclick=null;sfJob={kind,title:String(title).slice(0,80)||'Shared',payload};if(to){sfSend(to);return}

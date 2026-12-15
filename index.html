@@ -335,6 +335,11 @@ button{cursor:pointer}
 .dots{display:flex;gap:6px;justify-content:center}
 .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
 .dots i.f{background:#7c4dff}
+.dots{flex-wrap:wrap;max-width:300px}
+.pest{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(320px,100%);font-size:13px;font-weight:650;color:var(--soft)}
+.stp{display:flex;align-items:center;gap:4px}.stp b{min-width:34px;text-align:center;font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.stp button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;font-weight:700;line-height:1}
+.stp button:disabled{opacity:.35}
 .sday h4{font-size:13px;font-weight:700;color:var(--soft);margin:16px 0 2px}
 .srow{display:grid;grid-template-columns:112px minmax(0,1fr) 40px;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid var(--line)}
 .srow time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -371,6 +376,9 @@ button{cursor:pointer}
 .pkhead p{margin:3px 0 0;color:var(--soft);font-weight:600;font-size:14px}
 .pkbar{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .pkbar .seg button{height:36px;min-width:48px}
+.pkbar>.fld:first-child{display:grid;grid-template-columns:auto auto;align-items:end;column-gap:8px}.pkbar>.fld:first-child>.seg{grid-row:2}
+.pkcus{grid-row:2;display:flex;align-items:center;gap:6px;color:var(--soft);font-weight:650}.pkcus .in{width:78px;height:42px;text-align:center}
+@media(max-width:600px){.pkbar>.fld:first-child{grid-template-columns:minmax(0,1fr)}.pkcus{grid-row:3;margin-top:6px}.pkbar .seg button{min-width:0;padding:0 10px}}
 .pkauto{display:flex;gap:8px;align-items:center}.pkauto .in{width:84px;height:42px}.pkauto .btn{height:42px}.pkbar .seg{height:42px;align-items:center}
 .pkdays{overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:4px;padding-bottom:12px;-webkit-overflow-scrolling:touch}
 .pkday{padding:12px 0 4px;border-bottom:1px solid var(--line)}.pkday:last-child{border-bottom:0}
@@ -1240,7 +1248,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="#7c4dff" stroke-width="14" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0"/></svg><div class="tt"><b id="ptime">25:00</b><span id="plabel">Focus</span></div></div>
             <label class="fld" style="width:min(320px,100%);text-align:left" for="psub"><span id="psubL">Studying</span><select id="psub"></select></label>
             <div class="row"><button class="btn pri" id="pgo" style="min-width:120px;justify-content:center">Start</button><button class="btn" id="pskip">Skip</button><button class="btn" id="preset">Reset</button></div>
+            <div class="pest"><span id="pestL">Est. Pomodoros</span><div class="stp"><button type="button" id="pestDn" aria-label="One fewer">&minus;</button><b id="pestN">4</b><button type="button" id="pestUp" aria-label="One more">+</button></div></div>
             <div class="dots" id="pdots"></div>
+            <p class="note" id="pestTxt" style="margin:-6px 0 0"></p>
             <p class="note" id="plog"></p>
             <label class="chk"><input type="checkbox" id="pcal">Log finished focus sessions to the calendar</label>
           </div>
@@ -1753,7 +1763,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="scrim" id="pkScrim"><div class="modal pk" role="dialog" aria-labelledby="pkH">
   <div class="pkhead" id="pkHead"></div>
   <div class="pkbar">
-    <div class="fld">Session length<div class="seg" id="pkLen"><button type="button" data-l="30">30m</button><button type="button" data-l="60">1h</button><button type="button" data-l="90">1½h</button><button type="button" data-l="120">2h</button></div></div>
+    <div class="fld">Session length<div class="seg" id="pkLen"><button type="button" data-l="30">30m</button><button type="button" data-l="60">1h</button><button type="button" data-l="90">1½h</button><button type="button" data-l="120">2h</button><button type="button" data-l="c" id="pkCusB">Custom</button></div><span class="pkcus" id="pkCusW" hidden><input class="in" id="pkCus" type="number" min="10" max="480" step="5" inputmode="numeric" aria-label="Session length in minutes"><span>min</span></span></div>
     <div class="fld">Or let Maxi suggest<div class="pkauto"><select class="in" id="pkHrs" aria-label="Hours to suggest"><option value="2">2h</option><option value="3">3h</option><option value="4" selected>4h</option><option value="6">6h</option><option value="8">8h</option><option value="10">10h</option></select><button type="button" class="btn" id="pkSug">Suggest times</button></div></div>
   </div>
   <p class="note" style="margin:-4px 0 0" id="pkNote">Tap the times you want to study. Nothing goes on your planner until you tap Add.</p>
@@ -2545,7 +2555,7 @@ function renderStudy(){
 let PK=null;
 function openPick(g,m){
   const len=[30,60,90,120].reduce((x,y)=>Math.abs(y-S.settings.block)<Math.abs(x-S.settings.block)?y:x);
-  PK={g,m:g?{title:g.title,due:g.due,ev:g.ev,label:g.label}:m,len,sel:new Map(),rm:new Set()};
+  PK={g,m:g?{title:g.title,due:g.due,ev:g.ev,label:g.label}:m,len,sel:new Map(),rm:new Set(),cus:false};
   if(PK.m.proj){const p=projOf(PK.m.proj),mm=projMins(p),left=p.goal?(p.goal*60-mm.done-mm.plan)/60:2;$('#pkHrs').value=String([2,3,4,6,8,10].reduce((x,y)=>Math.abs(y-left)<Math.abs(x-left)?y:x))}
   else $('#pkHrs').value=EXAMY.test(PK.m.title)?'4':'2';
   $('#pkNote').textContent=PK.m.proj?'Tap the times you want to work on it. Nothing goes on your planner until you tap Add.':'Tap the times you want to study. Nothing goes on your planner until you tap Add.';
@@ -2560,7 +2570,8 @@ function renderPick(){
   const m=PK.m,due=pd(m.due),c=courseOf(m.label),col=m.color||(courseOf(m.label)?lab(m.label).color:'#7c4dff'),time=!/T23:59$/.test(m.due);
   $('#pkScrim').style.setProperty('--pk',m.proj?col:'#7c4dff');
   $('#pkHead').innerHTML=`<h2 id="pkH" style="--c:${esc(col)}"><i></i>${esc(m.title)}</h2><p>${c?esc(c)+' · ':''}${m.nodue?'No deadline · showing the next 2 weeks':`${m.proj?'Deadline':'Due'} ${dayHead(due)}${time?' · '+fT(due):''}`}</p>`;
-  $$('#pkLen button').forEach(b=>b.classList.toggle('on',+b.dataset.l===PK.len));
+  const std=[30,60,90,120].includes(PK.len)&&!PK.cus;$$('#pkLen button').forEach(b=>b.classList.toggle('on',b.dataset.l==='c'?!std:+b.dataset.l===PK.len&&std));
+  $('#pkCusB').textContent=std?'Custom':hm(PK.len);$('#pkCusW').hidden=std;if(!std&&document.activeElement!==$('#pkCus'))$('#pkCus').value=PK.len;
   const{out}=pickDays(),mine=(m.proj?projSess(projOf(m.proj)):PK.g?goalSess(PK.g):[]).filter(e=>pd(e.end)>new Date());
   $('#pkDays').innerHTML=out.length?out.map(({d,out:sl,os,load})=>{
     const k=dk(d),isDue=!m.nodue&&k===dk(due),had=mine.filter(e=>dk(pd(e.start))===k);
@@ -2577,7 +2588,12 @@ $('#pkDays').addEventListener('click',e=>{const b=e.target.closest('button');if(
   if(b.dataset.t){const t=+b.dataset.t;PK.sel.has(t)?PK.sel.delete(t):PK.sel.set(t,PK.len)}
   else if(b.dataset.rm){const id=b.dataset.rm;if(PK.rm.has(id)){PK.rm.delete(id);const ev=S.events.find(x=>x.id===id),s0=+pd(ev.start),e0=+pd(ev.end);for(const[t,l]of[...PK.sel])if(t<e0&&t+l*6e4>s0)PK.sel.delete(t)}else PK.rm.add(id)}
   const y=$('#pkDays').scrollTop;renderPick();$('#pkDays').scrollTop=y});
-$('#pkLen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||+b.dataset.l===PK.len)return;PK.len=+b.dataset.l;PK.sel.clear();renderPick()});
+$('#pkLen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.l==='c'){PK.cus=true;renderPick();setTimeout(()=>{$('#pkCus').focus();$('#pkCus').select()},30);return}
+  if(+b.dataset.l===PK.len&&!PK.cus)return;PK.cus=false;PK.len=+b.dataset.l;PK.sel.clear();renderPick()});
+// custom length: any number of minutes (10 to 8 hours), rounded to 5
+$('#pkCus').addEventListener('change',()=>{const v=Math.max(10,Math.min(480,Math.round((+$('#pkCus').value||45)/5)*5));$('#pkCus').value=v;if(v===PK.len)return;PK.len=v;PK.cus=true;PK.sel.clear();const y=$('#pkDays').scrollTop;renderPick();$('#pkDays').scrollTop=y;trk('pick_custom_len',{min:v})});
+$('#pkCus').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 // suggest: spread sessions evenly over the free days, one a day where possible
 $('#pkSug').onclick=()=>{
   const{out}=pickDays(),days=out.filter(x=>x.out.length).map(x=>x.out);let n=Math.ceil(+$('#pkHrs').value*60/PK.len);PK.sel.clear();
@@ -2762,7 +2778,13 @@ function renderPomo(){
   const sel=$('#psub'),fm=focMode(),pr=fm==='study'?[]:projs(),subs=fm==='focus'?[]:[...new Set((S.goals||[]).filter(g=>pd(g.due)>addD(new Date(),-1)).map(g=>g.title))];
   const opts=[...(fm==='focus'?[['General focus','General focus']]:[['General review','General review']]),...subs.map(x=>[x,x]),...pr.map(p=>['p:'+p.id,p.title])],key=fm+JSON.stringify(opts);
   if(sel.dataset.k!==key){const v=sel.value;sel.innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');sel.dataset.k=key;if(v&&opts.some(o=>o[0]===v))sel.value=v;$('#psubL').textContent=fm==='study'?'Studying':'Working on'}
-  const today=dk(new Date()),lg=S.pomo.log.filter(x=>x.d===today);$('#pdots').innerHTML=Array.from({length:Math.max(4,lg.length)},(_,i)=>`<i class="${i<lg.length?'f':''}"></i>`).join('');
+  const today=dk(new Date()),lg=S.pomo.log.filter(x=>x.d===today);
+  // estimated Pomodoros: how many you plan for what you're working on; dots fill with today's finished ones for it
+  const est=pestN(),sv=psubVal(),mine=lg.filter(x=>sv.p?x.p===sv.p:!x.p&&x.s===sv.s).length,left=Math.max(0,est-mine);
+  $('#pestN').textContent=est;$('#pestDn').disabled=est<=1;$('#pestUp').disabled=est>=16;
+  $('#pdots').innerHTML=Array.from({length:Math.max(est,mine)},(_,i)=>`<i class="${i<mine?'f':''}"></i>`).join('');
+  let ptx='';if(!left)ptx=`All ${est} done for ${sv.s}`;else{const cur=Math.max(0,P.left)/60+(P.m==='focus'?0:25),rest=left-1;let br=0;for(let i=1;i<=rest;i++)br+=(P.count+i)%4?5:15;const tot=cur+rest*25+br;ptx=`${left} to go · about ${hm(Math.round(tot))} with breaks · done around ${fT(new Date(Date.now()+tot*6e4))}`}
+  $('#pestTxt').textContent=ptx;
   $('#plog').textContent=lg.length?`${lg.length} focus session${lg.length>1?'s':''} today · ${lg.reduce((n,x)=>n+x.min,0)} min`:'No focus sessions yet today';
   const c=$('#pchip');c.classList.toggle('on',P.run);c.textContent=`${t} ${PM[P.m][1]}`;const pc=$('#pPomo');if(pc){pc.classList.toggle('on',P.run&&!tmr);pc.textContent=t}
   // browser tab shows "Maxi | 24:13" while the timer runs
@@ -2771,11 +2793,14 @@ function renderPomo(){
 function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.4);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.45)})}catch(e){}}
 // what the timer is for: {s: name shown and logged, p: project id or undefined}
 function psubVal(){const sel=$('#psub'),v=sel.value||'',o=sel.selectedOptions&&sel.selectedOptions[0];return v.startsWith('p:')?{s:o?o.textContent:'Focus',p:v.slice(2)}:{s:v||'General review'}}
+const pestN=()=>Math.max(1,Math.min(16,S.pomo.est||4));
+$('#pestUp').onclick=()=>{S.pomo.est=Math.min(16,pestN()+1);save();renderPomo()};$('#pestDn').onclick=()=>{S.pomo.est=Math.max(1,pestN()-1);save();renderPomo()};
 function setMode(m){P={...P,m,left:PM[m][0]*60,run:false};renderPomo()}
-function finish(){
+function finish(){let fin='';
   if(P.m==='focus'){P.count++;trk('pomo_done',{full:focusOn?1:0});const{s:sub,p:pj}=psubVal(),lg={d:dk(new Date()),min:25,s:sub};if(pj)lg.p=pj;S.pomo.log.push(lg);
+    if(S.pomo.log.filter(x=>x.d===lg.d&&(pj?x.p===pj:!x.p&&x.s===sub)).length===pestN())fin=`That's all ${pestN()} Pomodoros for ${sub}. Nice work!`;
     if(pcalOn()){const e=new Date(),s=new Date(+e-25*6e4),ev={id:uid(),title:(pj?'Focus: ':'Pomodoro: ')+sub,label:pj?focusLabel():studyLabel(),start:iso(s),end:iso(e)};if(pj){ev.proj=pj;lg.c=1}S.events.push(ev)}save();setMode(P.count%4?'short':'long')}
-  else setMode('focus');chime();toast(P.m==='focus'?'Break over. Ready to focus?':'Nice work. Take a break.');if(view==='planner'||view==='study')render();
+  else setMode('focus');chime();toast(P.m==='focus'?'Break over. Ready to focus?':fin||'Nice work. Take a break.');if(view==='planner'||view==='study')render();
 }
 setInterval(()=>{if(!P.run)return;P.left=(P.end-Date.now())/1000;if(P.left<=0){P.run=false;finish()}renderPomo()},250);
 $('#pgo').onclick=()=>{if(P.run){P.run=false;P.left=(P.end-Date.now())/1000}else{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}P.run=true;P.end=Date.now()+P.left*1000}renderPomo()};
@@ -3408,7 +3433,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15c';
+const APP_V='2026.12.15d';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

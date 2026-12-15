@@ -334,7 +334,7 @@ button{cursor:pointer}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
 .dots{display:flex;gap:6px;justify-content:center}
 .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.dots i.f{background:#7c4dff}
+.dots i.f{background:#7c4dff}.dots i.hf{width:7px;border-radius:6px}
 .dots{flex-wrap:wrap;max-width:300px}
 .pest{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(320px,100%);font-size:13px;font-weight:650;color:var(--soft)}
 .stp{display:flex;align-items:center;gap:4px}.stp b{min-width:34px;text-align:center;font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -2776,7 +2776,8 @@ const PM={focus:[25,'Focus'],short:[5,'Short break'],long:[15,'Long break']};
 let P={m:'focus',left:1500,run:false,end:0,count:0},ac=null;
 function renderPomo(){
   $$('#pmode button').forEach(b=>b.classList.toggle('on',b.dataset.p===P.m));
-  const tot=PM[P.m][0]*60,l=Math.max(0,P.left),t=`${pad(Math.floor(l/60))}:${pad(Math.floor(l%60))}`;
+  if(P.m==='focus'&&!P.run&&P.left>=(P.len||1500)-.5){const fl=focLen();if(fl!==(P.len||1500)){P.len=fl;P.left=fl}}
+  const tot=P.len||PM[P.m][0]*60,l=Math.max(0,P.left),t=`${pad(Math.floor(l/60))}:${pad(Math.floor(l%60))}`;
   $('#ptime').textContent=t;$('#plabel').textContent=PM[P.m][1];$('#arc').style.strokeDashoffset=553*(1-l/tot);$('#arc').style.stroke=P.m==='focus'?'#7c4dff':'#12a08a';
   $('#pgo').textContent=P.run?'Pause':(l<tot?'Resume':'Start');
   if(focusOn){$('#ftime').textContent=t;$('#flabel').textContent=PM[P.m][1];$('#farc').style.strokeDashoffset=565.5*(1-l/tot);$('#fgo').textContent=$('#pgo').textContent;const br=P.m!=='focus';$('#fsub').firstChild.textContent=br?'Up next':focMode()==='study'?'Studying':'Working on';$('#fsubj').textContent=psubVal().s}
@@ -2785,10 +2786,11 @@ function renderPomo(){
   if(sel.dataset.k!==key){const v=sel.value;sel.innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');sel.dataset.k=key;if(v&&opts.some(o=>o[0]===v))sel.value=v;$('#psubL').textContent=fm==='study'?'Studying':'Working on'}
   const today=dk(new Date()),lg=S.pomo.log.filter(x=>x.d===today);
   // estimated Pomodoros: how many you plan for what you're working on; dots fill with today's finished ones for it
-  const est=pestN(),sv=psubVal(),mine=lg.filter(x=>sv.p?x.p===sv.p:!x.p&&x.s===sv.s).length,left=Math.max(0,est-mine);
-  $('#pestN').textContent=est;$('#pestDn').disabled=est<=1;$('#pestUp').disabled=est>=16;
-  $('#pdots').innerHTML=Array.from({length:Math.max(est,mine)},(_,i)=>`<i class="${i<mine?'f':''}"></i>`).join('');
-  let ptx='';if(!left)ptx=`All ${est} done for ${sv.s}`;else{const cur=Math.max(0,P.left)/60+(P.m==='focus'?0:25),rest=left-1;let br=0;for(let i=1;i<=rest;i++)br+=(P.count+i)%4?5:15;const tot=cur+rest*25+br;ptx=`${left} to go · about ${hm(Math.round(tot))} with breaks · done around ${fT(new Date(Date.now()+tot*6e4))}`}
+  // estimated Pomodoros (halves allowed): dots fill with today's finished rounds for what's picked; a half round is a shorter last timer
+  const est=pestN(),sv=psubVal(),mine=pomoDone(),left=Math.max(0,est-mine);
+  $('#pestN').textContent=pn(est);$('#pestDn').disabled=est<=.5;$('#pestUp').disabled=est>=16;
+  $('#pdots').innerHTML=Array.from({length:Math.ceil(Math.max(est,mine)-1e-9)},(_,i)=>{const f=Math.max(0,Math.min(1,mine-i)),half=i===Math.floor(est)&&est%1&&mine<=est;return `<i class="${half?'hf':''}" style="background:linear-gradient(90deg,#7c4dff ${f*100}%,var(--line) 0)"></i>`}).join('');
+  let ptx='';if(left<.01)ptx=`All ${pn(est)} done for ${sv.s}`;else{const inF=P.m==='focus',fm=left*25-(inF?((P.len||1500)-Math.max(0,P.left))/60:0),gaps=Math.ceil(left-1e-9)-(inF?1:0);let br=inF?0:Math.max(0,P.left)/60;for(let i=1;i<=gaps;i++)br+=(P.count+i)%4?5:15;if(!inF)br-=(P.count%4?5:15);const tot=Math.max(1,fm+br);ptx=`${pn(+left.toFixed(2))} to go · about ${hm(Math.round(tot))} with breaks · done around ${fT(new Date(Date.now()+tot*6e4))}`}
   $('#pestTxt').textContent=ptx;
   $('#plog').textContent=lg.length?`${lg.length} focus session${lg.length>1?'s':''} today · ${lg.reduce((n,x)=>n+x.min,0)} min`:'No focus sessions yet today';
   const c=$('#pchip');c.classList.toggle('on',P.run);c.textContent=`${t} ${PM[P.m][1]}`;const pc=$('#pPomo');if(pc){pc.classList.toggle('on',P.run&&!tmr);pc.textContent=t}
@@ -2798,13 +2800,20 @@ function renderPomo(){
 function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.4);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.45)})}catch(e){}}
 // what the timer is for: {s: name shown and logged, p: project id or undefined}
 function psubVal(){const sel=$('#psub'),v=sel.value||'',o=sel.selectedOptions&&sel.selectedOptions[0];return v.startsWith('p:')?{s:o?o.textContent:'Focus',p:v.slice(2)}:{s:v||'General review'}}
-const pestN=()=>Math.max(1,Math.min(16,S.pomo.est||4));
-$('#pestUp').onclick=()=>{S.pomo.est=Math.min(16,pestN()+1);save();renderPomo()};$('#pestDn').onclick=()=>{S.pomo.est=Math.max(1,pestN()-1);save();renderPomo()};
-function setMode(m){P={...P,m,left:PM[m][0]*60,run:false};renderPomo()}
+const pestN=()=>Math.max(.5,Math.min(16,Math.round((S.pomo.est||4)*2)/2));
+const pn=n=>String(+(+n).toFixed(2));
+// rounds finished today for what's picked (a 12.5-minute round counts as half)
+function pomoDone(){const t=dk(new Date()),sv=psubVal();return S.pomo.log.filter(x=>x.d===t&&(sv.p?x.p===sv.p:!x.p&&x.s===sv.s)).reduce((n,x)=>n+(x.min||25)/25,0)}
+// next focus round: 25 minutes, or what's left of the estimate when that's less (a half round = 12½ minutes)
+function focLen(){const left=pestN()-pomoDone();return Math.round((left>.01&&left<1?left*25:25)*60)}
+function pestRe(){if(P.m==='focus'&&!P.run&&P.left>=(P.len||1500)-.5)setMode('focus');else renderPomo()}
+$('#pestUp').onclick=()=>{S.pomo.est=Math.min(16,pestN()+.5);save();pestRe()};$('#pestDn').onclick=()=>{S.pomo.est=Math.max(.5,pestN()-.5);save();pestRe()};
+$('#psub').addEventListener('change',pestRe);
+function setMode(m){const len=m==='focus'?focLen():PM[m][0]*60;P={...P,m,len,left:len,run:false};renderPomo()}
 function finish(){let fin='';
-  if(P.m==='focus'){P.count++;trk('pomo_done',{full:focusOn?1:0});const{s:sub,p:pj}=psubVal(),lg={d:dk(new Date()),min:25,s:sub};if(pj)lg.p=pj;S.pomo.log.push(lg);
-    if(S.pomo.log.filter(x=>x.d===lg.d&&(pj?x.p===pj:!x.p&&x.s===sub)).length===pestN())fin=`That's all ${pestN()} Pomodoros for ${sub}. Nice work!`;
-    if(pcalOn()){const e=new Date(),s=new Date(+e-25*6e4),ev={id:uid(),title:(pj?'Focus: ':'Pomodoro: ')+sub,label:pj?focusLabel():studyLabel(),start:iso(s),end:iso(e)};if(pj){ev.proj=pj;lg.c=1}S.events.push(ev)}save();setMode(P.count%4?'short':'long')}
+  if(P.m==='focus'){P.count++;trk('pomo_done',{full:focusOn?1:0});const{s:sub,p:pj}=psubVal(),lg={d:dk(new Date()),min:+((P.len||1500)/60).toFixed(1),s:sub};if(pj)lg.p=pj;const was=pomoDone();S.pomo.log.push(lg);
+    if(was<pestN()-.01&&pomoDone()>=pestN()-.01)fin=`That's all ${pn(pestN())} Pomodoros for ${sub}. Nice work!`;
+    if(pcalOn()){const e=new Date(),s=new Date(+e-lg.min*6e4),ev={id:uid(),title:(pj?'Focus: ':'Pomodoro: ')+sub,label:pj?focusLabel():studyLabel(),start:iso(s),end:iso(e)};if(pj){ev.proj=pj;lg.c=1}S.events.push(ev)}save();setMode(P.count%4?'short':'long')}
   else setMode('focus');chime();toast(P.m==='focus'?'Break over. Ready to focus?':fin||'Nice work. Take a break.');if(view==='planner'||view==='study')render();
 }
 setInterval(()=>{if(!P.run)return;P.left=(P.end-Date.now())/1000;if(P.left<=0){P.run=false;finish()}renderPomo()},250);
@@ -3446,7 +3455,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15e';
+const APP_V='2026.12.15f';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

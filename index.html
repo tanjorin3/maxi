@@ -771,7 +771,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .modal.pl .fld{margin-top:12px}.modal.pl .mrow{display:flex;gap:8px;margin-top:16px}
 .pplsw{display:flex;align-items:center;gap:4px;height:34px;padding:0 8px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);margin-left:4px}.pplsw .pldot{box-shadow:none}
 .phone .plban{margin:0 0 10px}.phone .plban small{display:none}
-#eSend svg,#shFriend svg,#plSend svg{margin-right:6px;vertical-align:-3px}
+#eSend svg,#eCopy svg,#shFriend svg,#plSend svg{margin-right:6px;vertical-align:-3px}
 .cper.cgo{cursor:pointer;border-radius:12px}.cper.cgo:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}.cper .cun{min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:#ff5a3c;color:#fff;font:800 12.5px/22px Figtree,system-ui,sans-serif;text-align:center;align-self:center}
 .cthead{display:flex;align-items:center;gap:12px;padding:12px 14px}.cthead .av{width:44px;height:44px;font-size:22px}.cthead .pci{flex:1;min-width:0}.cthead b{display:block;font-size:17px}.cthead .ph{color:var(--soft);font-weight:600;font-size:14px}
 .phone .cthead .back{display:none}.cthead .back{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
@@ -1736,7 +1736,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <label class="fld" for="eNotes">Notes<textarea id="eNotes"></textarea></label>
   <div class="etasks" id="eTasksW" hidden><div class="fld" style="margin:0">Tasks for this shift</div><div id="eTasks"></div><input class="in" id="eTaskNew" placeholder="Add a task, then press Enter" maxlength="120" enterkeyhint="done" aria-label="Add a task"></div>
   <p class="note" id="eSeries" hidden>This event repeats: changes here apply to every one. To change just one, hold it on the calendar and move it.</p>
-  <div class="mrow"><button type="button" class="btn" id="eDel" style="color:#d9480f">Delete</button><button type="button" class="btn" id="eSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send</button><span style="margin-right:auto"></span><button type="button" class="btn" id="eCancel">Cancel</button><button class="btn pri" type="submit">Save</button></div>
+  <div class="mrow"><button type="button" class="btn" id="eDel" style="color:#d9480f">Delete</button><button type="button" class="btn" id="eSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send</button><button type="button" class="btn" id="eCopy" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>Copy to…</button><span style="margin-right:auto"></span><button type="button" class="btn" id="eCancel">Cancel</button><button class="btn pri" type="submit">Save</button></div>
 </form></div>
 
 <div class="scrim" id="rpScrim"><div class="modal" style="width:min(400px,100%)" role="dialog" aria-labelledby="rpH">
@@ -2444,7 +2444,7 @@ function openEv(id,at){
   $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);eS0=tk(s);eNextChk();$('#eDue').checked=!!e?.due;
   const r=e?.repeat;$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
   $('#eUntil').value=r?.until||dk(addD(s,70));$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
-  $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();$('#evScrim').classList.add('on');setTimeout(()=>$('#eTitle').focus(),50);
+  $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eCopy').hidden=!e||!PLN.on||!SETS().length;$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();$('#evScrim').classList.add('on');setTimeout(()=>$('#eTitle').focus(),50);
 }
 // Label dropdown on the event form ends with "+ New label…", which opens a small row to name it right there.
 let evLabPrev=null,nlCol=null;
@@ -3504,7 +3504,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15o';
+const APP_V='2026.12.15p';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4107,6 +4107,20 @@ $('#plLeave').onclick=()=>{const x=plEd;if(!x||!x.sp)return;const own=spOwn(x.id
     let r;try{r=await sb.rpc('splan_leave',{sid:x.id})}catch(e){r={error:e}}if(r.error){toast('Couldn\'t reach maxi. Try again.');return}
     spDrop(x.id);save();$('#plEdScrim').classList.remove('on');render();trk(own?'splan_stop':'splan_leave');toast(own?'Stopped sharing '+x.name:'You left '+x.name)})};
 setInterval(()=>{if(!RT_OK&&dbUser&&!document.hidden)spAll()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dbUser)spAll()});
+/* Copy an event to another planner (Dec 15 2026, owner). The copy keeps its times, repeat, place and notes. Its label is
+   matched by name in the other planner, or copied there with the same name and color. */
+function evCopyTo(e,T){const from=e.pl||'';if(T===from)return;const old=JSON.stringify({events:S.events,labels:S.labels});
+  const l=S.labels.find(x=>x.id===e.label);let lid='';
+  if(l){let x=S.labels.find(y=>(y.pl||'')===T&&y.name.toLowerCase()===l.name.toLowerCase());if(!x){x={id:uid(),name:l.name,color:l.color,rate:T?0:l.rate||0,track:T?false:!!l.track,...(T?{pl:T}:{})};S.labels.push(x)}lid=x.id}
+  const c=JSON.parse(JSON.stringify(e));['cal','uid','goal','proj','xo','tdone','pl'].forEach(k=>delete c[k]);if(c.src==='ics'||c.src==='canvas')delete c.src;
+  Object.assign(c,{id:uid(),label:lid},T?{pl:T}:{});S.events.push(c);save();render();trk('event_copy',{to:T?'set':'main'});
+  const nm=T?(plOf(T)||{}).name||'that planner':'your main planner';
+  toast('Copied to '+nm,()=>{const o=JSON.parse(old);S.events=o.events;S.labels=o.labels;save();render()})}
+$('#eCopy').onclick=()=>{const e=editing;if(!e)return;const from=e.pl||'';const opts=[['','Main planner','var(--cover)'],...SETS().map(x=>[x.id,x.name,x.color])].filter(o=>o[0]!==from);
+  $('#sfH').textContent='Copy to another planner';$('#sfSub').textContent='“'+e.title+'” stays here too. Changing one later won\'t change the other.';
+  $('#sfList').innerHTML=opts.map(([id,n,c])=>`<button type="button" data-cpy="${esc(id)}"><i class="pldot" style="--pc:${esc(c)};box-shadow:none"></i><span>${esc(n)}${id&&plOf(id).sp?`<small>${SPI} Shared</small>`:''}</span></button>`).join('');
+  $('#sfList').onclick=ev=>{const b=ev.target.closest('[data-cpy]');if(!b)return;$('#sfList').onclick=null;$('#sfScrim').classList.remove('on');$('#evScrim').classList.remove('on');evCopyTo(e,b.dataset.cpy)};
+  $('#sfScrim').classList.add('on')};
 async function startCloud(u){
   document.querySelectorAll('#home [data-auth=up]').forEach(b=>b.textContent='Open my planner');document.querySelectorAll('#home [data-auth=in]').forEach(b=>b.hidden=true);
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}

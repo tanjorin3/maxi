@@ -154,6 +154,7 @@ button{cursor:pointer}
 .pchip.on{display:inline-flex}
 .mnav{display:none;gap:4px;padding:0 16px 8px;overflow-x:auto}
 .mnav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:650;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+.mnav .mpl{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;background:var(--paper);border:1.5px solid var(--line);white-space:nowrap;max-width:220px;cursor:pointer}.mnav .mpl span{overflow:hidden;text-overflow:ellipsis}.mnav .mpl .pldot{box-shadow:none}
 .mnav a.on{background:var(--cover);color:#fff;border-color:var(--cover)}
 .top{grid-row:1}.mnav{grid-row:2}.content{grid-row:3;overflow:auto;min-height:0;padding:0 max(18px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) 18px;position:relative}
 .view{display:none}.view.on{display:block}
@@ -737,6 +738,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .csoon{background:color-mix(in srgb,var(--paper) 70%,var(--line))}.csoon ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}.csoon li b{display:block;font-size:15px}.csoon li span{color:var(--soft);font-size:14px}
 .btn.cdanger{color:#d9480f}
 .phone .cper{flex-wrap:wrap}.phone .cper .cact{width:100%;justify-content:flex-start;padding-left:62px}
+.pldot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--onc) 35%,transparent)}
+.plsw{display:flex;align-items:center;gap:8px;width:100%;margin:2px 0 10px;padding:9px 12px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--onc) 30%,transparent);background:color-mix(in srgb,var(--onc) 10%,transparent);color:var(--onc);font-family:inherit;font-weight:700;font-size:14.5px;line-height:1.2;cursor:pointer;min-height:42px;text-align:left}
+.plsw span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slim .plsw{justify-content:center;padding:9px 0}.slim .plsw span,.slim .plsw svg{display:none}
+.plban{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px 10px 16px;border-radius:14px;background:color-mix(in srgb,var(--pc) 14%,var(--paper));border:1.5px solid color-mix(in srgb,var(--pc) 45%,transparent)}
+.plban .pldot{width:14px;height:14px;box-shadow:none}.plban span{flex:1;min-width:0}.plban b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plban small{display:block;color:var(--soft);font-size:12.5px;font-weight:600}.plban .btn{min-height:40px;flex:none}
+.pllist{display:grid;gap:8px;margin:12px 0 4px}.plrow{display:flex;align-items:center;gap:8px}
+.plrow>button.plpick{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:15.5px;line-height:1.2;text-align:left;cursor:pointer;min-width:0}
+.plrow>button.plpick span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plrow>button.plpick small{display:block;font-weight:600;font-size:12.5px;color:var(--soft)}
+.plrow>button.plpick[aria-current=true]{border-color:var(--acctext,#2443c9);background:color-mix(in srgb,var(--acctext,#2443c9) 10%,var(--paper))}.plrow>button.plpick[aria-current=true]::after{content:"✓";color:var(--acctext,#2443c9);font-weight:800}
+.plpick .pldot,.pllabs .pldot{box-shadow:none}.plrow .ib{flex:none;width:44px;height:44px}
+.plcols{display:flex;flex-wrap:wrap;gap:8px}.plcols button{width:36px;height:36px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--line);cursor:pointer}.plcols button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.plhint{font-weight:500;color:var(--soft)}.pllabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.pllabs button{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:650;font-size:14.5px;line-height:1;cursor:pointer}
+.pllabs button[aria-pressed=true]{border-color:var(--acctext,#2443c9);background:color-mix(in srgb,var(--acctext,#2443c9) 12%,var(--paper))}.pllabs button[aria-pressed=true]::after{content:"✓";color:var(--acctext,#2443c9);font-weight:800}
+.modal.pl .fld{margin-top:12px}.modal.pl .mrow{display:flex;gap:8px;margin-top:16px}
+.pplsw{display:flex;align-items:center;gap:4px;height:34px;padding:0 8px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);margin-left:4px}.pplsw .pldot{box-shadow:none}
+.phone .plban{margin:0 0 10px}.phone .plban small{display:none}
 #tosScrim{z-index:95}.asoc{display:grid;gap:10px}.asoc[hidden]{display:none}
 .aor{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;font-weight:600;margin:-2px 0}.aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--line)}
 .soc{height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650;font-size:16px;border:1px solid transparent;cursor:pointer}.soc[hidden]{display:none}.soc:disabled{opacity:.6}
@@ -1069,6 +1086,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="app" id="app">
   <aside class="side">
     <div class="brand"><button class="logo" id="sideTog" aria-label="Collapse sidebar" title="Collapse sidebar"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg></button><span>max<span class="i">i</span></span></div>
+    <button type="button" class="plsw" id="plBtn" hidden aria-haspopup="dialog"><i class="pldot"></i><span id="plName">Main planner</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <nav class="nav" id="nav">
       <a href="#day" data-v="planner"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Planner</span></a>
       <a href="#study" data-v="study"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="stuN">Study</span></a>
@@ -1086,6 +1104,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <header class="ptop" id="ptop">
       <button class="back" id="pBack" aria-label="Back" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <h1 id="pTitle">Today</h1>
+      <button type="button" class="pplsw" id="pPlBtn" hidden aria-label="Switch planner"><i class="pldot"></i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <button class="pchip" id="pPomo" aria-label="Timer running"></button>
       <button class="pill" id="pToday" hidden>Today</button>
       <button class="ib" id="pShare" aria-label="Share as a picture" title="Share as a picture"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
@@ -1111,11 +1130,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div class="hdf"><button type="button" class="btn" id="hdAll">See the whole guide</button><button type="button" class="btn pri" id="hdOk">Got it</button></div>
       </div>
     </div>
-    <nav class="mnav" id="mnav"><a href="#day" data-v="planner">Planner</a><a href="#study" data-v="study" class="stuN">Study</a><a href="#money" data-v="money">Money</a><a href="#import" data-v="import">Import</a><a href="#style" data-v="style">Personalize</a><a href="#circles" data-v="circles" id="mnavCirc" hidden>Circles</a><a href="#prefs" data-v="prefs">Settings</a></nav>
+    <nav class="mnav" id="mnav"><button type="button" class="mpl" id="mPlBtn" hidden aria-label="Switch planner"><i class="pldot"></i><span id="mPlName">Main planner</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#day" data-v="planner">Planner</a><a href="#study" data-v="study" class="stuN">Study</a><a href="#money" data-v="money">Money</a><a href="#import" data-v="import">Import</a><a href="#style" data-v="style">Personalize</a><a href="#circles" data-v="circles" id="mnavCirc" hidden>Circles</a><a href="#prefs" data-v="prefs">Settings</a></nav>
     <div class="sampnote" id="sampNote" hidden role="note"><div><b>This is sample data.</b> <span id="sampHow">It's a pretend week to show how maxi works.</span></div><button class="btn pri" id="sampGo">Clear it</button><button class="x" id="sampX" aria-label="Hide this note">×</button></div>
     <div class="scrim" id="sampScrim"><div class="modal sampcard" role="dialog" aria-modal="true" aria-labelledby="sampH"><div class="samptag">Sample week</div><h2 id="sampH">This planner is just an example</h2><p class="sub">Every class, shift and to-do you see here is made up, so you can look around and see how maxi works. When you're ready, clear it and start your own planner. Your labels stay so you can rename them.</p><div class="sampbtns"><button class="btn pri" id="sampClear">Clear sample data</button><button class="btn" id="sampLook">Look around first</button></div></div></div>
     <div class="content">
       <section class="view" id="v-planner">
+        <div class="plban" id="plBan" hidden><i class="pldot"></i><span><b id="plBanName"></b><small>A separate planner. Your main planner isn't changed.</small></span><button type="button" class="btn" id="plBanEdit">Edit</button><button type="button" class="btn" id="plBanBack">Back to main</button></div>
         <div class="spread" id="spread"><div id="pages"></div><canvas class="ink" id="ink"></canvas></div>
         <div class="inkbar" id="inkbar">
           <button class="tool on" data-tool="pen" title="Pen" aria-label="Pen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
@@ -1745,6 +1765,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="shfree"><span>Free <span class="shlong">time </span>between</span><select id="shFrom" aria-label="Free time starts"></select><span>and</span><select id="shTo" aria-label="Free time ends"></select></div>
   <div class="mrow"><button type="button" class="btn" id="shSave">Save picture</button><button type="button" class="btn pri" id="shGo" hidden>Save or share</button></div>
 </div></div>
+<div class="scrim" id="plScrim"><div class="modal pl" role="dialog" aria-labelledby="plH" style="width:min(440px,100%)"><h2 id="plH">Your planners</h2><p class="sub">Each planner has its own events, to-dos, labels and pages. Study, Money and Import use your main planner.</p><div class="pllist" id="plList"></div><div class="mrow"><button class="btn" id="plClose">Done</button><button class="btn pri" id="plNew">+ New planner</button></div></div></div>
+<div class="scrim" id="plEdScrim"><form class="modal pl" id="plForm" role="dialog" aria-labelledby="plEdH" style="width:min(460px,100%)" autocomplete="off"><h2 id="plEdH">New planner</h2><p class="sub" id="plEdSub">For a trip, a move, an event or a project. It stays separate, so your main planner doesn't change.</p>
+<label class="fld">Name<input id="plNm" maxlength="40" placeholder="Spring break trip" required></label>
+<div class="fld"><span>Color</span><div class="plcols" id="plCols"></div></div>
+<div class="fld" id="plLabW"><span>Bring in labels from your main planner</span><small class="plhint">None are picked to start. Picked labels are copied, so changing them here won't change your main planner.</small><div class="pllabs" id="plLabs"></div></div>
+<p class="status" id="plMsg"></p>
+<div class="mrow"><button type="button" class="btn cdanger" id="plDel" hidden>Delete planner</button><span style="flex:1"></span><button type="button" class="btn" id="plNo">Cancel</button><button class="btn pri" id="plGo">Create</button></div></form></div>
 <div class="scrim" id="cfScrim"><div class="modal" style="width:min(400px,100%)"><h2 id="cfTxt"></h2><div class="mrow"><button class="btn" id="cfNo">Cancel</button><button class="btn pri" id="cfYes">Yes</button></div></div></div>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn" hidden>Undo</button></div>
 
@@ -1901,9 +1928,10 @@ function loadInk(k){if(!db||!dbUser||inkLoaded.has(k))return;inkLoaded.add(k);db
 /* ---------- events ---------- */
 const lab=id=>S.labels.find(l=>l.id===id)||{id,name:'Other',color:'#888',rate:0};
 function occ(a,b,all){ // occurrences overlapping [a,b)
-  const out=[];
+  const out=[],pv=PLV();
   for(const e of S.events){
     if(!all&&S.hidden.includes(e.label))continue;
+    if((e.pl||'')!==pv)continue;
     const s0=pd(e.start),e0=pd(e.end||e.start),dur=e0-s0;
     const push=s=>{const en=new Date(+s+dur);if((e.due?s>=a&&s<b:s<b&&en>a))out.push({ev:e,s,e:en,c:lab(e.label).color})};
     if(e.repeat){const sk=e.repeat.skip;for(const s of reps(e.repeat,s0,new Date(a-dur),b))if(!sk||!sk.includes(dk(s)))push(s)}
@@ -1939,6 +1967,14 @@ function hoursBy(a,b){const r={};for(const o of occ(a,b,true)){if(!timed(o))cont
 
 /* ---------- routing ---------- */
 // Circles (Dec 15 2026): switched on per account (Supabase feature_access, my_features()); everyone else keeps the grayed Coming soon row.
+// Separate planners (Dec 15 2026, owner's request; on for accounts with the 'planners' feature). S.sets lists them; events and labels
+// that belong to one carry pl:<setId>; their to-dos live in S.pdays[setId][date]. The main planner is everything without pl.
+// PL (this device, maxi.pl) is the planner you're in; Study, Money and Import always use the main planner (PLV()).
+const PLN={on:false};let PL='';try{PL=localStorage.getItem('maxi.pl')||''}catch(e){}
+const SETS=()=>S.sets||(S.sets=[]);
+function PLV(){return PL&&PLN.on&&!['study','money','import'].includes(view)&&(S.sets||[]).some(x=>x.id===PL)?PL:''}
+const inPL=x=>(x.pl||'')===PLV(),LABS=()=>S.labels.filter(inPL),MLABS=()=>S.labels.filter(l=>!l.pl);
+function DAYS(){const v=PLV();if(!v)return S.days;S.pdays=S.pdays||{};return S.pdays[v]=S.pdays[v]||{}}
 const CIR={on:false,list:[],t:0,busy:false,res:null,msg:'',sure:null};
 let view='planner',mode='day',cur=sod(new Date()),miniM=new Date(cur.getFullYear(),cur.getMonth(),1);
 function route(){const h=location.hash.slice(1);tmr=false;if(['day','week','month'].includes(h)){view='planner';mode=h;if(h!=='day')calMode=h}else if(['study','money','import','prefs','privacy','style'].includes(h))view=h;else if(h==='circles'){view=CIR.on?'circles':'planner'}else if(h==='timer'){view='study';tmr=PH}else if(h==='more'){view=PH?'more':'prefs'}else{view='planner'}render();if(PH)$('.content').scrollTop=0;trkView()}
@@ -2034,7 +2070,7 @@ function render(){
   $$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   $('#clearSample').hidden=!S.sample;
   sampNote();
-  renderSide();
+  renderSide();plUI();
   if(view==='planner'){renderPlanner();tdFitAll()}
   if(view==='study')renderStudy();
   if(view==='money')renderMoney();
@@ -2072,7 +2108,7 @@ function renderSide(){
   for(let i=0;i<42;i++){const d=addD(st,i),k=dk(d);h+=`<button data-day="${k}" class="${d.getMonth()!==m?'o ':''}${k===t?'t ':''}${k===sel?'s':''}">${d.getDate()}</button>`}
   $('#mini').innerHTML=h;
   const M=mon(new Date()),hb=hoursBy(M,addD(M,7));
-  $('#labs').innerHTML=S.labels.map(l=>`<button class="lab ${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" title="Show or hide"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span><em>${hb[l.id]?fH(hb[l.id]):''}</em></button>`).join('');
+  $('#labs').innerHTML=LABS().map(l=>`<button class="lab ${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" title="Show or hide"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span><em>${hb[l.id]?fH(hb[l.id]):''}</em></button>`).join('');
 }
 
 /* ---------- planner ---------- */
@@ -2147,7 +2183,7 @@ function monthView(pg){
 const cv=$('#ink'),cx=cv.getContext('2d');
 let tool='pen',penW=3.5,penC='ink',writing=false,stroke=null,redo={};
 const INKC=[['ink','var(--ink)'],['#2443c9','#2443c9'],['#e0467c','#e0467c'],['#12a08a','#12a08a'],['#f08c00','#f08c00']],HLC=['#ffd60a','#ff8fab','#7ee8c7','#9ec5ff'];
-const inkKey=()=>mode==='week'?'w:'+dk(mon(cur)):mode==='month'?'m:'+dk(new Date(cur.getFullYear(),cur.getMonth(),1)):'d:'+dk(cur);
+const inkKey=()=>(PLV()?'p'+PLV()+'.':'')+(mode==='week'?'w:'+dk(mon(cur)):mode==='month'?'m:'+dk(new Date(cur.getFullYear(),cur.getMonth(),1)):'d:'+dk(cur));
 function swatches(){const list=tool==='hl'?HLC.map(c=>[c,c]):INKC;if(!list.find(x=>x[0]===penC))penC=list[0][0];$('#sws').innerHTML=list.map(([v,c])=>`<button class="sw ${v===penC?'on':''}" data-c="${v}" style="background:${c}" aria-label="Color"></button>`).join('')}
 function sizeInk(){const r=$('#spread'),w=r.clientWidth,h=Math.max(r.clientHeight,$('#pages').scrollHeight),dpr=devicePixelRatio||1;cv.style.height=h+'px';cv.width=w*dpr;cv.height=h*dpr;drawInk()}
 function inkColor(c){return c==='ink'?getComputedStyle(document.body).color:c}
@@ -2266,12 +2302,12 @@ function dApply(ev,os,ns,ne){
   $('#rpAll').onclick=()=>{close();all();save();render();toast(what+' (all of them)',undo)};
   $('#rpNo').onclick=()=>{close();render()};
 }
-function dayRec(){const k=dk(cur);if(!S.days[k])S.days[k]={todo:[]};return S.days[k]}
+function dayRec(){const k=dk(cur),D=DAYS();if(!D[k])D[k]={todo:[]};return D[k]}
 /* To-dos. Flagged ones (p, the red !!) carry forward: they show on every later day until checked off.
    Checking a flagged one stores the day it was done (dd), so earlier days still show it open and later days drop it. */
-function todoRows(k){const rows=[];
-  for(const kk of Object.keys(S.days).filter(x=>x<k).sort())(S.days[kk].todo||[]).forEach((x,i)=>{if(x.p&&(!x.d||(x.dd||kk)>=k))rows.push({k:kk,i,x,c:1,done:x.d&&(x.dd||kk)<=k})});
-  ((S.days[k]||{}).todo||[]).forEach((x,i)=>rows.push({k,i,x,done:x.d&&(!x.p||(x.dd||k)<=k)}));return rows}
+function todoRows(k){const rows=[],D=DAYS();
+  for(const kk of Object.keys(D).filter(x=>x<k).sort())(D[kk].todo||[]).forEach((x,i)=>{if(x.p&&(!x.d||(x.dd||kk)>=k))rows.push({k:kk,i,x,c:1,done:x.d&&(x.dd||kk)<=k})});
+  ((D[k]||{}).todo||[]).forEach((x,i)=>rows.push({k,i,x,done:x.d&&(!x.p||(x.dd||k)<=k)}));return rows}
 const PIN='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
 function todoHTML(k){return todoRows(k).map(r=>{const id=r.k+'|'+r.i,x=r.x;
   return `<label class="${r.done?'done':''}${x.p?' pri':''}"><input type="checkbox" data-td="${id}" ${r.done?'checked':''}><textarea class="line-in tdt" data-tt="${id}" rows="1" enterkeyhint="done" aria-label="To-do">${esc(x.t)}</textarea>${r.c?`<small class="since">since ${MON[pd(r.k).getMonth()].slice(0,3)} ${pd(r.k).getDate()}</small>`:''}<button type="button" class="tpri${x.p?' on':''}" data-tp="${id}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Pinned: stays on your list until done':'Pin to keep on my list'}" title="${x.p?'Pinned: stays on your list each day until checked off':'Pin to keep this on my list until it’s done'}">${PIN}</button><button type="button" class="x" data-tx="${id}" aria-label="Remove">×</button></label>`}).join('')}
@@ -2279,10 +2315,10 @@ function todoHTML(k){return todoRows(k).map(r=>{const id=r.k+'|'+r.i,x=r.x;
 function tdOpen(k){const t=dk(new Date());return todoRows(k).filter(r=>!r.done&&(!r.c||k<=t)).length}
 const TDI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5"/><path d="M4.8 8.2l2.2 2.2 4.2-4.6"/></svg>';
 const tdMark=k=>{const n=tdOpen(k);return n?`<span class="tdm" title="${n} to-do${n>1?'s':''} left" aria-label="${n} to-do${n>1?'s':''} left">${TDI}${n}</span>`:''};
-function tdRef(s){const [k,i]=String(s).split('|'),list=S.days[k]&&S.days[k].todo;return list&&list[+i]?{k,i:+i,list,x:list[+i]}:null}
+function tdRef(s){const [k,i]=String(s).split('|'),D=DAYS(),list=D[k]&&D[k].todo;return list&&list[+i]?{k,i:+i,list,x:list[+i]}:null}
 function togPri(s){const r=tdRef(s);if(!r)return;const here=dk(cur);
   if(!r.x.p){r.x.p=true;delete r.x.dd;if(r.x.d)r.x.dd=r.k}
-  else if(r.k!==here){r.list.splice(r.i,1);const x={t:r.x.t,d:!!r.x.d&&(r.x.dd||r.k)<=here};if(r.x.i)x.i=r.x.i;(S.days[here]=S.days[here]||{todo:[]}).todo=(S.days[here].todo||[]);S.days[here].todo.push(x)} /* unflagging a carried one keeps it on this day only */
+  else if(r.k!==here){r.list.splice(r.i,1);const x={t:r.x.t,d:!!r.x.d&&(r.x.dd||r.k)<=here};if(r.x.i)x.i=r.x.i;const D=DAYS();(D[here]=D[here]||{todo:[]}).todo=(D[here].todo||[]);D[here].todo.push(x)} /* unflagging a carried one keeps it on this day only */
   else{r.x.p=false;delete r.x.dd}
   save();render()}
 $('#pages').addEventListener('change',e=>{const t=e.target;
@@ -2305,11 +2341,11 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,sele
 
 /* ---------- event editor ---------- */
 let editing=null;
-function labOpts(sel){return S.labels.map(l=>`<option value="${l.id}" ${l.id===sel?'selected':''}>${esc(l.name)}</option>`).join('')}
+function labOpts(sel){return LABS().map(l=>`<option value="${l.id}" ${l.id===sel?'selected':''}>${esc(l.name)}</option>`).join('')}
 function openEv(id,at){
   const e=id?S.events.find(x=>x.id===id):null;editing=e;
   const s=e?pd(e.start):at||(()=>{const d=new Date(cur);d.setHours(new Date().getHours()+1,0);return d})(),en=e?pd(e.end||e.start):new Date(+s+36e5);
-  $('#evH').textContent=e?'Edit event':'New event';$('#eTitle').value=e?.title||'';evLabOpts(e?.label||(S.labels[0]||{}).id);
+  $('#evH').textContent=e?'Edit event':'New event';$('#eTitle').value=e?.title||'';evLabOpts(e?.label||(LABS()[0]||{}).id||'');
   $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);$('#eDue').checked=!!e?.due;
   const r=e?.repeat;$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
   $('#eUntil').value=r?.until||dk(addD(s,70));$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
@@ -2320,14 +2356,14 @@ let evLabPrev=null,nlCol=null;
 function evLabOpts(sel){$('#eLabel').innerHTML=labOpts(sel)+'<option disabled>──────────</option><option value="__newlab">+ New label…</option>';evLabPrev=$('#eLabel').value;$('#eNewLab').hidden=true;$('#eNlName').value=''}
 function nlNextCol(){const used=new Set(S.labels.map(l=>l.color)),free=SW.filter(c=>!used.has(c)),list=free.length?free:SW;nlCol=list[(list.indexOf(nlCol)+1)%list.length];$('#eNlCol').style.background=nlCol}
 function nlCreate(){const nm=$('#eNlName').value.trim();if(!nm){$('#eNlName').focus();return null}
-  let l=S.labels.find(x=>x.name.toLowerCase()===nm.toLowerCase());
-  if(!l){l={id:uid(),name:nm,color:nlCol||SW[S.labels.length%SW.length],rate:0,track:/work|job|shift|clinical|volunt/i.test(nm)};S.labels.push(l);save()}
+  let l=LABS().find(x=>x.name.toLowerCase()===nm.toLowerCase());
+  if(!l){l={id:uid(),name:nm,color:nlCol||SW[S.labels.length%SW.length],rate:0,track:/work|job|shift|clinical|volunt/i.test(nm),...(PLV()?{pl:PLV()}:{})};S.labels.push(l);save()}
   evLabOpts(l.id);return l}
 $('#eLabel').onchange=()=>{if($('#eLabel').value==='__newlab'){nlCol=null;nlNextCol();$('#eNewLab').hidden=false;$('#eNlName').value='';setTimeout(()=>$('#eNlName').focus(),30)}else{evLabPrev=$('#eLabel').value;$('#eNewLab').hidden=true}};
 $('#eNlCol').onclick=nlNextCol;
 $('#eNlAdd').onclick=()=>{const l=nlCreate();if(l)toast(`Label “${l.name}” added`)};
 $('#eNlName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#eNlAdd').click()}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('#eNlX').click()}};
-$('#eNlX').onclick=()=>{$('#eNewLab').hidden=true;$('#eLabel').value=evLabPrev||(S.labels[0]||{}).id||'';};
+$('#eNlX').onclick=()=>{$('#eNewLab').hidden=true;$('#eLabel').value=evLabPrev||(LABS()[0]||{}).id||'';};
 let cDays=[];
 function syncEvForm(){const r=$('#eRep').value;$('#eUntilW').style.visibility=r?'':'hidden';$('#eEnd').disabled=$('#eDue').checked;
   $('#eCust').hidden=r!=='custom';const w=$('#eCu').value==='w';$('#eCd').hidden=!w;
@@ -2339,11 +2375,11 @@ function repOf(s){const v=$('#eRep').value;if(!v)return undefined;const r={until
   if(editing?.repeat?.skip&&editing.start===iso(s))r.skip=editing.repeat.skip;return r}
 $('#eCancel').onclick=()=>$('#evScrim').classList.remove('on');
 $('#evForm').onsubmit=e=>{e.preventDefault();
-  if($('#eLabel').value==='__newlab'){if($('#eNlName').value.trim())nlCreate();else{$('#eLabel').value=evLabPrev||(S.labels[0]||{}).id||''}}
+  if($('#eLabel').value==='__newlab'){if($('#eNlName').value.trim())nlCreate();else{$('#eLabel').value=evLabPrev||(LABS()[0]||{}).id||''}}
   const s=pd($('#eDate').value+'T'+($('#eStart').value||'09:00'));let en=pd($('#eDate').value+'T'+($('#eEnd').value||$('#eStart').value||'10:00'));if(en<=s&&!$('#eDue').checked)en=addD(en,1);
   const o={title:$('#eTitle').value.trim()||'Untitled',label:$('#eLabel').value,start:iso(s),end:$('#eDue').checked?iso(s):iso(en),due:$('#eDue').checked||undefined,allday:$('#eDue').checked&&editing&&editing.allday||undefined,repeat:repOf(s),loc:$('#eLoc').value.trim()||undefined,notes:$('#eNotes').value.trim()||undefined};
   if(!$('#eTasksW').hidden){const nv=$('#eTaskNew').value.trim();if(nv)eTk.push({i:uid(),t:nv.slice(0,120)});const tl=eTk.filter(t=>t.t.trim()).map(t=>({i:t.i,t:t.t.trim()}));o.tasks=tl.length?tl:undefined}
-  trk(editing?'event_edit':'event_add',{due:o.due?1:0,tasks:o.tasks?o.tasks.length:0,rep:o.repeat?(o.repeat.every||'week'):'',notes:o.notes?1:0,loc:o.loc?1:0,src:editing&&editing.src||''});if(editing)Object.assign(editing,o);else S.events.push({id:uid(),...o});
+  trk(editing?'event_edit':'event_add',{due:o.due?1:0,tasks:o.tasks?o.tasks.length:0,rep:o.repeat?(o.repeat.every||'week'):'',notes:o.notes?1:0,loc:o.loc?1:0,src:editing&&editing.src||''});if(editing)Object.assign(editing,o);else S.events.push({id:uid(),...o,...(PLV()?{pl:PLV()}:{})});
   $('#evScrim').classList.remove('on');save();render();toast(editing?'Event updated':'Event added');
 };
 $('#eDel').onclick=()=>{const e=editing;if(!e)return;trk('event_delete',{src:e.src||''});const i=S.events.indexOf(e);S.events.splice(i,1);$('#evScrim').classList.remove('on');save();render();toast('Deleted “'+e.title+'”',()=>{S.events.splice(i,0,e);save();render()})};
@@ -2353,7 +2389,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.scrim.on').forE
 
 /* ---------- labels ---------- */
 let swFor=null;
-function renderLabList(){$('#labList').innerHTML=S.labels.map((l,i)=>`<div class="lrow"><button class="dotc" data-sw="${i}" style="background:${esc(l.color)}" aria-label="Color"></button><input class="in" data-ln="${i}" value="${esc(l.name)}" aria-label="Label name"><input class="in" data-lr="${i}" type="number" min="0" step="0.25" value="${l.rate||''}" placeholder="$/h" aria-label="Hourly rate"><label class="chk"><input type="checkbox" data-lt="${i}" ${l.track?'checked':''}><span>Track</span></label><button class="ib" data-ld="${i}" aria-label="Delete label">×</button></div>`).join('')}
+function renderLabList(){$('#labList').innerHTML=S.labels.map((l,i)=>!inPL(l)?'':`<div class="lrow"><button class="dotc" data-sw="${i}" style="background:${esc(l.color)}" aria-label="Color"></button><input class="in" data-ln="${i}" value="${esc(l.name)}" aria-label="Label name"><input class="in" data-lr="${i}" type="number" min="0" step="0.25" value="${l.rate||''}" placeholder="$/h" aria-label="Hourly rate"><label class="chk"><input type="checkbox" data-lt="${i}" ${l.track?'checked':''}><span>Track</span></label><button class="ib" data-ld="${i}" aria-label="Delete label">×</button></div>`).join('')}
 $('#editLabels').onclick=()=>{renderLabList();$('#labSw').hidden=true;$('#labWheel').hidden=true;$('#labScrim').classList.add('on')};
 $('#labList').addEventListener('input',e=>{const t=e.target;if(t.dataset.ln)S.labels[+t.dataset.ln].name=t.value;if(t.dataset.lr)S.labels[+t.dataset.lr].rate=+t.value||0;save()});
 $('#labList').addEventListener('change',e=>{const t=e.target;if(t.dataset.lt){S.labels[+t.dataset.lt].track=t.checked;save()}});
@@ -2377,7 +2413,7 @@ $('#cwV').oninput=()=>{cw.v=+$('#cwV').value/100;cwShow()};
 $('#cwHex').oninput=()=>{const v=hex2hsv($('#cwHex').value);if(v){[cw.h,cw.s,cw.v]=v;cwShow(true)}};
 $('#cwNo').onclick=()=>{$('#labWheel').hidden=true};
 $('#cwOk').onclick=()=>{if(swFor==null)return;S.labels[swFor].color=hsv2hex(cw.h,cw.s,cw.v);save();renderLabList();$('#labWheel').hidden=true;$('#labSw').hidden=true;render()};
-$('#labAdd').onclick=()=>{S.labels.push({id:uid(),name:'New label',color:SW[S.labels.length%SW.length],rate:0,track:false});save();renderLabList();$('#labList').lastElementChild.querySelector('input').select()};
+$('#labAdd').onclick=()=>{S.labels.push({id:uid(),name:'New label',color:SW[S.labels.length%SW.length],rate:0,track:false,...(PLV()?{pl:PLV()}:{})});save();renderLabList();$('#labList').lastElementChild.querySelector('input').select()};
 $('#labDone').onclick=()=>{$('#labScrim').classList.remove('on');render()};
 $('#clearSample').onclick=()=>confirmBox('Remove all sample events, labels stay?',clearSample);
 
@@ -2525,7 +2561,7 @@ $('#v-study').addEventListener('click',e=>{const b=e.target.closest('[data-gsug]
   else if(b.dataset.gdel){e.stopPropagation();const g=S.goals.find(x=>x.id===b.dataset.gdel),now=new Date(),old=S.events.slice(),oldG=S.goals.slice();S.events=S.events.filter(e=>!(e.goal===g.id&&pd(e.start)>now));S.goals=S.goals.filter(x=>x!==g);save();render();toast(`Removed ${g.title} and its upcoming sessions`,()=>{S.events=old;S.goals=oldG;save();render()})}
   else if(b.dataset.gplan){const g=S.goals.find(x=>x.id===b.dataset.gplan);if(g)openPick(g)}
 });
-function studyLabel(){let l=S.labels.find(l=>/study/i.test(l.name));if(!l){l={id:'study',name:'Study',color:'#7c4dff',rate:0,track:false};S.labels.push(l)}return l.id}
+function studyLabel(){let l=MLABS().find(l=>/study/i.test(l.name));if(!l){l={id:'study',name:'Study',color:'#7c4dff',rate:0,track:false};S.labels.push(l)}return l.id}
 function addStudy(s){S.events.push({id:uid(),title:s.title,label:studyLabel(),start:iso(s.s),end:iso(s.e)})}
 ['sTarget','sBlock','sFrom','sTo'].forEach(id=>$('#'+id).onchange=e=>{const k={sTarget:'target',sBlock:'block',sFrom:'from',sTo:'to'}[id];S.settings[k]=e.target.type==='number'?Math.max(1,+e.target.value||1):e.target.value;save();renderStudy()});
 $('#pcal').onchange=e=>{S.settings.pcal=e.target.checked;S.settings.pcalOk=1;save()};
@@ -2540,7 +2576,7 @@ function focMode(){if(!FOC.on)return 'study';const v=S.settings.focPg||'auto';re
 const focShow=()=>focMode()!=='study';
 const FOCN={study:['Study','Study plan','Pick times to study for exams'],focus:['Focus','Focus','Projects, habits and shift tasks'],both:['Study & Focus','Study & Focus','Study times, projects and habits']};
 function focNav(){const n=FOCN[focMode()];$$('.stuN').forEach(x=>{x.textContent=x.closest('.plist')?n[1]:n[0]});$('#stuSm').textContent=n[2]}
-function focusLabel(){let l=S.labels.find(l=>l.id==='focus'||/^focus$/i.test(l.name));if(!l){l={id:'focus',name:'Focus',color:FCOL,rate:0,track:false};S.labels.push(l)}return l.id}
+function focusLabel(){let l=MLABS().find(l=>l.id==='focus'||/^focus$/i.test(l.name));if(!l){l={id:'focus',name:'Focus',color:FCOL,rate:0,track:false};S.labels.push(l)}return l.id}
 const projs=()=>S.projects=S.projects||[];
 const habs=()=>S.habits=S.habits||[];
 const projOf=id=>projs().find(p=>p.id===id);
@@ -2707,7 +2743,7 @@ function renderMoney(){
   $('#title').textContent='Money';
   const st=S.settings,now=new Date(),ms=new Date(now.getFullYear(),now.getMonth(),1),me=new Date(now.getFullYear(),now.getMonth()+1,1);
   const hm=hoursBy(ms,me),past=hoursBy(ms,now),M=mon(now),hw=hoursBy(M,addD(M,7));
-  const paid=S.labels.filter(l=>l.rate>0),trk=S.labels.filter(l=>l.track||l.rate>0);
+  const paid=MLABS().filter(l=>l.rate>0),trk=MLABS().filter(l=>l.track||l.rate>0);
   const gross=paid.reduce((n,l)=>n+(hm[l.id]||0)*l.rate,0),earned=paid.reduce((n,l)=>n+(past[l.id]||0)*l.rate,0),net=gross*(1-st.tax/100);
   const ph=paid.reduce((n,l)=>n+(hm[l.id]||0),0),wk=paid.reduce((n,l)=>n+(hw[l.id]||0),0),wkPay=paid.reduce((n,l)=>n+(hw[l.id]||0)*l.rate,0);
   $('#mHead').textContent=`${MON[now.getMonth()]} income`;
@@ -2731,7 +2767,7 @@ $('#goal').onchange=e=>{S.settings.goal=+e.target.value||0;save();renderMoney()}
 
 /* ---------- import: review table ---------- */
 let pending=[];
-function labFor(kind){const re={work:/work|job|shift/i,clin:/clinic(al)?s?$|clinical/i,vol:/volunt/i,canvas:/due|canvas/i}[kind];return(S.labels.find(l=>re&&re.test(l.name))||S.labels[0]).id}
+function labFor(kind){const re={work:/work|job|shift/i,clin:/clinic(al)?s?$|clinical/i,vol:/volunt/i,canvas:/due|canvas/i}[kind];return(MLABS().find(l=>re&&re.test(l.name))||MLABS()[0]||{}).id}
 function conflicts(it){const s=pd(it.date+'T'+it.start),e=pd(it.date+'T'+it.end);if(e<=s)e.setDate(e.getDate()+1);return occ(s,e,true).filter(o=>timed(o)&&o.ev.label!==it.label)}
 // A screenshot of a job with no label yet: suggest one named after the workplace ("Work · LifeCafe").
 let newLab=null,bulk=null;
@@ -2741,8 +2777,8 @@ function guessPlace(titles){const stop=/^(shift|shifts|the|and|for|with|city|tea
   const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];return best&&(best[1]>=2||titles.length===1)?best[0]:''}
 function suggestLabel(items,kind){newLab=null;if(!JOBW[kind])return;const rows=items.filter(x=>!x.due&&x.src!=='canvas');if(!rows.length)return;
   const place=guessPlace(rows.map(x=>x.title||'')),re={work:/work|job|shift/i,clin:/clinic/i,vol:/volunt/i}[kind];
-  let l=place&&S.labels.find(l=>l.name.toLowerCase().includes(place.toLowerCase()));
-  if(!l&&!place)l=S.labels.find(l=>re.test(l.name));
+  let l=place&&MLABS().find(l=>l.name.toLowerCase().includes(place.toLowerCase()));
+  if(!l&&!place)l=MLABS().find(l=>re.test(l.name));
   if(l){rows.forEach(x=>x.label=l.id);return}
   const used=new Set(S.labels.map(l=>l.color));
   newLab={on:true,name:JOBW[kind]+(place?' · '+place:''),color:SW.find(c=>!used.has(c))||SW[2],rate:''};rows.forEach(x=>x.label='__new')}
@@ -2764,11 +2800,11 @@ $('#rvBody').addEventListener('change',e=>{const t=e.target;
   const i=t.dataset.ri;if(i==null)return;const f=t.dataset.f,v=t.type==='checkbox'?t.checked:t.value;pending[+i][f]=v;
   bulk=['title','start','end','label'].includes(f)&&pending.some((p,j)=>j!==+i&&p.on&&p[f]!==v)?{i:+i,f,v}:null;renderReview()});
 $('#rvNew').addEventListener('input',e=>{if(!newLab)return;if(e.target.id==='nlName'){newLab.name=e.target.value;document.querySelectorAll('#rvBody option[value="__new"]').forEach(o=>o.textContent=(newLab.name||'New label')+' (new)')}if(e.target.id==='nlRate')newLab.rate=e.target.value});
-$('#rvNew').addEventListener('change',e=>{if(e.target.id!=='nlOn'||!newLab)return;newLab.on=e.target.checked;const fb=(S.labels.find(l=>/work|job|shift/i.test(l.name))||S.labels[0]).id;
+$('#rvNew').addEventListener('change',e=>{if(e.target.id!=='nlOn'||!newLab)return;newLab.on=e.target.checked;const fb=(MLABS().find(l=>/work|job|shift/i.test(l.name))||MLABS()[0]||{}).id;
   pending.forEach(p=>{if(!newLab.on&&p.label==='__new'){p.label=fb;p.wasNew=1}else if(newLab.on&&p.wasNew){p.label='__new';delete p.wasNew}});renderReview()});
 $('#rvCancel').onclick=()=>{pending=[];pendCal=null;$('#review').hidden=true};
 $('#rvAdd').onclick=()=>{const add=pending.filter(p=>p.on&&p.date&&p.start);const ids=[];let upd=0;
-  if(add.some(p=>p.label==='__new')){const nm=(newLab&&newLab.name.trim())||'Work';let l=S.labels.find(x=>x.name.toLowerCase()===nm.toLowerCase());
+  if(add.some(p=>p.label==='__new')){const nm=(newLab&&newLab.name.trim())||'Work';let l=MLABS().find(x=>x.name.toLowerCase()===nm.toLowerCase());
     if(!l){l={id:uid(),name:nm,color:newLab.color,rate:parseFloat(String(newLab.rate).replace(/[^\d.]/g,''))||0,track:true};S.labels.push(l)}add.forEach(p=>{if(p.label==='__new')p.label=l.id})}newLab=null;
   if(pendCal&&add.some(p=>p.cal===pendCal.id)&&!cals().includes(pendCal))cals().push(pendCal);pendCal=null;
   trk('import_add',{n:add.length,of:pending.length,cal:pendCal||add.some(p=>p.cal)?1:0});
@@ -2954,8 +2990,8 @@ const calName=(kind,n)=>kind==='canvas'?'Canvas':n&&!/@/.test(n)?n.slice(0,40):K
 function cals(){ // moves the old single Canvas link (settings.canvasUrl) into the list the first time
   if(!S.cals){S.cals=[];const u=S.settings.canvasUrl;if(u){const c={id:uid(),kind:'canvas',name:'Canvas',url:u,synced:S.settings.canvasSynced||0};S.cals.push(c);S.events.forEach(e=>{if(e.src==='canvas'&&/^ics:/.test(e.uid||''))e.cal=c.id})}delete S.settings.canvasUrl;delete S.settings.canvasSynced}
   return S.cals}
-function courseLabel(name,i){let l=S.labels.find(x=>x.name===name);if(!l){l={id:uid(),name,color:['#3b6cf6','#0ea5e9','#6366f1','#0891b2','#a16207','#0f766e'][i%6],rate:0,track:false};S.labels.push(l)}return l.id}
-function calLabel(name,kind){let l=S.labels.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!l){l={id:uid(),name,color:KINDS[kind||'other'][1],rate:0,track:false};S.labels.push(l)}return l.id}
+function courseLabel(name,i){let l=MLABS().find(x=>x.name===name);if(!l){l={id:uid(),name,color:['#3b6cf6','#0ea5e9','#6366f1','#0891b2','#a16207','#0f766e'][i%6],rate:0,track:false};S.labels.push(l)}return l.id}
+function calLabel(name,kind){let l=MLABS().find(x=>x.name.toLowerCase()===name.toLowerCase());if(!l){l={id:uid(),name,color:KINDS[kind||'other'][1],rate:0,track:false};S.labels.push(l)}return l.id}
 // "HLT4306 18478 MAIN - Womens Health Issues" -> "HLT 4306 Womens Health Issues"
 const shortCourse=c=>{const m=String(c).match(/^([A-Z]{2,5})\s?(\d{4})\b[^-]*-\s*(.+)$/);return(m?`${m[1]} ${m[2]} ${m[3].replace(/\s*\blecture\b/i,'')}`:String(c)).trim().slice(0,60)};
 function prepICS(txt,c){
@@ -3122,7 +3158,7 @@ function renderPhone(){
   $('#tabs [data-tab=cal]').setAttribute('href','#'+calMode);
   $('#v-study').classList.toggle('tmr',tmr);
   renderA2hs();
-  if(view==='more')$('#pLabs').innerHTML=S.labels.map(l=>`<button class="${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" aria-pressed="${!S.hidden.includes(l.id)}"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span></button>`).join('')||'<span class="note">No labels yet.</span>';
+  if(view==='more')$('#pLabs').innerHTML=LABS().map(l=>`<button class="${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" aria-pressed="${!S.hidden.includes(l.id)}"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span></button>`).join('')||'<span class="note">No labels yet.</span>';
 }
 $('#pBack').onclick=()=>go(view==='privacy'?'prefs':'more');
 $('#prefPriv').onclick=()=>go('privacy');$('#prefStyle').onclick=()=>go('style');$('#privBack').onclick=()=>go('prefs');
@@ -3605,7 +3641,7 @@ $('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
    accepts instead when they already asked you), accept/decline/cancel/remove (circle_drop). Anyone who finds your @ sees your
    picture, name, @ and bio (owner's choice); "what you use maxi for" is never shown. All reads go through security-definer RPCs. */
 async function ciBoot(uid){let f=[];try{const r=await sb.rpc('my_features');if(!r.error&&Array.isArray(r.data))f=r.data}catch(e){}
-  if(dbUser!==uid)return;FOC.on=f.includes('focus');$('#focRow').hidden=!FOC.on;render();CIR.on=f.includes('circles');ciNav();if(!CIR.on)return;
+  if(dbUser!==uid)return;PLN.on=f.includes('planners');FOC.on=f.includes('focus');$('#focRow').hidden=!FOC.on;render();CIR.on=f.includes('circles');ciNav();if(!CIR.on)return;
   if(location.hash==='#circles')route();await ciLoad();setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000)}
 function ciNav(){$('#navCirc').hidden=$('#mnavCirc').hidden=$('#pCircL').hidden=!CIR.on;const ns=$('.navsoon');if(ns)ns.hidden=CIR.on;
   const n=CIR.list.filter(x=>x.rel==='received').length;[$('#cBadge'),$('#pCBadge')].forEach(b=>{b.hidden=!n;b.textContent=n})}
@@ -3651,6 +3687,46 @@ $('#v-circles').addEventListener('click',async e=>{const b=e.target.closest('[da
   if(a==='add'){trk(r.data==='friends'?'friend_accept':'friend_request');toast(r.data==='friends'?'You and '+nm+' are friends now':'Request sent to '+nm)}
   else{trk(was==='friends'?'friend_remove':was==='received'?'friend_decline':'friend_cancel');toast(was==='friends'?'Removed '+nm+' from your friends':was==='received'?'Request declined':'Request cancelled')}
   await ciLoad();renderCircles()});
+/* ---------- Separate planners (Dec 15 2026, owner's request; 'planners' feature) ----------
+   The switcher (#plBtn in the sidebar, #pPlBtn in the phone header) opens #plScrim: Main planner, each planner, + New planner.
+   #plEdScrim makes or edits one: name, color, and which main labels to copy in (none picked to start). While you're in one,
+   #plBan sits at the top of the planner with Edit and Back to main. Deleting removes its events, labels, to-dos (with Undo). */
+const PLCOL=['#2443c9','#ff5a3c','#7c4dff','#10b981','#e0457b','#f59e0b','#0ea5e9','#8b5e3c','#5b6475'];
+let plEd=null,plCol=PLCOL[1],plPick=new Set();
+function plOf(id){return(S.sets||[]).find(x=>x.id===id)}
+function plSet(id){PL=id||'';try{localStorage.setItem('maxi.pl',PL)}catch(e){}inkLoaded.clear();if(view!=='planner')go(mode);else render();trk('planner_switch',{main:PL?0:1})}
+function plUI(){const v=PLV(),cur=plOf(v),c=cur?cur.color:'';
+  $('#plBtn').hidden=$('#mPlBtn').hidden=!PLN.on;$('#mPlName').textContent=cur?cur.name:'Main planner';$('#mPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');$('#pPlBtn').hidden=!PLN.on||view!=='planner';
+  $('#plName').textContent=cur?cur.name:'Main planner';
+  [$('#plBtn'),$('#pPlBtn')].forEach(b=>b.querySelector('.pldot').style.setProperty('--pc',c||'#fff'));$('#pPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');
+  $('#plBan').hidden=!cur;if(cur){$('#plBan').style.setProperty('--pc',cur.color);$('#plBan .pldot').style.setProperty('--pc',cur.color);$('#plBanName').textContent=cur.name}}
+function plCount(id){return S.events.filter(e=>e.pl===id).length}
+function plOpen(){const v=PLV();$('#plList').innerHTML=`<div class="plrow"><button type="button" class="plpick" data-plgo="" aria-current="${!v}"><i class="pldot" style="--pc:var(--cover)"></i><span>Main planner<small>Classes, work and everything else</small></span></button></div>`+
+  SETS().map(x=>`<div class="plrow"><button type="button" class="plpick" data-plgo="${esc(x.id)}" aria-current="${v===x.id}"><i class="pldot" style="--pc:${esc(x.color)}"></i><span>${esc(x.name)}<small>${plCount(x.id)} event${plCount(x.id)===1?'':'s'}</small></span></button><button type="button" class="ib" data-pled="${esc(x.id)}" aria-label="Edit ${esc(x.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>`).join('');
+  $('#plScrim').classList.add('on')}
+function plEdit(id){plEd=id?plOf(id):null;plCol=plEd?plEd.color:PLCOL[(SETS().length+1)%PLCOL.length];plPick=new Set();
+  $('#plEdH').textContent=plEd?'Edit planner':'New planner';$('#plEdSub').hidden=!!plEd;$('#plNm').value=plEd?plEd.name:'';$('#plGo').textContent=plEd?'Save':'Create';$('#plDel').hidden=!plEd;$('#plMsg').textContent='';
+  $('#plLabW').hidden=!!plEd||!MLABS().length;plCols();plLabs();$('#plScrim').classList.remove('on');$('#plEdScrim').classList.add('on');setTimeout(()=>{if(!PH)$('#plNm').focus()},60)}
+function plCols(){$('#plCols').innerHTML=PLCOL.map(c=>`<button type="button" data-plc="${c}" style="background:${c}" aria-label="Color" aria-pressed="${c===plCol}"></button>`).join('')}
+function plLabs(){$('#plLabs').innerHTML=MLABS().map(l=>`<button type="button" data-pll="${esc(l.id)}" aria-pressed="${plPick.has(l.id)}"><i class="pldot" style="--pc:${esc(l.color)}"></i>${esc(l.name)}</button>`).join('')}
+$('#plBtn').onclick=$('#pPlBtn').onclick=$('#mPlBtn').onclick=plOpen;$('#plClose').onclick=()=>$('#plScrim').classList.remove('on');$('#plNew').onclick=()=>plEdit(null);
+$('#plBanBack').onclick=()=>plSet('');$('#plBanEdit').onclick=()=>plEdit(PLV());
+$('#plList').addEventListener('click',e=>{const g=e.target.closest('[data-plgo]'),ed=e.target.closest('[data-pled]');
+  if(g){$('#plScrim').classList.remove('on');if(g.dataset.plgo!==PLV())plSet(g.dataset.plgo);else if(view!=='planner')go(mode)}else if(ed)plEdit(ed.dataset.pled)});
+$('#plCols').addEventListener('click',e=>{const b=e.target.closest('[data-plc]');if(b){plCol=b.dataset.plc;plCols()}});
+$('#plLabs').addEventListener('click',e=>{const b=e.target.closest('[data-pll]');if(!b)return;const id=b.dataset.pll;plPick.has(id)?plPick.delete(id):plPick.add(id);plLabs()});
+$('#plNo').onclick=()=>$('#plEdScrim').classList.remove('on');
+$('#plForm').onsubmit=e=>{e.preventDefault();const nm=$('#plNm').value.trim();if(!nm){$('#plMsg').textContent='Give it a name.';$('#plNm').focus();return}
+  if(plEd){plEd.name=nm;plEd.color=plCol;save();$('#plEdScrim').classList.remove('on');render();toast('Planner saved');return}
+  const id=uid(),x={id,name:nm,color:plCol,made:Date.now()};SETS().push(x);
+  MLABS().filter(l=>plPick.has(l.id)).forEach(l=>S.labels.push({...l,id:uid(),pl:id,from:l.id}));
+  save();$('#plEdScrim').classList.remove('on');trk('planner_make',{labs:plPick.size});plSet(id);toast('Made '+nm+'. You\'re in it now.')};
+$('#plDel').onclick=()=>{const x=plEd;if(!x)return;const n=plCount(x.id);
+  confirmBox(`Delete “${x.name}”${n?` and its ${n} event${n===1?'':'s'}`:''}? Your main planner stays the same.`,()=>{
+    const old=JSON.stringify({sets:S.sets,events:S.events,labels:S.labels,pdays:S.pdays||{}});
+    S.sets=SETS().filter(y=>y.id!==x.id);S.events=S.events.filter(e=>e.pl!==x.id);S.labels=S.labels.filter(l=>l.pl!==x.id);if(S.pdays)delete S.pdays[x.id];
+    if(PL===x.id)PL='';save();$('#plEdScrim').classList.remove('on');render();trk('planner_delete');
+    toast('Deleted '+x.name,()=>{const o=JSON.parse(old);Object.assign(S,o);save();render()})})};
 async function startCloud(u){
   document.querySelectorAll('#home [data-auth=up]').forEach(b=>b.textContent='Open my planner');document.querySelectorAll('#home [data-auth=in]').forEach(b=>b.hidden=true);
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}

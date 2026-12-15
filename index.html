@@ -435,6 +435,8 @@ button{cursor:pointer}
 .hweek button{width:22px;height:22px;border-radius:6px;border:0;background:var(--line);padding:0;font-size:10px;font-weight:800;color:var(--soft)}
 .hweek button.on{background:var(--accent);color:var(--onacc,#fff)}.hweek button.na{background:none;border:1px dashed var(--line)}
 .hweek button.t{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.hstk.z{color:var(--soft);opacity:.6}
+.hbrest{display:flex!important;margin-top:6px}.hab .hnt{display:flex;align-items:center;gap:8px;min-width:0}.hab .hnt .hstk{flex:none}.habrow .hstk{font-size:12.5px;margin-left:-2px}
 .hstk{display:inline-flex;align-items:center;gap:3px;color:#e8461f;font-weight:800;font-size:13px}.hstk svg{width:13px;height:13px}
 .habrow{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 2px}
 .habrow button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:650;font-size:13.5px}
@@ -1264,7 +1266,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           </div>
           <div class="card" id="habCard" hidden>
             <div class="fchead"><h2 style="margin:0">Habits</h2><button type="button" class="btn" id="habNew">+ New habit</button></div>
-            <p class="sub" style="margin:4px 0 0">Little things to do each day, like water, the gym or reading. Tick them here or at the top of each day. A habit can count only on work days or only on days off, so a long shift doesn't break your streak.</p>
+            <p class="sub" style="margin:4px 0 0">Little things to do each day, like water, the gym or reading. Tick them here or at the top of each day. A habit can count only on work days or days off, and rest days (like Sunday off from the gym) never break your streak.</p>
             <div id="habList"></div>
           </div>
           <div class="card" id="shiftCard" hidden>
@@ -1766,6 +1768,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <label class="fld" for="hbName">Habit<input id="hbName" required maxlength="40" placeholder="e.g. Drink water, Gym, Read 10 pages"></label>
   <div class="fld">Counts on<div class="seg" id="hbWhen"><button type="button" data-hw="all">Every day</button><button type="button" data-hw="work">Work days</button><button type="button" data-hw="off">Days off</button></div></div>
   <p class="note" style="margin:0">Work days are days with a shift, clinical or volunteering (any label with Track on).</p>
+  <div class="fld">Rest days<div class="rdays hbrest" id="hbRest" role="group" aria-label="Rest days"></div></div>
+  <p class="note" style="margin:0">Rest days never break your streak, like Sunday off from the gym.</p>
   <div class="mrow"><button type="button" class="btn" id="hbDel" style="margin-right:auto;color:#d9480f">Delete</button><button type="button" class="btn" id="hbNo">Cancel</button><button class="btn pri" type="submit">Save</button></div>
 </form></div>
 <div class="scrim" id="pkScrim"><div class="modal pk" role="dialog" aria-labelledby="pkH">
@@ -2689,7 +2693,8 @@ window.maxiStreak=()=>soloStreak();
 // work day = a shift, clinical or volunteering (any tracked label) that day
 const wdC=new Map();
 function workDay(k){if(wdC.has(k))return wdC.get(k);const d=pd(k),r=occ(d,addD(d,1),true).some(o=>timed(o)&&lab(o.ev.label).track&&dk(o.s)===k);wdC.set(k,r);return r}
-const habOn=(h,k)=>h.when==='work'?workDay(k):h.when==='off'?!workDay(k):true;
+const habOn=(h,k)=>(h.rest||[]).includes(pd(k).getDay())?false:h.when==='work'?workDay(k):h.when==='off'?!workDay(k):true;
+const restTxt=h=>{const r=(h.rest||[]).slice().sort();return r.length?' · rest '+r.map(i=>DOW[i]).join(', '):''};
 const habDone=(h,k)=>(h.done||[]).includes(k);
 function habStreak(h){let d=sod(new Date()),cur=0;const made=h.made?dk(new Date(h.made)):'0';
   if(habOn(h,dk(d))&&!habDone(h,dk(d)))d=addD(d,-1);
@@ -2701,7 +2706,7 @@ function habTog(id,k){const h=habs().find(x=>x.id===id);if(!h)return;h.done=h.do
 const HWN={all:'Every day',work:'Work days',off:'Days off'};
 // the row of habit checkboxes at the top of a day (iPad day page, phone Today)
 function habRow(k){if(!FOC.on)return '';const l=habs().filter(h=>habOn(h,k)||habDone(h,k));if(!l.length)return '';
-  return `<div class="habrow" role="group" aria-label="Habits">${l.map(h=>{const on=habDone(h,k);return `<button type="button" class="${on?'on':''}" data-htg="${h.id}|${k}" aria-pressed="${on}"><i>${HTICK}</i><span>${esc(h.name)}</span></button>`}).join('')}</div>`}
+  return `<div class="habrow" role="group" aria-label="Habits">${l.map(h=>{const on=habDone(h,k);return `<button type="button" class="${on?'on':''}" data-htg="${h.id}|${k}" aria-pressed="${on}"><i>${HTICK}</i><span>${esc(h.name)}</span>${(st=>st?`<b class="hstk" aria-label="${st}-day streak">${FLAME}${st}</b>`:'')(habStreak(h))}</button>`}).join('')}</div>`}
 // shifts with a task list
 const shiftOcc=(a,b)=>occ(a,b,true).filter(o=>timed(o)&&o.ev.tasks&&o.ev.tasks.length);
 const taskDone=o=>(o.ev.tdone&&o.ev.tdone[dk(o.s)])||[];
@@ -2728,7 +2733,7 @@ function renderHabits(){const now=new Date();
   const t=sod(now),tk=dk(t);
   $('#habList').innerHTML=habs().length?habs().map(h=>{const on=habDone(h,tk),na=!habOn(h,tk),stk=habStreak(h);
     const days=Array.from({length:7},(_,i)=>{const d=addD(t,i-6),k=dk(d),dn=habDone(h,k),ap=habOn(h,k);return `<button type="button" class="${dn?'on':ap?'':'na'}${k===tk?' t':''}" data-htg="${h.id}|${k}" aria-pressed="${dn}" aria-label="${esc(h.name)}, ${DOWL[d.getDay()]}${ap?'':' (doesn\'t count that day)'}" title="${DOWL[d.getDay()]} ${longDate(d)}">${'SMTWTFS'[d.getDay()]}</button>`}).join('');
-    return `<div class="hab"><button type="button" class="hchk${on?' on':''}${na&&!on?' na':''}" data-htg="${h.id}|${tk}" aria-pressed="${on}" aria-label="${esc(h.name)} today">${HTICK}</button><div class="hn"><b data-hedit="${h.id}" title="Edit">${esc(h.name)}</b><small>${HWN[h.when||'all']}${na?' · not today':''}${stk?` · <span class="hstk">${FLAME}${stk}</span>`:''}</small></div><div class="hweek">${days}</div></div>`}).join('')
+    return `<div class="hab"><button type="button" class="hchk${on?' on':''}${na&&!on?' na':''}" data-htg="${h.id}|${tk}" aria-pressed="${on}" aria-label="${esc(h.name)} today">${HTICK}</button><div class="hn"><span class="hnt"><b data-hedit="${h.id}" title="Edit">${esc(h.name)}</b><span class="hstk${stk?'':' z'}" title="${stk}-day streak">${FLAME}${stk}</span></span><small>${HWN[h.when||'all']}${restTxt(h)}${na?' · '+((h.rest||[]).includes(t.getDay())?'rest day':'not today'):''}</small></div><div class="hweek">${days}</div></div>`}).join('')
     :`<p class="empty" style="padding:12px 0 0">No habits yet. Add one, like "Drink water" or "Gym".</p>`;
 }
 function renderFocus(){
@@ -2769,14 +2774,15 @@ $('#prDel').onclick=()=>{const p=prEd;if(!p)return;const old=S.events.slice(),ol
   toast(`Removed ${p.title} and its upcoming sessions`,()=>{S.events=old;S.projects=oldP;save();render()})};
 $('#projNew').onclick=()=>openProj(null);
 // habit editor
-let hbEd=null,hbW='all';
-function openHab(id){const h=id?habs().find(x=>x.id===id):null;hbEd=h;hbW=h?h.when||'all':'all';$('#habH').textContent=h?'Edit habit':'New habit';$('#hbName').value=h?h.name:'';$('#hbDel').hidden=!h;hbSeg();$('#habScrim').classList.add('on');setTimeout(()=>$('#hbName').focus(),50)}
-function hbSeg(){$$('#hbWhen button').forEach(b=>b.classList.toggle('on',b.dataset.hw===hbW))}
+let hbEd=null,hbW='all',hbR=[];
+function openHab(id){const h=id?habs().find(x=>x.id===id):null;hbEd=h;hbW=h?h.when||'all':'all';hbR=h?(h.rest||[]).slice():[];$('#habH').textContent=h?'Edit habit':'New habit';$('#hbName').value=h?h.name:'';$('#hbDel').hidden=!h;hbSeg();$('#habScrim').classList.add('on');setTimeout(()=>$('#hbName').focus(),50)}
+function hbSeg(){$$('#hbWhen button').forEach(b=>b.classList.toggle('on',b.dataset.hw===hbW));$('#hbRest').innerHTML=[0,1,2,3,4,5,6].map(i=>`<button type="button" data-hr="${i}" class="${hbR.includes(i)?'on':''}" aria-pressed="${hbR.includes(i)}" aria-label="${DOWL[i]}">${'SMTWTFS'[i]}</button>`).join('')}
+$('#hbRest').onclick=e=>{const b=e.target.closest('[data-hr]');if(!b)return;const i=+b.dataset.hr;hbR=hbR.includes(i)?hbR.filter(x=>x!==i):[...hbR,i];if(hbR.length>6)hbR=hbR.filter(x=>x!==i);hbSeg()};
 $('#hbWhen').onclick=e=>{const b=e.target.closest('[data-hw]');if(b){hbW=b.dataset.hw;hbSeg()}};
 $('#hbNo').onclick=()=>$('#habScrim').classList.remove('on');
 $('#habForm').onsubmit=e=>{e.preventDefault();const n=$('#hbName').value.trim().slice(0,40);if(!n)return;const first=!hbEd;
-  if(hbEd){hbEd.name=n;hbEd.when=hbW}else habs().push({id:uid(),name:n,when:hbW,made:Date.now(),done:[]});
-  trk(first?'habit_add':'habit_edit',{when:hbW});$('#habScrim').classList.remove('on');save();render()};
+  const rest=hbR.slice().sort();if(hbEd){hbEd.name=n;hbEd.when=hbW;if(rest.length)hbEd.rest=rest;else delete hbEd.rest}else habs().push({id:uid(),name:n,when:hbW,...(rest.length?{rest}:{}),made:Date.now(),done:[]});
+  trk(first?'habit_add':'habit_edit',{when:hbW,rest:rest.length});$('#habScrim').classList.remove('on');save();render()};
 $('#hbDel').onclick=()=>{const h=hbEd;if(!h)return;const old=habs().slice();S.habits=habs().filter(x=>x!==h);$('#habScrim').classList.remove('on');trk('habit_delete');save();render();toast(`Removed ${h.name}`,()=>{S.habits=old;save();render()})};
 $('#habNew').onclick=()=>openHab(null);
 $('#v-study').addEventListener('click',e=>{const b=e.target.closest('[data-pplan],[data-ptimer],[data-pedit],[data-hedit]');if(!b)return;e.stopPropagation();
@@ -3483,7 +3489,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15l';
+const APP_V='2026.12.15m';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

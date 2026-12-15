@@ -337,7 +337,8 @@ button{cursor:pointer}
 .dots i.f{background:#7c4dff}.dots i.hf{width:7px;border-radius:6px}
 .dots{flex-wrap:wrap;max-width:300px}
 .pest{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(320px,100%);font-size:13px;font-weight:650;color:var(--soft)}
-.stp{display:flex;align-items:center;gap:4px}.stp b{min-width:34px;text-align:center;font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.stp{display:flex;align-items:center;gap:4px}.stp b,.stp input{min-width:34px;text-align:center;font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.stp input{width:58px;height:40px;border:1px solid transparent;border-radius:10px;background:none;padding:0 4px;font-family:inherit}.stp input:hover{border-color:var(--line)}.stp input:focus{outline:none;border-color:#7c4dff;background:var(--paper)}
 .stp button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;font-weight:700;line-height:1}
 .stp button:disabled{opacity:.35}
 .sday h4{font-size:13px;font-weight:700;color:var(--soft);margin:16px 0 2px}
@@ -1255,7 +1256,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="#7c4dff" stroke-width="14" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0"/></svg><div class="tt"><b id="ptime">25:00</b><span id="plabel">Focus</span></div></div>
             <label class="fld" style="width:min(320px,100%);text-align:left" for="psub"><span id="psubL">Studying</span><select id="psub"></select></label>
             <div class="row"><button class="btn pri" id="pgo" style="min-width:120px;justify-content:center">Start</button><button class="btn" id="pskip">Skip</button><button class="btn" id="preset">Reset</button></div>
-            <div class="pest"><span id="pestL">Est. Pomodoros</span><div class="stp"><button type="button" id="pestDn" aria-label="One fewer">&minus;</button><b id="pestN">4</b><button type="button" id="pestUp" aria-label="One more">+</button></div></div>
+            <div class="pest"><span id="pestL">Est. Pomodoros</span><div class="stp"><button type="button" id="pestDn" aria-label="One less">&minus;</button><input id="pestN" type="text" inputmode="decimal" value="4" aria-label="Estimated Pomodoros" autocomplete="off"><button type="button" id="pestUp" aria-label="One more">+</button></div></div>
             <div class="dots" id="pdots"></div>
             <p class="note" id="pestTxt" style="margin:-6px 0 0"></p>
             <p class="note" id="plog"></p>
@@ -2811,7 +2812,7 @@ function renderPomo(){
   // estimated Pomodoros: how many you plan for what you're working on; dots fill with today's finished ones for it
   // estimated Pomodoros (halves allowed): dots fill with today's finished rounds for what's picked; a half round is a shorter last timer
   const est=pestN(),sv=psubVal(),mine=pomoDone(),left=Math.max(0,est-mine);
-  $('#pestN').textContent=pn(est);$('#pestDn').disabled=est<=.5;$('#pestUp').disabled=est>=16;
+  {const pi=$('#pestN');if(document.activeElement!==pi)pi.value=pn(est)}$('#pestDn').disabled=est<=.1;$('#pestUp').disabled=est>=16;
   $('#pdots').innerHTML=Array.from({length:Math.ceil(Math.max(est,mine)-1e-9)},(_,i)=>{const f=Math.max(0,Math.min(1,mine-i)),half=i===Math.floor(est)&&est%1&&mine<=est;return `<i class="${half?'hf':''}" style="background:linear-gradient(90deg,#7c4dff ${f*100}%,var(--line) 0)"></i>`}).join('');
   let ptx='';if(left<.01)ptx=`All ${pn(est)} done for ${sv.s}`;else{const inF=P.m==='focus',fm=left*25-(inF?((P.len||1500)-Math.max(0,P.left))/60:0),gaps=Math.ceil(left-1e-9)-(inF?1:0);let br=inF?0:Math.max(0,P.left)/60;for(let i=1;i<=gaps;i++)br+=(P.count+i)%4?5:15;if(!inF)br-=(P.count%4?5:15);const tot=Math.max(1,fm+br);ptx=`${pn(+left.toFixed(2))} to go · about ${hm(Math.round(tot))} with breaks · done around ${fT(new Date(Date.now()+tot*6e4))}`}
   $('#pestTxt').textContent=ptx;
@@ -2823,14 +2824,18 @@ function renderPomo(){
 function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.4);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.45)})}catch(e){}}
 // what the timer is for: {s: name shown and logged, p: project id or undefined}
 function psubVal(){const sel=$('#psub'),v=sel.value||'',o=sel.selectedOptions&&sel.selectedOptions[0];return v.startsWith('p:')?{s:o?o.textContent:'Focus',p:v.slice(2)}:{s:v||'General review'}}
-const pestN=()=>Math.max(.5,Math.min(16,Math.round((S.pomo.est||4)*2)/2));
+const pestN=()=>Math.max(.1,Math.min(16,Math.round((S.pomo.est||4)*100)/100));
 const pn=n=>String(+(+n).toFixed(2));
 // rounds finished today for what's picked (a 12.5-minute round counts as half)
 function pomoDone(){const t=dk(new Date()),sv=psubVal();return S.pomo.log.filter(x=>x.d===t&&(sv.p?x.p===sv.p:!x.p&&x.s===sv.s)).reduce((n,x)=>n+(x.min||25)/25,0)}
 // next focus round: 25 minutes, or what's left of the estimate when that's less (a half round = 12½ minutes)
 function focLen(){const left=pestN()-pomoDone();return Math.round((left>.01&&left<1?left*25:25)*60)}
 function pestRe(){if(P.m==='focus'&&!P.run&&P.left>=(P.len||1500)-.5)setMode('focus');else renderPomo()}
-$('#pestUp').onclick=()=>{S.pomo.est=Math.min(16,pestN()+.5);save();pestRe()};$('#pestDn').onclick=()=>{S.pomo.est=Math.max(.5,pestN()-.5);save();pestRe()};
+// + and - step by 1 (owner); the number itself can be typed, any decimal from 0.1 to 16
+const pestSet=v=>{S.pomo.est=Math.round(Math.max(.1,Math.min(16,v))*100)/100;save();pestRe()};
+$('#pestUp').onclick=()=>pestSet(pestN()+1);$('#pestDn').onclick=()=>pestSet(pestN()-1);
+{const pi=$('#pestN');pi.onfocus=()=>pi.select();pi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pi.blur()}else if(e.key==='Escape'){pi.value=pn(pestN());pi.blur()}};
+pi.onchange=pi.onblur=()=>{const v=parseFloat(String(pi.value).replace(',','.'));if(isFinite(v)&&v>0)pestSet(v);pi.value=pn(pestN())}}
 $('#psub').addEventListener('change',pestRe);
 function setMode(m){const len=m==='focus'?focLen():PM[m][0]*60;P={...P,m,len,left:len,run:false};renderPomo()}
 function finish(){let fin='';
@@ -3478,7 +3483,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15j';
+const APP_V='2026.12.15k';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

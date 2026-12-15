@@ -3821,7 +3821,7 @@ let plAnchor=null;
 function plPlace(){const dd=$('#plDrop'),b=plAnchor;if(dd.hidden||!b)return;const r=(b.closest('.navpl')||b).getBoundingClientRect(),w=Math.min(290,innerWidth-16);
   let x=r.left;if(x+w>innerWidth-8)x=Math.max(8,r.right-w);dd.style.left=x+'px';dd.style.top=Math.min(r.bottom+6,innerHeight-120)+'px'}
 function plClose(){$('#plDrop').hidden=true;if(plAnchor)plAnchor.setAttribute('aria-expanded','false');plAnchor=null}
-document.addEventListener('click',e=>{if(!$('#plDrop').hidden&&!e.target.closest('#plDrop'))plClose()},true);
+document.addEventListener('click',e=>{if(!$('#plDrop').hidden&&!e.target.closest('#plDrop,#plBtn,#mPlBtn,#pPlBtn'))plClose()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#plDrop').hidden)plClose()});addEventListener('resize',plClose);$('.content')?.addEventListener('scroll',plClose,{passive:true});
 $('#plBanBack').onclick=()=>plSet('');$('#plBanEdit').onclick=()=>plEdit(PLV());
 $('#plDrop').addEventListener('click',e=>{const g=e.target.closest('[data-plgo]'),ed=e.target.closest('[data-pled]');if(e.target.closest('[data-plnew]')){plClose();plEdit(null);return}if(g||ed)plClose();

@@ -19,6 +19,8 @@ The "Stand out" ideas further down can slot in anywhere.
 
 ## 1. Focus page (Study for people out of school)
 
+**Built Dec 15 2026, on for the owner's account only** (projects, time picker, project Pomodoro, shift tasks, progress and solo streak, plus a habit tracker the owner asked to fold in). Still to do: freeze days for streaks, habits on the Month page and in Sunday Reset, sharing habits with Circles, then switching it on for everyone.
+
 People who aren't in school see **Focus** where students see Study. The profile already asks what someone uses maxi for (school, work, clinicals, volunteering, other), so maxi can pick Study or Focus from that answer, with a switch in Settings.
 
 - **Current project:** one or more projects you're working on (a certification, a side business, a portfolio, learning guitar, marathon training), each with a goal in hours and an optional deadline. Same time picker as Study: maxi shows your free slots and you tap the ones you want. Nothing is planned for you automatically.

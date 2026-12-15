@@ -2416,9 +2416,11 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,sele
 /* ---------- event editor ---------- */
 let editing=null;
 function labOpts(sel){return LABS().map(l=>`<option value="${l.id}" ${l.id===sel?'selected':''}>${esc(l.name)}</option>`).join('')}
+// New events start on the chosen day at the next whole hour. Late at night that hour would be past midnight and land on the next day, so it stops at 11 PM.
+function newAt(day){const d=new Date(day);d.setHours(Math.min(new Date().getHours()+1,23),0,0,0);return d}
 function openEv(id,at){
   const e=id?S.events.find(x=>x.id===id):null;editing=e;
-  const s=e?pd(e.start):at||(()=>{const d=new Date(cur);d.setHours(new Date().getHours()+1,0);return d})(),en=e?pd(e.end||e.start):new Date(+s+36e5);
+  const s=e?pd(e.start):at||newAt(cur),en=e?pd(e.end||e.start):new Date(+s+36e5);
   $('#evH').textContent=e?'Edit event':'New event';$('#eTitle').value=e?.title||'';evLabOpts(e?.label||(LABS()[0]||{}).id||'');
   $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);$('#eDue').checked=!!e?.due;
   const r=e?.repeat;$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
@@ -3274,7 +3276,7 @@ $('#pAdd').onclick=()=>$('#addScrim').classList.add('on');
 $('#addNo').onclick=()=>$('#addScrim').classList.remove('on');
 $('#pLabEdit').onclick=()=>$('#editLabels').click();
 $('#addScrim').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;$('#addScrim').classList.remove('on');const a=b.dataset.add;
-  if(a==='ev')openEv(null,view==='planner'?(()=>{const d=new Date(cur);d.setHours(new Date().getHours()+1,0,0,0);return d})():null);
+  if(a==='ev')openEv(null,view==='planner'?newAt(cur):null);
   else if(a==='snap')$('#snap').click();
   else if(a==='todo'){cur=sod(new Date());go('day');setTimeout(()=>{const i=$('#tdNew');if(i){i.scrollIntoView({block:'center'});i.focus()}},60)}
   else if(a==='study'){go('study');setTimeout(()=>$('#gTitle')?.focus(),60)}});
@@ -3464,7 +3466,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15g';
+const APP_V='2026.12.15h';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

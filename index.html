@@ -421,6 +421,9 @@ button{cursor:pointer}
 .stask input{width:20px;height:20px;flex:none;accent-color:var(--c,var(--accent))}
 .stask.done span{text-decoration:line-through;color:var(--soft)}
 .shsh .btn{height:36px;font-size:14px;margin-top:4px}
+.strow{display:flex;align-items:center;gap:6px}.strow .stask{flex:1;min-width:0}
+.stx{width:36px;height:36px;border:0;background:none;color:var(--soft);font-size:18px;border-radius:9px;flex:none}.stx:hover{background:var(--field)}
+.stadd{width:100%;height:42px;margin-top:4px}
 .hab{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.hab:last-child{border-bottom:0}
 .hchk{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:#fff;display:grid;place-items:center;padding:0}
 .hchk svg{width:20px;height:20px;opacity:0}.hchk.on{background:var(--accent);border-color:var(--accent)}.hchk.on svg{opacity:1}
@@ -1265,7 +1268,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           </div>
           <div class="card" id="shiftCard" hidden>
             <h2 style="margin:0">Shift tasks</h2>
-            <p class="sub" style="margin:4px 0 0">A short checklist for a shift, like "restock, close register, email manager". Open a shift on your planner and add tasks under Tasks. A repeating shift keeps the same list.</p>
+            <p class="sub" style="margin:4px 0 0">A short checklist for a shift, like "restock, close register, email manager". Your next shifts are below: type a task under one and press Enter. A repeating shift keeps the same list every time.</p>
             <div id="shiftList"></div>
           </div>
           </div>
@@ -2691,8 +2694,14 @@ function habRow(k){if(!focShow())return '';const l=habs().filter(h=>habOn(h,k)||
 // shifts with a task list
 const shiftOcc=(a,b)=>occ(a,b,true).filter(o=>timed(o)&&o.ev.tasks&&o.ev.tasks.length);
 const taskDone=o=>(o.ev.tdone&&o.ev.tdone[dk(o.s)])||[];
-function shiftHTML(o,showDay){const k=dk(o.s),dn=taskDone(o),now=new Date(),on=o.s<=now&&o.e>now,left=o.ev.tasks.filter(t=>!dn.includes(t.i)).length;
-  return `<div class="shsh" style="--c:${esc(o.c)}"><h4><i></i>${esc(o.ev.title)}<small>${showDay?(k===dk(now)?'Today':DOW[o.s.getDay()]+' '+longDate(o.s))+' · ':''}${fT(o.s)}–${fT(o.e)}${left?' · '+left+' left':' · all done'}</small>${on?'<span class="now">Now</span>':''}</h4>${o.ev.tasks.map(t=>{const d=dn.includes(t.i);return `<label class="stask${d?' done':''}"><input type="checkbox" data-stk="${o.ev.id}|${k}|${t.i}" ${d?'checked':''}><span>${esc(t.t)}</span></label>`}).join('')}</div>`}
+// edit: the Focus page's card, where every upcoming shift shows with a box to add tasks (and × to remove them)
+function shiftHTML(o,showDay,edit){const k=dk(o.s),tl=o.ev.tasks||[],dn=taskDone(o),now=new Date(),on=o.s<=now&&o.e>now,left=tl.filter(t=>!dn.includes(t.i)).length;
+  return `<div class="shsh" style="--c:${esc(o.c)}"><h4><i></i>${esc(o.ev.title)}<small>${showDay?(k===dk(now)?'Today':DOW[o.s.getDay()]+' '+longDate(o.s))+' · ':''}${fT(o.s)}–${fT(o.e)}${tl.length?(left?' · '+left+' left':' · all done'):''}</small>${on?'<span class="now">Now</span>':''}</h4>${tl.map(t=>{const d=dn.includes(t.i);return `<div class="strow"><label class="stask${d?' done':''}"><input type="checkbox" data-stk="${o.ev.id}|${k}|${t.i}" ${d?'checked':''}><span>${esc(t.t)}</span></label>${edit?`<button type="button" class="stx" data-stx="${o.ev.id}|${t.i}" aria-label="Remove task">×</button>`:''}</div>`}).join('')}${edit?`<input class="in stadd" data-sadd="${o.ev.id}" maxlength="120" enterkeyhint="done" placeholder="${tl.length?'Add another task':'Add a task for this shift'}${o.ev.repeat?' (every time)':''}" aria-label="Add a task for ${esc(o.ev.title)}">`:''}</div>`}
+// upcoming shifts: anything on a tracked label (shift, clinical, volunteering)
+const upShifts=(a,b)=>occ(a,b,true).filter(o=>timed(o)&&!o.ev.due&&(o.ev.tasks&&o.ev.tasks.length||lab(o.ev.label).track));
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-sadd]');if(!t||e.key!=='Enter')return;e.preventDefault();const v=t.value.trim().slice(0,120),ev=S.events.find(x=>x.id===t.dataset.sadd);if(!v||!ev)return;
+  ev.tasks=[...(ev.tasks||[]),{i:uid(),t:v}];trk('shift_task_add',{rep:ev.repeat?1:0});save();render();setTimeout(()=>{const n=document.querySelector(`[data-sadd="${ev.id}"]`);if(n)n.focus()},30)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stx]');if(!b)return;const[id,i]=b.dataset.stx.split('|'),ev=S.events.find(x=>x.id===id);if(!ev)return;const old=ev.tasks.slice(),gone=old.find(t=>t.i===i);ev.tasks=old.filter(t=>t.i!==i);if(!ev.tasks.length)delete ev.tasks;save();render();toast(`Removed “${gone?gone.t:'task'}”`,()=>{ev.tasks=old;save();render()})});
 function shiftBox(ds){if(!focShow())return '';const l=shiftOcc(ds,addD(ds,1)).filter(o=>dk(o.s)===dk(ds));return l.length?l.map(o=>shiftHTML(o)).join(''):''}
 document.addEventListener('change',e=>{const t=e.target.closest('[data-stk]');if(!t)return;const[id,k,i]=t.dataset.stk.split('|'),ev=S.events.find(x=>x.id===id);if(!ev)return;
   ev.tdone=ev.tdone||{};let l=ev.tdone[k]||[];l=t.checked?[...new Set([...l,i])]:l.filter(x=>x!==i);if(l.length)ev.tdone[k]=l;else delete ev.tdone[k];
@@ -2723,9 +2732,9 @@ function renderFocus(){
     const days=Array.from({length:7},(_,i)=>{const d=addD(t,i-6),k=dk(d),dn=habDone(h,k),ap=habOn(h,k);return `<button type="button" class="${dn?'on':ap?'':'na'}${k===tk?' t':''}" data-htg="${h.id}|${k}" aria-pressed="${dn}" aria-label="${esc(h.name)}, ${DOWL[d.getDay()]}${ap?'':' (doesn\'t count that day)'}" title="${DOWL[d.getDay()]} ${longDate(d)}">${'SMTWTFS'[d.getDay()]}</button>`}).join('');
     return `<div class="hab"><button type="button" class="hchk${on?' on':''}${na&&!on?' na':''}" data-htg="${h.id}|${tk}" aria-pressed="${on}" aria-label="${esc(h.name)} today">${HTICK}</button><div class="hn"><b data-hedit="${h.id}" title="Edit">${esc(h.name)}</b><small>${HWN[h.when||'all']}${na?' · not today':''}${stk?` · <span class="hstk">${FLAME}${stk}</span>`:''}</small></div><div class="hweek">${days}</div></div>`}).join('')
     :`<p class="empty" style="padding:12px 0 0">No habits yet. Add one, like "Drink water" or "Gym".</p>`;
-  // shift tasks: today's and the next week's shifts that have a list
-  const sh=shiftOcc(t,addD(t,8)).filter(o=>o.e>now).slice(0,5);
-  $('#shiftList').innerHTML=sh.length?sh.map(o=>shiftHTML(o,true)).join(''):`<p class="empty" style="padding:12px 0 0">No shifts with tasks in the next week.</p>`;
+  // shift tasks: the next week's shifts (with or without a list yet), each with a box to add tasks
+  const sh=upShifts(t,addD(t,8)).filter(o=>o.e>now).slice(0,6);
+  $('#shiftList').innerHTML=sh.length?sh.map(o=>shiftHTML(o,true,true)).join(''):`<p class="empty" style="padding:12px 0 0">No shifts in the next week. Shifts, clinicals and volunteering show here (any label with Track on), so you can give them a task list.</p>`;
 }
 // project editor
 let prEd=null,prCol=null;
@@ -3455,7 +3464,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.15f';
+const APP_V='2026.12.15g';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

@@ -1260,6 +1260,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <button type="button" class="btn pri" id="projNew" style="margin-top:14px">+ New project</button>
             <div id="fsess"></div>
           </div>
+          <div class="card" id="shiftCard" hidden>
+            <h2 style="margin:0">Shift tasks</h2>
+            <p class="sub" style="margin:4px 0 0">A short checklist for a shift, like "restock, close register, email manager". Your next shifts are below: type a task under one and press Enter. A repeating shift keeps the same list every time.</p>
+            <div id="shiftList"></div>
+          </div>
           </div>
           <div class="scol scolR">
           <div class="card pomo">
@@ -1279,11 +1284,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <div class="fchead"><h2 style="margin:0">Habits</h2><button type="button" class="btn" id="habNew">+ New habit</button></div>
             <p class="sub" style="margin:4px 0 0">Little things to do each day, like water, the gym or reading. Tick them here or at the top of each day. A habit can count only on work days or days off, and rest days (like Sunday off from the gym) never break your streak.</p>
             <div id="habList"></div>
-          </div>
-          <div class="card" id="shiftCard" hidden>
-            <h2 style="margin:0">Shift tasks</h2>
-            <p class="sub" style="margin:4px 0 0">A short checklist for a shift, like "restock, close register, email manager". Your next shifts are below: type a task under one and press Enter. A repeating shift keeps the same list every time.</p>
-            <div id="shiftList"></div>
           </div>
           </div>
         </div>
@@ -2572,7 +2572,14 @@ const longDate=d=>{const m=MON[d.getMonth()];return(m.length>4?m.slice(0,3)+'.':
 const hm=m=>m<60?m+'m':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'');
 // Logging focus sessions to the calendar is off until the person ticks it (Dec 10 2026, owner's request). Older data had pcal:true by default, so it only counts once they chose it (pcalOk).
 const pcalOn=()=>!!(S.settings.pcal&&S.settings.pcalOk);
+// Shift tasks go in whichever column ends higher, so the page stays short (owner, Dec 16 2026); one column: after Habits
+function shPlace(){const c=$('#shiftCard'),L=$('#v-study .scol:not(.scolR)'),R=$('#v-study .scolR');if(!c||!L||!R||c.hidden)return;
+  if(L.getBoundingClientRect().top!==R.getBoundingClientRect().top||document.body.classList.contains('phone')){if(c.parentNode!==R)R.append(c);return}
+  const end=col=>Math.max(col.getBoundingClientRect().top,...[...col.children].filter(x=>x!==c&&!x.hidden&&x.offsetParent).map(x=>x.getBoundingClientRect().bottom));
+  const to=end(L)<=end(R)?L:R;if(c.parentNode!==to)to.append(c)}
+addEventListener('resize',()=>{if(location.hash==='#study')shPlace()});
 function renderStudy(){
+  requestAnimationFrame(shPlace);
   const fm=focMode();$('#title').textContent=FOCN[fm][0];
   $('#studyCard').hidden=fm==='focus';$('#focCard').hidden=$('#shiftCard').hidden=fm==='study';$('#habCard').hidden=!FOC.on;if(fm!=='study')renderFocus();else if(FOC.on)renderHabits();
   S.goals=S.goals||[];S.dismissed=S.dismissed||[];S.goals.forEach(g=>{if(!g.label&&g.ev){const e=S.events.find(e=>e.id===g.ev.split("@")[0]);if(e)g.label=e.label}});
@@ -3518,7 +3525,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.16c';
+const APP_V='2026.12.16d';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

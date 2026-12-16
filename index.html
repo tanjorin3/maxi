@@ -759,6 +759,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .evby{display:block;font-size:11px;font-weight:700;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prow2 .evby{font-size:12px;color:var(--soft);opacity:1}
 .phone .spown{display:none}.phone .plban.shared small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spown{font-style:normal;font-size:12px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--pc) 22%,transparent);vertical-align:2px}
+.cbusy{display:inline-block;width:10px;height:10px;border-radius:50%;background:#f5b400;margin-left:7px;vertical-align:1px;box-shadow:0 0 0 3px color-mix(in srgb,#f5b400 22%,transparent)}.chrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}.chrow h2{margin:0}.chrow .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px}.av.gav{background:var(--gc);color:#fff}.av.gav svg{width:56%;height:56%}.bfrom{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--soft);padding-left:4px}.bfrom .av{width:20px;height:20px;font-size:11px}.gpmem{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.gpm1{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;border:1px solid var(--line);font-weight:650;font-size:14px}.gpm1 .av,.gpfr .av{width:26px;height:26px;font-size:13px}.gpfr button{padding-left:5px}#plLink{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:6px}#plLinkBox{margin-top:8px}.cthead .btn{min-height:40px}
 .sptag{display:inline-flex;align-items:center;gap:3px;color:var(--acctext,#2443c9);font-weight:800;margin-right:4px;line-height:1}.plpick .sptag{margin:0;font-size:inherit}.plcn{font-style:normal;line-height:1;overflow:hidden;text-overflow:ellipsis}.spi{flex:none;vertical-align:-2px}
 .plmems{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.plm{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:20px;border:1px solid var(--line);font-weight:700;font-size:14px}.plm .av{width:28px;height:28px;font-size:14px}.plm small{color:var(--soft);font-weight:600}.plm.inv{opacity:.7}
 #plLeave{margin-top:10px;align-self:flex-start}.plmem:not([hidden]){display:flex;flex-direction:column}
@@ -1375,7 +1376,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="card" id="cFr"></div>
           <div class="card csoon">
             <h2>Coming to Circles</h2>
-            <ul><li><b>Focus together</b><span>Start a timer with friends and see who's studying.</span></li><li><b>Study groups and streaks</b><span>Make a group for a class and keep a streak going together.</span></li><li><b>Group sharing</b><span>Share events, weeks and planners with your whole group at once.</span></li></ul>
+            <ul><li><b>Focus together</b><span>Start a timer with friends and see who's studying.</span></li><li><b>Group streaks</b><span>Keep a streak going together with your study group.</span></li></ul>
           </div>
         </div>
         <div class="circ cside" id="cSide" hidden><div class="ctabs" id="cTabs" role="tablist" aria-label="Open conversations"></div><div class="pgrid pone circ" id="cThread"></div></div>
@@ -1410,7 +1411,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <ul>
 <li><b>Your account:</b> your email address and password. Passwords are stored scrambled (hashed) by our sign-in provider, so nobody, including us, can read them. If you sign in with Apple or Google instead, maxi gets your email address (with Apple you can hide it, and Apple then gives us a private relay address) and, from Google, your name and profile picture. maxi never sees your Apple or Google password. We also keep the date you agreed to these terms.</li>
 <li><b>Your profile:</b> your first name, last name if you add one, your @username, bio, profile picture, and what you said you use maxi for. Your picture, name, @username and bio can be seen by anyone on maxi who searches for your exact @username, so they can add you as a friend. Nobody can browse a list of users. What you use maxi for always stays private. Pictures are shrunk on your device before upload. Deleting your account deletes your profile.</li>
-<li><b>Circles (friends and sharing):</b> who you're friends with and who you've sent requests to, the days, events and planners you share with a friend (including any picture of your schedule), reactions on them, and shared planners with who's in each one and who added each event. A friend only sees what you share with them. When you share a planner, everyone in it can see and change its events, labels and to-dos, and each event shows the @ of the person who added it. Your handwriting and your main planner are never shared. Removing a friend deletes what you shared with each other; stopping a shared planner leaves each person with their own copy. There's no messaging in maxi, only shared plans.</li>
+<li><b>Circles (friends and sharing):</b> who you're friends with and who you've sent requests to, the days, events and planners you share with a friend (including any picture of your schedule), reactions on them, and shared planners with who's in each one and who added each event. A friend only sees what you share with them. When you share a planner, everyone in it can see and change its events, labels and to-dos, and each event shows the @ of the person who added it. Your handwriting and your main planner are never shared. Removing a friend deletes what you shared with each other; stopping a shared planner leaves each person with their own copy. Groups work the same way: everyone in a group sees what's shared in it, and who's in it. A shared planner can also have an invite link, and anyone who has the link can join it, so only send it to people you want in. While you're in a timed event on your calendar, your friends see a small yellow dot by your name. For that, maxi only sends the start and end times of your next day and a half, never what the events are. There's no messaging in maxi, only shared plans.</li>
 <li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, to-dos, study goals, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
 <li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and maxi version, so we can write back.</li>
 <li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
@@ -1852,9 +1853,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="fld"><span>Color</span><div class="plcols" id="plCols"></div></div>
 <div class="fld" id="plLabW"><span>Bring in labels from your main planner</span><small class="plhint">None are picked to start. Picked labels are copied, so changing them here won't change your main planner.</small><div class="pllabs" id="plLabs"></div></div>
 <div class="fld plmem" id="plMemW" hidden><span>Shared with</span><small class="plhint" id="plMemTxt"></small><div class="plmems" id="plMem"></div><button type="button" class="btn" id="plLeave"></button></div>
+<div class="fld" id="plLinkW" hidden><span>Invite link</span><small class="plhint">Anyone with this link can join and edit this planner. People without maxi make an account first.</small><button type="button" class="btn" id="plLink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>Copy invite link</button><input id="plLinkBox" readonly hidden></div>
 <p class="status" id="plMsg"></p>
 <div class="mrow"><button type="button" class="btn cdanger" id="plDel" hidden>Delete</button><button type="button" class="btn" id="plSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Share</button><span style="flex:1"></span><button type="button" class="btn" id="plNo">Cancel</button><button class="btn pri" id="plGo">Create</button></div></form></div>
 <div class="scrim" id="sfScrim"><div class="modal sfm" role="dialog" aria-labelledby="sfH" style="width:min(420px,100%)"><h2 id="sfH">Send to a friend</h2><p class="sub" id="sfSub"></p><div class="sflist" id="sfList"></div><div class="mrow"><button type="button" class="btn" id="sfNo">Cancel</button></div></div></div>
+<div class="scrim" id="gpScrim"><form class="modal gpm" id="gpForm" role="dialog" aria-labelledby="gpH" style="width:min(440px,100%)"><h2 id="gpH">New group</h2><p class="sub" id="gpSub">Share days, weeks and events with a few friends at once. Like everywhere in maxi, there's no texting, just plans.</p>
+<label class="fld">Group name<input id="gpNm" maxlength="40" placeholder="Study group, roommates…" autocomplete="off"></label>
+<div class="fld" id="gpMemW" hidden><span>In the group</span><div class="gpmem" id="gpMem"></div></div>
+<div class="fld"><span id="gpAddH">Who's in it</span><div class="pllabs gpfr" id="gpFr"></div></div>
+<p class="status" id="gpMsg"></p>
+<div class="mrow"><button type="button" class="btn cdanger" id="gpLeave" hidden>Leave group</button><span style="flex:1"></span><button type="button" class="btn" id="gpNo">Cancel</button><button class="btn pri" id="gpGo">Create group</button></div></form></div>
+<div class="scrim" id="jnScrim"><div class="modal" role="dialog" aria-labelledby="jnH" style="width:min(400px,100%)"><p class="srfrom" id="jnFrom"></p><h2 id="jnH"></h2><p class="sub" id="jnSub"></p><p class="status" id="jnMsg"></p><div class="mrow"><span style="flex:1"></span><button type="button" class="btn" id="jnNo">Not now</button><button type="button" class="btn pri" id="jnGo">Join planner</button></div></div></div>
 <div id="imgView" hidden role="dialog" aria-label="Picture"><button type="button" class="ivx" aria-label="Close picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt=""></div>
 <div class="scrim" id="srScrim"><form class="modal srm" id="srForm" role="dialog" aria-labelledby="srH" style="width:min(480px,100%)"><p class="srfrom" id="srFrom"></p><h2 id="srH"></h2><p class="sub" id="srSub"></p><button type="button" class="srimg" id="srImg" hidden aria-label="See the picture bigger"><img alt=""><span class="zh" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><div class="srlist" id="srList"></div>
 <label class="fld">Add to<select id="srTo"></select></label>
@@ -1961,7 +1970,7 @@ try{S=JSON.parse(localStorage.getItem('rounds.v1'))}catch(e){S=null}
 if(!S||!S.labels){S=seed();fresh=true}
 try{ink=JSON.parse(localStorage.getItem('rounds.ink'))||{}}catch(e){ink={}}
 let saveT=null;
-function save(){fresh=false;S.saved=Date.now();try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,800);spSoon()}
+function save(){fresh=false;S.saved=Date.now();try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,800);spSoon();busySoon()}
 // Handwriting: each page carries the time it was last changed, so the newest copy wins (erasing syncs too).
 let inkT={},inkDirty={};try{inkT=JSON.parse(localStorage.getItem('rounds.inkT'))||{};inkDirty=JSON.parse(localStorage.getItem('rounds.inkDirty'))||{}}catch(e){}
 const inkDoc=k=>'ink_'+k.replace(':','_');
@@ -3509,7 +3518,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.16';
+const APP_V='2026.12.16b';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -3808,14 +3817,15 @@ $('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
    picture, name, @ and bio (owner's choice); "what you use maxi for" is never shown. All reads go through security-definer RPCs. */
 async function ciBoot(uid){let f=[];try{const r=await sb.rpc('my_features');if(!r.error&&Array.isArray(r.data))f=r.data}catch(e){}
   if(dbUser!==uid)return;PLN.on=f.includes('planners');FOC.on=f.includes('focus');$('#focRow').hidden=!FOC.on;render();CIR.on=f.includes('circles');ciNav();if(!CIR.on)return;
-  if(location.hash==='#circles')route();await ciLoad();spAll();setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(!RT_OK&&CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
+  if(location.hash==='#circles')route();await ciLoad();spAll();busyPush(true);jnCheck();setInterval(()=>{if(dbUser)busyPush()},15*60000);setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(!RT_OK&&CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
 function ciNav(){$('#navCirc').hidden=$('#mnavCirc').hidden=$('#pCircL').hidden=!CIR.on;const ns=$('.navsoon');if(ns)ns.hidden=CIR.on;
   const n=CIR.list.filter(x=>x.rel==='received').length+Object.entries(CIR.un||{}).reduce((a,[k,v])=>a+(k===CIR.th?0:v),0);[$('#cBadge'),$('#pCBadge')].forEach(b=>{b.hidden=!n;b.textContent=n})}
-async function ciLoad(){if(!CIR.on||!sb)return;let r;try{r=await sb.rpc('circle_list')}catch(e){return}
+async function ciLoad(){if(!CIR.on||!sb)return;let r;try{r=await sb.rpc('circle_list2');if(r.error)r=await sb.rpc('circle_list')}catch(e){return}
   if(r.error)return;CIR.list=r.data||[];CIR.t=Date.now();
   try{const u=await sb.rpc('share_unread');if(!u.error){CIR.un={};(u.data||[]).forEach(x=>CIR.un[x.sender]=+x.n)}}catch(e){}
+  try{const g=await sb.rpc('group_list');if(!g.error){CIR.groups=g.data||[];CIR.un=CIR.un||{};CIR.groups.forEach(x=>{if(+x.unread)CIR.un['g:'+x.id]=+x.unread})}}catch(e){}
   ciNav();if(view==='circles')renderCircles()}
-function ciPer(p,act){const nm=profName(p)||p.handle;return `<div class="cper"><span class="av">${avHTML(p)}</span><div class="pci"><b>${esc(nm)}</b><span class="ph">@${esc(p.handle)}</span>${p.bio?`<p>${esc(p.bio)}</p>`:''}</div><div class="cact">${act}</div></div>`}
+function ciPer(p,act){const nm=profName(p)||p.handle;return `<div class="cper"><span class="av">${avHTML(p)}</span><div class="pci"><b>${esc(nm)}${p.busy&&p.rel==='friends'?BUSY:''}</b><span class="ph">@${esc(p.handle)}</span>${p.bio?`<p>${esc(p.bio)}</p>`:''}</div><div class="cact">${act}</div></div>`}
 function ciActs(p,where){const id=esc(p.id),r=p.rel;
   if(r==='self')return '<span class="cnote">That\'s you</span>';
   if(r==='friends')return CIR.sure===p.id?`<button class="btn cdanger" data-ci="drop" data-id="${id}">Remove friend</button><button class="btn" data-ci="keep">Keep</button>`:(where==='res'?'<span class="cnote">Friends ✓</span>':`<button class="btn" data-ci="ask" data-id="${id}">Remove</button>`);
@@ -3823,10 +3833,10 @@ function ciActs(p,where){const id=esc(p.id),r=p.rel;
   if(r==='sent')return `<span class="cnote">Requested</span><button class="btn" data-ci="drop" data-id="${id}">Cancel</button>`;
   return `<button class="btn pri" data-ci="add" data-id="${id}">Add friend</button>`}
 function renderCircles(){$('#title').textContent='Circles';const isF=id=>CIR.list.some(x=>x.id===id&&x.rel==='friends');
-  CIR.tabs=(CIR.tabs||[]).filter(isF);if(CIR.th&&!isF(CIR.th))CIR.th=null;
+  const okT=k=>isG(k)?!!gOf(k):isF(k);CIR.tabs=(CIR.tabs||[]).filter(okT);if(CIR.th&&!okT(CIR.th))CIR.th=null;
   const wide=!PH&&($('.content')?.clientWidth||innerWidth)>=860,thOn=!!CIR.th;$('#cWrap').classList.toggle('wide',wide);
   $('#cMain').hidden=!wide&&thOn;$('#cSide').hidden=!wide&&!thOn;ciTabs();
-  if(thOn)renderThread();else $('#cThread').innerHTML=wide?`<div class="card cpick"><b>${CIR.list.some(x=>x.rel==='friends')?'Pick a friend':'Your conversations show up here'}</b>${CIR.list.some(x=>x.rel==='friends')?'Tap a friend on the left to see what you\'ve shared with each other.':'Add a friend first. Then you can send each other events, weeks and planners.'}</div>`:'';
+  if(thOn)renderThread();else $('#cThread').innerHTML=wide?`<div class="card cpick"><b>${CIR.list.some(x=>x.rel==='friends')?'Pick a friend or group':'Your conversations show up here'}</b>${CIR.list.some(x=>x.rel==='friends')?'Tap a friend or group on the left to see what you\'ve shared.':'Add a friend first. Then you can send each other events, weeks and planners.'}</div>`:'';
   if(!wide&&thOn){if(Date.now()-CIR.t>20000)ciLoad();return}
   const me=prof&&prof.id===dbUser?prof:null;
   $('#cMe').innerHTML=me?`<span class="av">${avHTML(me)}</span><div class="pci"><b>${esc(profName(me))}</b><span class="ph">Friends add you with @${esc(me.handle)}</span></div><button class="btn" type="button" data-ci="copy">Copy my @</button>`
@@ -3837,8 +3847,9 @@ function renderCircles(){$('#title').textContent='Circles';const isF=id=>CIR.lis
   $('#ciRes').innerHTML=CIR.res?ciPer(CIR.res,ciActs(CIR.res,'res')):CIR.msg?`<p class="cmsg${CIR.msgBad?' bad':''}">${esc(CIR.msg)}</p>`:'';
   const inc=CIR.list.filter(x=>x.rel==='received'),out=CIR.list.filter(x=>x.rel==='sent'),fr=CIR.list.filter(x=>x.rel==='friends').sort((a,b)=>profName(a).localeCompare(profName(b)));
   $('#cReq').hidden=!inc.length&&!out.length;
-  $('#cReq').innerHTML=(inc.length?`<h3 class="chd">Friend requests · ${inc.length}</h3>`+inc.map(p=>ciPer(p,ciActs(p))).join(''):'')+(out.length?`<h3 class="chd">Waiting on them · ${out.length}</h3>`+out.map(p=>ciPer(p,ciActs(p))).join(''):'');
-  $('#cFr').innerHTML=`<h2>Friends${fr.length?' · '+fr.length:''}</h2>`+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo${CIR.th===p.id?' on':''}" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them yours.</p>');
+  $('#cReq').innerHTML=(inc.length?`<h3 class="chd">Friend requests · ${inc.length}</h3>`+inc.map(p=>ciPer(p,ciActs(p))).join(''):'')+(out.length?`<h3 class="chd">Requests · ${out.length}</h3>`+out.map(p=>ciPer(p,ciActs(p))).join(''):'');
+  const gs=(CIR.groups||[]).slice().sort((a,b)=>new Date(b.last_at)-new Date(a.last_at));
+  $('#cFr').innerHTML=`<div class="chrow"><h2>Friends & groups</h2><button type="button" class="btn" data-ci="gnew">${GICON}New group</button></div>`+(gs.length?`<h3 class="chd">Groups · ${gs.length}</h3>`+gs.map(gRow).join('')+`<h3 class="chd">Friends${fr.length?' · '+fr.length:''}</h3>`:'')+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo${CIR.th===p.id?' on':''}" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them yours.</p>');
   if(Date.now()-CIR.t>20000)ciLoad()}
 $('#ciQ').oninput=()=>{const v=$('#ciQ').value,c=v.replace(/^@+/,'').toLowerCase().replace(/[^a-z0-9_.]/g,'');if(c!==v)$('#ciQ').value=c};
 $('#ciForm').onsubmit=async e=>{e.preventDefault();const h=$('#ciQ').value.trim().toLowerCase();if(!h||CIR.busy||!sb)return;
@@ -3858,8 +3869,10 @@ $('#v-circles').addEventListener('click',async e=>{const x=e.target.closest('[da
   if(a==='se'){sePick();return}
   if(a==='rxo'){const w=b.closest('.bub');const open=w.classList.contains('rxon');$$('#cThread .bub.rxon').forEach(x=>x.classList.remove('rxon'));if(!open)w.classList.add('rxon');return}
   if(a==='rx'){const it=(CIR.items||[]).find(x=>x.id===b.dataset.sid);if(!it)return;const r=b.dataset.r,nr=it.my_react===r?null:r;it.my_react=nr;renderCircles();
-    let q;try{q=await sb.rpc('share_react',{sid:it.id,r:nr})}catch(er){q={error:er}}if(q.error){toast('Couldn\'t react just now.');thLoad()}else trk('share_react',{r:nr||'off'});return}
+    let q;try{q=await sb.rpc(it.g?'group_react':'share_react',{sid:it.id,r:nr})}catch(er){q={error:er}}if(q.error){toast('Couldn\'t react just now.');thLoad()}else trk('share_react',{r:nr||'off'});return}
   if(a==='sp'){spPick();return}
+  if(a==='gnew'){gpOpen();return}
+  if(a==='gedit'){gpOpen(gOf(CIR.th));return}
   if(a==='prof'){openProf('new');return}
   if(a==='copy'){const t='@'+(prof&&prof.handle||'');try{await navigator.clipboard.writeText(t);toast('Copied '+t)}catch(er){toast('Your @ is '+t)}return}
   if(a==='ask'){CIR.sure=id;renderCircles();return}
@@ -3867,6 +3880,7 @@ $('#v-circles').addEventListener('click',async e=>{const x=e.target.closest('[da
   if(!id||CIR.busy)return;const p=CIR.list.find(x=>x.id===id)||(CIR.res&&CIR.res.id===id?CIR.res:null);const was=p&&p.rel;
   CIR.busy=true;b.disabled=true;let r;try{r=await sb.rpc(a==='add'?'circle_add':'circle_drop',{other:id})}catch(er){r={error:er}}CIR.busy=false;CIR.sure=null;
   if(r.error){toast('That didn\'t go through. Try again.');renderCircles();return}
+  if(a==='add'&&b.closest('#ciRes')){CIR.res=null;CIR.msg='';$('#ciQ').value=''}
   const nm=p?(p.first_name||'@'+p.handle):'them';
   if(a==='add'){trk(r.data==='friends'?'friend_accept':'friend_request');toast(r.data==='friends'?'You and '+nm+' are friends now':'Request sent to '+nm)}
   else{trk(was==='friends'?'friend_remove':was==='received'?'friend_decline':'friend_cancel');toast(was==='friends'?'Removed '+nm+' from your friends':was==='received'?'Request declined':'Request cancelled')}
@@ -3927,11 +3941,50 @@ CIR.un={};CIR.th=null;CIR.items=[];
 const evPay=(e,s,en)=>{const o={title:String(e.title||'').slice(0,200),start:s?iso(s):e.start,end:en?iso(en):e.end};['loc','notes'].forEach(k=>{if(e[k])o[k]=String(e[k]).slice(0,1000)});if(e.due)o.due=true;if(e.allday)o.allday=true;
   const l=e.label&&S.labels.find(x=>x.id===e.label);if(l)o.lab={name:l.name,color:l.color};return o};
 addEventListener('resize',()=>{if(view==='circles'&&CIR.on){const w=!PH&&($('.content')?.clientWidth||innerWidth)>=860;if(w!==$('#cWrap').classList.contains('wide'))renderCircles()}});
-function ciTabs(){const t=CIR.tabs||[];$('#cTabs').innerHTML=t.map(id=>{const f=CIR.list.find(x=>x.id===id);if(!f)return'';const u=CIR.un&&CIR.un[id]&&id!==CIR.th;
-  return`<button type="button" role="tab" class="ctab${id===CIR.th?' on':''}" data-ctab="${esc(id)}" aria-selected="${id===CIR.th}"><span class="av">${avHTML(f)}</span>${u?'<i class="cdot" aria-label="New"></i>':''}<span class="nm">${esc(f.first_name||f.handle)}</span><span class="ctx" data-ctx="${esc(id)}" role="button" aria-label="Close ${esc(f.first_name||f.handle)}">×</span></button>`}).join('')}
+/* ---------- Groups (Dec 16 2026, owner's request) ----------
+   Groups sit in the same list and tabs as one-on-one conversations (key 'g:<id>'). Same share bubbles, no texting.
+   Anyone in a group can add their own friends and rename it; leaving the last member deletes it. RPCs group_* (circles feature). */
+CIR.groups=[];
+const isG=k=>typeof k==='string'&&k.startsWith('g:'),gOf=k=>(CIR.groups||[]).find(g=>'g:'+g.id===k);
+const GICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.1c2.5.2 4.2 1.8 4.6 4.4"/></svg>';
+const okCol=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#7c4dff';
+function gAv(g){return `<span class="av gav" style="--gc:${okCol(g.color)}">${GICON}</span>`}
+function gWho(g){const o=(g.members||[]).filter(m=>m.id!==dbUser).map(m=>m.first_name||'@'+m.handle);return o.length?'You, '+o.slice(0,4).join(', ')+(o.length>4?' +'+(o.length-4):''):'Just you'}
+function gRow(g){const k='g:'+g.id,u=CIR.un&&CIR.un[k];return `<div class="cper cgo${CIR.th===k?' on':''}" data-cth="${esc(k)}" role="button" tabindex="0" aria-label="Open ${esc(g.name)}">${gAv(g)}<div class="pci"><b>${esc(g.name)}</b><span class="ph">${esc(gWho(g))}</span></div><div class="cact">${u?`<span class="cun" aria-label="${u} new">${u}</span>`:''}</div></div>`}
+function bFrom(it){if(it.mine||!isG(CIR.th))return'';const G=gOf(CIR.th),m=G&&(G.members||[]).find(x=>x.id===it.sender);return `<span class="bfrom">${m?`<span class="av">${avHTML(m)}</span>`:''}${esc(m?m.first_name||'@'+m.handle:'Someone who left')}</span>`}
+let gpEd=null,gpSel=new Set();
+function gpOpen(g){const fr=CIR.list.filter(x=>x.rel==='friends').sort((a,b)=>profName(a).localeCompare(profName(b)));if(!g&&!fr.length){toast('Add a friend first. Then you can make a group with them.');return}
+  gpEd=g||null;gpSel=new Set();const inG=new Set(g?(g.members||[]).map(m=>m.id):[]);
+  $('#gpH').textContent=g?'Group':'New group';$('#gpSub').hidden=!!g;$('#gpNm').value=g?g.name:'';$('#gpMemW').hidden=!g;
+  if(g)$('#gpMem').innerHTML=(g.members||[]).map(m=>`<span class="gpm1"><span class="av">${avHTML(m)}</span>${esc(m.id===dbUser?'You':m.first_name||'@'+m.handle)}</span>`).join('');
+  const add=fr.filter(p=>!inG.has(p.id));$('#gpAddH').textContent=g?'Add friends':'Who\'s in it';
+  $('#gpFr').innerHTML=add.map(p=>`<button type="button" data-gpf="${esc(p.id)}" aria-pressed="false"><span class="av">${avHTML(p)}</span>${esc(p.first_name||'@'+p.handle)}</button>`).join('')||'<small class="plhint">All your friends are already in it.</small>';
+  $('#gpLeave').hidden=!g;$('#gpGo').textContent=g?'Save':'Create group';$('#gpMsg').textContent='';$('#gpScrim').classList.add('on');if(!g&&!PH)setTimeout(()=>$('#gpNm').focus(),60)}
+$('#gpFr').addEventListener('click',e=>{const b=e.target.closest('[data-gpf]');if(!b)return;const id=b.dataset.gpf;gpSel.has(id)?gpSel.delete(id):gpSel.add(id);b.setAttribute('aria-pressed',gpSel.has(id))});
+$('#gpNo').onclick=()=>$('#gpScrim').classList.remove('on');
+$('#gpForm').onsubmit=async e=>{e.preventDefault();if(!sb)return;const n=$('#gpNm').value.trim(),ids=[...gpSel],g=gpEd,msg=t=>{$('#gpMsg').textContent=t};
+  if(!n){msg('Give the group a name.');return}if(!g&&!ids.length){msg('Pick at least one friend.');return}
+  $('#gpGo').disabled=true;let r={};try{if(!g)r=await sb.rpc('group_make',{n,members:ids});else{if(n!==g.name)r=await sb.rpc('group_rename',{g:g.id,n});if(!r.error&&ids.length)r=await sb.rpc('group_add',{g:g.id,members:ids})}}catch(er){r={error:er}}$('#gpGo').disabled=false;
+  if(r.error){msg(/too many/.test(r.error.message||'')?'That\'s more than maxi allows right now.':'Couldn\'t save the group. Check your connection and try again.');return}
+  $('#gpScrim').classList.remove('on');trk(g?'group_edit':'group_make',{n:ids.length});await ciLoad();if(!g&&r.data)thOpen('g:'+r.data);else renderCircles()};
+$('#gpLeave').onclick=()=>{const g=gpEd;if(!g)return;confirmBox('Leave “'+g.name+'”? You won\'t see what\'s shared in it anymore. Anything you already added stays in your planner.',async()=>{
+  let r;try{r=await sb.rpc('group_leave',{g:g.id})}catch(er){r={error:er}}if(r.error){toast('Couldn\'t leave just now. Try again.');return}
+  $('#gpScrim').classList.remove('on');trk('group_leave');const k='g:'+g.id;CIR.tabs=(CIR.tabs||[]).filter(x=>x!==k);if(CIR.th===k){CIR.th=null;CIR.items=[]}CIR.groups=CIR.groups.filter(x=>x.id!==g.id);renderCircles();ciLoad();toast('You left “'+g.name+'”')})};
+/* ---------- Busy dot (Dec 16 2026, owner's request) ----------
+   Friends see a small yellow dot by your name while you're in a planned (timed) event. No word, no title: the device
+   only sends start/end times for about the next day and a half (busy_set); circle_list2 turns them into a yes/no for friends. */
+const BUSY='<i class="cbusy" aria-hidden="true"></i>';
+let busyLast='',busyT=0;
+function busyIv(){const a=new Date(Date.now()-12*3600e3),b=new Date(Date.now()+36*3600e3),E=S.events,P0=PL;let os=[];
+  try{S.events=E.filter(e=>!e.due&&!e.allday).map(e=>e.pl?Object.assign({},e,{pl:undefined}):e);PL='';os=occ(a,b,true)}catch(er){}finally{S.events=E;PL=P0}
+  return os.filter(o=>+o.e>+o.s&&+o.e>Date.now()).sort((x,y)=>x.s-y.s).slice(0,80).map(o=>[+o.s,+o.e])}
+async function busyPush(force){if(!sb||!dbUser||!CIR.on)return;const iv=busyIv(),k=JSON.stringify(iv);if(!force&&k===busyLast)return;busyLast=k;try{const r=await sb.rpc('busy_set',{b:iv});if(r.error)busyLast=''}catch(e){busyLast=''}}
+function busySoon(){if(!CIR.on)return;clearTimeout(busyT);busyT=setTimeout(()=>busyPush(),4000)}
+function ciTabs(){const t=CIR.tabs||[];$('#cTabs').innerHTML=t.map(id=>{const G=isG(id)?gOf(id):null,f=G?null:CIR.list.find(x=>x.id===id);if(!G&&!f)return'';const u=CIR.un&&CIR.un[id]&&id!==CIR.th,nm=G?G.name:f.first_name||f.handle;
+  return`<button type="button" role="tab" class="ctab${id===CIR.th?' on':''}" data-ctab="${esc(id)}" aria-selected="${id===CIR.th}">${G?gAv(G):`<span class="av">${avHTML(f)}</span>`}${u?'<i class="cdot" aria-label="New"></i>':''}<span class="nm">${esc(nm)}</span><span class="ctx" data-ctx="${esc(id)}" role="button" aria-label="Close ${esc(nm)}">×</span></button>`}).join('')}
 async function thOpen(id){if(CIR.th===id&&CIR.items.length)return;CIR.tabs=CIR.tabs||[];if(!CIR.tabs.includes(id)){CIR.tabs.push(id);if(CIR.tabs.length>6)CIR.tabs.splice(CIR.tabs.findIndex(x=>x!==id),1)}CIR.th=id;CIR.items=[];renderCircles();await thLoad();const m=$('#cMsgs');if(m)m.scrollTop=m.scrollHeight;trk('share_thread')}
-async function thLoad(){const id=CIR.th;if(!id||!sb)return;let r;try{r=await sb.rpc('share_thread',{other:id})}catch(e){return}
-  if(r.error||CIR.th!==id)return;CIR.items=r.data||[];if(CIR.un)delete CIR.un[id];ciNav();if(view==='circles')renderCircles()}
+async function thLoad(){const id=CIR.th;if(!id||!sb)return;const G=isG(id);let r;try{r=G?await sb.rpc('group_thread',{g:id.slice(2)}):await sb.rpc('share_thread',{other:id})}catch(e){return}
+  if(r.error||CIR.th!==id)return;CIR.items=(r.data||[]).map(it=>G?Object.assign(it,{g:1,my_react:(it.reacts||{})[dbUser]||null,rxAll:Object.entries(it.reacts||{}).filter(([u])=>u!==dbUser).map(([,x])=>x),added_at:it.added?1:null}):it);if(CIR.un)delete CIR.un[id];ciNav();if(view==='circles')renderCircles()}
 const shWhen=d=>{const t=new Date(d),n=new Date();return (dk(t)===dk(n)?'':DOW[t.getDay()]+' '+MON[t.getMonth()].slice(0,3)+' '+t.getDate()+' · ')+fT(t)};
 const evWhen=o=>{const s=pd(o.start),e=pd(o.end||o.start);return o.allday?'All day':o.due?'Due '+fT(s):fT(s)+(+e>+s?'–'+fT(e):'')};
 const dShort=d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate();
@@ -3942,16 +3995,16 @@ function bubHTML(it){const p=it.payload||{},me=it.mine,sid=esc(it.id);let inner=
   else{const ev=Array.isArray(p.events)?p.events:[],td=it.kind==='planner'?Object.values(p.todos||{}).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0):0;
     const cap=it.kind==='planner'?`<span class="bcap"><i style="--pc:${esc(/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#2443c9')}"></i><b>${esc(it.title)}</b><span>${p.live?`${SPI}Shared planner · you both can edit`:`Planner · ${ev.length} event${ev.length===1?'':'s'}${td?` · ${td} to-do${td===1?'':'s'}`:''}`}</span></span>`:`<span class="bcap"><b>${esc(it.title)}</b><span>${ev.length} event${ev.length===1?'':'s'}${p.busy?' · times only':''}</span></span>`;
     inner=(okImg(p.img)?`<button type="button" class="bimg" data-ci="sopen" data-sid="${sid}" aria-label="Open ${esc(it.title)}"><img src="${p.img}" alt=""></button>`:'')+cap}
-  const rx=[it.their_react,it.my_react].filter(r=>RX[r]),bar=Object.entries(RX).map(([k,e])=>`<button type="button" data-ci="rx" data-r="${k}" data-sid="${sid}" aria-label="React ${RXN[k]}" aria-pressed="${it.my_react===k}">${e}</button>`).join('');
-  return `<div class="bub${me?' me':''}"><div class="bwrap">${inner}${rx.length?`<span class="rxs" aria-label="Reactions">${rx.map(r=>`<i>${RX[r]}</i>`).join('')}</span>`:''}<button type="button" class="rxo" data-ci="rxo" aria-label="React"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg></button><div class="rxbar" role="group" aria-label="Reactions">${bar}</div></div>${act?`<div class="bact">${act}</div>`:''}<span class="bt">${me?'Sent ':''}${esc(shWhen(it.created_at))}</span></div>`}
+  const rx=[...new Set([...(it.rxAll||[it.their_react]),it.my_react].filter(r=>RX[r]))],bar=Object.entries(RX).map(([k,e])=>`<button type="button" data-ci="rx" data-r="${k}" data-sid="${sid}" aria-label="React ${RXN[k]}" aria-pressed="${it.my_react===k}">${e}</button>`).join('');
+  return `<div class="bub${me?' me':''}">${bFrom(it)}<div class="bwrap">${inner}${rx.length?`<span class="rxs" aria-label="Reactions">${rx.map(r=>`<i>${RX[r]}</i>`).join('')}</span>`:''}<button type="button" class="rxo" data-ci="rxo" aria-label="React"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg></button><div class="rxbar" role="group" aria-label="Reactions">${bar}</div></div>${act?`<div class="bact">${act}</div>`:''}<span class="bt">${me?'Sent ':''}${esc(shWhen(it.created_at))}</span></div>`}
 document.addEventListener('click',e=>{if(!e.target.closest('.rxbar,.rxo'))$$('#cThread .bub.rxon').forEach(x=>x.classList.remove('rxon'))});
 const RX={heart:'❤️',up:'👍',down:'👎',bang:'‼️',check:'✅',no:'🚫'},RXN={heart:'heart',up:'thumbs up',down:'thumbs down',bang:'exclamation',check:'check',no:'no'};
-function renderThread(){const f=CIR.list.find(x=>x.id===CIR.th);if(!f)return;const its=(CIR.items||[]).slice().reverse();let last='',h='';
+function renderThread(){const G=isG(CIR.th)?gOf(CIR.th):null,f=G?{first_name:'the group'}:CIR.list.find(x=>x.id===CIR.th);if(!f)return;const its=(CIR.items||[]).slice().reverse();let last='',h='';
   for(const it of its){const d=dk(new Date(it.created_at));if(d!==last){last=d;const t=new Date(it.created_at);h+=`<span class="cday">${d===dk(new Date())?'Today':DOWL[t.getDay()]+', '+dShort(t)}</span>`}h+=bubHTML(it)}
   const sets=PLN.on&&(S.sets||[]).length,o=$('#cMsgs'),same=o&&CIR.thR===CIR.th,keep=same?o.scrollTop:0,atEnd=!same||o.scrollHeight-o.scrollTop-o.clientHeight<60;
-  $('#cThread').innerHTML=`<div class="card cthead"><button type="button" class="back" data-ci="thback" aria-label="Back to Circles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="av">${avHTML(f)}</span><div class="pci"><b>${esc(profName(f)||f.handle)}</b><span class="ph">@${esc(f.handle)}</span></div></div>
+  $('#cThread').innerHTML=`<div class="card cthead"><button type="button" class="back" data-ci="thback" aria-label="Back to Circles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>${G?gAv(G)+`<div class="pci"><b>${esc(G.name)}</b><span class="ph">${esc(gWho(G))}</span></div><button type="button" class="btn" data-ci="gedit">Edit</button>`:`<span class="av">${avHTML(f)}</span><div class="pci"><b>${esc(profName(f)||f.handle)}${f.busy?BUSY:''}</b><span class="ph">@${esc(f.handle)}</span></div>`}</div>
   <div class="card cbub"><div class="cmsgs" id="cMsgs">${h||`<p class="cempty cnone">Nothing shared yet. Tap one of these to send ${esc(f.first_name||'them')} your plans.</p>`}</div>
-  <div class="csug" aria-label="Send ${esc(f.first_name||'them')}"><span>Send ${esc(f.first_name||'them')}</span><button type="button" data-ci="sd">Today</button><button type="button" data-ci="sw">This week</button><button type="button" data-ci="sm">This month</button><button type="button" data-ci="se">An event</button>${sets?'<button type="button" data-ci="sp">A planner</button>':''}</div></div>`;
+  <div class="csug" aria-label="Send ${esc(f.first_name||'them')}"><span>Send ${esc(f.first_name||'them')}</span><button type="button" data-ci="sd">Today</button><button type="button" data-ci="sw">This week</button><button type="button" data-ci="sm">This month</button><button type="button" data-ci="se">An event</button>${sets&&!G?'<button type="button" data-ci="sp">A planner</button>':''}</div></div>`;
   CIR.thR=CIR.th;cFit();const m=$('#cMsgs');if(m)m.scrollTop=atEnd?m.scrollHeight:keep}
 /* the conversation is a window that scrolls inside itself, sized to fit the screen */
 function cFit(){const b=$('#cThread .cbub'),cont=$('.content');if(!b||!cont)return;const cr=cont.getBoundingClientRect(),top=b.getBoundingClientRect().top-cr.top+cont.scrollTop;
@@ -3962,12 +4015,12 @@ addEventListener('resize',()=>{if(view==='circles'&&CIR.th)cFit()});
 let sfJob=null;
 function sendShare(kind,title,payload,to,pre){$('#sfH').textContent=pre?'Share with a friend':'Send to a friend';$('#sfList').onclick=null;sfJob={kind,title:String(title).slice(0,80)||'Shared',payload,pre};if(to){sfSend(to);return}
   const fr=CIR.list.filter(x=>x.rel==='friends');$('#sfSub').textContent=fr.length?'“'+sfJob.title+'” goes to their Circles. They choose whether to add it.':'Add friends in Circles first. Then you can send them events, weeks and planners.';
-  $('#sfList').innerHTML=fr.map(p=>`<button type="button" data-sf="${esc(p.id)}"><span class="av">${avHTML(p)}</span><span>${esc(profName(p)||p.handle)}<small>@${esc(p.handle)}</small></span></button>`).join('');$('#sfScrim').classList.add('on')}
+  $('#sfList').innerHTML=(pre?'':(CIR.groups||[]).map(g=>`<button type="button" data-sf="g:${esc(g.id)}">${gAv(g)}<span>${esc(g.name)}<small>${esc(gWho(g))}</small></span></button>`).join(''))+fr.map(p=>`<button type="button" data-sf="${esc(p.id)}"><span class="av">${avHTML(p)}</span><span>${esc(profName(p)||p.handle)}<small>@${esc(p.handle)}</small></span></button>`).join('');$('#sfScrim').classList.add('on')}
 async function sfSend(id){const j=sfJob;if(!j||!sb)return;const f=CIR.list.find(x=>x.id===id);$('#sfScrim').classList.remove('on');
   if(j.pre){try{if(!(await j.pre(id)))return}catch(e){toast('Couldn\'t share that. Check your connection and try again.');return}}
-  let r;try{r=await sb.rpc('share_send',{other:id,k:j.kind,t:j.title,p:j.payload})}catch(e){r={error:e}}
+  let r;try{r=isG(id)?await sb.rpc('group_send',{g:id.slice(2),k:j.kind,t:j.title,p:j.payload}):await sb.rpc('share_send',{other:id,k:j.kind,t:j.title,p:j.payload})}catch(e){r={error:e}}
   if(r.error){toast('Couldn\'t send that. Check your connection and try again.');return}
-  trk('share_friend',{k:j.kind});toast('Sent to '+(f?f.first_name||'@'+f.handle:'your friend'));if(CIR.th===id)thLoad()}
+  trk('share_friend',{k:j.kind});toast('Sent to '+(isG(id)?(gOf(id)||{}).name||'the group':f?f.first_name||'@'+f.handle:'your friend'));if(CIR.th===id)thLoad()}
 $('#sfList').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b)sfSend(b.dataset.sf)});$('#sfNo').onclick=()=>$('#sfScrim').classList.remove('on');
 function shRangeOf(m,c){c=c||cur;const a=m==='week'?mon(c):m==='month'?new Date(c.getFullYear(),c.getMonth(),1):sod(c);const b=m==='week'?addD(a,7):m==='month'?new Date(a.getFullYear(),a.getMonth()+1,1):addD(a,1);return[a,b]}
 async function shSendDays(m,to){const P0=PL,c=to?new Date():cur,pl=to?'':PLV();if(to)PL='';const[a,b]=shRangeOf(m,c);const os=occ(a,b);PL=P0; // from a conversation: this week of the main planner
@@ -3991,7 +4044,7 @@ function sePick(){const to=CIR.th,a=sod(new Date()),P0=PL;PL='';const os=occ(a,a
 /* receiving */
 let srIt=null,srPick=new Set();
 function srEvents(it){const p=it.payload||{};return it.kind==='event'?(p.ev?[p.ev]:[]):Array.isArray(p.events)?p.events:[]}
-function srOpen(it){srIt=it;srPick=new Set();const p=it.payload||{},ev=srEvents(it),f=CIR.list.find(x=>x.id===CIR.th),me=it.mine;
+function srOpen(it){srIt=it;srPick=new Set();const p=it.payload||{},ev=srEvents(it),f=it.g?((gOf(CIR.th)||{}).members||[]).find(m=>m.id===it.sender):CIR.list.find(x=>x.id===CIR.th),me=it.mine;$('#srRm').hidden=!!it.g&&!me;
   $('#srFrom').textContent=me?'You sent this · '+shWhen(it.created_at):'From '+(f?profName(f)||'@'+f.handle:'a friend')+' · '+shWhen(it.created_at);$('#srH').textContent=it.title;
   const td=it.kind==='planner'?Object.entries(p.todos||{}).filter(([k,a])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(a)):[];
   $('#srSub').textContent=it.kind==='planner'?'A planner with '+ev.length+' event'+(ev.length===1?'':'s')+(td.length?' and its to-dos':'')+'.':it.kind==='days'?ev.length+' event'+(ev.length===1?'':'s')+'.':'';
@@ -4010,8 +4063,8 @@ function srLabDraw(){$('#srLabs').innerHTML=srLabs.map((l,i)=>`<button type="but
 function srTo(){$('#srNmW').hidden=$('#srTo').value!=='new'}
 $('#srTo').onchange=srTo;$('#srLabs').addEventListener('click',e=>{const b=e.target.closest('[data-srl]');if(!b)return;const i=+b.dataset.srl;srPick.has(i)?srPick.delete(i):srPick.add(i);srLabDraw()});
 $('#srNo').onclick=()=>$('#srScrim').classList.remove('on');
-$('#srRm').onclick=()=>{const it=srIt;if(!it)return;confirmBox('Remove this from your conversation? It\'s removed for both of you. Anything already added stays in your planner.',async()=>{
-  let r;try{r=await sb.rpc('share_remove',{sid:it.id})}catch(e){r={error:e}}if(r.error){toast('Couldn\'t remove it. Try again.');return}$('#srScrim').classList.remove('on');thLoad()})};
+$('#srRm').onclick=()=>{const it=srIt;if(!it)return;confirmBox((it.g?'Remove this from the group? It\'s removed for everyone.':'Remove this from your conversation? It\'s removed for both of you.')+' Anything already added stays in your planner.',async()=>{
+  let r;try{r=await sb.rpc(it.g?'group_remove':'share_remove',{sid:it.id})}catch(e){r={error:e}}if(r.error){toast('Couldn\'t remove it. Try again.');return}$('#srScrim').classList.remove('on');thLoad()})};
 const okDate=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d?:\d\d/.test(v)&&!isNaN(+pd(v));
 function srRepeat(r){if(!r||typeof r!=='object')return null;const o={};if(['day','weekday','week','2week','month','year','custom'].includes(r.every))o.every=r.every;else if(r.every!==undefined)return null;
   if(r.n)o.n=Math.max(1,Math.min(99,+r.n||1));if(['d','w','m'].includes(r.unit))o.unit=r.unit;if(Array.isArray(r.days))o.days=r.days.filter(d=>Number.isInteger(d)&&d>=0&&d<7);
@@ -4026,7 +4079,7 @@ $('#srForm').onsubmit=async e=>{e.preventDefault();const it=srIt;if(!it)return;c
     S.events.push(ev);n++}
   let t=0;if(it.kind==='planner'&&p.todos&&typeof p.todos==='object'){const D=T?((S.pdays=S.pdays||{})[T]=(S.pdays[T]||{})):S.days;
     for(const[k,a]of Object.entries(p.todos)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!Array.isArray(a))continue;const r=(D[k]=D[k]||{todo:[]});r.todo=r.todo||[];for(const x of a.slice(0,100)){if(x&&x.t){r.todo.push({i:uid(),t:String(x.t).slice(0,300),d:false});t++}}}}
-  save();$('#srScrim').classList.remove('on');try{await sb.rpc('share_added',{sid:it.id})}catch(er){}trk('share_add',{k:it.kind,n,labs:srPick.size,to:T?($('#srTo').value==='new'?'new':'set'):'main'});
+  save();$('#srScrim').classList.remove('on');try{await sb.rpc(it.g?'group_added':'share_added',{sid:it.id})}catch(er){}trk('share_add',{k:it.kind,n,labs:srPick.size,to:T?($('#srTo').value==='new'?'new':'set'):'main'});
   if(T!==PLV()&&PLN.on)plSet(T);else render();
   toast(`Added ${n} event${n===1?'':'s'}${t?` and ${t} to-do${t===1?'':'s'}`:''}`,()=>{const o=JSON.parse(old);Object.assign(S,o);PL=PL0;try{localStorage.setItem('maxi.pl',PL)}catch(er){}save();render()});thLoad()};
 /* ---------- Live updates (Dec 15 2026, owner: "why not have all the updates be live?") ----------
@@ -4042,7 +4095,8 @@ function rtStop(){if(RT&&sb){try{sb.removeChannel(RT)}catch(e){}}RT=null;RT_OK=f
 function uiBusy(){return!!(stroke||document.querySelector('.scrim.on')||document.activeElement?.matches('input,textarea,select'))}
 function rtGot(ev,p){if(!dbUser)return;
   if(ev==='share')rtLater('sh',()=>{if(CIR.th&&view==='circles'&&(!p.from||p.from===CIR.th))thLoad();ciLoad()});
-  else if(ev==='friend')rtLater('fr',ciLoad);
+  else if(ev==='friend'||ev==='group')rtLater('fr',ciLoad);
+  else if(ev==='gshare')rtLater('gs',()=>{if(CIR.th==='g:'+p.g&&view==='circles')thLoad();ciLoad()});
   else if(ev==='doc'){if(p.k==='ink')rtLater('ink',()=>{const k=inkKey();inkLoaded.delete(k);loadInk(k)},600);else rtLater('doc',docPing,700)}
   else if(ev==='splan'&&typeof p.id==='string')rtLater('sp'+p.id,()=>spPing(p),200)}
 function docPing(){if(document.hidden)return;if(uiBusy()){rtLater('doc',docPing,2500);return}pullCloud()}
@@ -4096,19 +4150,21 @@ function spGone(id){const x=plOf(id);if(!x||!x.sp)return;spDrop(id);save();rende
 async function spAll(){if(!sb||!CIR.on||!PLN.on)return;let r;try{r=await sb.rpc('splan_mine')}catch(e){return}if(r.error||!Array.isArray(r.data))return;
   const ids=new Set(r.data.map(x=>x.id));SETS().filter(x=>x.sp&&!ids.has(x.id)).forEach(x=>spGone(x.id));
   for(const R of r.data){const b=spBase(R.id),x=plOf(R.id);if(!x||!x.sp||!b||b.rev!==R.rev||!SP[R.id])await spPull(R.id)}}
+async function spMake(x){const id=x.id;if(x.sp)return;spStamp(id);const d=spDoc(id);const r=await sb.rpc('splan_make',{sid:id,n:x.name,c:x.color,d});if(r.error)throw r.error;x.sp=true;spSetBase(id,r.data.rev,d,x.name,x.color);spMeta(id,r.data);save()}
 async function spShare(id,to){const x=plOf(id);if(!x)return;
-  const pre=async fid=>{if(!x.sp){spStamp(id);const d=spDoc(id);const r=await sb.rpc('splan_make',{sid:id,n:x.name,c:x.color,d});if(r.error)throw r.error;x.sp=true;spSetBase(id,r.data.rev,d,x.name,x.color);spMeta(id,r.data);save()}
+  const pre=async fid=>{await spMake(x);
     const r2=await sb.rpc('splan_invite',{sid:id,other:fid});if(r2.error)throw r2.error;sfJob.payload.img=await plSnap(id);sfJob.payload.n=plCount(id);sfJob.payload.name=x.name;sfJob.payload.color=x.color;
     setTimeout(()=>spPull(id),1500);render();return true};
   sendShare('planner',x.name,{live:id,name:x.name,color:x.color},to,pre)}
 async function spJoin(it){const id=it.payload.live,x0=plOf(id);if(x0&&x0.sp){$('#srScrim').classList.remove('on');plSet(id);return}
   let r;try{r=await sb.rpc('splan_join',{sid:id})}catch(e){r={error:e}}
   if(r.error||!r.data){$('#srMsg').textContent=r.error&&/not invited/.test(r.error.message||'')?'This invite isn\'t open anymore. Ask them to share it again.':'Couldn\'t join right now. Check your connection and try again.';return}
-  const R=r.data;let x=plOf(id);if(!x){x={id,name:R.name,color:R.color,made:Date.now()};SETS().push(x)}x.sp=true;
-  spMeta(id,R);spApply(id,R.doc,R);spSetBase(id,R.rev,R.doc,R.name,R.color);save();$('#srScrim').classList.remove('on');
+  const x=spAdopt(id,r.data);$('#srScrim').classList.remove('on');
   try{await sb.rpc('share_added',{sid:it.id})}catch(e){}trk('splan_join');plSet(id);toast(`You're in “${x.name}”. Changes show up for everyone right away.`);thLoad()}
+function spAdopt(id,R){let x=plOf(id);if(!x){x={id,name:R.name,color:R.color,made:Date.now()};SETS().push(x)}x.sp=true;
+  spMeta(id,R);spApply(id,R.doc,R);spSetBase(id,R.rev,R.doc,R.name,R.color);save();return x}
 function spEdUI(){const x=plEd,on=!!(x&&x.sp);$('#plMemW').hidden=!on;if(on&&!spOwn(x.id))$('#plDel').hidden=true; // only the owner can delete a shared planner
-  $('#plSend').hidden=!x||!CIR.on||!CIR.list.some(f=>f.rel==='friends');if(!on)return;
+  $('#plSend').hidden=!x||!CIR.on||!CIR.list.some(f=>f.rel==='friends');$('#plLinkW').hidden=!x||!CIR.on;$('#plLinkBox').hidden=true;if(!on)return;
   const m=SP[x.id],own=spOwn(x.id);$('#plMemTxt').textContent='Everyone here can add, change and remove things. Handwriting stays yours.';
   $('#plMem').innerHTML=(m?m.members:[]).map(p=>`<span class="plm${p.status==='joined'?'':' inv'}"><span class="av">${avHTML(p)}</span>${esc(p.id===dbUser?'You':p.first_name||'@'+(p.handle||''))}${m.owner===p.id?' <small>owner</small>':p.status==='joined'?'':' <small>invited</small>'}</span>`).join('');
   $('#plLeave').textContent=own?'Stop sharing':'Leave shared planner'}
@@ -4116,6 +4172,31 @@ $('#plLeave').onclick=()=>{const x=plEd;if(!x||!x.sp)return;const own=spOwn(x.id
   confirmBox(own?`Stop sharing “${x.name}”? Everyone else keeps their own copy, but changes won't sync anymore.`:`Leave “${x.name}”? You keep your own copy, but changes won't sync anymore.`,async()=>{
     let r;try{r=await sb.rpc('splan_leave',{sid:x.id})}catch(e){r={error:e}}if(r.error){toast('Couldn\'t reach maxi. Try again.');return}
     spDrop(x.id);save();$('#plEdScrim').classList.remove('on');render();trk(own?'splan_stop':'splan_leave');toast(own?'Stopped sharing '+x.name:'You left '+x.name)})};
+/* Invite links (Dec 16 2026, owner): any member can copy a link (?join=<token>, one per planner, table splan_links).
+   Opening it signed out goes straight to Create account; once signed in, #jnScrim asks to join (splan_link_peek/join). */
+$('#plLink').onclick=async()=>{const x=plEd;if(!x||!sb)return;const b=$('#plLink');b.disabled=true;let t='';
+  try{await spMake(x);const r=await sb.rpc('splan_link_make',{sid:x.id});if(r.error)throw r.error;t=r.data}catch(e){b.disabled=false;toast('Couldn\'t make a link. Check your connection and try again.');return}
+  b.disabled=false;const url=location.origin+'/?join='+t;$('#plLinkBox').value=url;spEdUI();$('#plLinkBox').hidden=false;render();
+  let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}if(!ok){$('#plLinkBox').focus();$('#plLinkBox').select()}
+  trk('splan_link');toast(ok?'Invite link copied. Anyone with it can join “'+x.name+'”.':'Here\'s the invite link. Copy it from the box.')};
+$('#plLinkBox').onclick=e=>e.target.select();
+const JOIN_RE=/^[a-f0-9]{40}$/;
+function jnTok(){try{return localStorage.getItem('maxi.join')||''}catch(e){return''}}
+function jnDrop(){try{localStorage.removeItem('maxi.join')}catch(e){}}
+let jnInfo=null,jnTries=0;
+async function jnCheck(){const t=jnTok();if(!t||!sb||!dbUser||!CIR.on)return;
+  if(document.querySelector('.scrim.on')||!$('#auth').hidden||!$('#home').hidden||$('#app').inert){if(++jnTries<300)setTimeout(jnCheck,1500);return}
+  let r;try{r=await sb.rpc('splan_link_peek',{t})}catch(e){return}if(r.error)return;const i=(r.data||[])[0];
+  if(!i){jnDrop();toast('That invite link doesn\'t work anymore. Ask for a new one.');return}
+  if(i.joined||(plOf(i.id)||{}).sp){jnDrop();plSet(i.id);if(view!=='planner')go('#week');toast('You\'re already in “'+i.name+'”.');return}
+  jnInfo=i;const who=i.owner_handle?'@'+i.owner_handle:'A friend';
+  $('#jnFrom').textContent=who+' invited you';$('#jnH').innerHTML=`<i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${okCol(i.color)};margin-right:10px;vertical-align:2px"></i>${esc(i.name)}`;
+  $('#jnSub').textContent=`A shared planner with ${i.members} ${+i.members===1?'person':'people'}. Everyone in it can add and change things, and changes show up for everyone right away. It stays separate from your main planner.`;
+  $('#jnMsg').textContent='';$('#jnGo').disabled=false;$('#jnScrim').classList.add('on');trk('splan_link_open')}
+$('#jnNo').onclick=()=>{jnDrop();$('#jnScrim').classList.remove('on')};
+$('#jnGo').onclick=async()=>{const t=jnTok(),i=jnInfo;if(!t||!i)return;$('#jnGo').disabled=true;let r;try{r=await sb.rpc('splan_link_join',{t})}catch(e){r={error:e}}
+  if(r.error||!r.data){$('#jnGo').disabled=false;$('#jnMsg').textContent=/too many/.test(r.error&&r.error.message||'')?'This planner is full (20 people).':/bad link/.test(r.error&&r.error.message||'')?'That invite link doesn\'t work anymore.':'Couldn\'t join right now. Check your connection and try again.';return}
+  jnDrop();const x=spAdopt(i.id,r.data);$('#jnScrim').classList.remove('on');trk('splan_join',{via:'link'});plSet(i.id);if(view!=='planner')go('#week');else render();toast(`You're in “${x.name}”. Changes show up for everyone right away.`)};
 setInterval(()=>{if(!RT_OK&&dbUser&&!document.hidden)spAll()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dbUser)spAll()});
 /* Copy an event to another planner (Dec 15 2026, owner). The copy keeps its times, repeat, place and notes. Its label is
    matched by name in the other planner, or copied there with the same name and color. */
@@ -4151,7 +4232,8 @@ async function startCloud(u){
   await syncDown();
 }
 function cloudBoot(){
-  showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession()){showHome();splashDone()}
+  const jq=new URLSearchParams(location.search).get('join');if(jq&&JOIN_RE.test(jq)){try{localStorage.setItem('maxi.join',jq)}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
+  showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession()){if(jnTok()&&!HOME_URL&&!hadSession()){splashDone();showAuth('up','Make a free account (or sign in) to join the shared planner you were invited to.')}else{showHome();splashDone()}}
   const sc=document.createElement('script');sc.src=SB_JS;
   sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('#aGo').disabled=false;oaCheck();
     let oa=null;try{oa=localStorage.getItem('maxi.oauth');localStorage.removeItem('maxi.oauth')}catch(e){}

@@ -992,7 +992,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .phone .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
 .phone .card{padding:16px;border-radius:16px}
 .phone .cols{gap:12px}
-.phone #v-study.tmr .scol:not(.scolR),.phone #v-study.tmr #habCard,.phone #v-study.tmr #shiftCard{display:none}
+.phone #v-study.tmr .scol:not(:has(.pomo)),.phone #v-study.tmr .scol>.card:not(.pomo){display:none}
 .phone #v-study.tmr .pomo{border:0;background:none;padding-top:8px}
 .phone .rv thead{display:none}
 .phone .rv tr{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:6px 8px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -1152,6 +1152,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gonly{display:grid;justify-items:center;gap:8px;padding:14px 6px 12px;border-radius:16px;background:var(--field);font-size:10px}
 .phone .gpair,.phone .gonly{font-size:min(10px,2.4vw)}
 @media(min-width:600px){.gpair,.gonly{font-size:11px}}
+
+/* Rearrange page cards (Dec 16 2026, owner; arrange feature) */
+.arrft{display:none}body.phone.arron .arrft{display:block;margin:18px auto 4px;border:0;background:none;color:var(--acctext,var(--accent));font:inherit;font-weight:700;font-size:15px;min-height:44px;cursor:pointer}
+.phone #v-study.tmr .arrft{display:none}
+.view.arrange .arrft{display:none!important}
+.arrbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:12px 14px;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 26px -14px rgba(10,14,40,.35)}
+.arrbar p{margin:0;flex:1;display:grid;gap:2px;min-width:0}.arrbar p span{color:var(--soft);font-size:13.5px}
+.view.arrange .cols>.scol{min-height:92px;border-radius:18px;outline:2px dashed var(--line);outline-offset:6px;align-content:start}
+.view.arrange .arrc,.arrghost{position:relative;display:flex!important;align-items:center;min-height:64px;padding:14px 18px 14px 52px!important;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;text-align:left}
+.view.arrange .arrc[hidden]{display:none!important}
+.view.arrange .arrc>*{display:none!important}
+.view.arrange .arrc::before,.arrghost::before{content:attr(data-arrn);font-weight:800;font-size:17px;color:var(--ink)}
+.view.arrange .arrc::after,.arrghost::after{content:"";position:absolute;left:18px;top:50%;width:18px;height:14px;margin-top:-7px;background:repeating-linear-gradient(var(--soft) 0 2.5px,transparent 2.5px 5.75px);border-radius:2px;opacity:.7}
+.view.arrange .arrc.arrgo{opacity:.4;outline:2px dashed var(--accent);outline-offset:-2px;box-shadow:none}
+.arrghost{position:fixed!important;z-index:300;pointer-events:none;margin:0;box-shadow:0 18px 40px -12px rgba(10,14,40,.45);transform:rotate(1.2deg) scale(1.02);cursor:grabbing}
+.phone .arrbar{flex-wrap:wrap}.phone .arrbar p{flex-basis:100%}.phone .arrbar .btn{flex:1;justify-content:center}
 </style>
 <script>try{var _s=(JSON.parse(localStorage.getItem('rounds.v1')||'{}').settings)||{};if(_s.skin)document.documentElement.setAttribute('data-skin',_s.skin);if(_s.theme&&_s.theme!=='system')document.documentElement.setAttribute('data-app-theme',_s.theme)}catch(e){}</script>
 </head>
@@ -1195,6 +1211,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       </span>
       <span class="sp"></span>
       <button class="pchip" id="pchip"></button>
+      <button class="btn" id="arrB" data-arrgo hidden aria-label="Rearrange this page" title="Rearrange this page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/></svg><span>Rearrange</span></button>
       <button class="btn" id="shareB" aria-label="Share as a picture" title="Share as a picture"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button>
       <button class="btn" id="newEv" aria-label="New event"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg><span>Event</span></button>
       <button class="btn pri" id="snap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Snap shifts</button>
@@ -1226,10 +1243,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <button class="fab" id="wTog" aria-label="Write with Apple Pencil" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
       </section>
 
+      <div class="arrbar" id="arrBar" hidden><p><b>Rearrange this page</b><span>Drag the cards to where you want them. It saves on your account.</span></p><button type="button" class="btn" id="arrReset">Reset</button><button type="button" class="btn pri" id="arrDone">Done</button></div>
       <section class="view" id="v-study">
         <div class="cols wide">
           <div class="scol">
-          <div class="card" id="studyCard">
+          <div class="card arrc" id="studyCard" data-arrn="Study plan">
             <h2 id="sTitle" style="margin:0">Study plan</h2>
             <p class="sub" style="margin:4px 0 0">Pick an exam or assignment, then choose the days and times you want to study for it. Maxi shows your free time around lectures, shifts and clinicals.</p>
             <div class="tgt"><span id="tgtTxt"></span><span id="tgtPct"></span></div>
@@ -1252,7 +1270,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
               </div>
             </details>
           </div>
-          <div class="card" id="focCard" hidden>
+          <div class="card arrc" id="focCard" data-arrn="Focus projects" hidden>
             <div class="fchead"><h2 style="margin:0">Focus</h2><span class="streak" id="fStreak"></span></div>
             <p class="sub" style="margin:4px 0 0">Projects you're working on, like a certification, a side business or training for a race. Give each one an hour goal, then pick the times you want to work on it.</p>
             <div class="fstats" id="fStats"></div>
@@ -1260,14 +1278,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <button type="button" class="btn pri" id="projNew" style="margin-top:14px">+ New project</button>
             <div id="fsess"></div>
           </div>
-          <div class="card" id="shiftCard" hidden>
+          <div class="card arrc" id="shiftCard" data-arrn="Shift tasks" hidden>
             <h2 style="margin:0">Shift tasks</h2>
             <p class="sub" style="margin:4px 0 0">A short checklist for a shift, like "restock, close register, email manager". Your next shifts are below: type a task under one and press Enter. A repeating shift keeps the same list every time.</p>
             <div id="shiftList"></div>
           </div>
           </div>
           <div class="scol scolR">
-          <div class="card pomo">
+          <div class="card pomo arrc" id="pomoCard" data-arrn="Pomodoro">
             <button class="pexp" id="pexp" aria-label="Full-screen timer" title="Full-screen timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
             <h2>Pomodoro</h2>
             <div class="seg" id="pmode"><button data-p="focus">Focus 25</button><button data-p="short">Break 5</button><button data-p="long">Long 15</button></div>
@@ -1280,18 +1298,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <p class="note" id="plog"></p>
             <label class="chk"><input type="checkbox" id="pcal">Log finished focus sessions to the calendar</label>
           </div>
-          <div class="card" id="habCard" hidden>
+          <div class="card arrc" id="habCard" data-arrn="Habits" hidden>
             <div class="fchead"><h2 style="margin:0">Habits</h2><button type="button" class="btn" id="habNew">+ New habit</button></div>
             <p class="sub" style="margin:4px 0 0">Little things to do each day, like water, the gym or reading. Tick them here or at the top of each day. A habit can count only on work days or days off, and rest days (like Sunday off from the gym) never break your streak.</p>
             <div id="habList"></div>
           </div>
           </div>
         </div>
+        <button type="button" class="arrft" data-arrgo>Rearrange this page</button>
       </section>
 
       <section class="view" id="v-money">
         <div class="cols wide">
-          <div class="card">
+          <div class="scol">
+          <div class="card arrc" id="mSumCard" data-arrn="Hours and pay">
             <h2 id="mHead"></h2>
             <p class="sub" id="mSub"></p>
             <div class="big" id="mBig"></div>
@@ -1302,7 +1322,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <div class="legend" id="wLeg"></div>
             <div class="bars" id="wBars"></div>
           </div>
-          <div class="card">
+          </div>
+          <div class="scol">
+          <div class="card arrc" id="mLabCard" data-arrn="By label, this month">
             <h2>By label, this month</h2>
             <p class="sub">Paid hours use each label's hourly rate. Clinical and volunteer hours are tracked so you can see your full load.</p>
             <div class="scroll"><table><thead><tr><th>Label</th><th class="n">Week</th><th class="n">Month</th><th class="n">Rate</th><th class="n">Earned</th></tr></thead><tbody id="mTable"></tbody></table></div>
@@ -1313,7 +1335,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             </div>
             <p class="note" style="margin-top:12px">Change hourly rates under Edit labels.</p>
           </div>
+          </div>
         </div>
+        <button type="button" class="arrft" data-arrgo>Rearrange this page</button>
       </section>
 
       <section class="view" id="v-more">
@@ -1487,7 +1511,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
       <section class="view" id="v-import">
         <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-          <div class="card">
+          <div class="scol">
+          <div class="card arrc" id="shotCard" data-arrn="Screenshot to calendar">
             <h2>Screenshot to calendar</h2>
             <p class="sub">Take a screenshot of your work schedule app, clinical rotation sheet or Canvas page, then drop it here. Maxi reads the shifts and you check them before anything is added.</p>
             <div class="grid2" style="margin-bottom:12px">
@@ -1501,7 +1526,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
               <button class="btn" id="parseTxt" style="margin-top:8px">Read text</button>
             </details>
           </div>
-          <div class="card" id="calCard">
+          </div>
+          <div class="scol">
+          <div class="card arrc" id="calCard" data-arrn="Import your calendar">
             <h2>Import your calendar</h2>
             <p class="sub">Bring in Canvas, Google Calendar, Apple Calendar or any calendar link. maxi keeps them up to date, and importing again updates items instead of doubling them.</p>
             <div class="howto">
@@ -1527,6 +1554,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             </details>
             <div class="cals"><h3>Your calendars</h3><div id="calList"></div></div>
           </div>
+          </div>
         </div>
         <div class="card" id="review" hidden style="margin-top:16px">
           <h2 id="rvTitle">Check before adding</h2>
@@ -1535,6 +1563,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="scroll"><table class="rv"><thead><tr><th></th><th>Title</th><th>Date</th><th>Start</th><th>End</th><th>Label</th></tr></thead><tbody id="rvBody"></tbody></table></div>
           <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn pri" id="rvAdd">Add to calendar</button><button class="btn" id="rvCancel">Discard</button></div>
         </div>
+        <button type="button" class="arrft" data-arrgo>Rearrange this page</button>
       </section>
     </div>
     <nav class="tabs" id="tabs" aria-label="maxi">
@@ -2176,6 +2205,7 @@ function render(){tdKeep();
   $('#newEv').hidden=$('#snap').hidden=$('#shareB').hidden=$('#pShare').hidden=view!=='planner';
   $$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   $('#clearSample').hidden=!S.sample;
+  arrUI();layApply(view);
   sampNote();
   renderSide();plUI();
   if(view==='planner'){renderPlanner();tdFitAll()}
@@ -2573,11 +2603,49 @@ const hm=m=>m<60?m+'m':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'');
 // Logging focus sessions to the calendar is off until the person ticks it (Dec 10 2026, owner's request). Older data had pcal:true by default, so it only counts once they chose it (pcalOk).
 const pcalOn=()=>!!(S.settings.pcal&&S.settings.pcalOk);
 // Shift tasks go in whichever column ends higher, so the page stays short (owner, Dec 16 2026); one column: after Habits
-function shPlace(){const c=$('#shiftCard'),L=$('#v-study .scol:not(.scolR)'),R=$('#v-study .scolR');if(!c||!L||!R||c.hidden)return;
+function shPlace(){if(layOwn('study'))return;const c=$('#shiftCard'),L=$('#v-study .scol:not(.scolR)'),R=$('#v-study .scolR');if(!c||!L||!R||c.hidden)return;
   if(L.getBoundingClientRect().top!==R.getBoundingClientRect().top||document.body.classList.contains('phone')){if(c.parentNode!==R)R.append(c);return}
   const end=col=>Math.max(col.getBoundingClientRect().top,...[...col.children].filter(x=>x!==c&&!x.hidden&&x.offsetParent).map(x=>x.getBoundingClientRect().bottom));
   const to=end(L)<=end(R)?L:R;if(c.parentNode!==to)to.append(c)}
 addEventListener('resize',()=>{if(location.hash==='#study')shPlace()});
+// Rearrange page cards (Dec 16 2026, owner: "move the blocks around… Pomodoro on the left or habits on top of Pomodoro").
+// Feature 'arrange' in feature_access (owner only for now). Each page's columns are .cols>.scol; cards are .arrc with an id.
+// Saved per account as S.settings.lay[page]=[[ids of column 1],[ids of column 2]]. Rearrange mode shrinks cards to name tiles you drag.
+const ARR={on:false,mode:null},ARRP=['study','money','import'],LAYDEF={};
+const layCols=p=>[...$('#v-'+p).querySelectorAll('.cols>.scol')];
+ARRP.forEach(p=>LAYDEF[p]=layCols(p).map(c=>[...c.children].map(k=>k.id).filter(Boolean)));
+const layOwn=p=>!!(ARR.on&&S.settings.lay&&Array.isArray(S.settings.lay[p]));
+function layApply(p,def){if(!ARRP.includes(p))return;const L=def?LAYDEF[p]:layOwn(p)&&S.settings.lay[p];if(!L)return;const v=$('#v-'+p),cols=layCols(p);
+  L.forEach((ids,i)=>{const col=cols[i];if(!col||!Array.isArray(ids))return;let prev=null;ids.forEach(id=>{if(typeof id!=='string'||!id)return;const c=document.getElementById(id);if(!c||!c.classList.contains('arrc')||!v.contains(c))return;
+    if((prev?prev.nextElementSibling:col.firstElementChild)!==c)prev?prev.after(c):col.prepend(c);prev=c})})}
+function laySave(p){S.settings.lay=S.settings.lay||{};S.settings.lay[p]=layCols(p).map(c=>[...c.children].filter(k=>k.classList.contains('arrc')&&k.id).map(k=>k.id));save()}
+function arrUI(){const can=ARR.on&&ARRP.includes(view);document.body.classList.toggle('arron',can);$('#arrB').hidden=!can||PH;
+  if(ARR.mode&&ARR.mode!==view)arrSet(null)}
+function arrSet(p){const was=ARR.mode;if(was){const v=$('#v-'+was);v&&v.classList.remove('arrange')}
+  ARR.mode=p;const bar=$('#arrBar');
+  if(p){const v=$('#v-'+p);v.prepend(bar);bar.hidden=false;v.classList.add('arrange');$('#arrB').classList.add('on');trk('arrange_open',{pg:p});
+    const sc=v.closest('.content')||document.scrollingElement;sc.scrollTop=0}
+  else{bar.hidden=true;$('#arrB').classList.remove('on');if(was==='study')requestAnimationFrame(shPlace)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-arrgo]');if(!b)return;if(ARR.mode===view)arrSet(null);else if(ARR.on&&ARRP.includes(view))arrSet(view)});
+$('#arrDone').onclick=()=>arrSet(null);
+$('#arrReset').onclick=()=>{const p=ARR.mode;if(!p)return;const old=S.settings.lay&&S.settings.lay[p];if(S.settings.lay)delete S.settings.lay[p];layApply(p,true);save();trk('arrange_reset',{pg:p});
+  toast('Back to the usual layout',()=>{S.settings.lay=S.settings.lay||{};S.settings.lay[p]=old;layApply(p);save()})};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ARR.mode&&!document.querySelector('.scrim.on'))arrSet(null)});
+// Dragging: the real card stays in the page as a dashed placeholder and moves as you go; a copy follows your finger.
+let AD=null;
+document.addEventListener('pointerdown',e=>{if(!ARR.mode||e.button>0)return;const c=e.target.closest('.view.arrange .arrc');if(!c)return;e.preventDefault();
+  const r=c.getBoundingClientRect(),g=c.cloneNode(false);g.removeAttribute('id');g.classList.add('arrghost');g.classList.remove('pomo');g.style.width=r.width+'px';g.style.height=r.height+'px';g.style.left=r.left+'px';g.style.top=r.top+'px';
+  document.body.append(g);c.classList.add('arrgo');AD={c,g,dx:e.clientX-r.left,dy:e.clientY-r.top,p:ARR.mode,moved:false,x:e.clientX,y:e.clientY};arrAuto()});
+function arrMove(x,y){const{c,g,p}=AD;g.style.left=(x-AD.dx)+'px';g.style.top=(y-AD.dy)+'px';
+  let best=null,bd=1e9;layCols(p).filter(k=>k.offsetParent).forEach(k=>{const r=k.getBoundingClientRect(),dx=x<r.left?r.left-x:x>r.right?x-r.right:0,dy=y<r.top?r.top-y:y>r.bottom?y-r.bottom:0,d=dx+dy;if(d<bd){bd=d;best=k}});
+  if(!best)return;let before=null;for(const k of best.children){if(k===c||k.hidden||!k.classList.contains('arrc'))continue;const r=k.getBoundingClientRect();if(y<r.top+r.height/2){before=k;break}}
+  if(before){if(c.nextElementSibling!==before)best.insertBefore(c,before)}else{const vis=[...best.children].filter(k=>k.classList.contains('arrc')&&!k.hidden&&k!==c),last=vis[vis.length-1];if(last){if(last.nextElementSibling!==c)last.after(c)}else if(c.parentNode!==best)best.prepend(c)}}
+document.addEventListener('pointermove',e=>{if(!AD)return;e.preventDefault();AD.x=e.clientX;AD.y=e.clientY;AD.moved=true;arrMove(e.clientX,e.clientY)},{passive:false});
+function arrAuto(){if(!AD)return;const sc=$('#v-'+AD.p).closest('.content')||document.scrollingElement,h=innerHeight,y=AD.y;
+  const sp=y<90?-Math.ceil((90-y)/6):y>h-90?Math.ceil((y-(h-90))/6):0;if(sp){sc.scrollTop+=sp;arrMove(AD.x,AD.y)}requestAnimationFrame(arrAuto)}
+function arrEnd(){if(!AD)return;const{c,g,p,moved}=AD;AD=null;g.remove();c.classList.remove('arrgo');if(moved){laySave(p);trk('arrange_move',{pg:p})}}
+document.addEventListener('pointerup',arrEnd);document.addEventListener('pointercancel',arrEnd);
+
 function renderStudy(){
   requestAnimationFrame(shPlace);
   const fm=focMode();$('#title').textContent=FOCN[fm][0];
@@ -3525,7 +3593,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.16e';
+const APP_V='2026.12.16f';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -3823,7 +3891,7 @@ $('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
    accepts instead when they already asked you), accept/decline/cancel/remove (circle_drop). Anyone who finds your @ sees your
    picture, name, @ and bio (owner's choice); "what you use maxi for" is never shown. All reads go through security-definer RPCs. */
 async function ciBoot(uid){let f=[];try{const r=await sb.rpc('my_features');if(!r.error&&Array.isArray(r.data))f=r.data}catch(e){}
-  if(dbUser!==uid)return;PLN.on=f.includes('planners');FOC.on=f.includes('focus');$('#focRow').hidden=!FOC.on;render();CIR.on=f.includes('circles');ciNav();if(!CIR.on)return;
+  if(dbUser!==uid)return;PLN.on=f.includes('planners');FOC.on=f.includes('focus');ARR.on=f.includes('arrange');$('#focRow').hidden=!FOC.on;render();CIR.on=f.includes('circles');ciNav();if(!CIR.on)return;
   if(location.hash==='#circles')route();await ciLoad();spAll();busyPush(true);jnCheck();setInterval(()=>{if(dbUser)busyPush()},15*60000);setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(!RT_OK&&CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
 function ciNav(){$('#navCirc').hidden=$('#mnavCirc').hidden=$('#pCircL').hidden=!CIR.on;const ns=$('.navsoon');if(ns)ns.hidden=CIR.on;
   const n=CIR.list.filter(x=>x.rel==='received').length+Object.entries(CIR.un||{}).reduce((a,[k,v])=>a+(k===CIR.th?0:v),0);[$('#cBadge'),$('#pCBadge')].forEach(b=>{b.hidden=!n;b.textContent=n})}

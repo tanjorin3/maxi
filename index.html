@@ -913,9 +913,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hrot{display:inline-block;white-space:nowrap}
 .hrw{display:inline-block;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-decoration-thickness:.07em;text-underline-offset:.12em;transition:opacity .28s ease,transform .28s cubic-bezier(.3,.7,.2,1)}
 .hrw.out{opacity:0;transform:translateY(-.3em)}.hrw.pre{opacity:0;transform:translateY(.3em);transition:none}
-.hlot{color:var(--accent,#ff5a3c)}
-.hlot.go{animation:hlot 1.3s cubic-bezier(.3,.7,.2,1)}
-@keyframes hlot{0%{font-size:1em}40%{font-size:1.4em}70%{font-size:1.4em}100%{font-size:1em}}
+.hlot{display:inline-block;color:var(--accent,#ff5a3c);transform-origin:0 85%}.hdot{display:inline-block}
+.hlot.go{animation:hlot 1.3s cubic-bezier(.3,.7,.2,1)}.hlot.go+.hdot{animation:hdot 1.3s cubic-bezier(.3,.7,.2,1)}
+@keyframes hlot{0%,100%{transform:none}40%,70%{transform:scale(1.4)}}@keyframes hdot{0%,100%{transform:none}40%,70%{transform:translateX(calc(var(--lw,1.3em) * .4))}}
 .hwhy2{max-width:960px;margin:56px auto 0;text-align:center;scroll-margin-top:64px}
 .hwhy2 .hkick{color:#fff;justify-content:center}.hwhy2 .hkick::before{background:var(--accent)}
 .hwhy2 h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:12px 0 10px}
@@ -1733,7 +1733,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="row"><button type="button" class="btn pri" data-auth="up">Create an account</button><button type="button" class="btn out" data-auth="in">I already have one</button></div>
     <div class="hwhy2" id="hWhy">
       <span class="hkick">Why Maxi</span>
-      <h2>Your calendar does a little, Maxi does a <span class="hlot">lot</span>.</h2>
+      <h2>Your calendar does a little, Maxi does a <span class="hlot">lot</span><span class="hdot">.</span></h2>
       <p>They're built for meetings. Maxi is built for going from class to work to everything else in one day.</p>
       <div class="mock wtab">
         <table>
@@ -3919,7 +3919,7 @@ $('#aHome').onclick=showHome;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){w.textContent=ws[n-1];return}
 const step=()=>{i=(i+1)%n;w.classList.add('out');setTimeout(()=>{w.textContent=ws[i];w.classList.remove('out');w.classList.add('pre');void w.offsetWidth;w.classList.remove('pre');setTimeout(step,i===n-1?3200:1600)},300)};setTimeout(step,1600)})();
 (function(){const l=document.querySelector('#home .hlot');if(!l||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let vis=false,last=0;
-const play=()=>{const sp=document.getElementById('splash');if(!vis||$('#home').hidden||document.hidden||(sp&&sp.offsetParent))return;last=Date.now();l.classList.remove('go');void l.offsetWidth;l.classList.add('go')};
+const play=()=>{l.parentNode.style.setProperty('--lw',l.offsetWidth+'px');const sp=document.getElementById('splash');if(!vis||$('#home').hidden||document.hidden||(sp&&sp.offsetParent))return;last=Date.now();l.classList.remove('go');void l.offsetWidth;l.classList.add('go')};
 if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(x=>{vis=x.isIntersecting;if(vis&&Date.now()-last>2500)setTimeout(play,700)}),{threshold:1}).observe(l);
 setInterval(()=>{if(Date.now()-last>6500)play()},1000)})();
 if('IntersectionObserver' in window){const hs=new Set(),io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!hs.has(x.target.id)&&!$('#home').hidden){hs.add(x.target.id);trk('home_section',{s:x.target.id})}}),{threshold:.4});$$('#home .hsec[id],#home .hhalf,#hWhy,#hDev').forEach(x=>io.observe(x))}

@@ -838,6 +838,68 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hfoot{display:flex;flex-wrap:wrap;justify-content:center;column-gap:22px;margin-top:26px}.hlegal{display:inline-block;color:rgba(255,255,255,.75);font-size:14px;font-weight:600;min-height:40px;line-height:40px}
 .ahome{border:0;background:none;color:var(--soft);font-weight:650;font-size:14px;min-height:40px;padding:0;justify-self:center}
 @media(prefers-color-scheme:dark){.hero .abrand svg rect{fill:#fff}}
+/* home: "Why maxi" comparison and the Focus / Circles mock-ups (Dec 17 2026) */
+.hsec.hwhy{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.wtab{padding:8px 8px 14px}
+.wtab table{width:100%;border-collapse:collapse;font-size:14px}
+.wtab th,.wtab td{padding:11px 8px;text-align:center;vertical-align:middle}
+.wtab thead th{font-size:13px;font-weight:800;color:var(--soft);line-height:1.15;padding-top:14px}
+.wtab thead th.me{color:var(--ink)}
+.wlogo{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--logo,var(--cover))}.wlogo .i{color:var(--brandi,#ff5a3c)}
+.wtab tbody tr+tr th,.wtab tbody tr+tr td{border-top:1px solid var(--line)}
+.wtab tbody th{text-align:left;font-weight:400}
+.wtab tbody th b{display:block;font-size:14.5px;font-weight:700;line-height:1.25}
+.wtab tbody th small{display:block;font-size:12.5px;color:var(--soft);margin-top:2px;line-height:1.3}
+.wtab td.y{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.wtab thead th.me{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:12px 12px 0 0}
+.wtab tbody tr:last-child td.y{border-radius:0 0 12px 12px}
+.cy{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--onacc)}
+.wtab td.n{color:color-mix(in srgb,var(--soft) 70%,transparent);font-size:18px;font-weight:700}
+.cp{display:inline-block;font-size:11.5px;font-weight:700;color:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.wnote{margin:12px 10px 0;font-size:12.5px;color:var(--soft);line-height:1.45}
+.hsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mstk{display:inline-flex;align-items:center;gap:5px;margin-left:auto;height:28px;padding:0 11px;border-radius:999px;background:color-mix(in srgb,#f97316 14%,var(--paper));color:#ea580c;font-size:13px;font-weight:800}
+.mtwo{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:16px}
+.mdial{position:relative;display:grid;place-items:center;text-align:center}
+.mdial svg{width:132px;height:132px}
+.mdial b{position:absolute;top:44px;font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mdial small{position:absolute;top:78px;font-size:11.5px;font-weight:650;color:var(--soft)}
+.mprojs{display:grid;gap:12px}
+.mprojs>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;font-size:14px}
+.mprojs em{font-style:normal;font-size:12.5px;color:var(--soft);font-weight:650}
+.mprojs span{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line2);overflow:hidden}.mprojs span i{display:block;height:100%;border-radius:5px;background:var(--c)}
+.mhabs{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.mhabs>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:14px}
+.mhabs b small{font-size:11.5px;font-weight:600;color:var(--soft);margin-left:6px}
+.hf{display:inline-flex;align-items:center;gap:3px;color:#ea580c;font-weight:800;font-size:13px}
+.hd{display:flex;gap:4px}.hd i{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);display:block}
+.hd i.on{background:#0d9488;border-color:#0d9488}.hd i.r{border-style:dashed;opacity:.5}.hd i.now{border-color:#0d9488;border-width:2px}
+.mcir{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:14px;padding:14px;align-items:start}
+.mfr{display:grid;gap:6px;align-content:start}
+.mfr>div{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;font-size:13.5px}
+.mfr>div.on{background:color-mix(in srgb,#2443c9 10%,var(--paper))}
+.mfr b{display:block;font-weight:700;line-height:1.2;min-width:0}.mfr b small{display:block;font-weight:600;font-size:11.5px;color:var(--soft)}
+.mfr .cbusy{margin-left:auto;flex:none}
+.hav{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
+.mchat{display:grid;gap:12px;padding:10px;border-radius:14px;background:var(--field);align-content:start}
+.mb{position:relative;max-width:88%}.mb.mbo{justify-self:end}
+.mb>small{display:block;font-size:11px;font-weight:700;color:var(--soft);margin:0 0 3px 6px}
+.mcal{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font-size:12px;color:var(--soft);line-height:1.3}
+.mcal b{display:block;color:var(--ink);font-size:13.5px}
+.mcal>span{flex:none;width:38px;height:40px;border-radius:9px;background:#ff5a3c;color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:16px;line-height:1}.mcal>span small{display:block;font-size:9px;letter-spacing:.06em}
+.mpic{width:150px;padding:8px;border-radius:16px;background:#2443c9;color:#fff}
+.mpic b{font-size:11.5px;display:block;margin-bottom:5px}
+.mpg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;height:62px;background:#fff;border-radius:8px;padding:4px}
+.mpg i{display:block;position:relative;border-radius:3px;background:linear-gradient(var(--c),var(--c)) 0 var(--t)/100% var(--h) no-repeat,repeating-linear-gradient(135deg,#d1fae5 0 3px,#ecfdf5 3px 6px)}
+.mrx{position:absolute;top:-10px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px}
+.mb.mbi .mrx{right:-12px;top:6px}
+.mjoin{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font-size:12px;color:var(--soft);line-height:1.3}
+.mjoin>i{flex:none;width:12px;height:36px;border-radius:4px;background:var(--c)}
+.mjoin b{display:block;color:var(--ink);font-size:13.5px}
+.mjoin>span{flex:none;height:30px;padding:0 12px;border-radius:999px;background:var(--accent);color:var(--onacc);font-weight:800;display:inline-flex;align-items:center;font-size:12.5px}
+@media(max-width:1180px){.hjump button{padding:0 9px;font-size:14px}}
+@media(max-width:860px){.hsec.hwhy{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.wtab .wl{display:none}.wtab th,.wtab td{padding:10px 4px}.wtab thead th{font-size:12px}.wtab tbody th b{font-size:13.5px}.wtab tbody th small{display:none}.cy{width:24px;height:24px}.cy svg{width:15px;height:15px}.cp{font-size:10px;padding:2px 5px}.mcir{grid-template-columns:minmax(0,1fr)}.mfr{grid-template-columns:repeat(3,minmax(0,1fr))}.mfr>div{flex-direction:column;text-align:center;gap:4px;position:relative}.mfr>div b small{display:none}.mfr .cbusy{position:absolute;top:8px;right:14px}.mtwo{grid-template-columns:110px minmax(0,1fr)}.mdial svg{width:110px;height:110px}.mdial b{top:36px;font-size:22px}.mdial small{top:64px;font-size:10.5px}.hd i{width:15px;height:15px}.hd{gap:3px}}
 @media(max-width:1000px){.hjump{display:none}}
 @media(max-width:860px){.hsec,.hsec.flip{grid-template-columns:minmax(0,1fr);gap:34px;padding:64px 24px}.hsec.flip .htxt{order:0}}
 @media(max-width:560px){.mday{min-height:180px}.mev{font-size:9.5px}.mimp{grid-template-columns:minmax(0,1fr)}.marrow{transform:rotate(90deg);justify-self:center}.mthemes{grid-template-columns:repeat(3,minmax(0,1fr))}.hbar .acts .btn.ghost{display:none}}
@@ -1579,20 +1641,35 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="home" id="home" hidden>
   <header class="hbar">
     <div class="abrand"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#2443c9"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<span class="i">i</span></span></div>
-    <nav class="hjump" aria-label="How it works"><button type="button" data-to="hPlanner">Planner</button><button type="button" data-to="hStudy">Study</button><button type="button" data-to="hMoney">Money</button><button type="button" data-to="hImport">Import</button><button type="button" data-to="hYours">Make it yours</button></nav>
+    <nav class="hjump" aria-label="How it works"><button type="button" data-to="hWhy">Why maxi</button><button type="button" data-to="hPlanner">Planner</button><button type="button" data-to="hStudy">Study</button><button type="button" data-to="hFocus">Focus</button><button type="button" data-to="hMoney">Money</button><button type="button" data-to="hImport">Import</button><button type="button" data-to="hCircles">Circles</button><button type="button" data-to="hYours">Themes</button></nav>
     <div class="acts"><button type="button" class="btn ghost" data-auth="in">Sign in</button><button type="button" class="btn pri" data-auth="up">Get started</button></div>
   </header>
 
   <section class="hero">
     <div class="abrand"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<span class="i">i</span></span></div>
     <h1>Lectures, clinicals, shifts, life. <i>Maximize every hour.</i></h1>
-    <p>Everything you juggle, on one screen. Your classes, your job, and your study time finally live in the same week.</p>
+    <p>Everything you juggle, on one screen. Classes, shifts, clinicals, study time, habits and your friends' plans finally live in the same week. Free to use.</p>
     <div class="row"><button type="button" class="btn pri" data-auth="up">Create an account</button><button type="button" class="btn out" data-auth="in">I already have one</button></div>
     <div class="hdev">
-      <div class="dbig"><span class="here on-big">You're on this one</span><svg aria-hidden="true" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="30" height="22" rx="3.5"/><path d="M14 24v2h6v-2" stroke-linecap="round"/></svg><b>iPad &amp; laptop</b><p>The full planner. Day and week spreads, Apple Pencil handwriting, Study, Money and Import. <span class="ph-tip">Open this link there to get it.</span></p></div>
-      <div class="dph"><span class="here on-ph">You're on this one</span><svg aria-hidden="true" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#fff" stroke-width="2"><rect x="10" y="1" width="14" height="26" rx="3.5"/><path d="M15 4.5h4" stroke-linecap="round"/></svg><b>iPhone</b><p>The pocket version. Today at a glance, quick add, Snap shifts and a focus timer. Same account, always in sync.</p></div>
+      <div class="dbig"><span class="here on-big">You're on this one</span><svg aria-hidden="true" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="30" height="22" rx="3.5"/><path d="M14 24v2h6v-2" stroke-linecap="round"/></svg><b>iPad &amp; laptop</b><p>The full planner. Day, week and month spreads, Apple Pencil handwriting, Study, Focus, Money and Circles. <span class="ph-tip">Open this link there to get it.</span></p></div>
+      <div class="dph"><span class="here on-ph">You're on this one</span><svg aria-hidden="true" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#fff" stroke-width="2"><rect x="10" y="1" width="14" height="26" rx="3.5"/><path d="M15 4.5h4" stroke-linecap="round"/></svg><b>iPhone</b><p>The pocket version. Today at a glance, quick add, Snap shifts, a focus timer and your friends. Same account, always in sync.</p></div>
     </div>
-    <button type="button" class="hcue" data-to="hPlanner">See how it works<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button type="button" class="hcue" data-to="hWhy">See how it works<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  </section>
+
+  <section class="hsec hwhy" id="hWhy" style="--k:var(--accent)">
+    <div class="htxt">
+      <span class="hkick">Why maxi</span>
+      <h2>Your calendar app wasn't built for this.</h2>
+      <p>Google Calendar, Apple Calendar and Notion are great at meetings. maxi is made for people who go from lecture to shift to clinical to the library in one day.</p>
+    </div>
+    <div class="mock wtab">
+      <table>
+        <thead><tr><th scope="col"><span class="hsr">Feature</span></th><th scope="col" class="me"><span class="wlogo">max<span class="i">i</span></span></th><th scope="col">Google<span class="wl"> Calendar</span></th><th scope="col">Apple<span class="wl"> Calendar</span></th><th scope="col">Notion</th></tr></thead>
+        <tbody><tr><th scope="row"><b>Snap a screenshot of your work schedule</b><small>and your shifts land on the calendar</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Canvas classes come in, each in its own color</b><small>and new assignments keep showing up</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="p"><span class="cp" aria-label="Partly">Partly</span></td><td class="p"><span class="cp" aria-label="Partly">Partly</span></td><td class="p"><span class="cp" aria-label="Partly">Partly</span></td></tr><tr><th scope="row"><b>Finds study time before an exam</b><small>around your classes, shifts and clinicals</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Write on your week with Apple Pencil</b><small>like a paper planner, but it syncs</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Shows what your shifts pay</b><small>hours and earnings by job, from your calendar</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Focus timer, habits and streaks</b><small>built in, next to your schedule</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="p"><span class="cp" aria-label="Partly">Partly</span></td></tr><tr><th scope="row"><b>Share your week as a picture</b><small>with your free time marked, to plan with friends</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr></tbody>
+      </table>
+      <p class="wnote">Compared with what each app does on its own, without add-ons or templates. Google and Apple can subscribe to a Canvas link, but every class comes in the same color. Notion can track habits with a template. maxi is free to use.</p>
+    </div>
   </section>
 
   <section class="hsec" id="hPlanner" style="--k:var(--h3)">
@@ -1603,8 +1680,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <ul class="hlist">
         <li><span><b>Day, week and month</b> spreads that look like a paper planner.</span></li>
         <li><span><b>Write right on the page</b> with Apple Pencil on iPad. Your finger still scrolls and taps.</span></li>
-        <li><span><b>To-dos, notes and what's due soon</b> next to every day.</span></li>
-        <li><span><b>Weekly repeats</b> for classes, so you add them once.</span></li>
+        <li><span><b>To-dos and what's due soon</b> next to every day. Pin a to-do and it follows you until it's done.</span></li>
+        <li><span><b>Hold and drag</b> an event to move it, or pull its corner to make it longer.</span></li>
+        <li><span><b>Repeats your way:</b> every weekday, every other week, Tuesdays and Thursdays, once a month.</span></li>
+        <li><span><b>Separate planners</b> for a trip, a club or a side project, so your main week stays clean.</span></li>
       </ul>
     </div>
     <div class="mock" aria-hidden="true">
@@ -1647,7 +1726,36 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </section>
 
-  <section class="hsec" id="hMoney" style="--k:#10b981">
+  <section class="hsec" id="hFocus" style="--k:#0d9488">
+    <div class="htxt">
+      <span class="hkick">Focus</span>
+      <h2>Build the habits. Keep the streak.</h2>
+      <p>Not everything is an exam. Give a project an hour goal, track the habits that keep you going, and let the timer keep you honest.</p>
+      <ul class="hlist">
+        <li><span><b>Projects with hour goals.</b> Pick your work times the same way you pick study times.</span></li>
+        <li><span><b>Habits with streaks,</b> with rest days that never break them. Gym every day but Sunday? Done.</span></li>
+        <li><span><b>A Pomodoro timer</b> that goes full screen, keeps your screen awake and counts toward your streak.</span></li>
+        <li><span><b>Shift checklists.</b> Jot what to do at work and tick it off when the shift starts.</span></li>
+      </ul>
+    </div>
+    <div class="mock mfoc" aria-hidden="true">
+      <div class="mh">Focus <span class="mstk"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>12-day streak</span></div>
+      <div class="mtwo">
+        <div class="mdial"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="var(--line2)" stroke-width="8"/><circle cx="50" cy="50" r="43" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" stroke-dasharray="270 400" transform="rotate(-90 50 50)"/></svg><b>18:42</b><small>Round 2 of 4</small></div>
+        <div class="mprojs">
+          <div><b>Portfolio site</b><em>6 of 10 h</em><span><i style="width:60%;--c:#0d9488"></i></span></div>
+          <div><b>MCAT prep</b><em>14 of 40 h</em><span><i style="width:35%;--c:#7c4dff"></i></span></div>
+        </div>
+      </div>
+      <div class="mhabs">
+        <div><b>Gym<small>rest Sun</small></b><span class="hf"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>9</span><span class="hd"><i class="r"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i></span></div>
+        <div><b>Read 20 min</b><span class="hf"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>4</span><span class="hd"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div><b>Water 8 cups</b><span class="hf"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>21</span><span class="hd"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hsec flip" id="hMoney" style="--k:#10b981">
     <div class="htxt">
       <span class="hkick">Money</span>
       <h2>See what your hours are worth.</h2>
@@ -1670,15 +1778,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </section>
 
-  <section class="hsec flip" id="hImport" style="--k:#ff5a3c">
+  <section class="hsec" id="hImport" style="--k:#ff5a3c">
     <div class="htxt">
       <span class="hkick">Import</span>
       <h2>Skip the typing.</h2>
       <p>Bring your schedule in from where it already lives. You always get to check everything before it's added.</p>
       <ul class="hlist">
         <li><span><b>Snap your work schedule.</b> Upload a screenshot and maxi pulls out your shifts.</span></li>
-        <li><span><b>Bring your calendars.</b> Paste a Canvas, Google Calendar or Apple Calendar link. Every Canvas class gets its own color.</span></li>
+        <li><span><b>Bring your calendars.</b> Paste a Canvas, Google, Apple or Outlook calendar link. Every Canvas class gets its own color.</span></li>
         <li><span><b>Stays up to date.</b> New assignments and events come in on their own while maxi is open.</span></li>
+        <li><span><b>Cross off what's due</b> without deleting it, so you can see what's left.</span></li>
       </ul>
     </div>
     <div class="mock" aria-hidden="true">
@@ -1695,6 +1804,32 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </section>
 
+  <section class="hsec flip" id="hCircles" style="--k:#2443c9">
+    <div class="htxt">
+      <span class="hkick">Circles</span>
+      <h2>Plan with your people.</h2>
+      <p>Add friends by their @, make a group for your study squad or your unit, and share plans that drop straight into everyone's calendar. No group chat noise, just plans.</p>
+      <ul class="hlist">
+        <li><span><b>Send a day, a week or an event.</b> Friends see it as a picture and add it to their planner in one tap.</span></li>
+        <li><span><b>Shared planners</b> for trips and group projects. Everyone adds to it and it stays in sync, like a shared playlist.</span></li>
+        <li><span><b>A little dot when a friend is busy.</b> Nobody sees what you're doing, only that you're not free.</span></li>
+        <li><span><b>Groups</b> for study groups, roommates or your clinical cohort, with reactions on every plan.</span></li>
+      </ul>
+    </div>
+    <div class="mock mcir" aria-hidden="true">
+      <div class="mfr">
+        <div><i class="hav" style="--c:#e11d74">j</i><b>Jordan<small>@jordan.k</small></b><span class="cbusy"></span></div>
+        <div><i class="hav" style="--c:#f59e0b">a</i><b>Amara<small>@amara</small></b></div>
+        <div class="on"><i class="hav" style="--c:#2443c9">4</i><b>Study group<small>4 people</small></b></div>
+      </div>
+      <div class="mchat">
+        <div class="mb mbi"><small>Amara</small><div class="mcal"><span><small>THU</small>11</span><div><b>Pharm review</b>6 – 8 pm · Library 3rd floor</div></div><em class="mrx">❤️</em></div>
+        <div class="mb mbo"><div class="mpic"><b>My week</b><div class="mpg"><i style="--h:30%;--t:10%;--c:#2443c9"></i><i style="--h:40%;--t:40%;--c:#f59e0b"></i><i style="--h:55%;--t:5%;--c:#10b981"></i><i style="--h:20%;--t:20%;--c:#2443c9"></i><i style="--h:55%;--t:5%;--c:#10b981"></i><i style="--h:25%;--t:50%;--c:#f59e0b"></i><i style="--h:30%;--t:30%;--c:#9aa1b5"></i></div></div><em class="mrx">👍</em></div>
+        <div class="mb mbi"><small>Jordan</small><div class="mjoin"><i style="--c:#14b8a6"></i><div><b>Spring break trip</b>Shared planner · 4 people</div><span>Join</span></div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="hsec" id="hYours" style="--k:#e11d74">
     <div class="htxt">
       <span class="hkick">Make it yours</span>
@@ -1703,6 +1838,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <ul class="hlist">
         <li><span><b>15 themes</b> that change the cover, the paper and the accent color.</span></li>
         <li><span><b>Your own label colors</b> for every class, job and clinical site.</span></li>
+        <li><span><b>Fonts you pick</b> for headings, dates and everything else.</span></li>
         <li><span><b>Layouts that fit you,</b> like your day's hours and your week's first day.</span></li>
       </ul>
     </div>
@@ -1729,7 +1865,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   <section class="hend">
     <h2>Ready to maximize your week?</h2>
-    <p>Sign in on your iPad, phone or computer and your planner follows you.</p>
+    <p>Free to use. Sign in on your iPad, phone or computer and your planner follows you.</p>
     <div class="row"><button type="button" class="btn pri" data-auth="up">Create an account</button><button type="button" class="btn out" data-auth="in">Sign in</button></div>
     <div class="hfoot"><a class="hlegal" href="/privacy">Privacy &amp; terms</a><a class="hlegal" href="https://www.instagram.com/maxicalendar" target="_blank" rel="noopener">Instagram</a><a class="hlegal" href="https://x.com/maxicalendar" target="_blank" rel="noopener">X</a><a class="hlegal" href="https://www.tiktok.com/@maxicalendar" target="_blank" rel="noopener">TikTok</a><a class="hlegal" href="mailto:getmaxicalendar@gmail.com">getmaxicalendar@gmail.com</a></div>
   </section>
@@ -3593,7 +3729,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.16f';
+const APP_V='2026.12.17';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

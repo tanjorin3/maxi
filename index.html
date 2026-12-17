@@ -20,7 +20,11 @@
 <meta property="og:image:alt" content="maxi logo with the line Everything you juggle, on one screen, next to a sample day of a class, study time, a work shift and the gym">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.maxicalendar.com/og.png?v=3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2234%22%20height%3D%2234%22%20viewBox%3D%220%200%2034%2034%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M6.5%2025V15.6a3.6%203.6%200%200%201%207.2%200V25M13.7%2015.6a3.6%203.6%200%200%201%207.2%200V25%22%20fill%3D%22none%22%20stroke%3D%22%232443c9%22%20stroke-width%3D%223.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2226.2%22%20cy%3D%2210.6%22%20r%3D%222.4%22%20fill%3D%22%23ff5a3c%22/%3E%3Cpath%20d%3D%22M25.5%2014.6h1.4l1.6%209.6a1.6%201.6%200%200%201-1.6%201.8h-1.4a1.6%201.6%200%200%201-1.6-1.8z%22%20fill%3D%22%23ff5a3c%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="48x48" href="https://www.maxicalendar.com/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="https://www.maxicalendar.com/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.maxicalendar.com/favicon-192.png">
+<link rel="shortcut icon" href="https://www.maxicalendar.com/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Maxi","alternateName":"Maxi Calendar","url":"https://www.maxicalendar.com/"},{"@type":"Organization","name":"Maxi","url":"https://www.maxicalendar.com/","logo":"https://www.maxicalendar.com/favicon-512.png","sameAs":["https://www.instagram.com/maxicalendar","https://x.com/maxicalendar"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -3776,7 +3780,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.17c';
+const APP_V='2026.12.17d';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

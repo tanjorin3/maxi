@@ -931,6 +931,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hdevs+.hsec{border-top:0}
 @media(max-width:480px){.hwhy2{margin-top:40px}.hdevs{padding-top:48px}}
 @media(prefers-reduced-motion:reduce){.hrw{transition:none}.hlot.go{animation:none}}
+/* planner mock animation (home, plays when scrolled into view) */
+#hPlanner .mock.pa .mev,#hPlanner .mock.pa .mpen,#hPlanner .mock.pa .mink,#hPlanner .mock.pa .mink p{opacity:0}
+#hPlanner .mock.pa .mink path{stroke-dasharray:130;stroke-dashoffset:130}
+#hPlanner .mock.pa.play .mev{animation:mpop .45s cubic-bezier(.3,.7,.2,1.25) forwards;animation-delay:calc(.15s + var(--i) * .08s)}
+#hPlanner .mock.pa.play .mpen{animation:mpop .5s cubic-bezier(.3,.7,.2,1.3) 1.3s forwards}
+#hPlanner .mock.pa.play .mink{animation:minkin .6s cubic-bezier(.3,.7,.2,1) 1.5s forwards}
+#hPlanner .mock.pa.play .mink p{animation:mwrite .7s steps(14,end) forwards;animation-delay:2s}
+#hPlanner .mock.pa.play .mink p+p{animation-delay:2.75s}
+#hPlanner .mock.pa.play .mink path{animation:mline .6s ease-out 3.5s forwards}
+#hPlanner .mock.pa.play .mev.mlift{animation:mpop .45s cubic-bezier(.3,.7,.2,1.25) forwards,mlift 1.2s ease-in-out 4.1s;animation-delay:calc(.15s + var(--i) * .08s),4.1s}
+@keyframes mpop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes minkin{from{opacity:0;transform:translateY(18px) rotate(-2deg)}to{opacity:1;transform:rotate(-2deg)}}
+@keyframes mwrite{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes mline{to{stroke-dashoffset:0}}
+@keyframes mlift{0%,100%{transform:none;box-shadow:none}30%,70%{transform:translateY(-4px) scale(1.07);box-shadow:0 10px 18px -8px rgba(0,0,0,.45)}}
+@media(prefers-reduced-motion:reduce){#hPlanner .mock.pa *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;clip-path:none!important}}
 @media(max-width:1150px){.hjump{display:none}}
 @media(max-width:860px){.hsec,.hsec.flip{grid-template-columns:minmax(0,1fr);gap:34px;padding:64px 24px}.hsec.flip .htxt{order:0}}
 @media(max-width:560px){.mday{min-height:180px}.mev{font-size:9.5px}.mimp{grid-template-columns:minmax(0,1fr)}.marrow{transform:rotate(90deg);justify-self:center}.mthemes{grid-template-columns:repeat(3,minmax(0,1fr))}.hbar .acts .btn.ghost{display:none}}
@@ -1758,7 +1774,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="htxt">
       <span class="hkick">Planner</span>
       <h2>Your whole week on one screen.</h2>
-      <p>Classes, clinicals, shifts and volunteering side by side, each in its own color.</p>
+      <p>Classes, shifts, study time and everything else side by side, each in its own color.</p>
       <ul class="hlist">
         <li><span><b>Separate planners</b> for trips and side projects.</span></li>
         <li><span><b>Pinned to-dos</b> follow you until they're done.</span></li>
@@ -1773,7 +1789,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div class="mday"><b>Sun<span>6</span></b><div class="mev" style="--c:#14b8a6">Food bank<small>10 – 1</small></div></div>
         <div class="mday today"><b>Mon<span>7</span></b><div class="mev" style="--c:#2443c9">Pharm<small>9:00</small></div><div class="mev" style="--c:#f59e0b">Shift<small>4 – 10</small></div></div>
         <div class="mday"><b>Tue<span>8</span></b><div class="mev tall" style="--c:#10b981">Clinical<small>6:30 – 3</small></div></div>
-        <div class="mday"><b>Wed<span>9</span></b><div class="mev" style="--c:#2443c9">Pharm<small>9:00</small></div><div class="mev" style="--c:#7c4dff">Study<small>1 – 3</small></div><div class="mev" style="--c:#f59e0b">Shift<small>5 – 10</small></div></div>
+        <div class="mday"><b>Wed<span>9</span></b><div class="mev" style="--c:#2443c9">Pharm<small>9:00</small></div><div class="mev mlift" style="--c:#7c4dff">Study<small>1 – 3</small></div><div class="mev" style="--c:#f59e0b">Shift<small>5 – 10</small></div></div>
         <div class="mday"><b>Thu<span>10</span></b><div class="mev tall" style="--c:#10b981">Clinical<small>6:30 – 3</small></div></div>
         <div class="mday"><b>Fri<span>11</span></b><div class="mev" style="--c:#ff5a3c">Exam 2<small>Due 9am</small></div><div class="mev" style="--c:#2443c9">Pharm<small>9:00</small></div></div>
         <div class="mday"><b>Sat<span>12</span></b><div class="mev" style="--c:#f59e0b">Shift<small>7 – 3</small></div></div>
@@ -3918,6 +3934,9 @@ $('#aHome').onclick=showHome;
 (function(){const r=document.querySelector('#home .hrot'),w=r&&r.firstElementChild;if(!w)return;const ws=r.dataset.w.split('|'),n=ws.length;let i=0;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){w.textContent=ws[n-1];return}
 const step=()=>{i=(i+1)%n;w.classList.add('out');setTimeout(()=>{w.textContent=ws[i];w.classList.remove('out');w.classList.add('pre');void w.offsetWidth;w.classList.remove('pre');setTimeout(step,i===n-1?3200:1600)},300)};setTimeout(step,1600)})();
+(function(){const m=document.querySelector('#hPlanner .mock');if(!m||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+m.querySelectorAll('.mev').forEach((e,i)=>e.style.setProperty('--i',i));m.classList.add('pa');let last=0;
+new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!$('#home').hidden){if(Date.now()-last<9000)return;last=Date.now();m.classList.remove('play');void m.offsetWidth;m.classList.add('play')}}),{threshold:.45}).observe(m)})();
 (function(){const l=document.querySelector('#home .hlot');if(!l||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let vis=false,last=0;
 const play=()=>{l.parentNode.style.setProperty('--lw',l.offsetWidth+'px');const sp=document.getElementById('splash');if(!vis||$('#home').hidden||document.hidden||(sp&&sp.offsetParent))return;last=Date.now();l.classList.remove('go');void l.offsetWidth;l.classList.add('go')};
 if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(x=>{vis=x.isIntersecting;if(vis&&Date.now()-last>2500)setTimeout(play,700)}),{threshold:1}).observe(l);

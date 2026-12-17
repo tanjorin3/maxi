@@ -908,6 +908,26 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:1300px){.hjump button{padding:0 9px;font-size:14px}}
 @media(max-width:860px){.hsec.hwhy,.hsec.hpair{grid-template-columns:minmax(0,1fr)}.hhalf{padding:0}.hhalf+.hhalf{border-left:0;border-top:1px solid var(--line);margin-top:56px;padding-top:56px}}
 @media(max-width:560px){.wtab .wl{display:none}.wtab th,.wtab td{padding:10px 4px}.wtab thead th{font-size:12px}.wtab tbody th b{font-size:13.5px}.wtab tbody th small{display:none}.cy{width:24px;height:24px}.cy svg{width:15px;height:15px}.cp{font-size:10px;padding:2px 5px}.mcir{grid-template-columns:minmax(0,1fr)}.mfr{grid-template-columns:repeat(3,minmax(0,1fr))}.mfr>div{flex-direction:column;text-align:center;gap:4px;position:relative}.mfr>div b small{display:none}.mfr .cbusy{position:absolute;top:8px;right:14px}.mtwo{grid-template-columns:110px minmax(0,1fr)}.mdial svg{width:110px;height:110px}.mdial b{top:36px;font-size:22px}.mdial small{top:64px;font-size:10.5px}.hd i{width:15px;height:15px}.hd{gap:3px}}
+/* hero refresh 2 (Dec 17 2026): rotating third word, Why Maxi inside the colored hero, device cards below */
+.hero h1>span{display:block}.hero h1>i{display:block;margin-top:.12em}
+.hrot{display:inline-block;vertical-align:bottom;height:1.08em;overflow:hidden;transition:width .45s cubic-bezier(.3,.7,.2,1);text-align:left}
+.hrw{display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.hrw>span{display:block;height:1.08em;line-height:1.08em;white-space:nowrap;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-decoration-thickness:.07em;text-underline-offset:.12em}
+.hwhy2{max-width:960px;margin:56px auto 0;text-align:center;scroll-margin-top:64px}
+.hwhy2 .hkick{color:#fff;justify-content:center}.hwhy2 .hkick::before{background:var(--accent)}
+.hwhy2 h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:12px 0 10px}
+.hero .hwhy2>p{font-size:17px;margin:0 auto 26px;max-width:34em}
+.hero .wtab{color:var(--ink);text-align:left;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.hero .wtab p.wnote{font-size:12.5px;color:var(--soft);max-width:none;margin:12px 10px 0}
+.hdevs{max-width:760px;margin:0 auto;padding:64px 24px 8px;text-align:center;scroll-margin-top:64px}
+.hdevs h2{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.02em;font-weight:800;margin:0 0 26px}
+.hdevs .hdev{margin:0;max-width:none}.hdevs .hdev svg{grid-row:1/3;grid-column:1}.hdevs .hdev b{grid-row:1;grid-column:2}.hdevs .hdev p{grid-row:2;grid-column:2}
+.hdevs .hdev>div{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.hdevs .hdev svg{stroke:var(--h3)}
+.hdevs .hdev p{color:var(--soft)}.hdevs .hdev .ph-tip{color:var(--ink)}
+.hdevs+.hsec{border-top:0}
+@media(max-width:480px){.hwhy2{margin-top:40px}.hdevs{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){.hrot,.hrw{transition:none}}
 @media(max-width:1150px){.hjump{display:none}}
 @media(max-width:860px){.hsec,.hsec.flip{grid-template-columns:minmax(0,1fr);gap:34px;padding:64px 24px}.hsec.flip .htxt{order:0}}
 @media(max-width:560px){.mday{min-height:180px}.mev{font-size:9.5px}.mimp{grid-template-columns:minmax(0,1fr)}.marrow{transform:rotate(90deg);justify-self:center}.mthemes{grid-template-columns:repeat(3,minmax(0,1fr))}.hbar .acts .btn.ghost{display:none}}
@@ -1705,28 +1725,29 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   <section class="hero">
     <div class="abrand"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="10.6" r="2.4" fill="#ff5a3c"/><path d="M25.5 14.6h1.4l1.6 9.6a1.6 1.6 0 0 1-1.6 1.8h-1.4a1.6 1.6 0 0 1-1.6-1.8z" fill="#ff5a3c"/></svg><span>max<span class="i">i</span></span></div>
-    <h1>Lectures, clinicals, shifts, life. <i>Maximize every hour.</i></h1>
-    <p>Everything you juggle, on one screen. Classes, shifts, clinicals, study time, habits and your friends' plans finally live in the same week. Free to use.</p>
+    <h1 aria-label="School, work, volunteering, clinicals, certifications, internships, life. Maximize every hour."><span aria-hidden="true">School, work,<br><span class="hrot" aria-hidden="true"><span class="hrw"><span>volunteering</span><span>clinicals</span><span>certifications</span><span>internships</span><span>life</span></span></span>.</span><i aria-hidden="true">Maximize every hour.</i></h1>
+    <p>Everything you juggle, on one screen. Your classes, shifts, time for studying, habits, and plans with friends and family finally live in the same week. Free to use.</p>
     <div class="row"><button type="button" class="btn pri" data-auth="up">Create an account</button><button type="button" class="btn out" data-auth="in">I already have one</button></div>
+    <div class="hwhy2" id="hWhy">
+      <span class="hkick">Why Maxi</span>
+      <h2>Your calendar can't do this.</h2>
+      <p>They're built for meetings. Maxi is built for going from class to work to everything else in one day.</p>
+      <div class="mock wtab">
+        <table>
+          <thead><tr><th scope="col"><span class="hsr">Feature</span></th><th scope="col" class="me"><span class="wlogo">max<span class="i">i</span></span></th><th scope="col">Google<span class="wl"> Calendar</span></th><th scope="col">Apple<span class="wl"> Calendar</span></th><th scope="col">Notion</th></tr></thead>
+          <tbody><tr><th scope="row"><b>Snap your work schedule</b><small>and your shifts land on the calendar</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Finds study time before an exam</b><small>around your classes, shifts and clinicals</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Habit streaks and a focus timer</b><small>built in, right next to your schedule</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Shows what your shifts pay</b><small>hours and earnings by job, from your calendar</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr></tbody>
+        </table>
+        <p class="wnote">What each app does on its own, without add-ons or templates. Maxi is free.</p>
+      </div>
+    </div>
+    <button type="button" class="hcue" data-to="hDev">See how it works<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  </section>
+
+  <section class="hdevs" id="hDev">
+    <h2>One account. Every screen.</h2>
     <div class="hdev">
       <div class="dbig"><span class="here on-big">You're on this one</span><svg aria-hidden="true" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="30" height="22" rx="3.5"/><path d="M14 24v2h6v-2" stroke-linecap="round"/></svg><b>iPad &amp; laptop</b><p>The full planner. Day, week and month spreads, Apple Pencil handwriting, Study, Focus, Money and Circles. <span class="ph-tip">Open this link there to get it.</span></p></div>
       <div class="dph"><span class="here on-ph">You're on this one</span><svg aria-hidden="true" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#fff" stroke-width="2"><rect x="10" y="1" width="14" height="26" rx="3.5"/><path d="M15 4.5h4" stroke-linecap="round"/></svg><b>iPhone</b><p>The pocket version. Today at a glance, quick add, Snap shifts, a focus timer and your friends. Same account, always in sync.</p></div>
-    </div>
-    <button type="button" class="hcue" data-to="hWhy">See how it works<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-  </section>
-
-  <section class="hsec hwhy" id="hWhy" style="--k:var(--accent)">
-    <div class="htxt">
-      <span class="hkick">Why Maxi</span>
-      <h2>Your calendar can't do this.</h2>
-      <p>They're built for meetings. Maxi is built for going from lecture to shift to clinical in one day.</p>
-    </div>
-    <div class="mock wtab">
-      <table>
-        <thead><tr><th scope="col"><span class="hsr">Feature</span></th><th scope="col" class="me"><span class="wlogo">max<span class="i">i</span></span></th><th scope="col">Google<span class="wl"> Calendar</span></th><th scope="col">Apple<span class="wl"> Calendar</span></th><th scope="col">Notion</th></tr></thead>
-        <tbody><tr><th scope="row"><b>Snap your work schedule</b><small>and your shifts land on the calendar</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Finds study time before an exam</b><small>around your classes, shifts and clinicals</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Habit streaks and a focus timer</b><small>built in, right next to your schedule</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Shows what your shifts pay</b><small>hours and earnings by job, from your calendar</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr></tbody>
-      </table>
-      <p class="wnote">What each app does on its own, without add-ons or templates. Maxi is free.</p>
     </div>
   </section>
 
@@ -3890,7 +3911,13 @@ document.querySelectorAll('#home [data-auth]').forEach(b=>b.onclick=()=>leaveHom
 document.querySelectorAll('#home [data-to]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.to);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('#aHome').onclick=showHome;
 // Usage stats: which home-page sections people scroll to, and the Settings switch
-if('IntersectionObserver' in window){const hs=new Set(),io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!hs.has(x.target.id)&&!$('#home').hidden){hs.add(x.target.id);trk('home_section',{s:x.target.id})}}),{threshold:.4});$$('#home .hsec[id],#home .hhalf').forEach(x=>io.observe(x))}
+/* home hero: the third line scrolls through the extra things in life, holding on "life" */
+(function(){const r=document.querySelector('#home .hrot'),w=r&&r.firstElementChild;if(!w)return;const ws=[...w.children],n=ws.length;let i=0;
+const fit=()=>{r.style.width=ws[i].scrollWidth+'px';w.style.transform=`translateY(${-i*ws[0].offsetHeight}px)`};
+const step=()=>{i=(i+1)%n;fit();setTimeout(step,i===n-1?3200:1500)};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){i=n-1;fit();addEventListener('resize',fit);return}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);setTimeout(step,1500)})();
+if('IntersectionObserver' in window){const hs=new Set(),io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!hs.has(x.target.id)&&!$('#home').hidden){hs.add(x.target.id);trk('home_section',{s:x.target.id})}}),{threshold:.4});$$('#home .hsec[id],#home .hhalf,#hWhy,#hDev').forEach(x=>io.observe(x))}
 (function(){const gpc=navigator.globalPrivacyControl||navigator.doNotTrack==='1',site=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)||window.__trk;if(!site||(window.claude&&window.claude.use))return;
   $('#statsRow').hidden=false;let off=false;try{off=!!localStorage.getItem('maxi.noStats')}catch(e){}$('#statsOn').checked=!off&&!gpc;$('#statsOn').disabled=!!gpc;
   if(gpc)$('#statsRow small').textContent='Off, because your browser asks sites not to track you.';

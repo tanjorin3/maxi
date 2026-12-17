@@ -1,4 +1,4 @@
-# maxi
+# Maxi
 
 A planner for students who also work, do clinicals or volunteer. It brings classes, study time, shifts, clinicals and life into one calendar.
 
@@ -10,7 +10,7 @@ The current build is the iPad version: a single-file web app (`index.html`) that
 - **Snap shifts:** take a screenshot of a work schedule and turn the shifts into events.
 - **Canvas import:** import a Canvas calendar from an `.ics` file or a pasted feed link. Each course can get its own label and color.
 - **Labels:** color-coded categories with optional hourly rates and tracked hours.
-- **Study:** add what you're studying for and how many hours it needs, and maxi spreads that time into free gaps before the due date. Upcoming exams and big assignments are suggested, with their course name. Includes a Pomodoro timer.
+- **Study:** add what you're studying for and how many hours it needs, and Maxi spreads that time into free gaps before the due date. Upcoming exams and big assignments are suggested, with their course name. Includes a Pomodoro timer.
 - **Money:** hours per week and income per month by label, with an optional monthly income goal and a tax set-aside.
 - Light and dark mode.
 

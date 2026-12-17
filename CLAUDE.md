@@ -135,6 +135,7 @@ In Supabase, `planner_docs` has one row per user and key: `state` holds the JSON
 - When the owner says "just keep it in mind" or "don't code yet", write the idea in `ROADMAP.md` and don't build it.
 - Test at iPad sizes in both orientations before publishing. Portrait with a slimmed sidebar broke once.
 - Don't show study suggestions for things that don't need studying, like "Video Projects". The owner chooses what to study, and maxi finds the time.
+- The name is always written **Maxi** (capital M) in any text: pages, buttons, messages, emails, privacy text, docs (owner, Dec 17 2026). Only the logo wordmark stays lowercase ("max" + coral "i").
 - Never commit the owner's real Canvas feed URL or any other personal data. This repo is public.
 
 ## Known limits

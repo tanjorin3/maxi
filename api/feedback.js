@@ -57,7 +57,7 @@ module.exports = async (req, res) => {
       'Type: ' + KINDS[kind],
       'From: ' + (email || 'not shared'),
       'Device: ' + (device || 'not shared'),
-      'maxi version: ' + (version || 'not shared'),
+      'Maxi version: ' + (version || 'not shared'),
       'Feedback #' + saved.id + ' (saved in Supabase, table feedback)',
     ];
     try {
@@ -67,7 +67,7 @@ module.exports = async (req, res) => {
         body: JSON.stringify({
           from: FROM,
           to: to.split(',').map((s) => s.trim()).filter(Boolean),
-          subject: 'maxi ' + KINDS[kind].toLowerCase() + ': ' + message.replace(/\s+/g, ' ').slice(0, 60),
+          subject: 'Maxi ' + KINDS[kind].toLowerCase() + ': ' + message.replace(/\s+/g, ' ').slice(0, 60),
           text: lines.join('\n'),
           ...(email ? { reply_to: email } : {}),
         }),

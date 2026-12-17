@@ -845,7 +845,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .wtab th,.wtab td{padding:11px 8px;text-align:center;vertical-align:middle}
 .wtab thead th{font-size:13px;font-weight:800;color:var(--soft);line-height:1.15;padding-top:14px}
 .wtab thead th.me{color:var(--ink)}
-.wlogo{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--logo,var(--cover))}.wlogo .i{color:var(--brandi,#ff5a3c)}
+.wlogo{font-size:19px;font-weight:800;letter-spacing:-.02em;color:light-dark(var(--logo,#2443c9),#fff)}.wlogo .i{color:var(--brandi,#ff5a3c)}
 .wtab tbody tr+tr th,.wtab tbody tr+tr td{border-top:1px solid var(--line)}
 .wtab tbody th{text-align:left;font-weight:400}
 .wtab tbody th b{display:block;font-size:14.5px;font-weight:700;line-height:1.25}
@@ -897,8 +897,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mjoin>i{flex:none;width:12px;height:36px;border-radius:4px;background:var(--c)}
 .mjoin b{display:block;color:var(--ink);font-size:13.5px}
 .mjoin>span{flex:none;height:30px;padding:0 12px;border-radius:999px;background:var(--accent);color:var(--onacc);font-weight:800;display:inline-flex;align-items:center;font-size:12.5px}
+.hsec.hpair{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:stretch}
+.hhalf{display:grid;gap:30px;align-content:start;padding:0 44px;scroll-margin-top:64px}.hhalf:first-child{padding-left:0}.hhalf:last-child{padding-right:0}
+.hhalf+.hhalf{border-left:1px solid var(--line)}
+.hhalf .htxt h2{font-size:clamp(26px,2.8vw,34px)}
 @media(max-width:1180px){.hjump button{padding:0 9px;font-size:14px}}
-@media(max-width:860px){.hsec.hwhy{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hsec.hwhy,.hsec.hpair{grid-template-columns:minmax(0,1fr)}.hhalf{padding:0}.hhalf+.hhalf{border-left:0;border-top:1px solid var(--line);margin-top:56px;padding-top:56px}}
 @media(max-width:560px){.wtab .wl{display:none}.wtab th,.wtab td{padding:10px 4px}.wtab thead th{font-size:12px}.wtab tbody th b{font-size:13.5px}.wtab tbody th small{display:none}.cy{width:24px;height:24px}.cy svg{width:15px;height:15px}.cp{font-size:10px;padding:2px 5px}.mcir{grid-template-columns:minmax(0,1fr)}.mfr{grid-template-columns:repeat(3,minmax(0,1fr))}.mfr>div{flex-direction:column;text-align:center;gap:4px;position:relative}.mfr>div b small{display:none}.mfr .cbusy{position:absolute;top:8px;right:14px}.mtwo{grid-template-columns:110px minmax(0,1fr)}.mdial svg{width:110px;height:110px}.mdial b{top:36px;font-size:22px}.mdial small{top:64px;font-size:10.5px}.hd i{width:15px;height:15px}.hd{gap:3px}}
 @media(max-width:1000px){.hjump{display:none}}
 @media(max-width:860px){.hsec,.hsec.flip{grid-template-columns:minmax(0,1fr);gap:34px;padding:64px 24px}.hsec.flip .htxt{order:0}}
@@ -1660,15 +1664,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <section class="hsec hwhy" id="hWhy" style="--k:var(--accent)">
     <div class="htxt">
       <span class="hkick">Why maxi</span>
-      <h2>Your calendar app wasn't built for this.</h2>
-      <p>Google Calendar, Apple Calendar and Notion are great at meetings. maxi is made for people who go from lecture to shift to clinical to the library in one day.</p>
+      <h2>Your calendar can't do this.</h2>
+      <p>They're built for meetings. maxi is built for going from lecture to shift to clinical in one day.</p>
     </div>
     <div class="mock wtab">
       <table>
         <thead><tr><th scope="col"><span class="hsr">Feature</span></th><th scope="col" class="me"><span class="wlogo">max<span class="i">i</span></span></th><th scope="col">Google<span class="wl"> Calendar</span></th><th scope="col">Apple<span class="wl"> Calendar</span></th><th scope="col">Notion</th></tr></thead>
-        <tbody><tr><th scope="row"><b>Snap a screenshot of your work schedule</b><small>and your shifts land on the calendar</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Canvas classes come in, each in its own color</b><small>and new assignments keep showing up</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="p"><span class="cp" aria-label="Partly">Partly</span></td><td class="p"><span class="cp" aria-label="Partly">Partly</span></td><td class="p"><span class="cp" aria-label="Partly">Partly</span></td></tr><tr><th scope="row"><b>Finds study time before an exam</b><small>around your classes, shifts and clinicals</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Write on your week with Apple Pencil</b><small>like a paper planner, but it syncs</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Shows what your shifts pay</b><small>hours and earnings by job, from your calendar</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Focus timer, habits and streaks</b><small>built in, next to your schedule</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="p"><span class="cp" aria-label="Partly">Partly</span></td></tr><tr><th scope="row"><b>Share your week as a picture</b><small>with your free time marked, to plan with friends</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr></tbody>
+        <tbody><tr><th scope="row"><b>Snap your work schedule</b><small>and your shifts land on the calendar</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Finds study time before an exam</b><small>around your classes, shifts and clinicals</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Write on it with Apple Pencil</b><small>like a paper planner, but it syncs</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr><tr><th scope="row"><b>Shows what your shifts pay</b><small>hours and earnings by job, from your calendar</small></th><td class="y"><span class="cy" aria-label="Yes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td><td class="n"><span aria-label="No">–</span></td></tr></tbody>
       </table>
-      <p class="wnote">Compared with what each app does on its own, without add-ons or templates. Google and Apple can subscribe to a Canvas link, but every class comes in the same color. Notion can track habits with a template. maxi is free to use.</p>
+      <p class="wnote">What each app does on its own, without add-ons. maxi is free.</p>
     </div>
   </section>
 
@@ -1676,14 +1680,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="htxt">
       <span class="hkick">Planner</span>
       <h2>Your whole week on one screen.</h2>
-      <p>Lectures, clinicals, work shifts and volunteering sit side by side, each in its own color, so you can see where your time really goes.</p>
+      <p>Classes, clinicals, shifts and volunteering side by side, each in its own color.</p>
       <ul class="hlist">
-        <li><span><b>Day, week and month</b> spreads that look like a paper planner.</span></li>
-        <li><span><b>Write right on the page</b> with Apple Pencil on iPad. Your finger still scrolls and taps.</span></li>
-        <li><span><b>To-dos and what's due soon</b> next to every day. Pin a to-do and it follows you until it's done.</span></li>
-        <li><span><b>Hold and drag</b> an event to move it, or pull its corner to make it longer.</span></li>
-        <li><span><b>Repeats your way:</b> every weekday, every other week, Tuesdays and Thursdays, once a month.</span></li>
-        <li><span><b>Separate planners</b> for a trip, a club or a side project, so your main week stays clean.</span></li>
+        <li><span><b>Write on your week</b> with Apple Pencil.</span></li>
+        <li><span><b>Pinned to-dos</b> follow you until they're done.</span></li>
+        <li><span><b>Drag to reschedule.</b> Hold an event and move it.</span></li>
+        <li><span><b>Separate planners</b> for trips and side projects.</span></li>
       </ul>
     </div>
     <div class="mock" aria-hidden="true">
@@ -1702,16 +1704,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </section>
 
-  <section class="hsec flip" id="hStudy" style="--k:#7c4dff">
+  <section class="hsec hpair">
+  <div class="hhalf" id="hStudy" style="--k:#7c4dff">
     <div class="htxt">
       <span class="hkick">Study</span>
       <h2>Study time that fits around everything else.</h2>
-      <p>Tap an exam or assignment and maxi shows the open times you actually have before it's due, around your classes and shifts. You pick the ones you want.</p>
+      <p>Tap an exam and maxi shows the open times you actually have before it. You pick the ones you want.</p>
       <ul class="hlist">
-        <li><span><b>Exams and big assignments</b> show up on their own from your class schedule.</span></li>
-        <li><span><b>You stay in charge.</b> Nothing gets planned until you tap Add.</span></li>
-        <li><span><b>Room to breathe.</b> It leaves a gap before and after shifts and clinicals.</span></li>
-        <li><span><b>A focus timer</b> built in for when it's time to sit down and study.</span></li>
+        <li><span><b>Exams show up on their own</b> from your class schedule.</span></li>
+        <li><span><b>Only real free time,</b> with breathing room around shifts.</span></li>
+        <li><span><b>You pick.</b> Nothing's planned until you tap Add.</span></li>
       </ul>
     </div>
     <div class="mock" aria-hidden="true">
@@ -1724,18 +1726,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       </div>
       <div class="mfoot"><span>3 sessions · 4½ hours</span><span class="btn pri">Add</span></div>
     </div>
-  </section>
-
-  <section class="hsec" id="hFocus" style="--k:#0d9488">
+  </div>
+  <div class="hhalf" id="hFocus" style="--k:#0d9488">
     <div class="htxt">
       <span class="hkick">Focus</span>
       <h2>Build the habits. Keep the streak.</h2>
-      <p>Not everything is an exam. Give a project an hour goal, track the habits that keep you going, and let the timer keep you honest.</p>
+      <p>Not everything is an exam. Set goals, build habits, keep the streak.</p>
       <ul class="hlist">
-        <li><span><b>Projects with hour goals.</b> Pick your work times the same way you pick study times.</span></li>
-        <li><span><b>Habits with streaks,</b> with rest days that never break them. Gym every day but Sunday? Done.</span></li>
-        <li><span><b>A Pomodoro timer</b> that goes full screen, keeps your screen awake and counts toward your streak.</span></li>
-        <li><span><b>Shift checklists.</b> Jot what to do at work and tick it off when the shift starts.</span></li>
+        <li><span><b>Habit streaks</b> with rest days that never break them.</span></li>
+        <li><span><b>Projects with hour goals,</b> planned like study time.</span></li>
+        <li><span><b>A full-screen Pomodoro</b> that counts toward your streak.</span></li>
       </ul>
     </div>
     <div class="mock mfoc" aria-hidden="true">
@@ -1753,17 +1753,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div><b>Water 8 cups</b><span class="hf"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>21</span><span class="hd"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i></span></div>
       </div>
     </div>
+  </div>
   </section>
 
   <section class="hsec flip" id="hMoney" style="--k:#10b981">
     <div class="htxt">
       <span class="hkick">Money</span>
       <h2>See what your hours are worth.</h2>
-      <p>Give a job its hourly pay once. maxi adds up the shifts on your calendar and shows what you've earned this week and this month.</p>
+      <p>Give a job its hourly pay once. maxi does the math from your calendar.</p>
       <ul class="hlist">
-        <li><span><b>Hours and pay by job,</b> worked out from your shifts.</span></li>
-        <li><span><b>Take-home estimate</b> after tax, if you want one.</span></li>
-        <li><span><b>An income goal</b> you can turn on or leave off.</span></li>
+        <li><span><b>Pay by job,</b> worked out from your shifts.</span></li>
+        <li><span><b>Take-home estimate</b> after tax.</span></li>
+        <li><span><b>An income goal,</b> if you want one.</span></li>
       </ul>
     </div>
     <div class="mock" aria-hidden="true">
@@ -1782,12 +1783,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="htxt">
       <span class="hkick">Import</span>
       <h2>Skip the typing.</h2>
-      <p>Bring your schedule in from where it already lives. You always get to check everything before it's added.</p>
+      <p>Bring your schedule in from where it already lives.</p>
       <ul class="hlist">
-        <li><span><b>Snap your work schedule.</b> Upload a screenshot and maxi pulls out your shifts.</span></li>
-        <li><span><b>Bring your calendars.</b> Paste a Canvas, Google, Apple or Outlook calendar link. Every Canvas class gets its own color.</span></li>
-        <li><span><b>Stays up to date.</b> New assignments and events come in on their own while maxi is open.</span></li>
-        <li><span><b>Cross off what's due</b> without deleting it, so you can see what's left.</span></li>
+        <li><span><b>Snap your work schedule.</b> A screenshot becomes your shifts.</span></li>
+        <li><span><b>Paste a Canvas link.</b> Every class in its own color, always up to date.</span></li>
+        <li><span><b>Google, Apple and Outlook</b> calendars come in too.</span></li>
       </ul>
     </div>
     <div class="mock" aria-hidden="true">
@@ -1808,12 +1808,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="htxt">
       <span class="hkick">Circles</span>
       <h2>Plan with your people.</h2>
-      <p>Add friends by their @, make a group for your study squad or your unit, and share plans that drop straight into everyone's calendar. No group chat noise, just plans.</p>
+      <p>Friends and groups, with plans that drop straight into everyone's calendar. No group chat noise.</p>
       <ul class="hlist">
-        <li><span><b>Send a day, a week or an event.</b> Friends see it as a picture and add it to their planner in one tap.</span></li>
-        <li><span><b>Shared planners</b> for trips and group projects. Everyone adds to it and it stays in sync, like a shared playlist.</span></li>
-        <li><span><b>A little dot when a friend is busy.</b> Nobody sees what you're doing, only that you're not free.</span></li>
-        <li><span><b>Groups</b> for study groups, roommates or your clinical cohort, with reactions on every plan.</span></li>
+        <li><span><b>Shared planners</b> everyone edits, like a shared playlist.</span></li>
+        <li><span><b>Send your week as a picture.</b> Friends add it in one tap.</span></li>
+        <li><span><b>A dot when a friend is busy.</b> Never what they're doing.</span></li>
       </ul>
     </div>
     <div class="mock mcir" aria-hidden="true">
@@ -1834,12 +1833,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="htxt">
       <span class="hkick">Make it yours</span>
       <h2>A planner that looks like you.</h2>
-      <p>Pick one of 15 themes under Personalize, from classic Cobalt to soft Blush and Lilac to wintry Pine and Frost. Every theme comes in light and dark, and it follows you to your iPad, laptop and iPhone.</p>
+      <p>From classic Cobalt to soft Blush to wintry Pine. It follows you to every device.</p>
       <ul class="hlist">
-        <li><span><b>15 themes</b> that change the cover, the paper and the accent color.</span></li>
-        <li><span><b>Your own label colors</b> for every class, job and clinical site.</span></li>
-        <li><span><b>Fonts you pick</b> for headings, dates and everything else.</span></li>
-        <li><span><b>Layouts that fit you,</b> like your day's hours and your week's first day.</span></li>
+        <li><span><b>15 themes,</b> each in light and dark.</span></li>
+        <li><span><b>Your own colors and fonts.</b></span></li>
       </ul>
     </div>
     <div class="mock" aria-hidden="true">
@@ -3839,7 +3836,7 @@ document.querySelectorAll('#home [data-auth]').forEach(b=>b.onclick=()=>leaveHom
 document.querySelectorAll('#home [data-to]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.to);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('#aHome').onclick=showHome;
 // Usage stats: which home-page sections people scroll to, and the Settings switch
-if('IntersectionObserver' in window){const hs=new Set(),io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!hs.has(x.target.id)&&!$('#home').hidden){hs.add(x.target.id);trk('home_section',{s:x.target.id})}}),{threshold:.4});$$('#home .hsec').forEach(x=>io.observe(x))}
+if('IntersectionObserver' in window){const hs=new Set(),io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!hs.has(x.target.id)&&!$('#home').hidden){hs.add(x.target.id);trk('home_section',{s:x.target.id})}}),{threshold:.4});$$('#home .hsec[id],#home .hhalf').forEach(x=>io.observe(x))}
 (function(){const gpc=navigator.globalPrivacyControl||navigator.doNotTrack==='1',site=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)||window.__trk;if(!site||(window.claude&&window.claude.use))return;
   $('#statsRow').hidden=false;let off=false;try{off=!!localStorage.getItem('maxi.noStats')}catch(e){}$('#statsOn').checked=!off&&!gpc;$('#statsOn').disabled=!!gpc;
   if(gpc)$('#statsRow small').textContent='Off, because your browser asks sites not to track you.';

@@ -2494,7 +2494,7 @@ function renderPlanner(){tdKeep();
   sp.style.background=mode==='month'?'none':'';sp.style.boxShadow=mode==='month'?'none':'';
   if(PH){pg.className='';if(mode==='day')pDay(pg);else if(mode==='week')pWeek(pg);else pMonth(pg);return}
   if(mode==='day')dayView(pg);else if(mode==='week')weekView(pg);else monthView(pg);
-  loadInk(inkKey());sizeInk();if(mode!=='month')requestAnimationFrame(fitNotes)
+  loadInk(inkKey());sizeInk();requestAnimationFrame(()=>{if(mode!=='month')fitNotes();if(view==='planner'&&!PH&&!stroke)drawInk()})
 }
 function dayView(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1);
@@ -2550,22 +2550,46 @@ const inkKey=()=>(PLV()?'p'+PLV()+'.':'')+(mode==='week'?'w:'+dk(mon(cur)):mode=
 function swatches(){const list=tool==='hl'?HLC.map(c=>[c,c]):INKC;if(!list.find(x=>x[0]===penC))penC=list[0][0];$('#sws').innerHTML=list.map(([v,c])=>`<button class="sw ${v===penC?'on':''}" data-c="${v}" style="background:${c}" aria-label="Color"></button>`).join('')}
 function sizeInk(){const r=$('#spread'),w=r.clientWidth,h=Math.max(r.clientHeight,$('#pages').scrollHeight),dpr=devicePixelRatio||1;cv.style.height=h+'px';cv.width=w*dpr;cv.height=h*dpr;drawInk()}
 function inkColor(c){return c==='ink'?getComputedStyle(document.body).color:c}
-function drawStroke(s,k){
-  const p=s.p,n=p.length/3;if(!n)return;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle=inkColor(s.c);
-  if(s.t==='hl'){cx.globalAlpha=.35;cx.lineWidth=s.w*5*k;cx.beginPath();cx.moveTo(p[0]*k,p[1]*k);for(let i=1;i<n;i++)cx.lineTo(p[i*3]*k,p[i*3+1]*k);cx.stroke();cx.globalAlpha=1;return}
-  if(n===1){cx.fillStyle=cx.strokeStyle;cx.beginPath();cx.arc(p[0]*k,p[1]*k,s.w*k*.6,0,7);cx.fill();return}
-  let px=p[0],py=p[1];
-  for(let i=1;i<n;i++){const x=p[i*3],y=p[i*3+1],pr=p[i*3+2],mx=(x+(p[i*3+3]??x))/2,my=(y+(p[i*3+4]??y))/2;
-    cx.lineWidth=s.w*k*(.35+pr*1.1);cx.beginPath();cx.moveTo(px*k,py*k);cx.quadraticCurveTo(x*k,y*k,(i<n-1?mx:x)*k,(i<n-1?my:y)*k);cx.stroke();px=i<n-1?mx:x;py=i<n-1?my:y}
+/* Handwriting keeps its place on any screen (Dec 18 2026, owner: notes written on the iPad were cut off on a PC).
+   Each new stroke remembers the part of the page it starts on (a: ANC name), that part's size then (r:[w,h]), the spot
+   where its word started (o, shared by strokes written one after another) and its points in px inside that part (p, x,y,pressure).
+   Drawn on another screen, the word's start keeps the same relative spot in that part and the writing grows or shrinks evenly
+   (smaller of the width and height change) so it never spills out. w is the pen width in px.
+   Older strokes have no a: points are 1/1000ths of the page width; if they'd run past the bottom, they shrink to fit. */
+const ANC={day:[['notes','#pages .notes'],['tl','#tl'],['right','#pages .pg.right'],['left','#pages .pg.left']],week:[['wg','#pages .wcol']],month:[['mo','#pages .month']]};
+let AR=null,lastSt=null;const PTS=new WeakMap(),LEG=new WeakMap();
+function ancRects(){const c=cv.getBoundingClientRect(),o={pg:{x:0,y:0,w:c.width||1,h:c.height||1}};
+  for(const[a,q]of ANC[mode]||[]){let L=1e9,T=1e9,R=-1e9,B=-1e9;for(const e of $$(q)){const r=e.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)}if(R-L>4&&B-T>4)o[a]={x:L-c.left,y:T-c.top,w:R-L,h:B-T}}return o}
+function ancAt(x,y){for(const[a]of ANC[mode]||[]){const A=AR[a];if(A&&x>=A.x&&x<=A.x+A.w&&y>=A.y&&y<=A.y+A.h)return a}return'pg'}
+function legFit(arr){let L=LEG.get(arr);if(L)return L;const o=new Map();let maxY=0,g=null,b=null;
+  for(const s of arr){if(s.a||!s.p||!s.p.length)continue;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<s.p.length;i+=3){x0=Math.min(x0,s.p[i]);x1=Math.max(x1,s.p[i]);y0=Math.min(y0,s.p[i+1]);y1=Math.max(y1,s.p[i+1])}
+    maxY=Math.max(maxY,y1+(s.w||3));const sx=s.p[0],sy=s.p[1];
+    if(!b||sx<b[0]-60||sx>b[2]+60||sy<b[1]-60||sy>b[3]+60){g=[sx,sy];b=[x0,y0,x1,y1]}else b=[Math.min(b[0],x0),Math.min(b[1],y0),Math.max(b[2],x1),Math.max(b[3],y1)];o.set(s,g)}
+  L={o,maxY};LEG.set(arr,L);return L}
+function stXf(s,arr){
+  if(s.a){const A=AR[s.a]||AR.pg,[aw,ah]=s.r||[A.w,A.h],wr=A.w/aw,hr=A.h/ah,sc=Math.min(wr,hr),[ox,oy]=s.o||[s.p[0],s.p[1]],bx=A.x+ox*wr,by=A.y+oy*hr;return{sc,wp:s.w,f:(x,y)=>[bx+(x-ox)*sc,by+(y-oy)*sc]}}
+  const k=AR.pg.w/1000,L=legFit(arr),Hu=AR.pg.h/k,sc=L.maxY+20>Hu?Hu/(L.maxY+20):1,[ox,oy]=L.o.get(s)||[0,0];
+  return{sc,wp:s.w*k,f:(x,y)=>[(ox+(x-ox)*sc)*k,(oy*sc+(y-oy)*sc)*k]}}
+function drawStroke(s,arr){
+  const n=s.p.length/3;if(!n)return;const{sc,wp,f}=stXf(s,arr),q=[];for(let i=0;i<n;i++)q.push(...f(s.p[i*3],s.p[i*3+1]));const W=wp*sc;PTS.set(s,{q,w:W});
+  cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle=inkColor(s.c);
+  if(s.t==='hl'){cx.globalAlpha=.35;cx.lineWidth=W*5;cx.beginPath();cx.moveTo(q[0],q[1]);for(let i=1;i<n;i++)cx.lineTo(q[i*2],q[i*2+1]);cx.stroke();cx.globalAlpha=1;return}
+  if(n===1){cx.fillStyle=cx.strokeStyle;cx.beginPath();cx.arc(q[0],q[1],W*.6,0,7);cx.fill();return}
+  let px=q[0],py=q[1];
+  for(let i=1;i<n;i++){const x=q[i*2],y=q[i*2+1],pr=s.p[i*3+2],mx=(x+(q[i*2+2]??x))/2,my=(y+(q[i*2+3]??y))/2;
+    cx.lineWidth=W*(.35+pr*1.1);cx.beginPath();cx.moveTo(px,py);cx.quadraticCurveTo(x,y,i<n-1?mx:x,i<n-1?my:y);cx.stroke();px=i<n-1?mx:x;py=i<n-1?my:y}
 }
-function drawInk(){const dpr=devicePixelRatio||1,k=cv.width/dpr/1000;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cv.width,cv.height);for(const s of ink[inkKey()]||[])drawStroke(s,k);if(stroke)drawStroke(stroke,k)}
-function pt(e){const r=cv.getBoundingClientRect(),k=1000/r.width;const pr=e.pointerType==='pen'?(e.pressure||.5):.5;return[Math.round((e.clientX-r.left)*k*10)/10,Math.round((e.clientY-r.top)*k*10)/10,Math.round(pr*100)/100]}
-function eraseAt(x,y){const k=inkKey(),a=ink[k]||[],r=14;const keep=a.filter(s=>{for(let i=0;i<s.p.length;i+=3)if(Math.hypot(s.p[i]-x,s.p[i+1]-y)<r+s.w)return false;return true});if(keep.length!==a.length){(redo[k+'u']=redo[k+'u']||[]).push(a);ink[k]=keep;drawInk()}}
+function drawInk(){const dpr=devicePixelRatio||1;if(!stroke||!AR)AR=ancRects();cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cv.width,cv.height);const a=ink[inkKey()]||[];for(const s of a)drawStroke(s,a);if(stroke&&!stroke.er)drawStroke(stroke,a)}
+function pt(e){const r=cv.getBoundingClientRect();const pr=e.pointerType==='pen'?(e.pressure||.5):.5;return[Math.round((e.clientX-r.left)*10)/10,Math.round((e.clientY-r.top)*10)/10,Math.round(pr*100)/100]}
+function eraseAt(x,y){const k=inkKey(),a=ink[k]||[],r=14*(AR?AR.pg.w:1000)/1000;const keep=a.filter(s=>{const m=PTS.get(s);if(!m)return true;for(let i=0;i<m.q.length;i+=2)if(Math.hypot(m.q[i]-x,m.q[i+1]-y)<r+m.w)return false;return true});if(keep.length!==a.length){(redo[k+'u']=redo[k+'u']||[]).push(a);ink[k]=keep;drawInk()}}
+function newStroke(x,y,p){const k=inkKey(),a=ancAt(x,y),A=AR[a],lx=Math.round((x-A.x)*10)/10,ly=Math.round((y-A.y)*10)/10,g=lastSt,near=24*A.w/Math.max(A.w,300)+60;
+  const o=g&&g.k===k&&g.a===a&&Date.now()-g.t<3000&&g.r[0]===Math.round(A.w)&&lx>g.b[0]-near&&lx<g.b[2]+near&&ly>g.b[1]-near&&ly<g.b[3]+near?g.o:[lx,ly];
+  return{t:tool,c:penC,w:Math.round(penW*AR.pg.w/10)/100,a,r:[Math.round(A.w),Math.round(A.h)],o,p:[lx,ly,p]}}
 let fing=null;const scroller=$('.content');
 function tapThrough(x,y){cv.style.pointerEvents='none';const el=document.elementFromPoint(x,y);cv.style.pointerEvents='';if(!el)return;if(el.matches('input,textarea'))el.focus();el.click()}
-cv.addEventListener('pointerdown',e=>{if(!writing)return;if(e.pointerType==='touch'){fing={id:e.pointerId,x:e.clientX,y:e.clientY,y0:e.clientY,st:scroller.scrollTop,moved:false};return}e.preventDefault();cv.setPointerCapture(e.pointerId);const[x,y,p]=pt(e);if(tool==='er'){stroke={er:true};eraseAt(x,y);return}stroke={t:tool,c:penC,w:penW,p:[x,y,p]};drawInk()});
-cv.addEventListener('pointermove',e=>{if(fing&&e.pointerId===fing.id){const dy=e.clientY-fing.y0;if(Math.abs(dy)>6||Math.abs(e.clientX-fing.x)>6)fing.moved=true;scroller.scrollTop=fing.st-dy;return}if(!stroke)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const q of evs){const[x,y,p]=pt(q);if(stroke.er){eraseAt(x,y);continue}const L=stroke.p.length;if(Math.hypot(x-stroke.p[L-3],y-stroke.p[L-2])>.8)stroke.p.push(x,y,p)}if(!stroke.er)drawInk()});
-const endStroke=()=>{if(!stroke)return;const k=inkKey();if(!stroke.er){(redo[k+'u']=redo[k+'u']||[]).push(ink[k]||[]);ink[k]=[...(ink[k]||[]),stroke]}redo[k]=[];stroke=null;drawInk();saveInk(k)};
+cv.addEventListener('pointerdown',e=>{if(!writing)return;if(e.pointerType==='touch'){fing={id:e.pointerId,x:e.clientX,y:e.clientY,y0:e.clientY,st:scroller.scrollTop,moved:false};return}e.preventDefault();cv.setPointerCapture(e.pointerId);AR=ancRects();const[x,y,p]=pt(e);if(tool==='er'){stroke={er:true};eraseAt(x,y);return}stroke=newStroke(x,y,p);drawInk()});
+cv.addEventListener('pointermove',e=>{if(fing&&e.pointerId===fing.id){const dy=e.clientY-fing.y0;if(Math.abs(dy)>6||Math.abs(e.clientX-fing.x)>6)fing.moved=true;scroller.scrollTop=fing.st-dy;return}if(!stroke)return;e.preventDefault();let evs=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!evs.length)evs=[e];for(const q of evs){const[x,y,p]=pt(q);if(stroke.er){eraseAt(x,y);continue}const A=AR[stroke.a],lx=Math.round((x-A.x)*10)/10,ly=Math.round((y-A.y)*10)/10,L=stroke.p.length;if(Math.hypot(lx-stroke.p[L-3],ly-stroke.p[L-2])>.6)stroke.p.push(lx,ly,p)}if(!stroke.er)drawInk()});
+const endStroke=()=>{if(!stroke)return;const k=inkKey();if(!stroke.er){const s=stroke,g=lastSt&&lastSt.o===s.o?lastSt.b:[1e9,1e9,-1e9,-1e9];for(let i=0;i<s.p.length;i+=3){g[0]=Math.min(g[0],s.p[i]);g[2]=Math.max(g[2],s.p[i]);g[1]=Math.min(g[1],s.p[i+1]);g[3]=Math.max(g[3],s.p[i+1])}lastSt={k,a:s.a,o:s.o,r:s.r,b:g,t:Date.now()};(redo[k+'u']=redo[k+'u']||[]).push(ink[k]||[]);ink[k]=[...(ink[k]||[]),stroke]}redo[k]=[];stroke=null;drawInk();saveInk(k)};
 cv.addEventListener('pointerup',e=>{if(fing&&e.pointerId===fing.id){if(!fing.moved)tapThrough(e.clientX,e.clientY);fing=null;return}endStroke()});
 cv.addEventListener('pointercancel',e=>{if(fing&&e.pointerId===fing.id){fing=null;return}endStroke()});
 // iPad Safari: stop the Pencil's touch events from starting text selection, Scribble or magnifier
@@ -3819,7 +3843,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.17e';
+const APP_V='2026.12.18a';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

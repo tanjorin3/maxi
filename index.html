@@ -221,6 +221,13 @@ button{cursor:pointer}
 .nowl{position:absolute;left:-6px;right:0;height:2px;background:var(--accent);z-index:3;pointer-events:none}
 .nowl::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 .right h3{font:var(--hW) calc(24px*var(--hS))/1 var(--fH);margin:4px 0 6px;color:var(--h3)}
+/* Full-page Notes (Dec 18 2026, owner): the expand button beside Notes makes the Notes box fill the whole spread */
+.right h3.nh{display:flex;align-items:center;gap:8px;margin-bottom:0}
+.nexp{margin-left:auto;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--soft);display:grid;place-items:center;cursor:pointer;flex:none}
+.nexp:hover{background:var(--line);color:var(--ink)}
+.daygrid.nbig{grid-template-columns:minmax(0,1fr)!important}
+.daygrid.nbig>.pg.left,.daygrid.nbig>.ring,.daygrid.nbig>.pg.right>:not(.nh):not(.notes){display:none!important}
+.daygrid.nbig .notes{min-height:calc(100vh - 200px)}
 
 .top3{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:2px}
 .top3 li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
@@ -2341,6 +2348,7 @@ const GUIDE={
     ['Add','tap an empty time, or <span class="gk">+ Event</span>.'],
     ['Move','hold an event and drag it. Pull its corner to resize.'],
     ['Write','tap the pen button, then use Apple Pencil.'],
+    ['Expand','Notes with the arrows beside it for a full page to write on.'],
     ['Pin','a to-do to carry it to the next day.'],
     ['Spot','to-dos in Week and Month: a small check with a number. Tap the day to see them.']]},
   study:{t:'Study',k:'#7c4dff',steps:[
@@ -2504,13 +2512,17 @@ function dayView(pg){
   let hrs='';for(let h=H0;h<H1;h++)hrs+=`<div class="hr"><span>${h%12||12}${h<12?'a':'p'}</span></div>`;
   const now=new Date(),nl=dk(now)===k&&now.getHours()>=H0&&now.getHours()<H1?`<div class="nowl" style="top:${yPct(now)}%"></div>`:'';
   const dueSoon=dueList(ds,addD(ds,8));
-  pg.className='daygrid';
+  pg.className='daygrid'+(NB?' nbig':'');
   pg.innerHTML=`<section class="pg left"><header class="ph"><div class="dnum">${d.getDate()}</div><div><div class="dname">${DOWL[d.getDay()]}</div><div class="dmeta">${MON[d.getMonth()]} ${d.getFullYear()} · week ${weekNo(d)}</div></div><div class="dsum">${sum||'Open day'}</div></header>${habRow(k)}
   <div class="tl" id="tl">${hrs}${nl}${tm.map(o=>evHTML(o,d)).join('')}</div></section><div class="ring"></div>
   <section class="pg right"><h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="dgo" data-ev="${o.ev.id}"><time>${dk(o.s)===k?tD(o):DOW[o.s.getDay()]+' '+tD(o)}</time><span>${esc(o.ev.title)}</span></button>${dxBtn(o)}</div>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
   ${(x=>x?`<h3>Shift tasks</h3><div class="shbox">${x}</div>`:'')(shiftBox(ds))}<h3>To-do</h3><div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" data-k="${k}" data-pl="${PLV()}" placeholder="Add a to-do…"></label></div>
-  <h3>Notes</h3><div class="notes"></div></section>`;
+  <h3 class="nh">Notes<button class="nexp" data-nbig aria-label="${NB?'Back to the day page':'Make Notes a full page'}" title="${NB?'Back to the day page':'Full page'}">${NB?NEXPI[1]:NEXPI[0]}</button></h3><div class="notes"></div></section>`;
 }
+let NB=false; // Notes as a full page (day view, iPad/laptop)
+const NEXPI=['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg>'];
+function notesBig(on){if(on===NB)return;if(on&&mode==='day')legToNotes();NB=on;render();trk('notes_big',{on:on?1:0})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&NB&&view==='planner'&&mode==='day'&&!document.querySelector('.scrim.on'))notesBig(false)});
 let dueOpen=false;
 function weekView(pg){
   const M=mon(cur),E=addD(M,7),t=dk(new Date());
@@ -2557,10 +2569,11 @@ function inkColor(c){return c==='ink'?getComputedStyle(document.body).color:c}
    (smaller of the width and height change) so it never spills out. w is the pen width in px.
    Older strokes have no a: points are 1/1000ths of the page width; if they'd run past the bottom, they shrink to fit. */
 const ANC={day:[['notes','#pages .notes'],['tl','#tl'],['right','#pages .pg.right'],['left','#pages .pg.left']],week:[['wg','#pages .wcol']],month:[['mo','#pages .month']]};
-let AR=null,lastSt=null;const PTS=new WeakMap(),LEG=new WeakMap();
+let AR=null,lastSt=null,DRAWN=new Set();const PTS=new WeakMap(),LEG=new WeakMap();
+const nbOn=()=>NB&&mode==='day'&&!PH;
 function ancRects(){const c=cv.getBoundingClientRect(),o={pg:{x:0,y:0,w:c.width||1,h:c.height||1}};
   for(const[a,q]of ANC[mode]||[]){let L=1e9,T=1e9,R=-1e9,B=-1e9;for(const e of $$(q)){const r=e.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)}if(R-L>4&&B-T>4)o[a]={x:L-c.left,y:T-c.top,w:R-L,h:B-T}}return o}
-function ancAt(x,y){for(const[a]of ANC[mode]||[]){const A=AR[a];if(A&&x>=A.x&&x<=A.x+A.w&&y>=A.y&&y<=A.y+A.h)return a}return'pg'}
+function ancAt(x,y){if(nbOn()&&AR.notes)return'notes';for(const[a]of ANC[mode]||[]){const A=AR[a];if(A&&x>=A.x&&x<=A.x+A.w&&y>=A.y&&y<=A.y+A.h)return a}return'pg'}
 function legFit(arr){let L=LEG.get(arr);if(L)return L;const o=new Map();let maxY=0,g=null,b=null;
   for(const s of arr){if(s.a||!s.p||!s.p.length)continue;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<s.p.length;i+=3){x0=Math.min(x0,s.p[i]);x1=Math.max(x1,s.p[i]);y0=Math.min(y0,s.p[i+1]);y1=Math.max(y1,s.p[i+1])}
     maxY=Math.max(maxY,y1+(s.w||3));const sx=s.p[0],sy=s.p[1];
@@ -2579,9 +2592,14 @@ function drawStroke(s,arr){
   for(let i=1;i<n;i++){const x=q[i*2],y=q[i*2+1],pr=s.p[i*3+2],mx=(x+(q[i*2+2]??x))/2,my=(y+(q[i*2+3]??y))/2;
     cx.lineWidth=W*(.35+pr*1.1);cx.beginPath();cx.moveTo(px,py);cx.quadraticCurveTo(x,y,i<n-1?mx:x,i<n-1?my:y);cx.stroke();px=i<n-1?mx:x;py=i<n-1?my:y}
 }
-function drawInk(){const dpr=devicePixelRatio||1;if(!stroke||!AR)AR=ancRects();cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cv.width,cv.height);const a=ink[inkKey()]||[];for(const s of a)drawStroke(s,a);if(stroke&&!stroke.er)drawStroke(stroke,a)}
+function drawInk(){const dpr=devicePixelRatio||1;if(!stroke||!AR)AR=ancRects();cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cv.width,cv.height);const a=ink[inkKey()]||[];DRAWN=new Set();for(const s of a)if(!nbOn()||s.a==='notes'){drawStroke(s,a);DRAWN.add(s)}if(stroke&&!stroke.er)drawStroke(stroke,a)}
 function pt(e){const r=cv.getBoundingClientRect();const pr=e.pointerType==='pen'?(e.pressure||.5):.5;return[Math.round((e.clientX-r.left)*10)/10,Math.round((e.clientY-r.top)*10)/10,Math.round(pr*100)/100]}
-function eraseAt(x,y){const k=inkKey(),a=ink[k]||[],r=14*(AR?AR.pg.w:1000)/1000;const keep=a.filter(s=>{const m=PTS.get(s);if(!m)return true;for(let i=0;i<m.q.length;i+=2)if(Math.hypot(m.q[i]-x,m.q[i+1]-y)<r+m.w)return false;return true});if(keep.length!==a.length){(redo[k+'u']=redo[k+'u']||[]).push(a);ink[k]=keep;drawInk()}}
+function eraseAt(x,y){const k=inkKey(),a=ink[k]||[],r=14*(AR?AR.pg.w:1000)/1000;const keep=a.filter(s=>{const m=PTS.get(s);if(!m||!DRAWN.has(s))return true;for(let i=0;i<m.q.length;i+=2)if(Math.hypot(m.q[i]-x,m.q[i+1]-y)<r+m.w)return false;return true});if(keep.length!==a.length){(redo[k+'u']=redo[k+'u']||[]).push(a);ink[k]=keep;drawInk()}}
+function legToNotes(){const k=inkKey(),a=ink[k];if(!a||!a.some(s=>!s.a))return;drawInk();const N=AR.notes;if(!N)return;let ch=0;
+  const b=a.map(s=>{const m=PTS.get(s);if(s.a||!m||!DRAWN.has(s))return s;const x0=m.q[0],y0=m.q[1];if(x0<N.x||x0>N.x+N.w||y0<N.y||y0>N.y+N.h)return s;
+    const L=legFit(a),g=L.o.get(s)||[s.p[0],s.p[1]],[gx,gy]=stXf(s,a).f(g[0],g[1]),p=[];for(let i=0;i<m.q.length;i+=2)p.push(Math.round((m.q[i]-N.x)*10)/10,Math.round((m.q[i+1]-N.y)*10)/10,s.p[i/2*3+2]);
+    ch=1;return{t:s.t,c:s.c,w:Math.round(m.w*100)/100,a:'notes',r:[Math.round(N.w),Math.round(N.h)],o:[Math.round((gx-N.x)*10)/10,Math.round((gy-N.y)*10)/10],p}});
+  if(ch){ink[k]=b;saveInk(k)}}
 function newStroke(x,y,p){const k=inkKey(),a=ancAt(x,y),A=AR[a],lx=Math.round((x-A.x)*10)/10,ly=Math.round((y-A.y)*10)/10,g=lastSt,near=24*A.w/Math.max(A.w,300)+60;
   const o=g&&g.k===k&&g.a===a&&Date.now()-g.t<3000&&g.r[0]===Math.round(A.w)&&lx>g.b[0]-near&&lx<g.b[2]+near&&ly>g.b[1]-near&&ly<g.b[3]+near?g.o:[lx,ly];
   return{t:tool,c:penC,w:Math.round(penW*AR.pg.w/10)/100,a,r:[Math.round(A.w),Math.round(A.h)],o,p:[lx,ly,p]}}
@@ -2610,6 +2628,7 @@ const roInk=new ResizeObserver(()=>{if(view==='planner'&&!PH)sizeInk()});roInk.o
 
 /* ---------- planner interactions ---------- */
 document.addEventListener('click',e=>{
+  const nb=e.target.closest('[data-nbig]');if(nb){notesBig(!NB);return}
   const wm=e.target.closest('[data-wmore]');if(wm){dueOpen=wm.dataset.wmore==='1';render();return}
   const dx=e.target.closest('[data-dx]');if(dx){e.stopPropagation();togX(dx.dataset.dx);return}
   const evb=e.target.closest('[data-ev]');if(evb){e.stopPropagation();openEv(evb.dataset.ev);return}
@@ -3843,7 +3862,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.18a';
+const APP_V='2026.12.18b';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

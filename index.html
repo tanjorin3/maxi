@@ -264,7 +264,10 @@ button{cursor:pointer}
 label[for=eEnd]{position:relative}.enxt{position:absolute;right:2px;top:0;font-size:12px;font-weight:700;color:var(--acctext);text-transform:none;letter-spacing:0}
 .todo .tdt{resize:none;overflow:hidden;display:block;white-space:pre-wrap;overflow-wrap:anywhere;height:36px;color:inherit}
 .todo .since{flex:none;font-size:11px;color:var(--soft);white-space:nowrap}
-.notes{flex:1;min-height:110px;border-radius:10px;background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/20px 20px}
+.notes{flex:1;min-height:110px;border-radius:10px;background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/20px 20px;display:flex}
+/* Typed notes (Dec 18 2026, owner's friend: Notes should work on computers too) */
+.ntxt{flex:1;width:100%;min-height:110px;border:0;background:transparent;resize:none;font:500 16px/20px var(--fT);color:var(--ink);padding:10px 12px;outline:none;border-radius:10px}
+.ntxt::placeholder{color:var(--soft);opacity:.8}.ntxt:focus,.ntxt:focus-visible{outline:none!important;box-shadow:inset 0 0 0 1.5px var(--line)}
 .empty{color:var(--soft);font-size:14px;padding:2px 0}
 .wkgrid{grid-template-columns:46px repeat(7,minmax(0,1fr));grid-template-rows:auto auto minmax(380px,1fr);padding:14px 14px 12px 6px}
 .wh{padding:4px 6px 6px;border-left:1px solid var(--line);cursor:pointer}
@@ -815,7 +818,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .navpl{position:relative}.navpl>a{padding-right:44px}.navpl>a span small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;opacity:.85;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}.navpl>a span small i{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:none}
 .plchev{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:9px;border:0;background:transparent;color:var(--onc);display:grid;place-items:center;cursor:pointer;opacity:.85}.plchev:hover{background:color-mix(in srgb,var(--onc) 16%,transparent);opacity:1}
 .navpl:has(a.on) .plchev{color:var(--navonink)}.navpl:has(a.on) .plchev:hover{background:color-mix(in srgb,var(--navonink) 10%,transparent)}.plchev[aria-expanded=true] svg{transform:rotate(180deg)}
-.slim .navpl>a span{display:none}.slim .navpl>a{padding-right:12px}.slim .plchev{position:static;transform:none;margin:-6px auto 0;width:100%;height:20px}
+.slim .navpl>a span{display:none}.slim .navpl>a{padding-right:12px}.slim .plchev,.slim .navpl:has(a.on) .plchev{position:static;transform:none;display:grid;margin:3px auto 0;width:40px;height:18px;border-radius:6px;color:var(--onc);opacity:.7}.slim .plchev:hover,.slim .navpl:has(a.on) .plchev:hover{background:color-mix(in srgb,var(--onc) 16%,transparent);opacity:1}.slim .plchev svg{width:14px;height:14px}.slim .plchev[hidden]{display:none}
 .pldrop{position:fixed;z-index:80;width:290px;max-width:calc(100vw - 16px);max-height:70vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.22);padding:6px}
 .pldrop .plrow>button.plpick{border:0;background:none;min-height:46px;padding:8px 10px}.pldrop .plrow>button.plpick[aria-current=true]{background:color-mix(in srgb,var(--acctext,#2443c9) 10%,transparent)}
 .pldrop .plrow{display:flex;align-items:center;gap:4px}.pldrop .plpick{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 10px;border-radius:10px;border:0;background:none;color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;text-align:left;cursor:pointer;min-width:0}
@@ -2348,7 +2351,7 @@ const GUIDE={
     ['Add','tap an empty time, or <span class="gk">+ Event</span>.'],
     ['Move','hold an event and drag it. Pull its corner to resize.'],
     ['Write','tap the pen button, then use Apple Pencil.'],
-    ['Expand','Notes with the arrows beside it for a full page to write on.'],
+    ['Notes','type in it, or write with Apple Pencil. The arrows make it a full page.'],
     ['Pin','a to-do to carry it to the next day.'],
     ['Spot','to-dos in Week and Month: a small check with a number. Tap the day to see them.']]},
   study:{t:'Study',k:'#7c4dff',steps:[
@@ -2517,7 +2520,7 @@ function dayView(pg){
   <div class="tl" id="tl">${hrs}${nl}${tm.map(o=>evHTML(o,d)).join('')}</div></section><div class="ring"></div>
   <section class="pg right"><h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="dgo" data-ev="${o.ev.id}"><time>${dk(o.s)===k?tD(o):DOW[o.s.getDay()]+' '+tD(o)}</time><span>${esc(o.ev.title)}</span></button>${dxBtn(o)}</div>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
   ${(x=>x?`<h3>Shift tasks</h3><div class="shbox">${x}</div>`:'')(shiftBox(ds))}<h3>To-do</h3><div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" data-k="${k}" data-pl="${PLV()}" placeholder="Add a to-do…"></label></div>
-  <h3 class="nh">Notes<button class="nexp" data-nbig aria-label="${NB?'Back to the day page':'Make Notes a full page'}" title="${NB?'Back to the day page':'Full page'}">${NB?NEXPI[1]:NEXPI[0]}</button></h3><div class="notes"></div></section>`;
+  <h3 class="nh">Notes<button class="nexp" data-nbig aria-label="${NB?'Back to the day page':'Make Notes a full page'}" title="${NB?'Back to the day page':'Full page'}">${NB?NEXPI[1]:NEXPI[0]}</button></h3><div class="notes"><textarea class="ntxt" id="nTxt" data-k="${k}" data-pl="${PLV()}" placeholder="Type a note, or tap the pen to write" aria-label="Notes for this day">${esc((DAYS()[k]||{}).note||'')}</textarea></div></section>`;
 }
 let NB=false; // Notes as a full page (day view, iPad/laptop)
 const NEXPI=['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg>'];
@@ -2735,6 +2738,9 @@ $('#pages').addEventListener('change',e=>{const t=e.target;
 function tdFit(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 function tdFitAll(){for(const t of $$('#pages .tdt'))tdFit(t)}
 new ResizeObserver(()=>{if(view==='planner'&&mode==='day')tdFitAll()}).observe($('#pages'));
+let ntT=0,ntLog=0;
+$('#pages').addEventListener('input',e=>{const t=e.target;if(t.id!=='nTxt'||(t.dataset.pl||'')!==PLV())return;const D=DAYS(),k=t.dataset.k,r=D[k]||(D[k]={todo:[]});if(t.value.trim())r.note=t.value;else delete r.note;clearTimeout(ntT);ntT=setTimeout(save,500);if(!ntLog){ntLog=1;trk('note_type')}});
+$('#pages').addEventListener('focusout',e=>{if(e.target.id==='nTxt'){ntLog=0;if(ntT){clearTimeout(ntT);ntT=0;save()}}});
 $('#pages').addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('tdt'))return;t.dataset.dirty=1;if(/\n/.test(t.value)){const c=t.selectionStart;t.value=t.value.replace(/\s*\n\s*/g,' ');t.selectionStart=t.selectionEnd=Math.min(c,t.value.length)}tdFit(t)});
 $('#pages').addEventListener('keydown',e=>{if(e.target.classList.contains('tdt')&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({i:uid(),t:e.target.value.trim(),d:false});e.target.value='';trk('todo_add');save();render();$('#tdNew')?.focus()}});
 const shift=n=>{if(mode==='day')cur=addD(cur,n);else if(mode==='week')cur=addD(cur,7*n);else cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
@@ -3862,7 +3868,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.18b';
+const APP_V='2026.12.18c';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

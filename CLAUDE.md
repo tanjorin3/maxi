@@ -127,7 +127,7 @@ In Supabase, `planner_docs` has one row per user and key: `state` holds the JSON
 
 - Cobalt `#2443c9` sidebar ("planner cover"), white paper, ink `#1b1d29`, coral `#ff5a3c` for actions and today. Study is purple `#7c4dff`. Labels bring their own colors.
 - Figtree for the interface. **Figtree 800 for date numbers and day names** (the owner disliked the handwriting font there). Caveat stays for the handwritten headings on the right page ("Due soon", "To-do", "Notes"), which the owner wants to keep. To-do items use Figtree (owner asked, easier to read in long lists).
-- The logo is an "m" in cobalt and an "i" in coral, shaped like an upside-down exclamation mark.
+- The logo is an "m" in cobalt and an "i" in coral, shaped like an upside-down exclamation mark. Since Dec 20 2026 (owner) the i is the "soft teardrop": its foot sits on the m's baseline (y 26.65 in the 34-unit icon), its foot and dot are exactly as wide as the m's stroke (3.3), the top is rounded and the sides curve into the round foot. SVG: `<circle cx="26.2" cy="11.35" r="1.65"/><path d="M25.7 15.1a.5 .5 0 0 1 1 0C26.75 19 27.85 22 27.85 25a1.65 1.65 0 0 1-3.3 0C24.55 22 25.65 19 25.7 15.1z"/>`; the share picture draws the same shape in `shLogo()`. Favicons, `apple-touch-icon.png`, the inline home-screen icon and `og.png` were remade from it (favicon links carry `?v=2`, og `?v=4`).
 - Weeks start on **Sunday** by default (there's a setting for Monday).
 - Long dates look like "Monday | Dec. 7th", and today looks like "Today | Dec. 6th".
 - Touch targets are at least 40px, and inputs use a 16px font so iPad doesn't zoom in.

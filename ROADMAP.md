@@ -66,8 +66,7 @@ maxi already tracks hours and pay per label, with an optional income goal.
 - **Overtime and hour limits:** warn before going over 40 hours, or over a limit you set (for example a student work-hours cap or a visa limit).
 - **Tips** logged on each shift, and shift differentials (nights, weekends, holidays pay more).
 - **Several jobs side by side**, with which one pays best per hour after travel time.
-- **Bills and due dates:** rent, phone, subscriptions, tuition, loan payments as reminders on the calendar, plus "rent is due 2 days before payday" warnings.
-- **Subscriptions list (owner, Dec 16 2026, keep in mind):** a Subscriptions card on the Money page (name, price, how often it renews), with each renewal date put on the calendar.
+- **Bills and due dates:** built Dec 21 2026 (Money > Subscriptions and bills, on the calendar). Still to do: "rent is due 2 days before payday" warnings.
 - **Savings goals:** "Spring break trip: $600 by March 1, you're at $240," fed by hours worked.
 - **Spending check-in (optional):** a simple weekly "what did you spend" number, not a full budget app.
 - **Hours report:** a shareable or printable summary per job or per client (useful for freelancers, babysitters, tutors, and for checking a paycheck is right).

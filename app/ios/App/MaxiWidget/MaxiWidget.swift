@@ -1,7 +1,7 @@
 import WidgetKit
 import SwiftUI
 
-// Maxi's Home Screen and Lock Screen widgets: Today, Next 2 days, Next 7 days, Streak, To-dos left, Countdown.
+// Maxi's Home Screen and Lock Screen widgets: Today, Next 7 days, To-dos left, Countdown.
 // The app (index.html, widSync()) saves the next days of events and open to-dos, plus the streak, today's
 // habits, upcoming exams and the theme colors, as JSON in the shared app group; this only reads it.
 // Tapping opens that day in Maxi (maxi://day/YYYY-MM-DD).
@@ -43,8 +43,8 @@ struct WDay: Decodable {
 }
 
 /// The streak: days in a row with study or focus time, and the last day that counted.
-/// `n` is what it's for ("Study", "Focus" or a habit's name, h = 1), `d` the days that counted out of the last 7.
-struct WStreak: Decodable { let cur: Int; let last: String?; var n: String? = nil; var h: Int? = nil; var d: [String]? = nil }
+/// `n` is what it's for ("Study", "Focus" or a habit's name, h = 1).
+struct WStreak: Decodable { let cur: Int; let last: String?; var n: String? = nil; var h: Int? = nil }
 /// A habit for one day (WPayload.hk).
 struct WHabit: Decodable { let t: String; let d: Int }
 /// What to count down to: the one picked in Settings > Widgets first, then the next exams. `w` is a short word for it.
@@ -137,11 +137,6 @@ struct MaxiEntry: TimelineEntry {
     var streakText: String {
         payload?.st?.h == 1 ? "\(streak)-day streak: \(streakName)" : "\(streak)-day \(streakName.lowercased()) streak"
     }
-    /// The last 7 days ending today, and whether each counted.
-    var streakDays: [(Date, Bool)] {
-        (-6...0).map { i in let d = offset(i); return (d, payload?.st?.d?.contains(dayKey(d)) ?? false) }
-    }
-    var streakToday: Bool { payload?.st?.last == dayKey(date) }
     var habits: [WHabit] { payload?.hk == dayKey(date) ? payload?.hb ?? [] : [] }
 
     /// The next exam and how many days away it is.
@@ -170,7 +165,7 @@ struct MaxiEntry: TimelineEntry {
             WDay(k: dayKey(cal.date(byAdding: .day, value: i, to: t0) ?? t0), ev: e,
                  td: i == 0 ? [WTodo(t: "Email my advisor", p: 1), WTodo(t: "Grocery run", p: 0)] : [], tn: i == 0 ? 2 : 0)
         }
-        return MaxiEntry(date: now, payload: WPayload(v: 2, days: days, st: WStreak(cur: 5, last: dayKey(now), n: "Study", h: 0, d: (0..<5).map { dayKey(cal.date(byAdding: .day, value: -$0, to: t0) ?? t0) }), hk: dayKey(now),
+        return MaxiEntry(date: now, payload: WPayload(v: 2, days: days, st: WStreak(cur: 5, last: dayKey(now), n: "Study", h: 0), hk: dayKey(now),
             hb: [WHabit(t: "Drink water", d: 1), WHabit(t: "Read 10 pages", d: 0)], done: 1,
             ex: [WExam(t: "Bio exam", s: plans[3][0].s, c: "#7c4dff", w: "Exam")]), sample: true)
     }()
@@ -527,49 +522,6 @@ struct TodayLarge: View {
     }
 }
 
-struct TwoDays: View {
-    let entry: MaxiEntry
-    let pal: Palette
-    var body: some View {
-        GeometryReader { g in
-            HStack(alignment: .top, spacing: 12) {
-                column(entry.plan(0), g.size.height)
-                Rectangle().fill(pal.soft.opacity(0.25)).frame(width: 1)
-                column(entry.plan(1), g.size.height)
-            }
-        }
-    }
-
-    private func column(_ d: DayPlan, _ height: CGFloat) -> some View {
-        let n = min(d.events.count, fit(height - headH, rowH))
-        let left = height - headH - CGFloat(n) * (rowH + gap)
-        let t = min(d.todos.count, fit(left, lineH))
-        return Link(destination: d.url) {
-            VStack(alignment: .leading, spacing: gap) {
-                HStack(spacing: 5) {
-                    Text(d.name).foregroundStyle(d.offset == 0 ? pal.acc : pal.head).widgetAccentable()
-                    Text(d.date.formatted(.dateTime.day())).foregroundStyle(pal.ink)
-                    Spacer(minLength: 0)
-                    if d.events.count > n { Text("+\(d.events.count - n)").font(.system(size: 11, weight: .semibold)).foregroundStyle(pal.soft) }
-                }
-                .font(.system(size: 13, weight: .bold)).lineLimit(1).frame(height: headH)
-                ForEach(Array(d.events.prefix(n).enumerated()), id: \.offset) {
-                    EventRow(ev: $0.element, when: timeText($0.element, now: entry.date), pal: pal)
-                }
-                ForEach(Array(d.todos.prefix(t).enumerated()), id: \.offset) { i, x in
-                    GlanceRow(line: GlanceLine(id: i, icon: x.pinned ? "pin.circle" : "circle", text: x.t, tint: x.pinned ? pal.acc : pal.soft), pal: pal)
-                }
-                if n == 0 && t == 0 {
-                    Label(d.offset == 0 ? "Nothing else today" : "All clear", systemImage: d.offset == 0 ? "moon.stars" : "sun.max")
-                        .font(.system(size: 13)).foregroundStyle(pal.soft).lineLimit(1)
-                }
-                Spacer(minLength: 0)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        }
-    }
-}
-
 struct WeekMedium: View {
     let entry: MaxiEntry
     let pal: Palette
@@ -725,44 +677,6 @@ struct LockWeek: View {
     }
 }
 
-struct LockStreak: View {
-    let entry: MaxiEntry
-    let family: WidgetFamily
-    var body: some View {
-        Group {
-            if family == .accessoryRectangular {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 4) {
-                        Image(systemName: "flame.fill").font(.system(size: 13)).widgetAccentable()
-                        Text(entry.payload?.st?.h == 1 ? entry.streakName : entry.streakName + " streak").font(.headline).lineLimit(1)
-                        Spacer(minLength: 4)
-                        Text("\(entry.streak)").font(.system(size: 17, weight: .bold, design: .rounded))
-                    }
-                    HStack(spacing: 0) {
-                        ForEach(Array(entry.streakDays.enumerated()), id: \.offset) { i, x in
-                            VStack(spacing: 2) {
-                                Image(systemName: x.1 ? "checkmark.circle.fill" : "circle").font(.system(size: 14)).opacity(x.1 ? 1 : 0.4).widgetAccentable(x.1)
-                                Text(x.0.formatted(.dateTime.weekday(.narrow))).font(.system(size: 10, weight: i == 6 ? .heavy : .medium)).opacity(i == 6 ? 1 : 0.7)
-                            }
-                            .frame(maxWidth: .infinity)
-                        }
-                    }
-                }
-            } else {
-                ZStack {
-                    AccessoryWidgetBackground()
-                    VStack(spacing: -1) {
-                        Image(systemName: entry.streakToday ? "flame.fill" : "flame").font(.system(size: 13)).widgetAccentable()
-                        Text("\(entry.streak)").font(.system(size: 21, weight: .bold, design: .rounded)).minimumScaleFactor(0.6)
-                        Text(entry.streakName).font(.system(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: 46)
-                    }
-                }
-            }
-        }
-        .accessibilityElement(children: .ignore).accessibilityLabel(entry.streakText)
-    }
-}
-
 struct LockTodos: View {
     let entry: MaxiEntry
     var body: some View {
@@ -810,7 +724,7 @@ struct LockExam: View {
 
 // MARK: - Widgets
 
-enum MaxiKind { case today, two, week, streak, todos, exam }
+enum MaxiKind { case today, week, todos, exam }
 
 /// The drawing for one widget and size, without the system background.
 struct MaxiContent: View {
@@ -828,11 +742,9 @@ struct MaxiContent: View {
         case (.today, .systemMedium): TodayMedium(entry: entry, pal: pal)
         case (.today, .systemLarge): TodayLarge(entry: entry, pal: pal)
         case (.today, _): TodaySmall(entry: entry, pal: pal)
-        case (.two, _): TwoDays(entry: entry, pal: pal)
         case (.week, .accessoryRectangular): LockWeek(entry: entry)
         case (.week, .systemLarge): WeekLarge(entry: entry, pal: pal)
         case (.week, _): WeekMedium(entry: entry, pal: pal)
-        case (.streak, _): LockStreak(entry: entry, family: family)
         case (.todos, _): LockTodos(entry: entry)
         case (.exam, _): LockExam(entry: entry, family: family)
         }
@@ -862,16 +774,10 @@ struct TodayWidget: Widget {
              [.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
     }
 }
-struct TwoDaysWidget: Widget {
-    var body: some WidgetConfiguration { make("MaxiTwoDays", .two, "Next 2 days", "Today and tomorrow, side by side.", [.systemMedium]) }
-}
 struct WeekWidget: Widget {
     var body: some WidgetConfiguration {
         make("MaxiWeek", .week, "Next 7 days", "Your week at a glance, starting today.", [.systemMedium, .systemLarge, .accessoryRectangular])
     }
-}
-struct StreakWidget: Widget {
-    var body: some WidgetConfiguration { make("MaxiStreak", .streak, "Streak", "Study days in a row, or a habit you pick in Maxi's Settings.", [.accessoryCircular, .accessoryRectangular]) }
 }
 struct TodosWidget: Widget {
     var body: some WidgetConfiguration { make("MaxiTodos", .todos, "To-dos left", "A ring that fills as you check things off.", [.accessoryCircular]) }
@@ -885,9 +791,7 @@ struct ExamWidget: Widget {
 struct MaxiWidgets: WidgetBundle {
     var body: some Widget {
         TodayWidget()
-        TwoDaysWidget()
         WeekWidget()
-        StreakWidget()
         TodosWidget()
         ExamWidget()
     }

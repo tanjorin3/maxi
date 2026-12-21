@@ -1499,7 +1499,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="prow"><div><b>Planner hours</b><small>The hours shown on day and week pages</small></div><div style="display:flex;gap:8px;align-items:center"><select id="dayFrom" aria-label="Day starts"></select><span>to</span><select id="dayTo" aria-label="Day ends"></select></div></div>
           <div class="prow"><div><b>Personalize</b><small>Themes, light or dark, and fonts</small></div><button class="btn" id="prefStyle">Open</button></div>
           <div class="prow" id="remRow" hidden><div><b>Reminders</b><small id="remNote">Notifications on this device before your events and on the day things are due</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="remEv" aria-label="Event reminders"></select><select id="remDue" aria-label="Due-date reminders"></select></div></div>
-          <div class="prow" id="widRow" hidden><div><b>Widgets</b><small>What the countdown and streak widgets on this account show</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="widCd" aria-label="Countdown widget" style="max-width:100%"></select><select id="widSt" aria-label="Streak widget" style="max-width:100%"></select></div></div>
+          <div class="prow" id="widRow" hidden><div><b>Widgets</b><small>What to count down to on your widgets, and which streak to show</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="widCd" aria-label="Countdown widget" style="max-width:100%"></select><select id="widSt" aria-label="Streak on widgets" style="max-width:100%"></select></div></div>
           <div class="prow" id="focRow" hidden><div><b>Study or Focus</b><small id="focNote">Which planning page you see. Automatic picks from what you told Maxi you use it for.</small></div><select id="focSel" aria-label="Study or Focus page"><option value="auto">Automatic</option><option value="study">Study</option><option value="focus">Focus</option><option value="both">Both</option></select></div>
           <div class="prow" id="labRow"><div><b>Labels</b><small>Names, colors, hourly rates and tracked hours</small></div><button class="btn" id="prefLabels">Edit labels</button></div>
           <div class="prow" id="acctRow" hidden><div><b>Account</b><small id="acctNote"></small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="signOut">Sign out</button><button class="btn" id="delAcct" style="color:#d9480f">Delete account</button></div></div>
@@ -4670,9 +4670,9 @@ const isStudy=o=>o.ev.goal||o.ev.proj||/study|focus/i.test(lab(o.ev.label).name|
 const isExam=o=>EXAMY.test(o.ev.title||'')&&!isStudy(o);
 function widExams(){const a=widAhead(),id=widPick().cd;return[...a.filter(o=>o.ev.id===id).slice(0,3),...a.filter(isExam).slice(0,5)]
   .map(o=>({t:String(o.ev.title||'').slice(0,60),s:widWhen(o),c:lab(o.ev.label).color||'#888888',w:EXAMY.test(o.ev.title||'')?'Exam':o.ev.due?'Due':'Event'}))}
-function widStreak(t0){const ks=[...Array(7)].map((_,i)=>dk(addD(t0,i-6))),h=FOC.on&&habs().find(h=>h.id===widPick().st);
-  if(h){const cur=habStreak(h),dn=habDone(h,dk(t0));return{cur,last:cur?dk(dn?t0:addD(t0,-1)):null,n:String(h.name||'').slice(0,40),h:1,d:ks.filter(k=>habDone(h,k))}}
-  const st=soloStreak(),act=actDays();return{cur:st.cur,last:st.last,n:focMode()==='focus'?'Focus':'Study',h:0,d:ks.filter(k=>act.has(k))}}
+function widStreak(t0){const h=FOC.on&&habs().find(h=>h.id===widPick().st);
+  if(h){const cur=habStreak(h),dn=habDone(h,dk(t0));return{cur,last:cur?dk(dn?t0:addD(t0,-1)):null,n:String(h.name||'').slice(0,40),h:1}}
+  const st=soloStreak();return{cur:st.cur,last:st.last,n:focMode()==='focus'?'Focus':'Study',h:0}}
 function widExtra(t0){const k=dk(t0),rows=todoRows(k,S.days);
   return{st:widStreak(t0),hk:k,hb:FOC.on?habs().filter(h=>habOn(h,k)).slice(0,6).map(h=>({t:String(h.name||'').slice(0,40),d:habDone(h,k)?1:0})):[],done:rows.filter(r=>r.done).length,ex:widExams(),
     th:{paper:widCol('paper'),ink:widCol('ink'),soft:widCol('soft'),head:widCol('h3'),acc:widCol('acctext')}}}

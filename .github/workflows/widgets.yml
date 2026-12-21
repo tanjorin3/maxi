@@ -1,5 +1,5 @@
 # Draws every widget to a picture on a Mac in the cloud, to look at a widget change before it ships.
-# Runs only on work branches that touch the widget. The pictures are the "widget-shots" artifact.
+# Runs only on work branches that touch the widget. The pictures are the "widget-shots-…" artifacts.
 name: Widget pictures
 on:
   workflow_dispatch:
@@ -12,8 +12,17 @@ concurrency:
   group: widgets-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  syntax: # quick, and doesn't wait for a Mac
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swiftc -parse -D WIDGET_RENDER app/ios/App/MaxiWidget/MaxiWidget.swift app/widget-shots/main.swift
   draw:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +41,6 @@ jobs:
           xcrun simctl spawn "$UDID" "$RUNNER_TEMP/render" "$RUNNER_TEMP/shots" "$PWD"/app/widget-shots/*.json
       - uses: actions/upload-artifact@v4
         with:
-          name: widget-shots
+          name: widget-shots-${{ matrix.os }}
           path: ${{ runner.temp }}/shots
           retention-days: 14

@@ -4661,7 +4661,7 @@ function widCol(v){const i=document.createElement('i');i.style.color=`var(--${v}
   const r=['light','dark'].map(m=>{i.style.colorScheme=m;return '#'+(getComputedStyle(i).color.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(n=>Math.round(n).toString(16).padStart(2,'0')).join('')});i.remove();return r}
 function widExtra(t0){const k=dk(t0),st=soloStreak(),rows=todoRows(k,S.days);
   return{st:{cur:st.cur,last:st.last},hk:k,hb:FOC.on?habs().filter(h=>habOn(h,k)).slice(0,6).map(h=>({t:String(h.name||'').slice(0,40),d:habDone(h,k)?1:0})):[],done:rows.filter(r=>r.done).length,
-    ex:allOcc(new Date(),addD(t0,120)).filter(o=>!o.ev.goal&&!o.ev.proj&&+o.s>Date.now()&&EXAMY.test(o.ev.title||'')&&!isX(o)).slice(0,5).map(o=>({t:String(o.ev.title).slice(0,60),s:+o.s,c:lab(o.ev.label).color||'#888888'})),
+    ex:allOcc(new Date(),addD(t0,120)).filter(o=>!o.ev.goal&&!o.ev.proj&&+o.s>Date.now()&&EXAMY.test(o.ev.title||'')&&!/^study\b|\b(review|prep|practice)\b/i.test(o.ev.title)&&!/study|focus/i.test(lab(o.ev.label).name||'')&&!isX(o)).slice(0,5).map(o=>({t:String(o.ev.title).slice(0,60),s:+o.s,c:lab(o.ev.label).color||'#888888'})),
     th:{paper:widCol('paper'),ink:widCol('ink'),soft:widCol('soft'),head:widCol('h3'),acc:widCol('acctext')}}}
 function widSync(){if(!NP.MaxiWidget)return;try{const t0=sod(new Date()),days=[];
   for(let i=0;i<9;i++){const d=addD(t0,i),k=dk(d),n=addD(d,1);

@@ -25,6 +25,8 @@ workflows:
           npx cap sync ios
       - name: Find the Apple team id
         script: |
+          #!/usr/bin/env bash
+          set -eo pipefail
           for v in APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_KEY_IDENTIFIER APP_STORE_CONNECT_PRIVATE_KEY; do
             if [ -n "${!v}" ]; then echo "$v is set"; else echo "MISSING: $v"; fi
           done
@@ -36,7 +38,8 @@ workflows:
           echo "APPLE_TEAM_ID=$APPLE_TEAM_ID" >> $CM_ENV
       - name: Archive
         script: |
-          set -o pipefail
+          #!/usr/bin/env bash
+          set -euo pipefail
           cd app/ios/App
           BN=$(date -u +%y%m%d%H%M)
           echo "Build number $BN"
@@ -47,7 +50,8 @@ workflows:
             archive | tail -n 150
       - name: Sign for the App Store and upload to TestFlight
         script: |
-          set -o pipefail
+          #!/usr/bin/env bash
+          set -euo pipefail
           cd app/ios/App
           KEY="$CM_BUILD_DIR/build/AuthKey_$APP_STORE_CONNECT_KEY_IDENTIFIER.p8"
           printf '%s\n' "$APP_STORE_CONNECT_PRIVATE_KEY" > "$KEY"
@@ -68,5 +72,6 @@ workflows:
             -authenticationKeyID "$APP_STORE_CONNECT_KEY_IDENTIFIER" \
             -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" | tail -n 80
           rm -f "$KEY"
+          grep -q "Upload succeeded\|EXPORT SUCCEEDED" "$CM_BUILD_DIR/build/export/"*.log 2>/dev/null || ls "$CM_BUILD_DIR/build/export" || { echo "Upload did not run"; exit 1; }
     artifacts:
       - /tmp/xcodebuild_logs/*.log

@@ -1,0 +1,42 @@
+# Codemagic: builds the Maxi iPhone/iPad app on a Mac in the cloud and uploads it to TestFlight.
+# Started by hand from codemagic.io (no automatic triggers, so free minutes aren't used up).
+# Needs, in Codemagic (never in this public repo):
+#   - Team/Personal settings > Integrations > Developer Portal: an App Store Connect API key named "maxi"
+#   - Code signing identities > iOS certificates: an Apple Distribution certificate
+workflows:
+  ios-testflight:
+    name: Maxi to TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: maxi
+    environment:
+      xcode: 27.2
+      node: 24
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.maxicalendar.app
+    scripts:
+      - name: Build the web part and copy it into the Xcode project
+        script: |
+          cd app
+          npm ci
+          npm run build
+          npx cap sync ios
+      - name: Use the App Store signing profiles (app and widget)
+        script: xcode-project use-profiles
+      - name: Build the .ipa
+        script: |
+          BN=$(date -u +%y%m%d%H%M)
+          echo "Build number $BN"
+          xcode-project build-ipa \
+            --project app/ios/App/App.xcodeproj \
+            --scheme App \
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$BN"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false

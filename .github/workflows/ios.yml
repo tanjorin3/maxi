@@ -90,7 +90,6 @@ jobs:
 
   testflight:
     name: Send to TestFlight
-    needs: build
     if: github.event_name == 'workflow_dispatch' && inputs.upload
     runs-on: xcode-27
     timeout-minutes: 60
@@ -114,23 +113,23 @@ jobs:
       - name: Install Capacitor and copy the web app
         working-directory: app
         run: npm ci && npm run build && npx cap sync ios
-      - name: Archive (signed by Apple's cloud signing)
+      # Archive with a temporary (ad-hoc) signature, like Xcode Cloud does: a development
+      # profile would need a registered iPhone. The upload step re-signs it for the App Store.
+      - name: Archive
         working-directory: app/ios/App
         run: |
           set -o pipefail
-          KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
-          printf '%s\n' "$ASC_KEY_P8" > "$KEY"
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Maxi.xcarchive" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
-            -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES \
             archive | tail -n 150
       - name: Upload to App Store Connect (TestFlight)
         working-directory: app/ios/App
         run: |
           set -o pipefail
           KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$KEY"
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

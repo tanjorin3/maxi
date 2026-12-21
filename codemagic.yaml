@@ -54,7 +54,23 @@ workflows:
           set -euo pipefail
           cd app/ios/App
           KEY="$CM_BUILD_DIR/build/AuthKey_$APP_STORE_CONNECT_KEY_IDENTIFIER.p8"
-          printf '%s\n' "$APP_STORE_CONNECT_PRIVATE_KEY" > "$KEY"
+          # Codemagic may hand the key over with "\n" written out, on one line, or base64-encoded;
+          # rebuild a normal .p8 file from whatever form it comes in (the key is never printed).
+          python3 - "$KEY" <<'PY'
+          import os, sys, base64, re
+          k = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip().strip('"')
+          k = k.replace("\\n", "\n").replace("\r", "")
+          if "BEGIN" not in k:
+              try:
+                  d = base64.b64decode(k).decode()
+                  if "BEGIN" in d: k = d
+              except Exception: pass
+          body = re.sub(r"-----[^-]+-----", "", k)
+          body = re.sub(r"\s+", "", body)
+          lines = [body[i:i+64] for i in range(0, len(body), 64)]
+          open(sys.argv[1], "w").write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n")
+          print("Key file written:", len(body), "characters of key data,", "had header" if "BEGIN" in k else "no header")
+          PY
           cat > "$CM_BUILD_DIR/build/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

@@ -616,7 +616,7 @@ struct WeekLarge: View {
 struct LockNext: View {
     let entry: MaxiEntry
     var body: some View {
-        let all = entry.upcoming.map { ($0, "") } + entry.later.map { ($0.1, $0.0.short + " ") }
+        let all: [(WEvent, String)] = entry.upcoming.map { ($0, "") } + entry.later.map { ($0.1, $0.0.short + " ") }
         VStack(alignment: .leading, spacing: 1) {
             if let (ev, day) = all.first {
                 let live = day.isEmpty && !ev.isDue && !ev.allDay && ev.start <= entry.date && ev.end > entry.date

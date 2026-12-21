@@ -313,7 +313,7 @@ extension MaxiEntry {
     }
     private func extras(_ pal: Palette) -> [(String, String, Color, Bool)] {
         var out: [(String, String, Color, Bool)] = []
-        if let (x, n) = exam { out.append(("hourglass", "\(n <= 0 ? "Today" : n == 1 ? "Tomorrow" : "\(n) days"): \(x.t)", pal.head, false)) }
+        if let (x, n) = exam { out.append(("hourglass.bottomhalf.filled", "\(n <= 0 ? "Today" : n == 1 ? "Tomorrow" : "\(n) days"): \(x.t)", pal.head, false)) }
         if streak > 0 { out.append(("flame.fill", streakText, pal.acc, false)) }
         out += habits.sorted { $0.d < $1.d }.map { ($0.d == 1 ? "checkmark.square.fill" : "square", $0.t, pal.head, $0.d == 1) }
         return out
@@ -782,7 +782,7 @@ struct LockExam: View {
     var body: some View {
         if family == .accessoryRectangular {
             HStack(spacing: 8) {
-                Image(systemName: "hourglass").font(.system(size: 22)).widgetAccentable()
+                Image(systemName: "hourglass.bottomhalf.filled").font(.system(size: 22)).widgetAccentable()
                 VStack(alignment: .leading, spacing: 1) {
                     if let (x, n) = entry.exam {
                         Text(x.t).font(.headline).lineLimit(1)
@@ -802,7 +802,7 @@ struct LockExam: View {
                         Text(n <= 0 ? "Today" : "\(n)").font(.system(size: n <= 0 ? 14 : 21, weight: .bold, design: .rounded)).widgetAccentable()
                         if n > 0 { Text(n == 1 ? "day" : "days").font(.system(size: 10, weight: .semibold)) }
                     }
-                } else { Image(systemName: "hourglass").font(.system(size: 20)) }
+                } else { Image(systemName: "hourglass.bottomhalf.filled").font(.system(size: 20)) }
             }
         }
     }

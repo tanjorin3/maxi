@@ -3878,7 +3878,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.21a';
+const APP_V='2026.12.21b';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -3931,7 +3931,7 @@ const SKINS=[["cobalt", "Cobalt", 0, "The classic Maxi: cobalt cover, coral pen.
 function skinId(){const k=S.settings.skin;return SKINS.some(x=>x[0]===k)?k:'cobalt'}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>themeMeta())}catch(e){}
 function themeMeta(){requestAnimationFrame(()=>{const c=getComputedStyle(document.body).backgroundColor;document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c)})}
-function applyTheme(){document.documentElement.setAttribute('data-skin',skinId());applyFonts();themeMeta();const t=S.settings.theme||'system';if(t==='system')document.documentElement.removeAttribute('data-app-theme');else document.documentElement.setAttribute('data-app-theme',t);if(view==='planner'&&mode!=='month')drawInk()}
+function applyTheme(){document.documentElement.setAttribute('data-skin',skinId());applyFonts();themeMeta();const t=S.settings.theme||'system';if(t==='system')document.documentElement.removeAttribute('data-app-theme');else document.documentElement.setAttribute('data-app-theme',t);if(view==='planner'&&mode!=='month')drawInk();natTick()}
 function renderPrefs(){$('#title').textContent=view==='style'?'Personalize':'Settings';if(FOC.on){$('#focSel').value=S.settings.focPg||'auto';$('#focNote').textContent=`Which planning page you see. Automatic picks from what you told Maxi you use it for (right now: ${FOCN[focAuto()][0]}).`}const sg=$('#skinGrid');if(!sg.children.length)sg.innerHTML=SKINS.map(([id,n,cute,v])=>`<button type="button" class="skin" data-skin="${id}" aria-pressed="false" aria-label="${n} theme: ${esc(v)}" title="${esc(v)}"><span class="cv"><span>max<em>i</em></span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></span><span class="pg"><span><i></i><i></i></span><b>${n}</b></span></button>`).join('');const sk=skinId();$$('#skinGrid .skin').forEach(b=>{const on=b.dataset.skin===sk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$$('#wsSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.ws===wkStart()));const t=S.settings.theme||'system';$$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   const hl=h=>h===24||h===0?'12a (midnight)':(h%12||12)+(h<12?'a':'p');
   $('#dayFrom').innerHTML=[0,1,2,3,4,5,6,7,8,9,10].map(h=>`<option value="${h}" ${h===H0?'selected':''}>${hl(h)}</option>`).join('');
@@ -4653,14 +4653,22 @@ async function remSync(){const LN=NP.LocalNotifications;if(!LN||remBusy)return;r
     if(list.length){const pr=await LN.checkPermissions();if(pr.display!=='granted'){remLast='';return}
       await LN.schedule({notifications:list.map((n,i)=>({id:i+1,title:n.title,body:n.body,schedule:{at:new Date(n.at)},extra:{day:n.day}}))})}
     remLast=sig}catch(e){remLast=''}finally{remBusy=false}}
-// Home Screen widget: the next 7 days of events and open to-dos, saved where the widget can read it (app group). Nothing leaves the device.
+// Home and Lock Screen widgets: the next 9 days of events and open to-dos (the widgets show 7, so they stay full for a couple of days without opening maxi), the streak,
+// today's habits, upcoming exams and the theme colors, saved where the widgets can read it (app group). Nothing leaves the device.
 var widLast='';
+// a theme color as [light, dark] hex, whatever the current appearance
+function widCol(v){const i=document.createElement('i');i.style.color=`var(--${v})`;document.body.appendChild(i);
+  const r=['light','dark'].map(m=>{i.style.colorScheme=m;return '#'+(getComputedStyle(i).color.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(n=>Math.round(n).toString(16).padStart(2,'0')).join('')});i.remove();return r}
+function widExtra(t0){const k=dk(t0),st=soloStreak(),rows=todoRows(k,S.days);
+  return{st:{cur:st.cur,last:st.last},hk:k,hb:FOC.on?habs().filter(h=>habOn(h,k)).slice(0,6).map(h=>({t:String(h.name||'').slice(0,40),d:habDone(h,k)?1:0})):[],done:rows.filter(r=>r.done).length,
+    ex:allOcc(new Date(),addD(t0,120)).filter(o=>!o.ev.goal&&!o.ev.proj&&+o.s>Date.now()&&EXAMY.test(o.ev.title||'')&&!isX(o)).slice(0,5).map(o=>({t:String(o.ev.title).slice(0,60),s:+o.s,c:lab(o.ev.label).color||'#888888'})),
+    th:{paper:widCol('paper'),ink:widCol('ink'),soft:widCol('soft'),head:widCol('h3'),acc:widCol('acctext')}}}
 function widSync(){if(!NP.MaxiWidget)return;try{const t0=sod(new Date()),days=[];
-  for(let i=0;i<7;i++){const d=addD(t0,i),k=dk(d),n=addD(d,1);
+  for(let i=0;i<9;i++){const d=addD(t0,i),k=dk(d),n=addD(d,1);
     const ev=allOcc(d,n).slice(0,14).map(o=>({t:String(o.ev.title||'').slice(0,80),s:+o.s,e:+o.e,c:lab(o.ev.label).color||'#888888',due:o.ev.due?1:0,ad:o.ev.allday?1:0,x:o.ev.xo&&o.ev.xo.includes(k)?1:0}));
     const open=todoRows(k,S.days).filter(r=>!r.done&&(!r.c||i===0));
     days.push({k,ev,td:open.slice(0,8).map(r=>({t:String(r.x.t||'').slice(0,80),p:r.x.p?1:0})),tn:open.length})}
-  const data=JSON.stringify({v:1,days});if(data===widLast)return;widLast=data;NP.MaxiWidget.set({data}).catch(()=>{widLast=''})}catch(e){}}
+  const data=JSON.stringify({v:2,days,...widExtra(t0)});if(data===widLast)return;widLast=data;NP.MaxiWidget.set({data}).catch(()=>{widLast=''})}catch(e){}}
 // status bar text: light on dark backgrounds. iPad shows the planner-cover color behind it, iPhone the page color.
 function lum(el,prop){const c=getComputedStyle(el)[prop].match(/[\d.]+/g);if(!c)return 1;const[r,g,b]=c.map(Number);return(.299*r+.587*g+.114*b)/255}
 var sbLast='';function sbSync(){if(!NP.StatusBar)return;let dark;const over=!$('#home').hidden||!$('#auth').hidden;

@@ -1,0 +1,37 @@
+# Draws every widget to a picture on a Mac in the cloud, to look at a widget change before it ships.
+# Runs only on work branches that touch the widget. The pictures are the "widget-shots" artifact.
+name: Widget pictures
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['app/ios/App/MaxiWidget/**', 'app/widget-shots/**', '.github/workflows/widgets.yml']
+permissions:
+  contents: read
+concurrency:
+  group: widgets-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  draw:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          xcodebuild -version
+          mkdir -p "$RUNNER_TEMP/shots"
+          xcrun -sdk iphonesimulator swiftc -target arm64-apple-ios17.0-simulator -D WIDGET_RENDER \
+            app/ios/App/MaxiWidget/MaxiWidget.swift app/widget-shots/main.swift -o "$RUNNER_TEMP/render"
+      - name: Draw in the Simulator
+        env:
+          SIMCTL_CHILD_TZ: America/Chicago
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for r in sorted(d,reverse=True) for x in d[r] if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl spawn "$UDID" "$RUNNER_TEMP/render" "$RUNNER_TEMP/shots" "$PWD"/app/widget-shots/*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: widget-shots
+          path: ${{ runner.temp }}/shots
+          retention-days: 14

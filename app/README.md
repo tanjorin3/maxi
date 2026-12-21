@@ -4,7 +4,7 @@ The App Store version of Maxi. It's the same `index.html` as maxicalendar.com, b
 
 - **Opens with no internet.** The page, Supabase's library and the screenshot reader are inside the app, and your planner is kept on the device, so it opens offline and syncs when you're back online.
 - **Reminders.** Notifications before events (default 15 min) and at 8 AM on the day something is due, scheduled on the device by iOS (`@capacitor/local-notifications`). Maxi asks once after you first reach the planner; Settings > Reminders changes it. Tapping a reminder opens that day.
-- **Home Screen and Lock Screen widget** "Today in Maxi" (small, medium, large, Lock Screen): what's next today and your to-dos. Tapping it opens today (`maxi://day/YYYY-MM-DD`).
+- **Home Screen and Lock Screen widgets:** Today in Maxi, Next 2 days, Next 7 days, and Lock Screen circles for your streak, to-dos left and next exam. Tapping one opens that day (`maxi://day/YYYY-MM-DD`).
 - **Share sheet** for share pictures (Save Image, Messages, Instagram…), and a light tap of haptic feedback when you check off a to-do.
 
 Nothing in the app changes how the website behaves: every native piece checks `NATIVE` first.

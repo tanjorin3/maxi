@@ -1,6 +1,7 @@
 # Builds the Maxi iPhone/iPad app on a Mac in the cloud (GitHub Actions; free for this public repo).
 #
-# 1. "Check the app builds" runs on every push that touches the app or the web page. It needs no
+# 1. "Check the app builds" runs on every push that touches app/ (not every website change, to save
+#    runs and notification emails; the TestFlight run always builds the current page). It needs no
 #    Apple account: it builds for the iOS Simulator with signing turned off.
 # 2. "Send to TestFlight" runs only when started by hand (Actions > iOS app > Run workflow, tick
 #    "Send to TestFlight"). It needs a paid Apple Developer account and these repository secrets
@@ -16,7 +17,7 @@ name: iOS app
 on:
   push:
     branches: [main, 'claude/**']
-    paths: ['index.html', 'privacy.html', 'vendor/**', 'app/**', '.github/workflows/ios.yml']
+    paths: ['app/**', '.github/workflows/ios.yml']
   workflow_dispatch:
     inputs:
       upload:
@@ -25,7 +26,7 @@ on:
         default: false
 
 concurrency:
-  group: ios-${{ github.ref }}
+  group: ios-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:

@@ -1,0 +1,15 @@
+{
+  "appId": "com.maxicalendar.app",
+  "appName": "Maxi",
+  "webDir": "www",
+  "ios": {
+    "scheme": "Maxi",
+    "contentInset": "never",
+    "backgroundColor": "#2443c9",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 0, "launchAutoHide": true, "backgroundColor": "#2443c9", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#2443c9" }
+  }
+}

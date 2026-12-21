@@ -1,0 +1,23 @@
+{
+  "name": "maxi-ios",
+  "private": true,
+  "description": "Maxi as an iPhone/iPad app (Capacitor). The web app itself is ../index.html; npm run build copies it into www/.",
+  "scripts": {
+    "build": "node build-www.js",
+    "sync": "node build-www.js && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

@@ -66,8 +66,19 @@ async function rpc(name, auth) {
   return r.json();
 }
 
+// The iPhone/iPad app (Capacitor) runs the page from capacitor://localhost, so it may call this from there too.
+const APP_ORIGIN = 'capacitor://localhost';
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.headers.origin === APP_ORIGIN) {
+    res.setHeader('Access-Control-Allow-Origin', APP_ORIGIN);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+    res.setHeader('Access-Control-Max-Age', '600');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'not_set_up' });
   let user = null;

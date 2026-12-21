@@ -1,0 +1,3 @@
+# The iPhone/iPad app shell is built by GitHub Actions, not served by the website
+app/
+.github/

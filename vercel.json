@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "claude/**": false } },
   "rewrites": [
     { "source": "/home", "destination": "/index.html" },
     { "source": "/privacy", "destination": "/privacy.html" },

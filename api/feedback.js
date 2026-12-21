@@ -16,8 +16,19 @@ async function signedInUser(auth) {
 
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, n);
 
+// The iPhone/iPad app (Capacitor) runs the page from capacitor://localhost, so it may call this from there too.
+const APP_ORIGIN = 'capacitor://localhost';
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.headers.origin === APP_ORIGIN) {
+    res.setHeader('Access-Control-Allow-Origin', APP_ORIGIN);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+    res.setHeader('Access-Control-Max-Age', '600');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   const auth = String(req.headers.authorization || '');
   if (!/^Bearer \S+$/.test(auth)) return res.status(401).json({ error: 'sign_in' });

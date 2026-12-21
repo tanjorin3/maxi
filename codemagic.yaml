@@ -2,7 +2,6 @@
 # Started by hand from codemagic.io (no automatic triggers, so free minutes aren't used up).
 # Needs, in Codemagic (never in this public repo):
 #   - Team/Personal settings > Integrations > Developer Portal: an App Store Connect API key named "maxi"
-#   - Code signing identities > iOS certificates: an Apple Distribution certificate
 workflows:
   ios-testflight:
     name: Maxi to TestFlight
@@ -13,9 +12,10 @@ workflows:
     environment:
       xcode: 27.2
       node: 24
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.maxicalendar.app
+    # Signing works like the GitHub workflow: archive with a temporary (ad-hoc) signature,
+    # then Xcode signs for the App Store and uploads it in one go using the App Store Connect
+    # key from the "maxi" integration (Codemagic exports it as APP_STORE_CONNECT_* variables).
+    # No provisioning profiles have to exist beforehand; Xcode makes them for the app and widget.
     scripts:
       - name: Build the web part and copy it into the Xcode project
         script: |
@@ -23,20 +23,50 @@ workflows:
           npm ci
           npm run build
           npx cap sync ios
-      - name: Use the App Store signing profiles (app and widget)
-        script: xcode-project use-profiles
-      - name: Build the .ipa
+      - name: Find the Apple team id
         script: |
+          for v in APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_KEY_IDENTIFIER APP_STORE_CONNECT_PRIVATE_KEY; do
+            if [ -n "${!v}" ]; then echo "$v is set"; else echo "MISSING: $v"; fi
+          done
+          if [ -z "$APPLE_TEAM_ID" ]; then
+            APPLE_TEAM_ID=$(app-store-connect bundle-ids list --bundle-id-identifier com.maxicalendar.app --strict-match-identifier --json \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d[0]["attributes"]["seedId"])')
+          fi
+          [ -n "$APPLE_TEAM_ID" ] || { echo "Could not find the team id"; exit 1; }
+          echo "APPLE_TEAM_ID=$APPLE_TEAM_ID" >> $CM_ENV
+      - name: Archive
+        script: |
+          set -o pipefail
+          cd app/ios/App
           BN=$(date -u +%y%m%d%H%M)
           echo "Build number $BN"
-          xcode-project build-ipa \
-            --project app/ios/App/App.xcodeproj \
-            --scheme App \
-            --archive-xcargs "CURRENT_PROJECT_VERSION=$BN"
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$CM_BUILD_DIR/build/Maxi.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="$BN" \
+            CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            archive | tail -n 150
+      - name: Sign for the App Store and upload to TestFlight
+        script: |
+          set -o pipefail
+          cd app/ios/App
+          KEY="$CM_BUILD_DIR/build/AuthKey_$APP_STORE_CONNECT_KEY_IDENTIFIER.p8"
+          printf '%s\n' "$APP_STORE_CONNECT_PRIVATE_KEY" > "$KEY"
+          cat > "$CM_BUILD_DIR/build/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$CM_BUILD_DIR/build/Maxi.xcarchive" \
+            -exportOptionsPlist "$CM_BUILD_DIR/build/ExportOptions.plist" -exportPath "$CM_BUILD_DIR/build/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$APP_STORE_CONNECT_KEY_IDENTIFIER" \
+            -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" | tail -n 80
+          rm -f "$KEY"
     artifacts:
-      - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
-    publishing:
-      app_store_connect:
-        auth: integration
-        submit_to_testflight: false

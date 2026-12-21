@@ -61,6 +61,26 @@ jobs:
           name: Maxi-simulator
           path: ${{ runner.temp }}/Maxi-simulator.zip
           retention-days: 14
+      - name: Open the app in the Simulator and take screenshots
+        continue-on-error: true
+        working-directory: app/ios/App
+        run: |
+          APP=build/Build/Products/Debug-iphonesimulator/App.app
+          mkdir -p "$RUNNER_TEMP/shots"
+          for kind in iPhone iPad; do
+            UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for r in sorted(d,reverse=True) for x in d[r] if x['name'].startswith('$kind')))")
+            xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl install "$UDID" "$APP"
+            xcrun simctl launch "$UDID" com.maxicalendar.app
+            sleep 30
+            xcrun simctl io "$UDID" screenshot "$RUNNER_TEMP/shots/$kind.png"
+            xcrun simctl shutdown "$UDID"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Maxi-simulator-screenshots
+          path: ${{ runner.temp }}/shots
+          retention-days: 14
 
   testflight:
     name: Send to TestFlight

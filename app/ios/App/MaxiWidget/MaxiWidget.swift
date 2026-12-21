@@ -351,22 +351,54 @@ struct SectionHead: View {
     }
 }
 
-/// Today's events, topped up with what's coming on later days when today is quiet.
+/// "Tomorrow" and a thin line, so what's below isn't mistaken for today.
+struct DayRule: View {
+    let text: String
+    let pal: Palette
+    var body: some View {
+        HStack(spacing: 6) {
+            Text(text).font(.system(size: 10, weight: .bold)).foregroundStyle(pal.head).fixedSize().widgetAccentable()
+            Rectangle().fill(pal.soft.opacity(0.25)).frame(height: 1)
+        }
+        .frame(height: dayRuleH)
+    }
+}
+private let dayRuleH: CGFloat = 11
+
+/// Today's events, topped up with later days when today is quiet, each under its own day label.
+/// `tight` puts the later ones on a single line.
 struct UpNext: View {
     let entry: MaxiEntry
     let pal: Palette
-    let rows: Int
+    let space: CGFloat
+    var tight = false
+
+    private struct Later { let id: Int; let ev: WEvent; let day: String? }
+
+    private func later(_ used: CGFloat) -> [Later] {
+        var left = space - used, day = 0, out: [Later] = []
+        for (p, ev) in entry.later {
+            let new = p.offset != day, cost = (tight ? lineH : rowH) + gap + (new ? dayRuleH + gap : 0)
+            if left + 0.5 < cost { break }
+            left -= cost
+            day = p.offset
+            out.append(Later(id: out.count, ev: ev, day: new ? p.name : nil))
+        }
+        return out
+    }
+
     var body: some View {
-        let now = Array(entry.upcoming.prefix(rows))
-        let next = Array(entry.later.prefix(rows - now.count))
+        let now = Array(entry.upcoming.prefix(max(1, fit(space, rowH))))
+        let next = later(CGFloat(now.count) * (rowH + gap))
         VStack(alignment: .leading, spacing: gap) {
             ForEach(Array(now.enumerated()), id: \.offset) { EventRow(ev: $0.element, when: timeText($0.element, now: entry.date), pal: pal) }
-            ForEach(Array(next.enumerated()), id: \.offset) { _, x in
-                EventRow(ev: x.1, when: x.0.short + " · " + timeText(x.1), pal: pal)
+            ForEach(next, id: \.id) { x in
+                if let day = x.day { DayRule(text: day, pal: pal) }
+                if tight { WideRow(ev: x.ev, when: timeText(x.ev), pal: pal) } else { EventRow(ev: x.ev, when: timeText(x.ev), pal: pal) }
             }
             if entry.payload == nil {
                 Text("Open Maxi once to see your plans here.").font(.system(size: 13)).foregroundStyle(pal.soft)
-            } else if now.isEmpty && next.isEmpty {
+            } else if now.isEmpty && entry.later.isEmpty {
                 Text("Nothing planned this week").font(.system(size: 13)).foregroundStyle(pal.soft)
             }
         }
@@ -379,10 +411,10 @@ struct TodaySmall: View {
     var body: some View {
         GeometryReader { g in
             let todos = entry.today?.tn ?? 0, foot = todos > 0 || entry.streak > 0
-            let rows = max(1, fit(g.size.height - headH - (foot ? lineH + gap : 0), rowH))
+            let space = g.size.height - headH - (foot ? lineH + gap : 0), rows = max(1, fit(space, rowH))
             VStack(alignment: .leading, spacing: gap) {
                 DateHeader(entry: entry, pal: pal, more: entry.upcoming.count - rows)
-                UpNext(entry: entry, pal: pal, rows: rows)
+                UpNext(entry: entry, pal: pal, space: space)
                 Spacer(minLength: 0)
                 if foot {
                     Group {
@@ -410,7 +442,7 @@ struct TodayMedium: View {
             HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: gap) {
                     DateHeader(entry: entry, pal: pal, more: entry.upcoming.count - rows)
-                    UpNext(entry: entry, pal: pal, rows: rows)
+                    UpNext(entry: entry, pal: pal, space: g.size.height - headH, tight: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if n > 0 {
@@ -657,7 +689,7 @@ struct LockNext: View {
                 } else {
                     Text(day + timeText(ev)).font(.caption).lineLimit(1)
                     if all.count > 1 {
-                        Text("Then \(all[1].1.isEmpty ? timeText(all[1].0) + " " : all[1].1)\(all[1].0.t)").font(.caption2).lineLimit(1).foregroundStyle(.secondary)
+                        Text((all[1].1.isEmpty ? "Then \(timeText(all[1].0)) " : all[1].1.trimmingCharacters(in: .whitespaces) + ": ") + all[1].0.t).font(.caption2).lineLimit(1).foregroundStyle(.secondary)
                     }
                 }
             } else {

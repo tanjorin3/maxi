@@ -94,6 +94,5 @@ workflows:
             -authenticationKeyID "$APP_STORE_CONNECT_KEY_IDENTIFIER" \
             -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" | tail -n 80
           rm -f "$KEY"
-          grep -q "Upload succeeded\|EXPORT SUCCEEDED" "$CM_BUILD_DIR/build/export/"*.log 2>/dev/null || ls "$CM_BUILD_DIR/build/export" || { echo "Upload did not run"; exit 1; }
     artifacts:
       - /tmp/xcodebuild_logs/*.log

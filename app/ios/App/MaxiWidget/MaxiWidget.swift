@@ -160,7 +160,7 @@ struct MaxiEntry: TimelineEntry {
             return WEvent(t: t, s: s, e: s + len * 3_600_000, c: c, due: due ? 1 : 0, ad: 0, x: 0)
         }
         let plans: [[WEvent]] = [
-            [ev("Biology lecture", 0, 22, 1, "#7c4dff"), ev("Essay due", 0, 23.9, 0, "#2443c9", due: true)],
+            [ev("Biology lecture", 0, 22, 1, "#7c4dff"), ev("Essay 2: Rhetorical Analysis", 0, 23.9, 0, "#2443c9", due: true)],
             [ev("Shift at work", 1, 9, 6, "#ff5a3c"), ev("Study group", 1, 18, 1.5, "#7c4dff")],
             [ev("Chem lab", 2, 13, 2, "#159a8c")],
             [ev("Bio exam", 3, 10, 1, "#7c4dff"), ev("Gym", 3, 17, 1, "#e0a100")],
@@ -789,8 +789,8 @@ struct MaxiContent: View {
         let pal = Palette(entry.payload?.th)
         switch (kind, family) {
         case (.today, .accessoryInline):
-            if let ev = entry.upcoming.first { Text("\(timeText(ev)) \(ev.t)") }
-            else if let x = entry.later.first { Text("\(x.0.short) \(timeText(x.1)) \(x.1.t)") }
+            if let ev = entry.upcoming.first { Text("\(timeText(ev)) · \(ev.t)") }
+            else if let x = entry.later.first { Text("\(x.0.short) \(timeText(x.1)) · \(x.1.t)") }
             else { Text("Nothing planned") }
         case (.today, .accessoryRectangular): LockNext(entry: entry)
         case (.today, .systemMedium): TodayMedium(entry: entry, pal: pal)

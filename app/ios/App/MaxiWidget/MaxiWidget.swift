@@ -512,7 +512,8 @@ struct TwoDays: View {
 struct WeekMedium: View {
     let entry: MaxiEntry
     let pal: Palette
-    private let chipH: CGFloat = 16, tallH: CGFloat = 26
+    private let chipH: CGFloat = 16
+    private func lineHeight(_ lines: Int) -> CGFloat { lines == 1 ? chipH : CGFloat(lines) * 11 + 4 }
     var body: some View {
         GeometryReader { g in
             HStack(alignment: .top, spacing: 4) {
@@ -525,8 +526,9 @@ struct WeekMedium: View {
         // 12 weekday + 24 date + gaps, then chips 3 apart; the last slot becomes "+n" when there's more
         let slots = max(1, Int((height - 42 + 3) / (chipH + 3))), all = d.events.count + (d.todoCount > 0 ? 1 : 0)
         let shown = all > slots ? slots - 1 : d.events.count
-        // names get two lines on days with room for it
-        let tall = CGFloat(d.events.count) * (tallH + 3) + (d.todoCount > 0 ? chipH + 3 : 0) <= height - 42 + 3
+        // names get two or three lines on days with room for it
+        let room = height - 42 + 3 - (d.todoCount > 0 ? chipH + 3 : 0)
+        let lines = [3, 2].first { CGFloat(d.events.count) * (lineHeight($0) + 3) <= room } ?? 1
         return Link(destination: d.url) {
             VStack(spacing: 3) {
                 Text(d.date.formatted(.dateTime.weekday(.abbreviated))).font(.system(size: 10, weight: .semibold))
@@ -534,7 +536,7 @@ struct WeekMedium: View {
                 Text(d.date.formatted(.dateTime.day())).font(.system(size: 14, weight: .bold))
                     .foregroundStyle(d.offset == 0 ? pal.paper : pal.ink).frame(width: 24, height: 24)
                     .background { if d.offset == 0 { Circle().fill(pal.head) } }
-                ForEach(Array(d.events.prefix(shown).enumerated()), id: \.offset) { chip($0.element.t, $0.element.color, tall: tall) }
+                ForEach(Array(d.events.prefix(shown).enumerated()), id: \.offset) { chip($0.element.t, $0.element.color, lines: lines) }
                 if all > slots {
                     Text("+\(d.events.count - shown)").font(.system(size: 10, weight: .semibold)).foregroundStyle(pal.soft).frame(height: chipH)
                 } else if d.todoCount > 0 {
@@ -547,14 +549,14 @@ struct WeekMedium: View {
         }
     }
 
-    private func chip(_ t: String, _ c: Color, tall: Bool) -> some View {
+    private func chip(_ t: String, _ c: Color, lines: Int) -> some View {
         HStack(spacing: 0) {
             Rectangle().fill(c).frame(width: 2.5).widgetAccentable()
-            Text(t).font(.system(size: 9, weight: .semibold)).foregroundStyle(pal.ink).lineLimit(tall ? 2 : 1)
-                .fixedSize(horizontal: !tall, vertical: false).padding(.leading, 2.5)
+            Text(t).font(.system(size: 9, weight: .semibold)).foregroundStyle(pal.ink).lineLimit(lines)
+                .fixedSize(horizontal: lines == 1, vertical: false).padding(.leading, 2.5)
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
-        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading).frame(height: tall ? tallH : chipH)
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading).frame(height: lineHeight(lines))
         .background(c.opacity(0.2)).clipShape(RoundedRectangle(cornerRadius: 3.5))
     }
 }

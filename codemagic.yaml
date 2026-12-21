@@ -1,5 +1,5 @@
 # Codemagic: builds the Maxi iPhone/iPad app on a Mac in the cloud and uploads it to TestFlight.
-# Started by hand from codemagic.io (no automatic triggers, so free minutes aren't used up).
+# Runs by itself when main gets a change to the app (index.html, vendor/, privacy.html or app/), and can be started by hand on codemagic.io.
 # Needs, in Codemagic (never in this public repo):
 #   - Team/Personal settings > Integrations > Developer Portal: an App Store Connect API key named "maxi"
 workflows:
@@ -7,6 +7,20 @@ workflows:
     name: Maxi to TestFlight
     instance_type: mac_mini_m2
     max_build_duration: 60
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+      cancel_previous_builds: true
+    when:
+      changeset:
+        includes:
+          - index.html
+          - privacy.html
+          - vendor/
+          - app/
     integrations:
       app_store_connect: maxi
     environment:

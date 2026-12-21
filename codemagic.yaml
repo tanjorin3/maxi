@@ -59,6 +59,12 @@ workflows:
           python3 - "$KEY" <<'PY'
           import os, sys, base64, re
           k = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip().strip('"')
+          # Codemagic's tools also accept "@file:<path>" / "@env:<name>" references instead of the key itself.
+          for _ in range(3):
+              if k.startswith("@env:"): k = os.environ.get(k[5:], "").strip()
+              elif k.startswith("@file:"): k = open(os.path.expanduser(k[6:])).read().strip()
+              elif "BEGIN" not in k and os.path.isfile(os.path.expanduser(k)): k = open(os.path.expanduser(k)).read().strip()
+              else: break
           k = k.replace("\\n", "\n").replace("\r", "")
           if "BEGIN" not in k:
               try:

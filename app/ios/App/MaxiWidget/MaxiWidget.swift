@@ -1,7 +1,7 @@
 import WidgetKit
 import SwiftUI
 
-// Maxi's Home Screen and Lock Screen widgets: Today, Next 2 days, Next 7 days, Streak, To-dos left, Exam countdown.
+// Maxi's Home Screen and Lock Screen widgets: Today, Next 2 days, Next 7 days, Streak, To-dos left, Countdown.
 // The app (index.html, widSync()) saves the next days of events and open to-dos, plus the streak, today's
 // habits, upcoming exams and the theme colors, as JSON in the shared app group; this only reads it.
 // Tapping opens that day in Maxi (maxi://day/YYYY-MM-DD).
@@ -43,10 +43,12 @@ struct WDay: Decodable {
 }
 
 /// The streak: days in a row with study or focus time, and the last day that counted.
-struct WStreak: Decodable { let cur: Int; let last: String? }
+/// `n` is what it's for ("Study", "Focus" or a habit's name, h = 1), `d` the days that counted out of the last 7.
+struct WStreak: Decodable { let cur: Int; let last: String?; var n: String? = nil; var h: Int? = nil; var d: [String]? = nil }
 /// A habit for one day (WPayload.hk).
 struct WHabit: Decodable { let t: String; let d: Int }
-struct WExam: Decodable { let t: String; let s: Double; let c: String }
+/// What to count down to: the one picked in Settings > Widgets first, then the next exams. `w` is a short word for it.
+struct WExam: Decodable { let t: String; let s: Double; let c: String; var w: String? = nil }
 /// Theme colors, each [light, dark].
 struct WTheme: Decodable { let paper: [String]; let ink: [String]; let soft: [String]; let head: [String]; let acc: [String] }
 
@@ -130,6 +132,15 @@ struct MaxiEntry: TimelineEntry {
         guard let st = payload?.st, let last = st.last, last >= dayKey(offset(-1)) else { return 0 }
         return st.cur
     }
+    var streakName: String { payload?.st?.n ?? "Study" }
+    /// "5-day study streak", or "5-day streak: Gym" for a habit.
+    var streakText: String {
+        payload?.st?.h == 1 ? "\(streak)-day streak: \(streakName)" : "\(streak)-day \(streakName.lowercased()) streak"
+    }
+    /// The last 7 days ending today, and whether each counted.
+    var streakDays: [(Date, Bool)] {
+        (-6...0).map { i in let d = offset(i); return (d, payload?.st?.d?.contains(dayKey(d)) ?? false) }
+    }
     var streakToday: Bool { payload?.st?.last == dayKey(date) }
     var habits: [WHabit] { payload?.hk == dayKey(date) ? payload?.hb ?? [] : [] }
 
@@ -159,9 +170,9 @@ struct MaxiEntry: TimelineEntry {
             WDay(k: dayKey(cal.date(byAdding: .day, value: i, to: t0) ?? t0), ev: e,
                  td: i == 0 ? [WTodo(t: "Email my advisor", p: 1), WTodo(t: "Grocery run", p: 0)] : [], tn: i == 0 ? 2 : 0)
         }
-        return MaxiEntry(date: now, payload: WPayload(v: 2, days: days, st: WStreak(cur: 5, last: dayKey(now)), hk: dayKey(now),
+        return MaxiEntry(date: now, payload: WPayload(v: 2, days: days, st: WStreak(cur: 5, last: dayKey(now), n: "Study", h: 0, d: (0..<5).map { dayKey(cal.date(byAdding: .day, value: -$0, to: t0) ?? t0) }), hk: dayKey(now),
             hb: [WHabit(t: "Drink water", d: 1), WHabit(t: "Read 10 pages", d: 0)], done: 1,
-            ex: [WExam(t: "Bio exam", s: plans[3][0].s, c: "#7c4dff")]), sample: true)
+            ex: [WExam(t: "Bio exam", s: plans[3][0].s, c: "#7c4dff", w: "Exam")]), sample: true)
     }()
 }
 
@@ -252,6 +263,22 @@ struct EventRow: View {
     }
 }
 
+/// An event on a single line, with its time at the right edge. For the large widget.
+struct WideRow: View {
+    let ev: WEvent
+    let when: String
+    let pal: Palette
+    var body: some View {
+        HStack(spacing: 6) {
+            RoundedRectangle(cornerRadius: 2).fill(ev.color).frame(width: 4, height: 15).widgetAccentable()
+            Text(ev.t).font(.system(size: 13, weight: .semibold)).foregroundStyle(pal.ink).lineLimit(1)
+            Spacer(minLength: 6)
+            Text(when).font(.system(size: 11)).foregroundStyle(pal.soft).fixedSize()
+        }
+        .frame(height: lineH)
+    }
+}
+
 struct DateHeader: View {
     let entry: MaxiEntry
     let pal: Palette
@@ -286,8 +313,8 @@ extension MaxiEntry {
     }
     private func extras(_ pal: Palette) -> [(String, String, Color, Bool)] {
         var out: [(String, String, Color, Bool)] = []
-        if let (x, n) = exam { out.append(("hourglass", "\(x.t) \(daysAway(n))", pal.head, false)) }
-        if streak > 0 { out.append(("flame.fill", "\(streak)-day streak", pal.acc, false)) }
+        if let (x, n) = exam { out.append(("hourglass", "\(n <= 0 ? "Today" : n == 1 ? "Tomorrow" : "\(n) days"): \(x.t)", pal.head, false)) }
+        if streak > 0 { out.append(("flame.fill", streakText, pal.acc, false)) }
         out += habits.sorted { $0.d < $1.d }.map { ($0.d == 1 ? "checkmark.square.fill" : "square", $0.t, pal.head, $0.d == 1) }
         return out
     }
@@ -358,9 +385,9 @@ struct TodaySmall: View {
                 UpNext(entry: entry, pal: pal, rows: rows)
                 Spacer(minLength: 0)
                 if foot {
-                    HStack(spacing: 10) {
+                    Group {
                         if todos > 0 { Label("\(todos) to-do\(todos == 1 ? "" : "s")", systemImage: "checkmark.circle").foregroundStyle(pal.head) }
-                        if entry.streak > 0 { Label("\(entry.streak)", systemImage: "flame.fill").foregroundStyle(pal.acc) }
+                        else { Label(entry.streakText, systemImage: "flame.fill").foregroundStyle(pal.acc) }
                     }
                     .labelStyle(TightLabel()).font(.system(size: 12, weight: .semibold)).lineLimit(1).frame(height: lineH)
                 }
@@ -403,6 +430,7 @@ struct TodayLarge: View {
     let entry: MaxiEntry
     let pal: Palette
 
+    private let ruleH: CGFloat = 5 // room above a day's name for the line that separates it
     private struct Plan { var ev = 0; var td = 0; var later: [(DayPlan, Int)] = [] }
 
     private func plan(_ height: CGFloat, foot: Int) -> Plan {
@@ -410,17 +438,17 @@ struct TodayLarge: View {
         let evs = entry.upcoming.count, tds = entry.today?.td.count ?? 0
         func take(_ h: CGFloat) -> Bool { if left + 0.5 < h + gap { return false }; left -= h + gap; return true }
         if evs == 0 { _ = take(lineH) }
-        while p.ev < min(evs, 3), take(rowH) { p.ev += 1 }
+        while p.ev < min(evs, 5), take(lineH) { p.ev += 1 }
         if tds > 0, take(headH + gap + lineH) { p.td = 1; while p.td < min(tds, 3), take(lineH) { p.td += 1 } }
-        while p.ev < evs, take(rowH) { p.ev += 1 }
+        while p.ev < evs, take(lineH) { p.ev += 1 }
         while p.td > 0, p.td < tds, take(lineH) { p.td += 1 }
         if p.ev < evs || p.td < tds { return p }
         for i in 1..<7 {
             let d = entry.plan(i)
             if d.events.isEmpty { continue }
-            guard take(headH + gap + rowH) else { break }
+            guard take(ruleH + headH + gap + lineH) else { break }
             var n = 1
-            while n < d.events.count, take(rowH) { n += 1 }
+            while n < d.events.count, take(lineH) { n += 1 }
             p.later.append((d, n))
         }
         return p
@@ -438,15 +466,16 @@ struct TodayLarge: View {
                     Text("Nothing else today").font(.system(size: 13)).foregroundStyle(pal.soft).frame(height: lineH)
                 }
                 ForEach(Array(entry.upcoming.prefix(p.ev).enumerated()), id: \.offset) {
-                    EventRow(ev: $0.element, when: timeText($0.element, now: entry.date), pal: pal)
+                    WideRow(ev: $0.element, when: timeText($0.element, now: entry.date), pal: pal)
                 }
                 if p.td > 0 {
                     SectionHead(text: "To-do", color: pal.head, more: todos - p.td, pal: pal)
                     ForEach(entry.glance(pal).prefix(p.td)) { GlanceRow(line: $0, pal: pal) }
                 }
                 ForEach(p.later, id: \.0.offset) { d, n in
-                    SectionHead(text: d.name, color: pal.acc, more: d.events.count - n, pal: pal)
-                    ForEach(Array(d.events.prefix(n).enumerated()), id: \.offset) { EventRow(ev: $0.element, when: timeText($0.element), pal: pal) }
+                    SectionHead(text: d.name, color: pal.acc, more: d.events.count - n, pal: pal).padding(.top, ruleH)
+                        .overlay(alignment: .top) { Rectangle().fill(pal.soft.opacity(0.22)).frame(height: 1) }
+                    ForEach(Array(d.events.prefix(n).enumerated()), id: \.offset) { WideRow(ev: $0.element, when: timeText($0.element), pal: pal) }
                 }
                 Spacer(minLength: 0)
                 if foot > 0 {
@@ -666,15 +695,39 @@ struct LockWeek: View {
 
 struct LockStreak: View {
     let entry: MaxiEntry
+    let family: WidgetFamily
     var body: some View {
-        ZStack {
-            AccessoryWidgetBackground()
-            VStack(spacing: 0) {
-                Image(systemName: entry.streakToday ? "flame.fill" : "flame").font(.system(size: 17)).widgetAccentable()
-                Text("\(entry.streak)").font(.system(size: 19, weight: .bold, design: .rounded)).minimumScaleFactor(0.6)
+        Group {
+            if family == .accessoryRectangular {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "flame.fill").font(.system(size: 13)).widgetAccentable()
+                        Text(entry.payload?.st?.h == 1 ? entry.streakName : entry.streakName + " streak").font(.headline).lineLimit(1)
+                        Spacer(minLength: 4)
+                        Text("\(entry.streak)").font(.system(size: 17, weight: .bold, design: .rounded))
+                    }
+                    HStack(spacing: 0) {
+                        ForEach(Array(entry.streakDays.enumerated()), id: \.offset) { i, x in
+                            VStack(spacing: 2) {
+                                Image(systemName: x.1 ? "checkmark.circle.fill" : "circle").font(.system(size: 14)).opacity(x.1 ? 1 : 0.4).widgetAccentable(x.1)
+                                Text(x.0.formatted(.dateTime.weekday(.narrow))).font(.system(size: 10, weight: i == 6 ? .heavy : .medium)).opacity(i == 6 ? 1 : 0.7)
+                            }
+                            .frame(maxWidth: .infinity)
+                        }
+                    }
+                }
+            } else {
+                ZStack {
+                    AccessoryWidgetBackground()
+                    VStack(spacing: -1) {
+                        Image(systemName: entry.streakToday ? "flame.fill" : "flame").font(.system(size: 13)).widgetAccentable()
+                        Text("\(entry.streak)").font(.system(size: 21, weight: .bold, design: .rounded)).minimumScaleFactor(0.6)
+                        Text(entry.streakName).font(.system(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: 46)
+                    }
+                }
             }
         }
-        .accessibilityElement(children: .ignore).accessibilityLabel("\(entry.streak)-day streak")
+        .accessibilityElement(children: .ignore).accessibilityLabel(entry.streakText)
     }
 }
 
@@ -702,16 +755,18 @@ struct LockExam: View {
                     if let (x, n) = entry.exam {
                         Text(x.t).font(.headline).lineLimit(1)
                         Text(daysAway(n).prefix(1).uppercased() + daysAway(n).dropFirst()).font(.caption)
-                    } else { Text("No exams coming up").font(.caption) }
+                    } else { Text("Nothing to count down to").font(.caption) }
                 }
                 Spacer(minLength: 0)
             }
         } else {
             ZStack {
                 AccessoryWidgetBackground()
-                if let (_, n) = entry.exam {
+                if let (x, n) = entry.exam {
                     VStack(spacing: -1) {
-                        Text("Exam").font(.system(size: 10, weight: .semibold))
+                        // its own name when that fits the circle
+                        Text(x.t.count <= 10 ? x.t : x.w ?? "Exam").font(.system(size: 10, weight: .semibold))
+                            .lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: 50)
                         Text(n <= 0 ? "Today" : "\(n)").font(.system(size: n <= 0 ? 14 : 21, weight: .bold, design: .rounded)).widgetAccentable()
                         if n > 0 { Text(n == 1 ? "day" : "days").font(.system(size: 10, weight: .semibold)) }
                     }
@@ -745,7 +800,7 @@ struct MaxiContent: View {
         case (.week, .accessoryRectangular): LockWeek(entry: entry)
         case (.week, .systemLarge): WeekLarge(entry: entry, pal: pal)
         case (.week, _): WeekMedium(entry: entry, pal: pal)
-        case (.streak, _): LockStreak(entry: entry)
+        case (.streak, _): LockStreak(entry: entry, family: family)
         case (.todos, _): LockTodos(entry: entry)
         case (.exam, _): LockExam(entry: entry, family: family)
         }
@@ -784,13 +839,13 @@ struct WeekWidget: Widget {
     }
 }
 struct StreakWidget: Widget {
-    var body: some WidgetConfiguration { make("MaxiStreak", .streak, "Streak", "Days in a row you've studied or focused.", [.accessoryCircular]) }
+    var body: some WidgetConfiguration { make("MaxiStreak", .streak, "Streak", "Study days in a row, or a habit you pick in Maxi's Settings.", [.accessoryCircular, .accessoryRectangular]) }
 }
 struct TodosWidget: Widget {
     var body: some WidgetConfiguration { make("MaxiTodos", .todos, "To-dos left", "A ring that fills as you check things off.", [.accessoryCircular]) }
 }
 struct ExamWidget: Widget {
-    var body: some WidgetConfiguration { make("MaxiExam", .exam, "Exam countdown", "Days until your next exam.", [.accessoryCircular, .accessoryRectangular]) }
+    var body: some WidgetConfiguration { make("MaxiExam", .exam, "Countdown", "Days until your next exam, or anything you pick in Maxi.", [.accessoryCircular, .accessoryRectangular]) }
 }
 
 #if !WIDGET_RENDER // app/widget-shots draws these views without the widget system

@@ -1499,6 +1499,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="prow"><div><b>Planner hours</b><small>The hours shown on day and week pages</small></div><div style="display:flex;gap:8px;align-items:center"><select id="dayFrom" aria-label="Day starts"></select><span>to</span><select id="dayTo" aria-label="Day ends"></select></div></div>
           <div class="prow"><div><b>Personalize</b><small>Themes, light or dark, and fonts</small></div><button class="btn" id="prefStyle">Open</button></div>
           <div class="prow" id="remRow" hidden><div><b>Reminders</b><small id="remNote">Notifications on this device before your events and on the day things are due</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="remEv" aria-label="Event reminders"></select><select id="remDue" aria-label="Due-date reminders"></select></div></div>
+          <div class="prow" id="widRow" hidden><div><b>Widgets</b><small>What the countdown and streak widgets on this account show</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="widCd" aria-label="Countdown widget" style="max-width:100%"></select><select id="widSt" aria-label="Streak widget" style="max-width:100%"></select></div></div>
           <div class="prow" id="focRow" hidden><div><b>Study or Focus</b><small id="focNote">Which planning page you see. Automatic picks from what you told Maxi you use it for.</small></div><select id="focSel" aria-label="Study or Focus page"><option value="auto">Automatic</option><option value="study">Study</option><option value="focus">Focus</option><option value="both">Both</option></select></div>
           <div class="prow" id="labRow"><div><b>Labels</b><small>Names, colors, hourly rates and tracked hours</small></div><button class="btn" id="prefLabels">Edit labels</button></div>
           <div class="prow" id="acctRow" hidden><div><b>Account</b><small id="acctNote"></small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="signOut">Sign out</button><button class="btn" id="delAcct" style="color:#d9480f">Delete account</button></div></div>
@@ -2006,7 +2007,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <label class="fld" for="eEnd">End <span class="enxt" id="eNext" hidden>next day</span><input id="eEnd" type="time"></label>
   </div>
   <div class="enl" id="eNewLab" hidden><button type="button" class="dotc" id="eNlCol" aria-label="Change color" title="Tap to change color"></button><input class="in" id="eNlName" placeholder="New label name" aria-label="New label name" maxlength="40"><button type="button" class="btn pri" id="eNlAdd">Add</button><button type="button" class="btn" id="eNlX" aria-label="Cancel new label">✕</button></div>
-  <div style="display:flex;gap:18px;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="eDue">Due date (no duration)</label></div>
+  <div style="display:flex;gap:18px;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="eDue">Due date (no duration)</label><label class="chk" id="eCdW" hidden><input type="checkbox" id="eCd1">Show on my countdown widget</label></div>
   <div class="grid2"><label class="fld" for="eRep">Repeat<select id="eRep"><option value="">No repeat</option><option value="day">Every day</option><option value="weekday">Every weekday (Mon–Fri)</option><option value="week">Every week</option><option value="2week">Every 2 weeks</option><option value="month">Every month</option><option value="year">Every year</option><option value="custom">Custom…</option></select></label>
   <label class="fld" for="eUntil" id="eUntilW">Until<input id="eUntil" type="date"></label></div>
   <div class="rcust" id="eCust" hidden><div class="rcrow"><span>Every</span><input class="in" id="eCn" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="How often"><select class="in" id="eCu" aria-label="Unit"><option value="d">days</option><option value="w">weeks</option><option value="m">months</option></select></div><div class="rdays" id="eCd" role="group" aria-label="On these days"></div></div>
@@ -2770,7 +2771,7 @@ function openEv(id,at){
   const e=id?S.events.find(x=>x.id===id):null;editing=e;
   const s=e?pd(e.start):at||newAt(cur),en=e?pd(e.end||e.start):new Date(+s+36e5);
   $('#evH').textContent=e?'Edit event':'New event';$('#eTitle').value=e?.title||'';evLabOpts(e?.label||(LABS()[0]||{}).id||'');
-  $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);eS0=tk(s);eNextChk();$('#eDue').checked=!!e?.due;
+  $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);eS0=tk(s);eNextChk();$('#eDue').checked=!!e?.due;$('#eCdW').hidden=!NATIVE;$('#eCd1').checked=!!e&&(S.settings.wid||{}).cd===e.id;
   const r=e?.repeat;$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
   $('#eUntil').value=r?.until||dk(addD(s,70));$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
   $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eCopy').hidden=!e||!PLN.on||!SETS().length;$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();$('#evScrim').classList.add('on');setTimeout(()=>$('#eTitle').focus(),50);
@@ -2813,6 +2814,7 @@ $('#evForm').onsubmit=e=>{e.preventDefault();
   const o={title:$('#eTitle').value.trim()||'Untitled',label:$('#eLabel').value,start:iso(s),end:$('#eDue').checked?iso(s):iso(en),due:$('#eDue').checked||undefined,allday:$('#eDue').checked&&editing&&editing.allday||undefined,repeat:repOf(s),loc:$('#eLoc').value.trim()||undefined,notes:$('#eNotes').value.trim()||undefined};
   if(!$('#eTasksW').hidden){const nv=$('#eTaskNew').value.trim();if(nv)eTk.push({i:uid(),t:nv.slice(0,120)});const tl=eTk.filter(t=>t.t.trim()).map(t=>({i:t.i,t:t.t.trim()}));o.tasks=tl.length?tl:undefined}
   trk(editing?'event_edit':'event_add',{due:o.due?1:0,tasks:o.tasks?o.tasks.length:0,rep:o.repeat?(o.repeat.every||'week'):'',notes:o.notes?1:0,loc:o.loc?1:0,src:editing&&editing.src||''});if(editing)Object.assign(editing,o);else S.events.push({id:uid(),...o,...(PLV()?{pl:PLV()}:{})});
+  if(NATIVE){const id=(editing||S.events[S.events.length-1]).id,on=$('#eCd1').checked;if(on!==(widPick().cd===id))widSet('cd',on?id:'')}
   $('#evScrim').classList.remove('on');save();render();toast(editing?'Event updated':'Event added');
 };
 $('#eDel').onclick=()=>{const e=editing;if(!e)return;trk('event_delete',{src:e.src||''});const i=S.events.indexOf(e);S.events.splice(i,1);$('#evScrim').classList.remove('on');save();render();toast('Deleted “'+e.title+'”',()=>{S.events.splice(i,0,e);save();render()})};
@@ -3878,7 +3880,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.21b';
+const APP_V='2026.12.21c';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4659,10 +4661,27 @@ var widLast='';
 // a theme color as [light, dark] hex, whatever the current appearance
 function widCol(v){const i=document.createElement('i');i.style.color=`var(--${v})`;document.body.appendChild(i);
   const r=['light','dark'].map(m=>{i.style.colorScheme=m;return '#'+(getComputedStyle(i).color.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(n=>Math.round(n).toString(16).padStart(2,'0')).join('')});i.remove();return r}
-function widExtra(t0){const k=dk(t0),st=soloStreak(),rows=todoRows(k,S.days);
-  return{st:{cur:st.cur,last:st.last},hk:k,hb:FOC.on?habs().filter(h=>habOn(h,k)).slice(0,6).map(h=>({t:String(h.name||'').slice(0,40),d:habDone(h,k)?1:0})):[],done:rows.filter(r=>r.done).length,
-    ex:allOcc(new Date(),addD(t0,120)).filter(o=>!o.ev.goal&&!o.ev.proj&&+o.s>Date.now()&&EXAMY.test(o.ev.title||'')&&!/^study\b|\b(review|prep|practice)\b/i.test(o.ev.title)&&!/study|focus/i.test(lab(o.ev.label).name||'')&&!isX(o)).slice(0,5).map(o=>({t:String(o.ev.title).slice(0,60),s:+o.s,c:lab(o.ev.label).color||'#888888'})),
+// what the person picked in Settings > Widgets: {cd: event id to count down to, st: habit id}; empty = the next exam, and study or focus days
+const widPick=()=>S.settings.wid||{};
+function widSet(k,v){const w={...widPick()};if(v)w[k]=v;else delete w[k];S.settings.wid=w;save();widSync()}
+const widWhen=o=>o.ev.allday?+addD(sod(o.s),1)-6e4:+o.s; // an all-day item counts until its day is over
+function widAhead(){return allOcc(sod(new Date()),addD(sod(new Date()),180)).filter(o=>widWhen(o)>Date.now()&&!isX(o))}
+const isStudy=o=>o.ev.goal||o.ev.proj||/study|focus/i.test(lab(o.ev.label).name||'')||/^study\b|\b(review|prep|practice)\b/i.test(o.ev.title||'');
+const isExam=o=>EXAMY.test(o.ev.title||'')&&!isStudy(o);
+function widExams(){const a=widAhead(),id=widPick().cd;return[...a.filter(o=>o.ev.id===id).slice(0,3),...a.filter(isExam).slice(0,5)]
+  .map(o=>({t:String(o.ev.title||'').slice(0,60),s:widWhen(o),c:lab(o.ev.label).color||'#888888',w:EXAMY.test(o.ev.title||'')?'Exam':o.ev.due?'Due':'Event'}))}
+function widStreak(t0){const ks=[...Array(7)].map((_,i)=>dk(addD(t0,i-6))),h=FOC.on&&habs().find(h=>h.id===widPick().st);
+  if(h){const cur=habStreak(h),dn=habDone(h,dk(t0));return{cur,last:cur?dk(dn?t0:addD(t0,-1)):null,n:String(h.name||'').slice(0,40),h:1,d:ks.filter(k=>habDone(h,k))}}
+  const st=soloStreak(),act=actDays();return{cur:st.cur,last:st.last,n:focMode()==='focus'?'Focus':'Study',h:0,d:ks.filter(k=>act.has(k))}}
+function widExtra(t0){const k=dk(t0),rows=todoRows(k,S.days);
+  return{st:widStreak(t0),hk:k,hb:FOC.on?habs().filter(h=>habOn(h,k)).slice(0,6).map(h=>({t:String(h.name||'').slice(0,40),d:habDone(h,k)?1:0})):[],done:rows.filter(r=>r.done).length,ex:widExams(),
     th:{paper:widCol('paper'),ink:widCol('ink'),soft:widCol('soft'),head:widCol('h3'),acc:widCol('acctext')}}}
+// Settings row: which exam, assignment or event to count down to, and which streak to show
+function widRow(){const r=$('#widRow');if(!r||r.contains(document.activeElement))return;r.hidden=false;const p=widPick(),a=widAhead(),seen=new Set(),nx=a.find(isExam);
+  const big=a.filter(o=>(o.ev.id===p.cd||(o.ev.due||isExam(o))&&!isStudy(o))&&!seen.has(o.ev.id)&&seen.add(o.ev.id)).slice(0,40);
+  $('#widCd').innerHTML=`<option value="">Countdown: next exam${nx?' ('+esc(String(nx.ev.title).slice(0,30))+')':''}</option>`+big.map(o=>`<option value="${esc(o.ev.id)}"${o.ev.id===p.cd?' selected':''}>${esc(String(o.ev.title||'').slice(0,40))} · ${MON[o.s.getMonth()].slice(0,3)} ${o.s.getDate()}</option>`).join('');
+  const hs=FOC.on?habs():[];
+  $('#widSt').innerHTML=`<option value="">Streak: ${focMode()==='focus'?'focus':'study'} days</option>`+hs.map(h=>`<option value="${esc(h.id)}"${h.id===p.st?' selected':''}>Streak: ${esc(h.name)}</option>`).join('')}
 function widSync(){if(!NP.MaxiWidget)return;try{const t0=sod(new Date()),days=[];
   for(let i=0;i<9;i++){const d=addD(t0,i),k=dk(d),n=addD(d,1);
     const ev=allOcc(d,n).slice(0,14).map(o=>({t:String(o.ev.title||'').slice(0,80),s:+o.s,e:+o.e,c:lab(o.ev.label).color||'#888888',due:o.ev.due?1:0,ad:o.ev.allday?1:0,x:o.ev.xo&&o.ev.xo.includes(k)?1:0}));
@@ -4680,13 +4699,14 @@ function remRow(){const r=$('#remRow');if(!r||r.contains(document.activeElement)
 async function remAllow(){const LN=NP.LocalNotifications;if(!LN)return false;try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();return p.display==='granted'}catch(e){return false}}
 async function remPick(){const ev=+$('#remEv').value,du=$('#remDue').value;S.settings.remEv=ev;S.settings.remDue=du;try{localStorage.setItem('maxi.remAsk','1')}catch(e){}save();
   if(remOn()&&!await remAllow())$('#remNote').textContent='Notifications are off for Maxi. Turn them on in the Settings app > Notifications > Maxi.';remLast='';remSync();trk('reminders',{ev,du})}
-var natT=null;function natTick(){if(!NATIVE)return;clearTimeout(natT);natT=setTimeout(()=>{sbSync();remSync();widSync();remRow();remAsk()},700)}
+var natT=null;function natTick(){if(!NATIVE)return;clearTimeout(natT);natT=setTimeout(()=>{sbSync();remSync();widSync();remRow();widRow();remAsk()},700)}
 // ask once, after the planner is showing, whether to turn reminders on
 function remAsk(){let asked='1';try{asked=localStorage.getItem('maxi.remAsk')}catch(e){}
   if(asked||S.settings.remEv!=null||$('#app').inert||!$('#home').hidden||!$('#auth').hidden||document.querySelector('.scrim.on')||document.getElementById('splash'))return;
   try{localStorage.setItem('maxi.remAsk','1')}catch(e){}$('#remScrim').classList.add('on')}
 if(NATIVE){
   $('#remEv').onchange=remPick;$('#remDue').onchange=remPick;
+  $('#widCd').onchange=()=>{widSet('cd',$('#widCd').value);trk('widget_pick',{k:'countdown',auto:$('#widCd').value?0:1})};$('#widSt').onchange=()=>{widSet('st',$('#widSt').value);trk('widget_pick',{k:'streak',auto:$('#widSt').value?0:1})};
   $('#remYes').onclick=async()=>{$('#remScrim').classList.remove('on');S.settings.remEv=15;S.settings.remDue='m8';save();
     if(!await remAllow()){S.settings.remEv=-1;S.settings.remDue='off';save();toast('Notifications are off. You can turn them on later in Settings.')}else toast('Reminders on. Change them any time in Settings.');
     remLast='';remSync();trk('reminders',{ev:S.settings.remEv,du:S.settings.remDue,ask:1})};

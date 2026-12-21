@@ -16,6 +16,7 @@ import WidgetKit
         ("lock-next", .today, .accessoryRectangular, CGSize(width: 160, height: 72)),
         ("lock-week", .week, .accessoryRectangular, CGSize(width: 160, height: 72)),
         ("lock-exam-wide", .exam, .accessoryRectangular, CGSize(width: 160, height: 72)),
+        ("lock-streak-wide", .streak, .accessoryRectangular, CGSize(width: 160, height: 72)),
         ("lock-streak", .streak, .accessoryCircular, CGSize(width: 72, height: 72)),
         ("lock-todos", .todos, .accessoryCircular, CGSize(width: 72, height: 72)),
         ("lock-exam", .exam, .accessoryCircular, CGSize(width: 72, height: 72)),

@@ -67,13 +67,14 @@ jobs:
         run: |
           APP=build/Build/Products/Debug-iphonesimulator/App.app
           mkdir -p "$RUNNER_TEMP/shots"
-          for kind in iPhone iPad; do
-            UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for r in sorted(d,reverse=True) for x in d[r] if x['name'].startswith('$kind')))")
+          for kind in 'iPhone [0-9]+ Pro' 'iPad Pro'; do
+            UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys,re;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for r in sorted(d,reverse=True) for x in d[r] if re.match('^$kind',x['name']) and not re.search('Duo|Fold',x['name'])))")
+            xcrun simctl list devices available | grep "$UDID"
             xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b
             xcrun simctl install "$UDID" "$APP"
             xcrun simctl launch "$UDID" com.maxicalendar.app
             sleep 30
-            xcrun simctl io "$UDID" screenshot "$RUNNER_TEMP/shots/$kind.png"
+            xcrun simctl io "$UDID" screenshot "$RUNNER_TEMP/shots/${kind%% *}.png"
             xcrun simctl shutdown "$UDID"
           done
       - uses: actions/upload-artifact@v4

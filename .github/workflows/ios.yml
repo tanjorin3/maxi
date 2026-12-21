@@ -75,6 +75,11 @@ jobs:
             xcrun simctl launch "$UDID" com.maxicalendar.app
             sleep 30
             xcrun simctl io "$UDID" screenshot "$RUNNER_TEMP/shots/${kind%% *}.png"
+            # still running after 30 s? (a crash would drop it from this list)
+            xcrun simctl spawn "$UDID" launchctl list | grep -i maxicalendar || echo "::warning::Maxi is not running on $kind"
+            # a small copy in the log, so the screenshot can be checked without downloading
+            sips -Z 360 -s format jpeg -s formatOptions 45 "$RUNNER_TEMP/shots/${kind%% *}.png" --out "$RUNNER_TEMP/small.jpg" >/dev/null
+            echo "SHOT ${kind%% *} $(base64 -i "$RUNNER_TEMP/small.jpg" | tr -d '\n')"
             xcrun simctl shutdown "$UDID"
           done
       - uses: actions/upload-artifact@v4

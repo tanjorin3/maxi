@@ -286,7 +286,7 @@ extension MaxiEntry {
     }
     private func extras(_ pal: Palette) -> [(String, String, Color, Bool)] {
         var out: [(String, String, Color, Bool)] = []
-        if let (x, n) = exam { out.append(("hourglass", "\(x.t) \(daysAway(n))", Color(hex: x.c) ?? pal.head, false)) }
+        if let (x, n) = exam { out.append(("hourglass", "\(x.t) \(daysAway(n))", pal.head, false)) }
         if streak > 0 { out.append(("flame.fill", "\(streak)-day streak", pal.acc, false)) }
         out += habits.sorted { $0.d < $1.d }.map { ($0.d == 1 ? "checkmark.square.fill" : "square", $0.t, pal.head, $0.d == 1) }
         return out
@@ -512,7 +512,7 @@ struct TwoDays: View {
 struct WeekMedium: View {
     let entry: MaxiEntry
     let pal: Palette
-    private let chipH: CGFloat = 16
+    private let chipH: CGFloat = 16, tallH: CGFloat = 26
     var body: some View {
         GeometryReader { g in
             HStack(alignment: .top, spacing: 4) {
@@ -525,6 +525,8 @@ struct WeekMedium: View {
         // 12 weekday + 24 date + gaps, then chips 3 apart; the last slot becomes "+n" when there's more
         let slots = max(1, Int((height - 42 + 3) / (chipH + 3))), all = d.events.count + (d.todoCount > 0 ? 1 : 0)
         let shown = all > slots ? slots - 1 : d.events.count
+        // names get two lines on days with room for it
+        let tall = CGFloat(d.events.count) * (tallH + 3) + (d.todoCount > 0 ? chipH + 3 : 0) <= height - 42 + 3
         return Link(destination: d.url) {
             VStack(spacing: 3) {
                 Text(d.date.formatted(.dateTime.weekday(.abbreviated))).font(.system(size: 10, weight: .semibold))
@@ -532,7 +534,7 @@ struct WeekMedium: View {
                 Text(d.date.formatted(.dateTime.day())).font(.system(size: 14, weight: .bold))
                     .foregroundStyle(d.offset == 0 ? pal.paper : pal.ink).frame(width: 24, height: 24)
                     .background { if d.offset == 0 { Circle().fill(pal.head) } }
-                ForEach(Array(d.events.prefix(shown).enumerated()), id: \.offset) { chip($0.element.t, $0.element.color) }
+                ForEach(Array(d.events.prefix(shown).enumerated()), id: \.offset) { chip($0.element.t, $0.element.color, tall: tall) }
                 if all > slots {
                     Text("+\(d.events.count - shown)").font(.system(size: 10, weight: .semibold)).foregroundStyle(pal.soft).frame(height: chipH)
                 } else if d.todoCount > 0 {
@@ -545,14 +547,14 @@ struct WeekMedium: View {
         }
     }
 
-    private func chip(_ t: String, _ c: Color) -> some View {
+    private func chip(_ t: String, _ c: Color, tall: Bool) -> some View {
         HStack(spacing: 0) {
             Rectangle().fill(c).frame(width: 2.5).widgetAccentable()
-            Text(t).font(.system(size: 9, weight: .semibold)).foregroundStyle(pal.ink).lineLimit(1).truncationMode(.tail)
-                .fixedSize(horizontal: true, vertical: false).padding(.leading, 2.5)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            Text(t).font(.system(size: 9, weight: .semibold)).foregroundStyle(pal.ink).lineLimit(tall ? 2 : 1)
+                .fixedSize(horizontal: !tall, vertical: false).padding(.leading, 2.5)
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
-        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading).frame(height: chipH)
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading).frame(height: tall ? tallH : chipH)
         .background(c.opacity(0.2)).clipShape(RoundedRectangle(cornerRadius: 3.5))
     }
 }
@@ -624,7 +626,7 @@ struct LockNext: View {
                 } else {
                     Text(day + timeText(ev)).font(.caption).lineLimit(1)
                     if all.count > 1 {
-                        Text("Then \(all[1].0.t), \(all[1].1)\(timeText(all[1].0))").font(.caption2).lineLimit(1).foregroundStyle(.secondary)
+                        Text("Then \(all[1].1.isEmpty ? timeText(all[1].0) + " " : all[1].1)\(all[1].0.t)").font(.caption2).lineLimit(1).foregroundStyle(.secondary)
                     }
                 }
             } else {

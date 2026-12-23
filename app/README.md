@@ -42,7 +42,7 @@ Everything above works without it. You need it for these steps, in this order:
 
 ### App Privacy answers (App Store Connect)
 
-Data linked to the person: email address, name, photos (profile picture), other user content (the planner). Not linked: product interaction (anonymous usage counts). No tracking. These match `PrivacyInfo.xcprivacy` and the privacy policy.
+Full answers are in the "Maxi App Store listing" doc (Dec 23 2026). Linked to the person, no tracking: email, name, photos (profile picture), customer support (feedback), other user content (planner, Circles), other financial info (pay rates, bills), user ID; for analytics: device ID, product interaction, other diagnostic data (usage counts carry a scrambled account code when signed in, so they count as linked). These match `PrivacyInfo.xcprivacy` and the privacy policy.
 
 ## Apple rules this already covers
 

@@ -1598,7 +1598,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 <li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, the subscriptions and bills you add (name, amount and dates), to-dos, study goals, focus projects, habits, shift task lists, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
 <li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and Maxi version, so we can write back.</li>
 <li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
-<li><b>Usage counts (website only):</b> which pages you open, which buttons you tap, how long Maxi is open, whether you're signed in, your device type and screen size, the site that sent you, and error messages. They're tied to a random code made on your device. When you're signed in, they also carry a scrambled code made from your account (never your email or name), so we can count how many people use Maxi instead of counting each of your devices separately. This is only for statistics: we look at totals, not at what any one person does. They never include your events, to-dos, labels or anything you type. Deleting your account deletes the counts tied to it. We keep them for up to a year. Turn them off in Settings under <b>Share usage stats</b>. They're off automatically if your browser sends Do Not Track or Global Privacy Control.</li>
+<li><b>Usage counts (website and app):</b> which pages you open, which buttons you tap, how long Maxi is open, whether you're signed in, your device type and screen size, the site that sent you, and error messages. They're tied to a random code made on your device. When you're signed in, they also carry a scrambled code made from your account (never your email or name), so we can count how many people use Maxi instead of counting each of your devices separately. This is only for statistics: we look at totals, not at what any one person does. They never include your events, to-dos, labels or anything you type. Deleting your account deletes the counts tied to it. We keep them for up to a year. Turn them off in Settings under <b>Share usage stats</b>. They're off automatically if your browser sends Do Not Track or Global Privacy Control.</li>
 </ul>
 <p>Maxi doesn't ask for your location, contacts, photo library, health records, payment details or government ID, and doesn't collect them. A picture only leaves your device when you choose one (a profile picture or a screenshot to read).</p>
 <h4>Patient and other sensitive information</h4>
@@ -2212,7 +2212,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* iPhone/iPad app (Capacitor, see app/ and CLAUDE.md "Native app"): the same page, bundled inside the app, so it opens with no internet. */
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),NP=NATIVE?(window.Capacitor.Plugins||{}):{},SITE_URL='https://www.maxicalendar.com';
 if(NATIVE)document.documentElement.classList.add('native');
-/* ---------- usage stats (website only; see CLAUDE.md "Usage stats") ----------
+/* ---------- usage stats (website and iOS app; see CLAUDE.md "Usage stats") ----------
    Anonymous: a random id per device, never the account, names or anything typed. Sent in small batches to Supabase log_usage(). */
 var TQ=[],TV='',TT=null,Ttok='',Tact=0,Tlast=Date.now(),TSEC=0;
 function trkOn(){try{if(window.claude&&window.claude.use)return false;if(!/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)&&!window.__trk&&!NATIVE)return false;
@@ -4057,7 +4057,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.23';
+const APP_V='2026.12.23a';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

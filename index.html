@@ -789,6 +789,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cempty{margin:6px 0 0;color:var(--soft);font-size:14px}
 .csoon{background:color-mix(in srgb,var(--paper) 70%,var(--line))}.csoon ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}.csoon li b{display:block;font-size:15px}.csoon li span{color:var(--soft);font-size:14px}
 .btn.cdanger{color:#d9480f}
+.btn.cmore{min-width:40px;padding:0 8px;color:var(--soft)}.cthead .btn.cmore{margin-left:auto}
+.mdm .cper{padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:8px}.mdm h2{margin-top:4px}
+.mdo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;font-size:16px;text-align:left;cursor:pointer}.mdo:last-child{border-bottom:0}.mdo small{font-weight:500;font-size:13px;color:var(--soft)}.mdo.bad{color:#d9480f}
+.mdrs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.mdrs button{min-height:40px;padding:6px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:650;font-size:14.5px;cursor:pointer}.mdrs button[aria-pressed=true]{border-color:#d9480f;background:color-mix(in srgb,#d9480f 12%,var(--paper))}
+.mdchk{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;margin:4px 0 2px;min-height:40px}.mdchk input{width:20px;height:20px;accent-color:#d9480f}
+.cblk{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.cblk summary{cursor:pointer;font-weight:700;color:var(--soft);font-size:14px;min-height:36px;display:flex;align-items:center}
+button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0}
 .phone .cper{flex-wrap:wrap}.phone .cper .cact{width:100%;justify-content:flex-start;padding-left:62px}
 .pldot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--onc) 35%,transparent)}
 .plban{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px 10px 16px;border-radius:14px;background:color-mix(in srgb,var(--pc) 14%,var(--paper));border:1.5px solid color-mix(in srgb,var(--pc) 45%,transparent)}
@@ -1578,7 +1585,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div class="card legal" style="max-width:760px">
           <button type="button" class="lgback" id="privBack">‹ Settings</button>
 <!-- legal:start (same text as privacy.html; keep both in sync) -->
-<p class="lgdate">Last updated December 21, 2026</p>
+<p class="lgdate">Last updated December 23, 2026</p>
 <p>Maxi is a planner made by a student, for students. This page explains, in plain language, what Maxi keeps about you, where it goes, what you can do about it, and the rules for using Maxi. In it, “Maxi”, “we” and “us” mean Maxi and the people who run it, and “you” means you, the person using it.</p>
 <div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it, unless you choose to share something with a friend in Circles.</li><li>Right now Maxi is free: no ads, and your data isn't sold or shared for advertising.</li><li>Maxi counts how its pages and buttons get used, just for statistics, to get better. It never sees what you write, and you can turn that off.</li><li><b>Never put patient information in Maxi.</b> Write “Clinical, 7a–7p”, not a patient's name, room or health details.</li><li>You can see, get a copy of, change or delete your data, or your whole account, at any time.</li></ul></div>
 
@@ -1587,7 +1594,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <ul>
 <li><b>Your account:</b> your email address and password. Passwords are stored scrambled (hashed) by our sign-in provider, so nobody, including us, can read them. If you sign in with Apple or Google instead, Maxi gets your email address (with Apple you can hide it, and Apple then gives us a private relay address) and, from Google, your name and profile picture. Maxi never sees your Apple or Google password. We also keep the date you agreed to these terms.</li>
 <li><b>Your profile:</b> your first name, last name if you add one, your @username, bio, profile picture, and what you said you use Maxi for. Your picture, name, @username and bio can be seen by anyone on Maxi who searches for your exact @username, so they can add you as a friend. Nobody can browse a list of users. What you use Maxi for always stays private. Pictures are shrunk on your device before upload. Deleting your account deletes your profile.</li>
-<li><b>Circles (friends and sharing):</b> who you're friends with and who you've sent requests to, the days, events and planners you share with a friend (including any picture of your schedule), reactions on them, and shared planners with who's in each one and who added each event. A friend only sees what you share with them. When you share a planner, everyone in it can see and change its events, labels and to-dos, and each event shows the @ of the person who added it. Your handwriting and your main planner are never shared. Removing a friend deletes what you shared with each other; stopping a shared planner leaves each person with their own copy. Groups work the same way: everyone in a group sees what's shared in it, and who's in it. A shared planner can also have an invite link, and anyone who has the link can join it, so only send it to people you want in. While you're in a timed event on your calendar, your friends see a small yellow dot by your name. For that, Maxi only sends the start and end times of your next day and a half, never what the events are. There's no messaging in Maxi, only shared plans. Once you share something, the people you shared it with may already have added a copy to their own planner, and deleting yours won't remove theirs.</li>
+<li><b>Circles (friends and sharing):</b> who you're friends with and who you've sent requests to, the days, events and planners you share with a friend (including any picture of your schedule), reactions on them, and shared planners with who's in each one and who added each event. A friend only sees what you share with them. When you share a planner, everyone in it can see and change its events, labels and to-dos, and each event shows the @ of the person who added it. Your handwriting and your main planner are never shared. Removing a friend deletes what you shared with each other; stopping a shared planner leaves each person with their own copy. Groups work the same way: everyone in a group sees what's shared in it, and who's in it. A shared planner can also have an invite link, and anyone who has the link can join it, so only send it to people you want in. While you're in a timed event on your calendar, your friends see a small yellow dot by your name. For that, Maxi only sends the start and end times of your next day and a half, never what the events are. There's no messaging in Maxi, only shared plans. Once you share something, the people you shared it with may already have added a copy to their own planner, and deleting yours won't remove theirs. If you block someone, Maxi keeps a note of who you blocked so they can't find you, add you or send you anything. If you report someone, Maxi keeps your report, your note if you wrote one, and a copy of what was reported (their name, @, picture and bio, and the shared item without its picture), so it can be reviewed. The person you report isn't told who reported them.</li>
 <li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, the subscriptions and bills you add (name, amount and dates), to-dos, study goals, focus projects, habits, shift task lists, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
 <li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and Maxi version, so we can write back.</li>
 <li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
@@ -1683,7 +1690,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <li>copy, resell or reverse-engineer Maxi, or use it to build a competing product;</li>
 <li>use Maxi for anything illegal or to harm others.</li>
 </ul>
-<p>We may remove anything shared in Circles that breaks these rules. To report someone or something, email us.</p>
+<p>Names, @s, bios, group names and the names of shared things can't contain slurs or obscene words; Maxi checks for them. Anyone can block another person or report a person or something they shared, from the ••• button by their name or the Report button on a shared item. We look at reports within a day, and we may remove anything that breaks these rules and remove the person who shared it from Circles.</p>
 <h4>Maxi itself</h4>
 <p>Maxi's name, logo, design and code belong to us. These terms let you use Maxi; they don't give you any other rights to it. If you think something in Maxi uses your work without permission, email us and we'll look into it.</p>
 <h4>Other services</h4>
@@ -2190,7 +2197,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <label class="fld" id="srNmW" hidden>Name of the new planner<input id="srNm" maxlength="40"></label>
 <div class="fld" id="srLabW"><span>Keep their labels</span><small class="plhint">None are picked to start, so their events come in gray. Pick a label to bring its name and color with it.</small><div class="pllabs" id="srLabs"></div></div>
 <p class="status" id="srMsg"></p>
-<div class="mrow"><button type="button" class="btn cdanger" id="srRm">Remove</button><span style="flex:1"></span><button type="button" class="btn" id="srNo">Close</button><button class="btn pri" id="srGo">Add</button></div></form></div>
+<div class="mrow"><button type="button" class="btn cdanger" id="srRm">Remove</button><button type="button" class="btn" id="srRep" hidden>Report</button><span style="flex:1"></span><button type="button" class="btn" id="srNo">Close</button><button class="btn pri" id="srGo">Add</button></div></form></div>
+<div class="scrim" id="mdScrim"><form class="modal mdm" id="mdForm" role="dialog" aria-labelledby="mdH" style="width:min(430px,100%)"><div class="cper" id="mdWho"></div><h2 id="mdH" hidden></h2>
+<div id="md0"><button type="button" class="mdo" data-md="rep">Report<small>Tell Maxi about something that breaks the rules</small></button><button type="button" class="mdo bad" data-md="blk" id="mdBlkO">Block<small>They can't find you, add you or send you anything</small></button></div>
+<div id="mdR" hidden><p class="sub" id="mdRSub"></p><div class="mdrs" id="mdRs" role="group" aria-label="Why are you reporting this?"></div><label class="fld">Anything else Maxi should know? (optional)<textarea id="mdNote" maxlength="500" rows="3"></textarea></label><label class="mdchk"><input type="checkbox" id="mdAlso" checked> Also block them</label></div>
+<p class="sub" id="mdB" hidden></p><p class="status" id="mdMsg"></p>
+<div class="mrow"><span style="flex:1"></span><button type="button" class="btn" id="mdNo">Cancel</button><button class="btn pri" id="mdGo" hidden>Send report</button></div></form></div>
 <div class="scrim" id="cfScrim"><div class="modal" style="width:min(400px,100%)"><h2 id="cfTxt"></h2><div class="mrow"><button class="btn" id="cfNo">Cancel</button><button class="btn pri" id="cfYes">Yes</button></div></div></div>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn" hidden>Undo</button></div>
 
@@ -4045,7 +4057,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.21d';
+const APP_V='2026.12.23';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4337,6 +4349,7 @@ async function pfStep1Ok(){const f=$('#pfFirst').value.trim(),h=$('#pfHandle').v
   if(!pfHOk&&!(await pfCheck(h))){$('#pfMsg').textContent='Pick a username that\'s free.';$('#pfHandle').focus();return false}
   $('#pfMsg').textContent='';return true}
 $('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
+  if(badText([$('#pfFirst').value,$('#pfLast').value,$('#pfHandle').value,$('#pfBio').value].join(' '))){$('#pfMsg').textContent=BADMSG('Your name, @ or bio')+' Change it to keep going.';return}
   if(pfMode==='new'&&$('#pf2').hidden){if(!(await pfStep1Ok()))return;$('#pf1').hidden=true;$('#pf2').hidden=false;$('#pfNo').textContent='Back';$('#pfGo').textContent='Done';$('.modal.prof').scrollTop=0;return}
   if(pfMode==='edit'&&!(await pfStep1Ok()))return;
   const uses=$$('#pfUses .pfuse[aria-pressed=true]').map(b=>b.dataset.u),oth=uses.includes('other')?$('#pfOther').value.trim().slice(0,60):'';
@@ -4344,7 +4357,7 @@ $('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
   $('#pfGo').disabled=true;$('#pfMsg').textContent='Saving…';
   let r;try{r=await sb.from('profiles').upsert(row).select().single()}catch(er){r={error:er}}
   $('#pfGo').disabled=false;
-  if(r.error){const taken=r.error.code==='23505';$('#pfMsg').textContent=taken?'Someone just took @'+row.handle+'. Pick another.':'Couldn\'t save your profile. Check your connection and try again.';
+  if(r.error){const taken=r.error.code==='23505';$('#pfMsg').textContent=taken?'Someone just took @'+row.handle+'. Pick another.':isBad(r.error)?BADMSG('Your name, @ or bio'):'Couldn\'t save your profile. Check your connection and try again.';
     if(taken&&pfMode==='new'){$('#pf2').hidden=true;$('#pf1').hidden=false;$('#pfNo').textContent='Not now';$('#pfGo').textContent='Next';pfHOk=false;pfHMsg('@'+row.handle+' is taken. Try another.','bad')}return}
   const first=!prof;prof=r.data;try{localStorage.setItem('maxi.prof',JSON.stringify(prof))}catch(er){}
   trk(first?'profile_make':'profile_edit',{uses:uses.join('.'),pic:!!row.avatar,bio:!!row.bio,last:!!row.last_name});
@@ -4361,15 +4374,18 @@ function ciNav(){$('#navCirc').hidden=$('#mnavCirc').hidden=$('#pCircL').hidden=
 async function ciLoad(){if(!CIR.on||!sb)return;let r;try{r=await sb.rpc('circle_list2');if(r.error)r=await sb.rpc('circle_list')}catch(e){return}
   if(r.error)return;CIR.list=r.data||[];CIR.t=Date.now();
   try{const u=await sb.rpc('share_unread');if(!u.error){CIR.un={};(u.data||[]).forEach(x=>CIR.un[x.sender]=+x.n)}}catch(e){}
+  try{const b=await sb.rpc('circle_blocks');if(!b.error)CIR.blocks=b.data||[]}catch(e){}
   try{const g=await sb.rpc('group_list');if(!g.error){CIR.groups=g.data||[];CIR.un=CIR.un||{};CIR.groups.forEach(x=>{if(+x.unread)CIR.un['g:'+x.id]=+x.unread})}}catch(e){}
   ciNav();if(view==='circles')renderCircles()}
 function ciPer(p,act){const nm=profName(p)||p.handle;return `<div class="cper"><span class="av">${avHTML(p)}</span><div class="pci"><b>${esc(nm)}${p.busy&&p.rel==='friends'?BUSY:''}</b><span class="ph">@${esc(p.handle)}</span>${p.bio?`<p>${esc(p.bio)}</p>`:''}</div><div class="cact">${act}</div></div>`}
-function ciActs(p,where){const id=esc(p.id),r=p.rel;
-  if(r==='self')return '<span class="cnote">That\'s you</span>';
+function ciActs(p,where){if(p.rel==='self')return '<span class="cnote">That\'s you</span>';return ciActs0(p,where)+moreB(p.id)}
+function ciActs0(p,where){const id=esc(p.id),r=p.rel;
   if(r==='friends')return CIR.sure===p.id?`<button class="btn cdanger" data-ci="drop" data-id="${id}">Remove friend</button><button class="btn" data-ci="keep">Keep</button>`:(where==='res'?'<span class="cnote">Friends ✓</span>':`<button class="btn" data-ci="ask" data-id="${id}">Remove</button>`);
   if(r==='received')return `<button class="btn pri" data-ci="add" data-id="${id}">Accept</button><button class="btn" data-ci="drop" data-id="${id}">Decline</button>`;
   if(r==='sent')return `<span class="cnote">Requested</span><button class="btn" data-ci="drop" data-id="${id}">Cancel</button>`;
   return `<button class="btn pri" data-ci="add" data-id="${id}">Add friend</button>`}
+const MORE='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+const moreB=id=>`<button type="button" class="btn cmore" data-ci="more" data-id="${esc(id)}" aria-label="Report or block">${MORE}</button>`;
 function renderCircles(){$('#title').textContent='Circles';const isF=id=>CIR.list.some(x=>x.id===id&&x.rel==='friends');
   const okT=k=>isG(k)?!!gOf(k):isF(k);CIR.tabs=(CIR.tabs||[]).filter(okT);if(CIR.th&&!okT(CIR.th))CIR.th=null;
   const wide=!PH&&($('.content')?.clientWidth||innerWidth)>=860,thOn=!!CIR.th;$('#cWrap').classList.toggle('wide',wide);
@@ -4387,7 +4403,8 @@ function renderCircles(){$('#title').textContent='Circles';const isF=id=>CIR.lis
   $('#cReq').hidden=!inc.length&&!out.length;
   $('#cReq').innerHTML=(inc.length?`<h3 class="chd">Friend requests · ${inc.length}</h3>`+inc.map(p=>ciPer(p,ciActs(p))).join(''):'')+(out.length?`<h3 class="chd">Requests · ${out.length}</h3>`+out.map(p=>ciPer(p,ciActs(p))).join(''):'');
   const gs=(CIR.groups||[]).slice().sort((a,b)=>new Date(b.last_at)-new Date(a.last_at));
-  $('#cFr').innerHTML=`<div class="chrow"><h2>Friends & groups</h2><button type="button" class="btn" data-ci="gnew">${GICON}New group</button></div>`+(gs.length?`<h3 class="chd">Groups · ${gs.length}</h3>`+gs.map(gRow).join('')+`<h3 class="chd">Friends${fr.length?' · '+fr.length:''}</h3>`:'')+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo${CIR.th===p.id?' on':''}" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them yours.</p>');
+  $('#cFr').innerHTML=`<div class="chrow"><h2>Friends & groups</h2><button type="button" class="btn" data-ci="gnew">${GICON}New group</button></div>`+(gs.length?`<h3 class="chd">Groups · ${gs.length}</h3>`+gs.map(gRow).join('')+`<h3 class="chd">Friends${fr.length?' · '+fr.length:''}</h3>`:'')+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo${CIR.th===p.id?' on':''}" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them yours.</p>')
+    +((CIR.blocks||[]).length?`<details class="cblk"${CIR.blkOpen?' open':''}><summary>Blocked · ${CIR.blocks.length}</summary>${CIR.blocks.map(p=>ciPer({...p,handle:p.handle||'account',bio:''},`<button class="btn" data-ci="unblock" data-id="${esc(p.id)}">Unblock</button>`)).join('')}</details>`:'');
   if(Date.now()-CIR.t>20000)ciLoad()}
 $('#ciQ').oninput=()=>{const v=$('#ciQ').value,c=v.replace(/^@+/,'').toLowerCase().replace(/[^a-z0-9_.]/g,'');if(c!==v)$('#ciQ').value=c};
 $('#ciForm').onsubmit=async e=>{e.preventDefault();const h=$('#ciQ').value.trim().toLowerCase();if(!h||CIR.busy||!sb)return;
@@ -4411,6 +4428,9 @@ $('#v-circles').addEventListener('click',async e=>{const x=e.target.closest('[da
   if(a==='sp'){spPick();return}
   if(a==='gnew'){gpOpen();return}
   if(a==='gedit'){gpOpen(gOf(CIR.th));return}
+  if(a==='more'){const p=CIR.list.find(x=>x.id===id)||(CIR.res&&CIR.res.id===id?CIR.res:null);if(p)mdOpen(p);return}
+  if(a==='unblock'){const p=(CIR.blocks||[]).find(x=>x.id===id);let r;try{r=await sb.rpc('circle_unblock',{other:id})}catch(er){r={error:er}}if(r.error){toast('That didn\'t go through. Try again.');return}
+    trk('unblock');CIR.blocks=(CIR.blocks||[]).filter(x=>x.id!==id);renderCircles();toast('Unblocked '+(p&&p.handle?'@'+p.handle:'them')+'. Add them again by their @ if you want to.');return}
   if(a==='prof'){openProf('new');return}
   if(a==='copy'){const t='@'+(prof&&prof.handle||'');try{await navigator.clipboard.writeText(t);toast('Copied '+t)}catch(er){toast('Your @ is '+t)}return}
   if(a==='ask'){CIR.sure=id;renderCircles();return}
@@ -4459,6 +4479,7 @@ $('#plCols').addEventListener('click',e=>{const b=e.target.closest('[data-plc]')
 $('#plLabs').addEventListener('click',e=>{const b=e.target.closest('[data-pll]');if(!b)return;const id=b.dataset.pll;plPick.has(id)?plPick.delete(id):plPick.add(id);plLabs()});
 $('#plNo').onclick=()=>$('#plEdScrim').classList.remove('on');
 $('#plForm').onsubmit=e=>{e.preventDefault();const nm=$('#plNm').value.trim();if(!nm){$('#plMsg').textContent='Give it a name.';$('#plNm').focus();return}
+  if(plEd&&plEd.sp&&badText(nm)){$('#plMsg').textContent=BADMSG('That name')+' Shared planners can\'t use it.';return}
   if(plEd){plEd.name=nm;plEd.color=plCol;save();$('#plEdScrim').classList.remove('on');render();toast('Planner saved');return}
   const id=uid(),x={id,name:nm,color:plCol,made:Date.now()};SETS().push(x);
   MLABS().filter(l=>plPick.has(l.id)).forEach(l=>S.labels.push({...l,id:uid(),pl:id,from:l.id}));
@@ -4494,16 +4515,17 @@ let gpEd=null,gpSel=new Set();
 function gpOpen(g){const fr=CIR.list.filter(x=>x.rel==='friends').sort((a,b)=>profName(a).localeCompare(profName(b)));if(!g&&!fr.length){toast('Add a friend first. Then you can make a group with them.');return}
   gpEd=g||null;gpSel=new Set();const inG=new Set(g?(g.members||[]).map(m=>m.id):[]);
   $('#gpH').textContent=g?'Group':'New group';$('#gpSub').hidden=!!g;$('#gpNm').value=g?g.name:'';$('#gpMemW').hidden=!g;
-  if(g)$('#gpMem').innerHTML=(g.members||[]).map(m=>`<span class="gpm1"><span class="av">${avHTML(m)}</span>${esc(m.id===dbUser?'You':m.first_name||'@'+m.handle)}</span>`).join('');
+  if(g)$('#gpMem').innerHTML=(g.members||[]).map(m=>m.id===dbUser?`<span class="gpm1"><span class="av">${avHTML(m)}</span>You</span>`:`<button type="button" class="gpm1" data-gpm="${esc(m.id)}" aria-label="Report or block ${esc(m.first_name||'@'+m.handle)}"><span class="av">${avHTML(m)}</span>${esc(m.first_name||'@'+m.handle)}</button>`).join('');
   const add=fr.filter(p=>!inG.has(p.id));$('#gpAddH').textContent=g?'Add friends':'Who\'s in it';
   $('#gpFr').innerHTML=add.map(p=>`<button type="button" data-gpf="${esc(p.id)}" aria-pressed="false"><span class="av">${avHTML(p)}</span>${esc(p.first_name||'@'+p.handle)}</button>`).join('')||'<small class="plhint">All your friends are already in it.</small>';
   $('#gpLeave').hidden=!g;$('#gpGo').textContent=g?'Save':'Create group';$('#gpMsg').textContent='';$('#gpScrim').classList.add('on');if(!g&&!PH)setTimeout(()=>$('#gpNm').focus(),60)}
 $('#gpFr').addEventListener('click',e=>{const b=e.target.closest('[data-gpf]');if(!b)return;const id=b.dataset.gpf;gpSel.has(id)?gpSel.delete(id):gpSel.add(id);b.setAttribute('aria-pressed',gpSel.has(id))});
 $('#gpNo').onclick=()=>$('#gpScrim').classList.remove('on');
+$('#gpMem').addEventListener('click',e=>{const b=e.target.closest('[data-gpm]');if(!b||!gpEd)return;const m=(gpEd.members||[]).find(x=>x.id===b.dataset.gpm);if(m)mdOpen(m)});
 $('#gpForm').onsubmit=async e=>{e.preventDefault();if(!sb)return;const n=$('#gpNm').value.trim(),ids=[...gpSel],g=gpEd,msg=t=>{$('#gpMsg').textContent=t};
-  if(!n){msg('Give the group a name.');return}if(!g&&!ids.length){msg('Pick at least one friend.');return}
+  if(!n){msg('Give the group a name.');return}if(badText(n)){msg(BADMSG('That name'));return}if(!g&&!ids.length){msg('Pick at least one friend.');return}
   $('#gpGo').disabled=true;let r={};try{if(!g)r=await sb.rpc('group_make',{n,members:ids});else{if(n!==g.name)r=await sb.rpc('group_rename',{g:g.id,n});if(!r.error&&ids.length)r=await sb.rpc('group_add',{g:g.id,members:ids})}}catch(er){r={error:er}}$('#gpGo').disabled=false;
-  if(r.error){msg(/too many/.test(r.error.message||'')?'That\'s more than Maxi allows right now.':'Couldn\'t save the group. Check your connection and try again.');return}
+  if(r.error){msg(isBad(r.error)?BADMSG('That name'):/too many/.test(r.error.message||'')?'That\'s more than Maxi allows right now.':'Couldn\'t save the group. Check your connection and try again.');return}
   $('#gpScrim').classList.remove('on');trk(g?'group_edit':'group_make',{n:ids.length});await ciLoad();if(!g&&r.data)thOpen('g:'+r.data);else renderCircles()};
 $('#gpLeave').onclick=()=>{const g=gpEd;if(!g)return;confirmBox('Leave “'+g.name+'”? You won\'t see what\'s shared in it anymore. Anything you already added stays in your planner.',async()=>{
   let r;try{r=await sb.rpc('group_leave',{g:g.id})}catch(er){r={error:er}}if(r.error){toast('Couldn\'t leave just now. Try again.');return}
@@ -4537,10 +4559,10 @@ function bubHTML(it){const p=it.payload||{},me=it.mine,sid=esc(it.id);let inner=
   return `<div class="bub${me?' me':''}">${bFrom(it)}<div class="bwrap">${inner}${rx.length?`<span class="rxs" aria-label="Reactions">${rx.map(r=>`<i>${RX[r]}</i>`).join('')}</span>`:''}<button type="button" class="rxo" data-ci="rxo" aria-label="React"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg></button><div class="rxbar" role="group" aria-label="Reactions">${bar}</div></div>${act?`<div class="bact">${act}</div>`:''}<span class="bt">${me?'Sent ':''}${esc(shWhen(it.created_at))}</span></div>`}
 document.addEventListener('click',e=>{if(!e.target.closest('.rxbar,.rxo'))$$('#cThread .bub.rxon').forEach(x=>x.classList.remove('rxon'))});
 const RX={heart:'❤️',up:'👍',down:'👎',bang:'‼️',check:'✅',no:'🚫'},RXN={heart:'heart',up:'thumbs up',down:'thumbs down',bang:'exclamation',check:'check',no:'no'};
-function renderThread(){const G=isG(CIR.th)?gOf(CIR.th):null,f=G?{first_name:'the group'}:CIR.list.find(x=>x.id===CIR.th);if(!f)return;const its=(CIR.items||[]).slice().reverse();let last='',h='';
+function renderThread(){const G=isG(CIR.th)?gOf(CIR.th):null,f=G?{first_name:'the group'}:CIR.list.find(x=>x.id===CIR.th);if(!f)return;const its=(CIR.items||[]).filter(x=>!mdHid.has(x.id)).slice().reverse();let last='',h='';
   for(const it of its){const d=dk(new Date(it.created_at));if(d!==last){last=d;const t=new Date(it.created_at);h+=`<span class="cday">${d===dk(new Date())?'Today':DOWL[t.getDay()]+', '+dShort(t)}</span>`}h+=bubHTML(it)}
   const sets=PLN.on&&(S.sets||[]).length,o=$('#cMsgs'),same=o&&CIR.thR===CIR.th,keep=same?o.scrollTop:0,atEnd=!same||o.scrollHeight-o.scrollTop-o.clientHeight<60;
-  $('#cThread').innerHTML=`<div class="card cthead"><button type="button" class="back" data-ci="thback" aria-label="Back to Circles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>${G?gAv(G)+`<div class="pci"><b>${esc(G.name)}</b><span class="ph">${esc(gWho(G))}</span></div><button type="button" class="btn" data-ci="gedit">Edit</button>`:`<span class="av">${avHTML(f)}</span><div class="pci"><b>${esc(profName(f)||f.handle)}${f.busy?BUSYT:''}</b><span class="ph">@${esc(f.handle)}</span></div>`}</div>
+  $('#cThread').innerHTML=`<div class="card cthead"><button type="button" class="back" data-ci="thback" aria-label="Back to Circles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>${G?gAv(G)+`<div class="pci"><b>${esc(G.name)}</b><span class="ph">${esc(gWho(G))}</span></div><button type="button" class="btn" data-ci="gedit">Edit</button>`:`<span class="av">${avHTML(f)}</span><div class="pci"><b>${esc(profName(f)||f.handle)}${f.busy?BUSYT:''}</b><span class="ph">@${esc(f.handle)}</span></div>${moreB(f.id)}`}</div>
   <div class="card cbub"><div class="cmsgs" id="cMsgs">${h||`<p class="cempty cnone">Nothing shared yet. Tap one of these to send ${esc(f.first_name||'them')} your plans.</p>`}</div>
   <div class="csug" aria-label="Send ${esc(f.first_name||'them')}"><span>Send ${esc(f.first_name||'them')}</span><button type="button" data-ci="sd">Today</button><button type="button" data-ci="sw">This week</button><button type="button" data-ci="sm">This month</button><button type="button" data-ci="se">An event</button>${sets?'<button type="button" data-ci="sp">A planner</button>':''}</div></div>`;
   CIR.thR=CIR.th;cFit();const m=$('#cMsgs');if(m)m.scrollTop=atEnd?m.scrollHeight:keep}
@@ -4555,9 +4577,10 @@ function sendShare(kind,title,payload,to,pre){$('#sfH').textContent=pre?'Share w
   const fr=CIR.list.filter(x=>x.rel==='friends');$('#sfSub').textContent=fr.length?'“'+sfJob.title+'” goes to their Circles. They choose whether to add it.':'Add friends in Circles first. Then you can send them events, weeks and planners.';
   $('#sfList').innerHTML=((CIR.groups||[]).map(g=>`<button type="button" data-sf="g:${esc(g.id)}">${gAv(g)}<span>${esc(g.name)}<small>${esc(gWho(g))}</small></span></button>`).join(''))+fr.map(p=>`<button type="button" data-sf="${esc(p.id)}"><span class="av">${avHTML(p)}</span><span>${esc(profName(p)||p.handle)}<small>@${esc(p.handle)}</small></span></button>`).join('');$('#sfScrim').classList.add('on')}
 async function sfSend(id){const j=sfJob;if(!j||!sb)return;const f=CIR.list.find(x=>x.id===id);$('#sfScrim').classList.remove('on');
-  if(j.pre){try{if(!(await j.pre(id)))return}catch(e){toast('Couldn\'t share that. Check your connection and try again.');return}}
+  if(badText(j.title)){toast(BADMSG('“'+j.title+'”')+' Rename it, then send it again.');return}
+  if(j.pre){try{if(!(await j.pre(id)))return}catch(e){toast(isBad(e)?BADMSG('Its name')+' Rename it, then share it again.':'Couldn\'t share that. Check your connection and try again.');return}}
   let r;try{r=isG(id)?await sb.rpc('group_send',{g:id.slice(2),k:j.kind,t:j.title,p:j.payload}):await sb.rpc('share_send',{other:id,k:j.kind,t:j.title,p:j.payload})}catch(e){r={error:e}}
-  if(r.error){toast('Couldn\'t send that. Check your connection and try again.');return}
+  if(r.error){toast(isBad(r.error)?BADMSG('Its name')+' Rename it, then send it again.':'Couldn\'t send that. Check your connection and try again.');return}
   trk('share_friend',{k:j.kind});toast('Sent to '+(isG(id)?(gOf(id)||{}).name||'the group':f?f.first_name||'@'+f.handle:'your friend'));if(CIR.th===id)thLoad()}
 $('#sfList').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b)sfSend(b.dataset.sf)});$('#sfNo').onclick=()=>$('#sfScrim').classList.remove('on');
 function shRangeOf(m,c){c=c||cur;const a=m==='week'?mon(c):m==='month'?new Date(c.getFullYear(),c.getMonth(),1):sod(c);const b=m==='week'?addD(a,7):m==='month'?new Date(a.getFullYear(),a.getMonth()+1,1):addD(a,1);return[a,b]}
@@ -4582,7 +4605,7 @@ function sePick(){const to=CIR.th,a=sod(new Date()),P0=PL;PL='';const os=occ(a,a
 /* receiving */
 let srIt=null,srPick=new Set();
 function srEvents(it){const p=it.payload||{};return it.kind==='event'?(p.ev?[p.ev]:[]):Array.isArray(p.events)?p.events:[]}
-function srOpen(it){srIt=it;srPick=new Set();const p=it.payload||{},ev=srEvents(it),f=it.g?((gOf(CIR.th)||{}).members||[]).find(m=>m.id===it.sender):CIR.list.find(x=>x.id===CIR.th),me=it.mine;$('#srRm').hidden=!!it.g&&!me;
+function srOpen(it){srIt=it;srPick=new Set();const p=it.payload||{},ev=srEvents(it),f=it.g?((gOf(CIR.th)||{}).members||[]).find(m=>m.id===it.sender):CIR.list.find(x=>x.id===CIR.th),me=it.mine;$('#srRm').hidden=!!it.g&&!me;srWho=me?null:f||{id:it.sender};$('#srRep').hidden=me||!!it.mine;
   $('#srFrom').textContent=me?'You sent this · '+shWhen(it.created_at):'From '+(f?profName(f)||'@'+f.handle:'a friend')+' · '+shWhen(it.created_at);$('#srH').textContent=it.title;
   const td=it.kind==='planner'?Object.entries(p.todos||{}).filter(([k,a])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(a)):[];
   $('#srSub').textContent=it.kind==='planner'?'A planner with '+ev.length+' event'+(ev.length===1?'':'s')+(td.length?' and its to-dos':'')+'.':it.kind==='days'?ev.length+' event'+(ev.length===1?'':'s')+'.':'';
@@ -4596,7 +4619,49 @@ function srOpen(it){srIt=it;srPick=new Set();const p=it.payload||{},ev=srEvents(
   if(p.live){const x=plOf(p.live),inIt=x&&x.sp;$('#srSub').textContent='A shared planner. When anyone in it makes a change, everyone sees it right away. It stays separate from your main planner.';
     $('#srList').innerHTML='';$('#srList').hidden=true;$('#srTo').closest('.fld').hidden=true;$('#srNmW').hidden=true;$('#srLabW').hidden=true;$('#srGo').hidden=me&&!inIt;$('#srGo').textContent=inIt?'Open planner':'Join planner'}
   $('#srScrim').classList.add('on')}
-let srLabs=[];
+let srLabs=[],srWho=null;
+$('#srRep').onclick=()=>{if(srIt&&srWho)mdOpen(srWho,srIt,'rep')};
+/* ---------- Circles safety: report and block (Dec 23 2026, for the App Store). Reports go to api/report.js (saved with report_make, emailed to the owner, reviewed on /stats). ---------- */
+const BADW=/\b(fuck|fucking|fucker|fuckers|motherfucker|shit|bitch|bitches|cunt|cunts|cock|cocks|pussy|asshole|whore|whores|slut|sluts|porn|nigger|niggers|nigga|niggas|faggot|faggots|fag|fags|retard|retarded|retards|kike|kikes|spic|spics|chink|chinks|wetback|tranny|trannies|dyke|dykes|rape|raped|rapist|nazi|nazis|hitler|kys|kill yourself|killyourself|heil|dildo|nudes)\b/;
+const BADSUB={0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a',$:'s'};
+function badText(t){return BADW.test(String(t||'').toLowerCase().replace(/[013457@$]/g,c=>BADSUB[c]))} // same list as bad_text() in Supabase
+const isBad=e=>/bad_text/.test(e&&(e.message||e.code)||'');
+const BADMSG=w=>w+' has a word that isn\'t allowed in Circles.';
+const mdHid=new Set((()=>{try{return JSON.parse(localStorage.getItem('maxi.hid')||'[]')}catch(e){return[]}})());
+const MDR=[['harassment','Bullying or harassment'],['hate','Hate'],['sexual','Sexual content'],['violence','Violence or threats'],['spam','Spam'],['impersonation','Pretending to be someone'],['other','Something else']];
+let md=null;
+function mdNm(){const w=md.who;return w.first_name||(w.handle?'@'+w.handle:'them')}
+function mdOpen(who,it,step){if(!who||!who.id||!sb)return;md={who,it:it||null,r:''};
+  $('#mdWho').innerHTML=`<span class="av">${avHTML(who)}</span><div class="pci"><b>${esc(profName(who)||who.handle||'Someone')}</b>${who.handle?`<span class="ph">@${esc(who.handle)}</span>`:''}</div>`;
+  $('#mdNote').value='';$('#mdAlso').checked=!it;$('#mdMsg').textContent='';mdStep(step||'menu');$('#mdScrim').classList.add('on')}
+function mdStep(s){md.step=s;const nm=mdNm();$('#md0').hidden=s!=='menu';$('#mdR').hidden=s!=='rep';$('#mdB').hidden=s!=='blk';$('#mdH').hidden=s==='menu';$('#mdGo').hidden=s==='menu';
+  $('#mdH').textContent=s==='rep'?(md.it?'Report what '+nm+' shared':'Report '+nm):'Block '+nm+'?';
+  $('#mdRSub').textContent=(md.it?'Maxi gets a copy of “'+md.it.title+'” and hides it for you. ':'')+'Maxi looks at every report within a day. '+nm+' isn\'t told who reported it.';
+  $('#mdB').textContent=nm+' won\'t be able to find you, add you or send you anything, and what they share in your groups is hidden from you. They\'re taken out of your friends and the shared planners between you. They aren\'t told, and you can unblock them at the bottom of Circles.';
+  $('#mdRs').innerHTML=MDR.map(([k,t])=>`<button type="button" data-mdr="${k}" aria-pressed="${md.r===k}">${t}</button>`).join('');
+  $('#mdGo').textContent=s==='rep'?'Send report':'Block';$('#mdGo').className='btn '+(s==='rep'?'pri':'cdanger')}
+$('#md0').onclick=e=>{const b=e.target.closest('[data-md]');if(b)mdStep(b.dataset.md)};
+$('#mdRs').onclick=e=>{const b=e.target.closest('[data-mdr]');if(!b)return;md.r=b.dataset.mdr;$$('#mdRs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#mdMsg').textContent=''};
+$('#mdNo').onclick=()=>$('#mdScrim').classList.remove('on');
+async function mdBlock(id){const r=await sb.rpc('circle_block',{other:id});if(r.error)throw r.error;trk('block');
+  CIR.tabs=(CIR.tabs||[]).filter(x=>x!==id);if(CIR.th===id){CIR.th=null;CIR.items=[]}if(CIR.res&&CIR.res.id===id){CIR.res=null;CIR.msg=''}
+  CIR.list=CIR.list.filter(x=>x.id!==id);await ciLoad()}
+async function mdReport(){const it=md.it,a={target:md.who.id,sid:it&&!it.g?it.id:null,gsid:it&&it.g?it.id:null,reason:md.r,note:$('#mdNote').value.trim().slice(0,500)||null};
+  let ok=false;try{const{data}=await sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;
+    const r=await fetch(API+'/api/report',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify(a)});
+    const j=await r.json().catch(()=>({}));if(j.error==='limit')throw new Error('too many');ok=r.ok}catch(e){if(/too many/.test(e.message||''))throw e}
+  if(!ok){const r=await sb.rpc('report_make',a);if(r.error)throw r.error} // if the website can't be reached, save it straight to Supabase (no email)
+  trk('report',{reason:md.r,item:!!it})}
+$('#mdForm').onsubmit=async e=>{e.preventDefault();if(!md||$('#mdGo').disabled)return;const nm=mdNm(),msg=t=>{$('#mdMsg').textContent=t};
+  if(md.step==='rep'&&!md.r){msg('Pick what\'s wrong first.');return}
+  $('#mdGo').disabled=true;msg(md.step==='rep'?'Sending…':'Blocking…');
+  try{let t;if(md.step==='rep'){await mdReport();if(md.it){mdHid.add(md.it.id);try{localStorage.setItem('maxi.hid',JSON.stringify([...mdHid].slice(-500)))}catch(er){}}
+      if($('#mdAlso').checked){await mdBlock(md.who.id);t='Thanks for telling us. Maxi will look at it, and '+nm+' is blocked.'}else t='Thanks for telling us. Maxi will look at it within a day.'}
+    else{await mdBlock(md.who.id);t=nm+' is blocked.'}
+    $('#mdScrim').classList.remove('on');if(md.it)$('#srScrim').classList.remove('on');$('#gpScrim').classList.remove('on');
+    if(view==='circles')renderCircles();toast(t)}
+  catch(er){msg(/too many/.test(er.message||'')?'You\'ve sent a lot of reports today. Try again tomorrow, or use Send feedback in Settings.':'That didn\'t go through. Check your connection and try again.')}
+  finally{$('#mdGo').disabled=false}};
 function srLabDraw(){$('#srLabs').innerHTML=srLabs.map((l,i)=>`<button type="button" data-srl="${i}" aria-pressed="${srPick.has(i)}"><i class="pldot" style="--pc:${esc(l.color)}"></i>${esc(l.name)}</button>`).join('')}
 function srTo(){$('#srNmW').hidden=$('#srTo').value!=='new'}
 $('#srTo').onchange=srTo;$('#srLabs').addEventListener('click',e=>{const b=e.target.closest('[data-srl]');if(!b)return;const i=+b.dataset.srl;srPick.has(i)?srPick.delete(i):srPick.add(i);srLabDraw()});
@@ -4688,7 +4753,7 @@ function spGone(id){const x=plOf(id);if(!x||!x.sp)return;spDrop(id);save();rende
 async function spAll(){if(!sb||!CIR.on||!PLN.on)return;let r;try{r=await sb.rpc('splan_mine')}catch(e){return}if(r.error||!Array.isArray(r.data))return;
   const ids=new Set(r.data.map(x=>x.id));SETS().filter(x=>x.sp&&!ids.has(x.id)).forEach(x=>spGone(x.id));
   for(const R of r.data){const b=spBase(R.id),x=plOf(R.id);if(!x||!x.sp||!b||b.rev!==R.rev||!SP[R.id])await spPull(R.id)}}
-async function spMake(x){const id=x.id;if(x.sp)return;spStamp(id);const d=spDoc(id);const r=await sb.rpc('splan_make',{sid:id,n:x.name,c:x.color,d});if(r.error)throw r.error;x.sp=true;spSetBase(id,r.data.rev,d,x.name,x.color);spMeta(id,r.data);save()}
+async function spMake(x){const id=x.id;if(x.sp)return;if(badText(x.name))throw new Error('bad_text');spStamp(id);const d=spDoc(id);const r=await sb.rpc('splan_make',{sid:id,n:x.name,c:x.color,d});if(r.error)throw r.error;x.sp=true;spSetBase(id,r.data.rev,d,x.name,x.color);spMeta(id,r.data);save()}
 async function spShare(id,to){const x=plOf(id);if(!x)return;
   const pre=async fid=>{await spMake(x);
     const r2=isG(fid)?await sb.rpc('splan_invite_group',{sid:id,g:fid.slice(2)}):await sb.rpc('splan_invite',{sid:id,other:fid});if(r2.error)throw r2.error;sfJob.payload.img=await plSnap(id);sfJob.payload.n=plCount(id);sfJob.payload.name=x.name;sfJob.payload.color=x.color;

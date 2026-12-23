@@ -55,7 +55,7 @@ Order (Dec 15 2026, owner): friends, then one-on-one sharing with separate plann
 - **Shared plans:** a group event or study session appears on everyone's calendar; a group to-do list (who's bringing what, project tasks with a person assigned).
 - **Focus together:** start a group Pomodoro so friends study or work "in the same room" from different places, with a live timer everyone sees.
 - **Streaks** (owner's request): a **solo streak** for days in a row you studied or focused (a Pomodoro or a study/focus session counts), shown on your profile if you choose, and **group streaks** that a whole group keeps alive together (for example, every member focuses at least once that day, or the group hits a weekly hours goal). Gentle, not guilt-trippy: a "freeze" day or two per month so one bad shift week doesn't wipe it out, and a nudge like "2 of 4 have focused today, keep the streak going". Friends can cheer each other on.
-- **Privacy first:** each person chooses what friends see (nothing, Busy/Free only, or event names per label). The "what do you use maxi for" answer is never shown to others. Blocking and reporting are needed before launch (App Store rule for social features).
+- **Privacy first:** each person chooses what friends see (nothing, Busy/Free only, or event names per label). The "what do you use maxi for" answer is never shown to others. Blocking, reporting and a word filter are built (Dec 23 2026).
 - Later: share a whole planner with a group (see Separate planners), a group chat or comments on shared events.
 
 ## 4. Money page upgrades

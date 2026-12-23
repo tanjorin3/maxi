@@ -4810,7 +4810,7 @@ function evCopyTo(e,T){const from=e.pl||'';if(T===from)return;const old=JSON.str
   const l=S.labels.find(x=>x.id===e.label);let lid='';
   if(l){let x=S.labels.find(y=>(y.pl||'')===T&&y.name.toLowerCase()===l.name.toLowerCase());if(!x){x={id:uid(),name:l.name,color:l.color,rate:T?0:l.rate||0,track:T?false:!!l.track,...(T?{pl:T}:{})};S.labels.push(x)}lid=x.id}
   const c=JSON.parse(JSON.stringify(e));['cal','uid','goal','proj','xo','tdone','pl','by'].forEach(k=>delete c[k]);if(c.src==='ics'||c.src==='canvas')delete c.src;
-  Object.assign(c,{id:uid(),label:lid},T?{pl:T}:{});S.events.push(c);save();render();trk('event_copy',{to:T?'set':'main'});
+  Object.assign(c,{id:uid(),label:lid,of:e.of||e.id},T?{pl:T}:{});S.events.push(c);save();render();trk('event_copy',{to:T?'set':'main'});
   const nm=T?(plOf(T)||{}).name||'that planner':'your main planner';
   toast('Copied to '+nm,()=>{const o=JSON.parse(old);S.events=o.events;S.labels=o.labels;save();render()})}
 $('#eCopy').onclick=()=>{const e=editing;if(!e)return;const from=e.pl||'';const opts=[['','Main planner','var(--cover)'],...SETS().map(x=>[x.id,x.name,x.color])].filter(o=>o[0]!==from);
@@ -4865,11 +4865,21 @@ function hap(){if(NATIVE&&NP.Haptics)NP.Haptics.impact({style:'LIGHT'}).catch(()
 async function natShare(blob,name){try{const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
   const w=await NP.Filesystem.writeFile({path:name,data:b64,directory:'CACHE'});await NP.Share.share({files:[w.uri]})}
   catch(e){if(!/cancel/i.test(String(e&&e.message||e)))toast('Couldn\'t open sharing. Try again.')}}
+// The same thing in two planners (copied with Copy to…, or into a shared planner) counts once: another planner's event at the same start with the same
+// title, or linked by `of` (the event it was copied from). Keeps the crossed-off one, else the main planner's; ids lists every copy.
+// Copies moved to another time still show, and so do two events in one planner.
+function oneEach(l){const out=[],at=new Map(),nm=e=>String(e.title||'').trim().replace(/\s+/g,' ').toLowerCase(),pl=e=>e.pl||'';
+  for(const o of l){o.ids=[o.ev.id];const same=at.get(+o.s)||[];at.set(+o.s,same);
+    const i=same.findIndex(k=>!k.pls.includes(pl(o.ev))&&((k.o.ev.of||k.o.ev.id)===(o.ev.of||o.ev.id)||nm(k.o.ev)===nm(o.ev)));
+    if(i<0){const k={o,pls:[pl(o.ev)],i:out.length};same.push(k);out.push(o);continue}
+    const k=same[i],ids=[...k.o.ids,o.ev.id],better=isX(o)!==isX(k.o)?isX(o):!pl(o.ev)&&!!pl(k.o.ev);
+    k.pls.push(pl(o.ev));if(better){k.o=o;out[k.i]=o}k.o.ids=ids}
+  return out}
 // every planner's events (occ() only gives the planner you're in), skipping hidden labels
 function allOcc(a,b){const out=[];for(const e of S.events){if(S.hidden.includes(e.label))continue;const s0=pd(e.start),e0=pd(e.end||e.start),dur=e0-s0;
   const push=s=>{const en=new Date(+s+dur);if(e.due?s>=a&&s<b:s<b&&en>a)out.push({ev:e,s,e:en})};
   if(e.repeat){const sk=e.repeat.skip;for(const s of reps(e.repeat,s0,new Date(a-dur),b))if(!sk||!sk.includes(dk(s)))push(s)}else push(s0)}
-  return out.sort((x,y)=>x.s-y.s)}
+  return oneEach(out.sort((x,y)=>x.s-y.s))}
 const REM_EV=[[-1,'No event reminders'],[0,'Events: when they start'],[5,'Events: 5 min before'],[10,'Events: 10 min before'],[15,'Events: 15 min before'],[30,'Events: 30 min before'],[60,'Events: 1 hour before']],
   REM_DUE=[['off','No due-date reminders'],['m8','Due items: 8 AM that day'],['e19','Due items: 7 PM the day before']];
 const remOn=()=>(S.settings.remEv!=null&&S.settings.remEv>=0)||(!!S.settings.remDue&&S.settings.remDue!=='off');
@@ -4913,7 +4923,7 @@ const widWhen=o=>o.ev.allday?+addD(sod(o.s),1)-6e4:+o.s; // an all-day item coun
 function widAhead(){return allOcc(sod(new Date()),addD(sod(new Date()),180)).filter(o=>widWhen(o)>Date.now()&&!isX(o))}
 const isStudy=o=>o.ev.goal||o.ev.proj||/study|focus/i.test(lab(o.ev.label).name||'')||/^study\b|\b(review|prep|practice)\b/i.test(o.ev.title||'');
 const isExam=o=>EXAMY.test(o.ev.title||'')&&!isStudy(o);
-function widExams(){const a=widAhead(),id=widPick().cd;return[...a.filter(o=>o.ev.id===id).slice(0,3),...a.filter(isExam).slice(0,5)]
+function widExams(){const a=widAhead(),id=widPick().cd;return[...a.filter(o=>o.ids.includes(id)).slice(0,3),...a.filter(isExam).slice(0,5)]
   .map(o=>({t:String(o.ev.title||'').slice(0,60),s:widWhen(o),c:lab(o.ev.label).color||'#888888',w:EXAMY.test(o.ev.title||'')?'Exam':o.ev.due?'Due':'Event'}))}
 function widStreak(t0){const h=FOC.on&&habs().find(h=>h.id===widPick().st);
   if(h){const cur=habStreak(h),dn=habDone(h,dk(t0));return{cur,last:cur?dk(dn?t0:addD(t0,-1)):null,n:String(h.name||'').slice(0,40),h:1}}
@@ -4923,8 +4933,8 @@ function widExtra(t0){const k=dk(t0),rows=todoRows(k,S.days);
     th:widTheme(widLook())}}
 // Settings row: which exam, assignment or event to count down to, and which streak to show
 function widRow(){const r=$('#widRow');if(!r||r.contains(document.activeElement))return;r.hidden=false;const p=widPick(),a=widAhead(),seen=new Set(),nx=a.find(isExam);
-  const big=a.filter(o=>(o.ev.id===p.cd||(o.ev.due&&!o.ev.sub||isExam(o))&&!isStudy(o))&&!seen.has(o.ev.id)&&seen.add(o.ev.id)).slice(0,40);
-  $('#widCd').innerHTML=`<option value="">Countdown: next exam${nx?' ('+esc(String(nx.ev.title).slice(0,30))+')':''}</option>`+big.map(o=>`<option value="${esc(o.ev.id)}"${o.ev.id===p.cd?' selected':''}>${esc(String(o.ev.title||'').slice(0,40))} · ${MON[o.s.getMonth()].slice(0,3)} ${o.s.getDate()}</option>`).join('');
+  const big=a.filter(o=>(o.ids.includes(p.cd)||(o.ev.due&&!o.ev.sub||isExam(o))&&!isStudy(o))&&!seen.has(o.ev.id)&&seen.add(o.ev.id)).slice(0,40);
+  $('#widCd').innerHTML=`<option value="">Countdown: next exam${nx?' ('+esc(String(nx.ev.title).slice(0,30))+')':''}</option>`+big.map(o=>`<option value="${esc(o.ev.id)}"${o.ids.includes(p.cd)?' selected':''}>${esc(String(o.ev.title||'').slice(0,40))} · ${MON[o.s.getMonth()].slice(0,3)} ${o.s.getDate()}</option>`).join('');
   const hs=FOC.on?habs():[];
   $('#widSt').innerHTML=`<option value="">Streak: ${focMode()==='focus'?'focus':'study'} days</option>`+hs.map(h=>`<option value="${esc(h.id)}"${h.id===p.st?' selected':''}>Streak: ${esc(h.name)}</option>`).join('')}
 function widSync(){if(!NP.MaxiWidget)return;try{const t0=sod(new Date()),days=[];

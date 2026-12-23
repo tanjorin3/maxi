@@ -143,6 +143,7 @@ In Supabase, `planner_docs` has one row per user and key: `state` holds the JSON
 - Weeks start on **Sunday** by default (there's a setting for Monday).
 - Long dates look like "Monday | Dec. 7th", and today looks like "Today | Dec. 6th".
 - Touch targets are at least 40px, and inputs use a 16px font so iPad doesn't zoom in.
+- No zooming (Dec 23 2026, owner got stuck zoomed in while adding shifts): the viewport tag has `maximum-scale=1,user-scalable=no`, `html` has `touch-action:pan-x pan-y`, and `gesturestart` is prevented. Every text field, date box and dropdown must be 16px or larger; the shift review boxes at 15px were what made iOS zoom.
 
 ## Owner's preferences
 

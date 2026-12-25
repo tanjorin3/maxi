@@ -97,14 +97,26 @@ exception when others then return null;
 end $$;
 create or replace function public.push_react_icon(r text) returns text language sql immutable set search_path to '' as $$
   select case r when 'heart' then '❤️' when 'up' then '👍' when 'down' then '👎' when 'bang' then '‼️' when 'check' then '✅' when 'no' then '🚫' end $$;
+-- "the Week of Dec 20th", "Friday, Dec 25th" or "December 2026"
+create or replace function public.push_days(t text, p jsonb) returns text language plpgsql stable set search_path to '' as $$
+declare d date;
+begin
+  d := left(p->>'from',10)::date;
+  if d is null then return t; end if;
+  if t like 'Week of %' then return 'the Week of ' || to_char(d,'Mon FMDDth'); end if;
+  if p->>'from' = p->>'to' then return to_char(d,'FMDay, Mon FMDDth'); end if;
+  return t;
+exception when others then return t;
+end $$;
+-- Owner's format for one-on-one: "tilla (@tilla) sent you a message", then what it is. Planner invites keep their own line.
 create or replace function public.push_t_shares() returns trigger language plpgsql security definer set search_path to '' as $$
-declare w text := public.push_thing(new.kind,new.payload); n text; who uuid; r text;
+declare w text := public.push_thing(new.kind,new.payload); n text; h text; who uuid; r text;
 begin
   if tg_op='INSERT' then
-    n := public.push_name(new.sender);
+    n := public.push_name(new.sender); select handle into h from public.profiles where id=new.sender;
     perform public.push_add(new.receiver,new.sender,case when new.payload ? 'live' then 'planners' else 'shared' end,null,
-      n || case when new.payload ? 'live' then ' invited you to a planner' when w='event' then ' sent you an event' when w='planner' then ' sent you a planner' else ' sent you their '||w end,
-      case when w='event' then public.push_ev(new.payload->'ev') else new.title end, jsonb_build_object('go','thread','id',new.sender));
+      n || case when new.payload ? 'live' then ' invited you to a planner' else coalesce(' (@'||h||')','')||' sent you a message' end,
+      case when w='event' then public.push_ev(new.payload->'ev') when new.kind='days' then public.push_days(new.title,new.payload) else new.title end, jsonb_build_object('go','thread','id',new.sender));
   elsif new.reacts is distinct from old.reacts then
     who := new.receiver; r := new.reacts->>who::text;
     if r is not null and r is distinct from old.reacts->>who::text then

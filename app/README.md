@@ -54,7 +54,5 @@ Full answers are in the "Maxi App Store listing" doc (Dec 23 2026). Linked to th
 - **Encryption question:** `ITSAppUsesNonExemptEncryption` is false (only standard HTTPS), so no export paperwork.
 
 ## Later ideas
-
-- Push notifications from Circles (a friend shared something) need an APNs key from the developer account and a server sender.
 - Opening `maxicalendar.com/?join=…` invite links straight in the app needs Universal Links (an `apple-app-site-association` file on the site plus the Associated Domains capability).
 - Sign in with Apple inside the app (native sheet) once the Supabase Apple provider is set up.

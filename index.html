@@ -319,8 +319,8 @@ label[for=eEnd]{position:relative}.enxt{position:absolute;right:2px;top:0;font-s
 @media(prefers-reduced-motion:reduce){.tgl i,.tgl i::after{transition:none}}
 #v-notifs .prow{flex-wrap:nowrap}#v-notifs .ntmain{border-bottom:0}#v-notifs .prow>div:first-child{min-width:0;flex:1}
 .ntset{display:flex;align-items:center;gap:12px;flex:none}
-.phone #v-notifs #ntCats .prow{flex-wrap:wrap;position:relative;gap:8px;padding-right:64px}
-.phone #ntCats .prow>div:first-child{flex-basis:100%}.phone #ntCats .tgl{position:absolute;right:0;top:12px}
+.phone #v-notifs :is(#ntCats,#ntCirc) .prow{flex-wrap:wrap;position:relative;gap:8px;padding-right:64px}
+.phone :is(#ntCats,#ntCirc) .prow>div:first-child{flex-basis:100%}.phone :is(#ntCats,#ntCirc) .tgl{position:absolute;right:0;top:12px}
 .phone #ntBack{display:none}
 .sw{width:28px;height:28px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);padding:0}
 .sw.on{box-shadow:0 0 0 2px var(--ink)}
@@ -1608,6 +1608,14 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
           <div class="prow"><div><b>Focus timer</b><small>A live countdown on your Lock Screen, and an alert when time's up. It matches your widget look.</small></div><div class="ntset"><label class="tgl"><input type="checkbox" role="switch" data-nt="tm" aria-label="Focus timer notifications"><i></i></label></div></div>
           <div class="prow"><div><b id="ntRsN">Sunday Reset</b><small>A friendly nudge to set up your week, on the day your week starts</small></div><div class="ntset"><select id="ntRsH" aria-label="Weekly reset time"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="rs" aria-label="Weekly reset notification"><i></i></label></div></div>
         </div>
+        <div class="card" id="ntCirc" hidden>
+          <h2>Circles</h2>
+          <div class="prow"><div><b>Friends</b><small>Friend requests, and when someone accepts yours</small></div><div class="ntset"><label class="tgl"><input type="checkbox" role="switch" data-ntc="friends" aria-label="Friends notifications"><i></i></label></div></div>
+          <div class="prow"><div><b>Shared with you</b><small>When a friend sends you an event, day, week or month</small></div><div class="ntset"><label class="tgl"><input type="checkbox" role="switch" data-ntc="shared" aria-label="Shared with you notifications"><i></i></label></div></div>
+          <div class="prow"><div><b>Shared planners</b><small>Invites, new members and changes people make</small></div><div class="ntset"><label class="tgl"><input type="checkbox" role="switch" data-ntc="planners" aria-label="Shared planners notifications"><i></i></label></div></div>
+          <div class="prow"><div><b>Groups</b><small>When you're added to one, and what people share there</small></div><div class="ntset"><label class="tgl"><input type="checkbox" role="switch" data-ntc="groups" aria-label="Groups notifications"><i></i></label></div></div>
+          <div class="prow"><div><b>Reactions</b><small>When someone reacts to something you shared</small></div><div class="ntset"><label class="tgl"><input type="checkbox" role="switch" data-ntc="reactions" aria-label="Reactions notifications"><i></i></label></div></div>
+        </div>
         </div>
       </section>
       <section class="view" id="v-privacy">
@@ -1650,6 +1658,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 <li><b>Anthropic (Claude)</b> reads a screenshot when you use Snap shifts while signed in. The image goes to Claude, the shifts come back, and Maxi doesn't store the image. Under Anthropic's terms for apps like Maxi, it isn't used to train their models.</li>
 <li><b>Resend</b> sends sign-up and password emails, and passes your feedback to us by email.</li>
 <li><b>Apple and Google</b> confirm who you are when you choose “Continue with Apple” or “Continue with Google”. They see that you signed in to Maxi.</li>
+<li><b>Apple (notifications):</b> if you turn on Circles notifications in the iPhone or iPad app, Maxi keeps an address for that device and which kinds you picked, and sends each notification (like “Maya sent you an event” and its title and time) through Apple. The text is erased from our server once it's handed to be sent (within two days at the latest), and the address is removed when you turn notifications off, sign out or delete your account.</li>
 <li><b>Calendars you link:</b> if you add a Canvas, Google Calendar, Apple Calendar or other calendar link, Maxi's server fetches that calendar for you. The link is saved in your planner, not on the server.</li>
 <li><b>jsDelivr and Google Fonts</b> deliver code and fonts to your browser. They see your IP address, like any website you load.</li>
 </ul>
@@ -1666,7 +1675,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 <h4>Cookies and storage on your device</h4>
 <p>Maxi doesn't use advertising or tracking cookies. It saves your planner, your sign-in and your settings in your browser's own storage on your device, so Maxi works quickly and offline. The usage counts use a random code saved the same way. Signing out clears your planner from that device.</p>
 <h4>The iPhone and iPad app</h4>
-<p>The Maxi app for iPhone and iPad is the same Maxi with the same account, rules and choices. If you turn on notifications, they're scheduled on your device by iOS, and the widgets and Lock Screen timer read a short summary of your next few days, or the timer you started, that the app keeps on your device. Neither sends anything extra to Maxi or anyone else. You can turn notifications off in Maxi's Settings or in your device's Settings app.</p>
+<p>The Maxi app for iPhone and iPad is the same Maxi with the same account, rules and choices. If you turn on notifications, they're scheduled on your device by iOS, and the widgets and Lock Screen timer read a short summary of your next few days, or the timer you started, that the app keeps on your device. None of these send anything extra to Maxi or anyone else (Circles notifications do, see Apple below). You can turn notifications off in Maxi's Settings or in your device's Settings app.</p>
 <h4>How long we keep things</h4>
 <ul>
 <li>Your account, profile, planner and what you share: until you delete them or your account.</li>
@@ -4089,7 +4098,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.24';
+const APP_V='2026.12.24b';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4265,7 +4274,7 @@ $('#tosForm').onsubmit=async e=>{e.preventDefault();if(!$('#tosAgree').checked)r
   trk('terms_ok');$('#tosScrim').classList.remove('on')};
 $('#tosNo').onclick=async()=>{trk('terms_no');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
   ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.replace('/')};
-$('#signOut').onclick=()=>confirmBox('Sign out of Maxi on this device?',async()=>{trk('sign_out');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
+$('#signOut').onclick=()=>confirmBox('Sign out of Maxi on this device?',async()=>{trk('sign_out');trkFlush();if(NATIVE)await psOff();try{await sb.auth.signOut({scope:'local'})}catch(e){}
   ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()});
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
@@ -5017,10 +5026,11 @@ function ntRender(){$('#title').textContent='Notifications';if($('#v-notifs').co
   $('#ntSys').hidden=!den;$('#ntSys').textContent=`Open ${dev} settings`;$('#ntCats').hidden=!on||den;
   const v={all:on&&!den,ev:evOn(),due:dueOn(),tm:tmOn(),rs:rsH()>=0};$$('[data-nt]').forEach(b=>b.checked=v[b.dataset.nt]);
   const op=(id,l,val,show)=>{const e=$(id);e.hidden=!show;e.innerHTML=l.map(([a,t])=>`<option value="${a}"${a===val?' selected':''}>${t}</option>`).join('')};
+  $('#ntCirc').hidden=!on||den||!CIR.on||!psTok;$$('[data-ntc]').forEach(b=>b.checked=psCats().includes(b.dataset.ntc));
   op('#remEv',REM_EV,evOn()?st.remEv:15,v.ev);op('#remDue',REM_DUE,dueOn()?st.remDue:'m8',v.due);
   op('#ntRsH',Array.from({length:16},(_,i)=>i+7).map(h=>[h,(h%12||12)+(h<12?' AM':' PM')]),rsH()>=0?rsH():10,v.rs);$('#ntRsN').textContent=rsDay()+' Reset'}
 async function remAllow(){const LN=NP.LocalNotifications;if(!LN)return false;try{let p=await LN.checkPermissions();if(p.display!=='granted'&&p.display!=='denied')p=await LN.requestPermissions();ntPerm=p.display;return p.display==='granted'}catch(e){return false}}
-function ntDone(){remLast='';remSync();tmSync();remRow();if(view==='notifs')ntRender()}
+function ntDone(){remLast='';remSync();tmSync();psSync();remRow();if(view==='notifs')ntRender()}
 // turning everything on: nothing picked yet (or it was all off) starts with the usual ones
 async function ntAll(on,ask){ntPut('maxi.remAsk','1');ntPut('maxi.notif',on?'1':'0');
   if(on){const st=S.settings;if(!evOn()&&!dueOn()){st.remEv=15;st.remDue='m8';save()}await remAllow()}
@@ -5028,16 +5038,31 @@ async function ntAll(on,ask){ntPut('maxi.remAsk','1');ntPut('maxi.notif',on?'1':
 async function ntCheck(){const LN=NP.LocalNotifications;if(!LN)return;try{ntPerm=(await LN.checkPermissions()).display}catch(e){return}
   // from before the switch existed: on where it was asked and allowed; elsewhere (a second device, a reinstall) remAsk() asks
   if(ntGet('maxi.notif')==null&&!S.sample){const none=S.settings.remEv===-1&&!dueOn();if(ntGet('maxi.remAsk')||none){ntPut('maxi.notif',ntPerm==='granted'&&!none?'1':'0');remLast='';remSync();tmSync()}}
-  remRow();if(view==='notifs')ntRender()}
+  psSync();remRow();if(view==='notifs')ntRender()}
+/* Circles notifications come from our server through Apple (supabase/push.sql, api/push.js). This tells the server which device to send to and which
+   kinds are on (S.settings.ntC, synced; reactions start off). The switches only show once Apple has given this device an address (psTok). */
+var psTok='',psReg=false,psLast='',psBusy=false;
+const psCats=()=>['friends','shared','planners','groups','reactions'].filter(k=>(S.settings.ntC||{})[k]??(k!=='reactions'));
+async function psOff(){const t=ntGet('maxi.push');if(!t||!sb)return;try{const r=await Promise.race([sb.rpc('push_off',{t}),new Promise(ok=>setTimeout(()=>ok({error:1}),3000))]);if(!r.error)localStorage.removeItem('maxi.push')}catch(e){}psLast=''}
+async function psSync(){const PN=NP.PushNotifications;if(!PN||!sb||!dbUser||!CIR.on||psBusy)return;psBusy=true;
+  try{if(!ntOn()||ntPerm!=='granted'){if(ntPerm)await psOff()}
+    else if(!psTok){if(!psReg){psReg=true;PN.register().catch(()=>{psReg=false})}}
+    else{const c=psCats(),sig=JSON.stringify([dbUser,psTok,c]);if(sig!==psLast){const r=await sb.rpc('push_set',{t:psTok,c});if(!r.error){psLast=sig;ntPut('maxi.push',psTok)}}}}catch(e){}
+  psBusy=false}
+async function openPush(x){for(let i=0;i<48&&!CIR.on;i++)await new Promise(ok=>setTimeout(ok,250));
+  if(!CIR.on||!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(s=>s.classList.remove('on'));const id=String(x.id||'');
+  if(x.go==='planner'&&plOf(id)){plSet(id);return}
+  await ciLoad();go('circles');if(x.go==='thread'&&(isG(id)?gOf(id):CIR.list.some(p=>p.id===id&&p.rel==='friends')))thOpen(id)}
 var natT=null;function natTick(){if(!NATIVE)return;clearTimeout(natT);natT=setTimeout(()=>{sbSync();remSync();widSync();ntCheck();widRow();remAsk()},700)}
 // ask once on each device, after the planner is showing
 function remAsk(){if(ntGet('maxi.remAsk')||ntGet('maxi.notif')!=null||(S.settings.remEv===-1&&!dueOn())||$('#app').inert||!$('#home').hidden||!$('#auth').hidden||document.querySelector('.scrim.on')||document.getElementById('splash'))return;
   ntPut('maxi.remAsk','1');$('#remScrim').classList.add('on')}
 if(NATIVE){
-  const cat=(k,o)=>{Object.assign(S.settings,o);save();ntDone();trk('notif_set',{k,v:String(Object.values(o)[0])})};
+  const cat=(k,o)=>{Object.assign(S.settings,o);save();ntDone();trk('notif_set',{k,v:o.ntC?(o.ntC[k.slice(2)]?'1':'0'):String(Object.values(o)[0])})};
   $('#remEv').onchange=e=>{const v=+e.target.value;e.target.blur();cat('ev',{remEv:v})};$('#remDue').onchange=e=>{const v=e.target.value;e.target.blur();cat('due',{remDue:v})};$('#ntRsH').onchange=e=>{const v=+e.target.value;e.target.blur();cat('rs',{ntRs:v})};
   $('#v-notifs').addEventListener('change',e=>{const k=e.target.dataset.nt,on=e.target.checked;if(!k)return;hap();
     if(k==='all')ntAll(on);else cat(k,k==='ev'?{remEv:on?15:-1}:k==='due'?{remDue:on?'m8':'off'}:k==='tm'?{ntTm:on?1:0}:{ntRs:on?10:-1})});
+  $('#ntCirc').addEventListener('change',e=>{const k=e.target.dataset.ntc;if(!k)return;hap();cat('c_'+k,{ntC:{...(S.settings.ntC||{}),[k]:e.target.checked}})});
   $('#ntSys').onclick=()=>{if(NP.MaxiWidget)NP.MaxiWidget.openSettings().catch(()=>{})};
   $('#widCd').onchange=()=>{widSet('cd',$('#widCd').value);trk('widget_pick',{k:'countdown',auto:$('#widCd').value?0:1})};$('#widSt').onchange=()=>{widSet('st',$('#widSt').value);trk('widget_pick',{k:'streak',auto:$('#widSt').value?0:1})};
   $('#remYes').onclick=async()=>{$('#remScrim').classList.remove('on');await ntAll(true,1);toast(ntPerm==='granted'?'Notifications are on. Pick which ones in Settings.':'Notifications are off for now. You can turn them on in Settings.')};
@@ -5046,6 +5071,8 @@ if(NATIVE){
   const openDay=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k||''))k=dk(new Date());if(!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));cur=pd(k);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);go('day')};
   const openGo=g=>{if(!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));if(g==='week'){cur=sod(new Date());miniM=new Date(cur.getFullYear(),cur.getMonth(),1);go('week')}else go(PH?'timer':'study')};
   if(NP.LocalNotifications)NP.LocalNotifications.addListener('localNotificationActionPerformed',a=>{const x=a.notification&&a.notification.extra||{};x.go?openGo(x.go):openDay(x.day)});
+  if(NP.PushNotifications){NP.PushNotifications.addListener('registration',t=>{psTok=String(t&&t.value||'').toLowerCase();psSync();if(view==='notifs')ntRender()});NP.PushNotifications.addListener('registrationError',()=>{});
+    NP.PushNotifications.addListener('pushNotificationActionPerformed',a=>openPush(a.notification&&a.notification.data||{}))}
   if(NP.App)NP.App.addListener('appUrlOpen',d=>{const m=String(d&&d.url||'').match(/^maxi:\/\/day\/?(\d{4}-\d{2}-\d{2})?/);if(m)openDay(m[1]);else if(/^maxi:\/\/timer/.test(d&&d.url||''))openGo('timer')}); // from the widget or the Lock Screen timer
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){remLast='';widLast='';natTick()}});
   setInterval(()=>{if(!document.hidden)natTick()},15*6e4);setTimeout(natTick,4000);tmRestore();

@@ -41,7 +41,7 @@ Steps, one screen each, with Skip on every step:
 5. **Place your focus time:** open the time picker for exams, assignments or projects due soon.
 6. **Done:** a small summary card that can be shared as a picture ("My week: 3 shifts, 2 exams, 14 free hours").
 
-Notes: the reminder needs notifications (web push works once maxi is added to the Home Screen on iPhone/iPad; otherwise a banner the first time maxi opens on Sunday). Keep a history of past resets so people can see their weeks over time.
+Notes: the reminder is built in the app (Dec 24 2026, Settings > Notifications, opens the week view; Monday Reset if the week starts Monday). The guided steps aren't built yet. Keep a history of past resets so people can see their weeks over time.
 
 ## 3. Circles (friends and groups)
 

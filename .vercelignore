@@ -2,3 +2,4 @@
 app/
 .github/
 codemagic.yaml
+supabase/

@@ -577,6 +577,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .caled .row{justify-content:flex-start}
 .calempty{color:var(--soft);font-size:14px;margin:0}
 .calrm{display:grid;gap:8px}
+.bkm{width:min(500px,100%);display:flex;flex-direction:column}
+.bklist{overflow:auto;min-height:0;flex:1 1 auto;border-top:1px solid var(--line)}
+.bklist .bkr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-size:15px}
+.bklist .bkr>span{flex:1;min-width:0}.bklist .bkr b{display:block;font-weight:700}.bklist .bkr small{display:block;color:var(--soft);font-size:13.5px}
+.bklist .bkr em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--acctext);white-space:nowrap}
+.bklist .bkr input{width:20px;height:20px;flex:none;accent-color:var(--cover)}
+.bklist h4{margin:14px 0 2px;font-size:13.5px;color:var(--soft)}
+#bkBtns{display:flex;justify-content:flex-end;gap:8px;padding-top:14px}#bkBtns[hidden]{display:none}
 .rvrep{font-size:12px;color:var(--soft);font-weight:600;margin-top:3px}
 .status{font-size:14px;font-weight:600;color:var(--soft);min-height:20px}
 .spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px}
@@ -592,7 +600,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .shm .chk small{color:var(--soft);font-weight:500}
 .shfree{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--soft);font-weight:600}
 .shfree select{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 10px;font-size:16px;color:var(--ink)}
-#shX{width:40px;height:40px;border:0;background:none;color:var(--soft);font-size:24px;border-radius:10px}
+#shX,#bkX{width:40px;height:40px;border:0;background:none;color:var(--soft);font-size:24px;border-radius:10px}
 #shareB svg{margin-right:2px}
 .phone .shpv img{max-height:max(36vh,220px)}
 .phone .shfree{flex-wrap:nowrap;gap:6px}.phone .shfree select{flex:1;min-width:0;padding:0 6px}.phone .shm .chk small{display:none}
@@ -1551,6 +1559,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
           <div class="prow" id="labRow"><div><b>Labels</b><small>Names, colors, hourly rates and tracked hours</small></div><button class="btn" id="prefLabels">Edit labels</button></div>
           <div class="prow" id="acctRow" hidden><div><b>Account</b><small id="acctNote"></small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="signOut">Sign out</button><button class="btn" id="delAcct" style="color:#d9480f">Delete account</button></div></div>
           <div class="prow"><div><b>Your data</b><small id="syncNote">Saved on this device.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="prefSample" hidden>Clear sample data</button><button class="btn" id="prefErase" style="color:#d9480f">Erase everything</button></div></div>
+          <div class="prow" id="bkRow" hidden><div><b>Backups</b><small>Maxi keeps earlier copies of your planner for 30 days. If something goes missing, bring it back here.</small></div><button class="btn" id="bkOpen">See backups</button></div>
           <div class="prow" id="fbRow" hidden><div><b>Send feedback</b><small>Report a problem, ask a question or tell us what you think</small></div><button class="btn" id="fbOpen">Send feedback</button></div>
           <div class="prow"><div><b>Privacy &amp; terms</b><small>What Maxi keeps, who helps run it, and the rules</small></div><button class="btn" id="prefPriv">Read</button></div>
           <div class="prow" id="statsRow" hidden><div><b>Share usage stats</b><small>Helps make Maxi better. Counts which pages and buttons get used and how many people use Maxi, never your events or anything you type.</small></div><label class="chk" style="margin:0"><input type="checkbox" id="statsOn">On</label></div>
@@ -1622,7 +1631,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
         <div class="card legal" style="max-width:760px">
           <button type="button" class="lgback" id="privBack">‹ Settings</button>
 <!-- legal:start (same text as privacy.html; keep both in sync) -->
-<p class="lgdate">Last updated December 24, 2026</p>
+<p class="lgdate">Last updated December 25, 2026</p>
 <p>Maxi is a planner made by a student, for students. This page explains, in plain language, what Maxi keeps about you, where it goes, what you can do about it, and the rules for using Maxi. In it, “Maxi”, “we” and “us” mean Maxi and the people who run it, and “you” means you, the person using it.</p>
 <div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it, unless you choose to share something with a friend in Circles.</li><li>Right now Maxi is free: no ads, and your data isn't sold or shared for advertising.</li><li>Maxi counts how its pages and buttons get used, just for statistics, to get better. It never sees what you write, and you can turn that off.</li><li><b>Never put patient information in Maxi.</b> Write “Clinical, 7a–7p”, not a patient's name, room or health details.</li><li>You can see, get a copy of, change or delete your data, or your whole account, at any time.</li></ul></div>
 
@@ -1679,6 +1688,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 <h4>How long we keep things</h4>
 <ul>
 <li>Your account, profile, planner and what you share: until you delete them or your account.</li>
+<li>Backups: Maxi keeps earlier copies of your planner and handwriting for up to 30 days, so something lost or deleted by accident can be brought back. They're deleted with your account, and when you use Erase everything.</li>
 <li>Usage counts: up to a year, and deleted with your account.</li>
 <li>Screenshot read times and feedback: deleted with your account. Feedback emails may stay in our inbox until we've dealt with them.</li>
 <li>Our providers' technical logs and backups: a short time, then they're overwritten on their normal schedule.</li>
@@ -1687,7 +1697,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 <ul>
 <li>Change or delete anything in your planner whenever you like.</li>
 <li><b>Get a copy:</b> email us and we'll send you a copy of everything we hold about you.</li>
-<li><b>Erase everything</b> in Settings deletes your planner from this device and from your account.</li>
+<li><b>Erase everything</b> in Settings deletes your planner and its backups from this device and from your account.</li>
 <li><b>Sign out</b> removes your planner from the device you're using. It stays safe in your account.</li>
 <li><b>Delete account</b> in Settings permanently deletes your account and everything in it, right away. If you can't sign in, use “Forgot password?” on the sign-in screen first, or email us.</li>
 <li>Turn off usage counts in Settings, or by sending Global Privacy Control from your browser.</li>
@@ -2198,6 +2208,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 </form></div>
 <div class="scrim" id="tosScrim"><form class="modal" id="tosForm" role="dialog" aria-labelledby="tosH" novalidate style="width:min(440px,100%)"><h2 id="tosH">One last step</h2><p class="sub">Welcome to maxi. Before you start, please read and agree to how Maxi works and what it keeps.</p><label class="achk"><input type="checkbox" id="tosAgree"><span>I agree to Maxi's <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></span></label><p class="amsg" id="tosMsg" role="status"></p><div class="mrow"><button type="button" class="btn" id="tosNo">Cancel and sign out</button><button class="btn pri" id="tosGo" disabled>Continue</button></div></form></div>
 <div class="scrim" id="delScrim"><form class="modal" id="delForm" role="dialog" aria-labelledby="delH" novalidate style="width:min(440px,100%)"><h2 id="delH">Delete your account?</h2><p class="sub">This permanently deletes your Maxi account and everything in it on every device: events, to-dos, study plans, handwriting, settings and any feedback you sent. It can't be undone.</p><label class="fld" for="delTxt"><span>Type <b>delete</b> to confirm</span><input id="delTxt" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="amsg" id="delMsg" role="status"></p><div class="mrow"><button type="button" class="btn" id="delNo">Cancel</button><button class="btn pri" id="delGo" style="background:#d9480f;border-color:#d9480f" disabled>Delete my account</button></div></form></div>
+<div class="scrim" id="bkScrim"><div class="modal bkm" role="dialog" aria-labelledby="bkH"><div class="shhd"><h2 id="bkH">Backups</h2><button type="button" class="x" id="bkX" aria-label="Close">×</button></div><p class="sub" id="bkSub"></p><div class="bklist" id="bkList"></div><div class="row" id="bkBtns" hidden><button type="button" class="btn" id="bkBack">Back</button><button type="button" class="btn pri" id="bkGo">Bring back</button></div></div></div>
 <div class="scrim" id="calScrim"><div class="modal" role="dialog" aria-labelledby="calH" style="width:min(440px,100%)"><h2 id="calH">Remove this calendar?</h2><p class="sub" id="calTxt"></p><div class="calrm"><button type="button" class="btn pri" id="calRmAll" style="background:#d9480f;border-color:#d9480f">Remove it and its events</button><button type="button" class="btn" id="calRmKeep">Keep the events, stop updating</button><button type="button" class="btn" id="calRmNo">Cancel</button></div></div></div>
 <div class="scrim" id="guideScrim"><div class="modal guide" id="guideBox" role="dialog" aria-labelledby="guideH">
   <div class="ghd"><div><h2 id="guideH">How to use Maxi</h2><button type="button" class="x" id="guideX" aria-label="Close">×</button></div><div class="seg gtabs" id="gTabs"></div></div>
@@ -2344,15 +2355,37 @@ try{S=JSON.parse(localStorage.getItem('rounds.v1'))}catch(e){S=null}
 if(!S||!S.labels){S=seed();fresh=true}
 try{ink=JSON.parse(localStorage.getItem('rounds.ink'))||{}}catch(e){ink={}}
 let saveT=null;
-function save(){fresh=false;S.saved=Date.now();try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,800);spSoon();busySoon()}
+// Every change gets a later time than anything seen before, even if this device's clock is behind another one's.
+let lastStamp=0;function stamp(){return lastStamp=Math.max(Date.now(),lastStamp+1,(S.saved||0)+1)}
+// Writing to this device. If its storage is full, handwriting that's already in the account makes room. If it still doesn't fit, the "last agreed
+// copy" goes, so an out-of-date planner on this device can never pass for the newest one: the next sync adds both together instead.
+function keepLocal(t){t=t||JSON.stringify(S);const w=()=>{try{localStorage.setItem('rounds.v1',t);return true}catch(e){return false}};
+  if(w())return true;storeInk(true);if(w())return true;dropBase();return false}
+function save(){fresh=false;S.saved=stamp();keepLocal();clearTimeout(saveT);saveT=setTimeout(pushDb,300);spSoon();busySoon()}
 // Handwriting: each page carries the time it was last changed, so the newest copy wins (erasing syncs too).
-let inkT={},inkDirty={};try{inkT=JSON.parse(localStorage.getItem('rounds.inkT'))||{};inkDirty=JSON.parse(localStorage.getItem('rounds.inkDirty'))||{}}catch(e){}
+// inkR is the account's rev of each page as this device last saw it: if another device changed the page since, both sides' strokes are kept.
+let inkT={},inkDirty={},inkR={};try{inkT=JSON.parse(localStorage.getItem('rounds.inkT'))||{};inkDirty=JSON.parse(localStorage.getItem('rounds.inkDirty'))||{};inkR=JSON.parse(localStorage.getItem('rounds.inkR'))||{}}catch(e){}
 const inkDoc=k=>'ink_'+k.replace(':','_');
-function keepInk(){try{localStorage.setItem('rounds.ink',JSON.stringify(ink));localStorage.setItem('rounds.inkT',JSON.stringify(inkT));localStorage.setItem('rounds.inkDirty',JSON.stringify(inkDirty))}catch(e){}}
+function storeInk(lean){const synced=Object.keys(ink).filter(k=>!inkDirty[k]).sort((a,b)=>(inkT[a]||0)-(inkT[b]||0));let drop=lean?synced.length:0;
+  for(;;){const out=new Set(synced.slice(0,drop)),pick=o=>Object.fromEntries(Object.entries(o).filter(([k])=>!out.has(k)));
+    try{if(drop)localStorage.removeItem('rounds.ink');localStorage.setItem('rounds.ink',JSON.stringify(pick(ink)));localStorage.setItem('rounds.inkT',JSON.stringify(pick(inkT)));localStorage.setItem('rounds.inkDirty',JSON.stringify(inkDirty));localStorage.setItem('rounds.inkR',JSON.stringify(pick(inkR)));return}
+    catch(e){if(drop>=synced.length)return;drop=Math.min(synced.length,Math.max(4,drop*2))}}}
+function keepInk(){storeInk(false)}
 function saveInk(k){inkT[k]=Date.now();inkDirty[k]=1;keepInk();pushInk(k)}
-function pushInk(k){if(!db||!dbUser)return;const t=inkT[k]||Date.now();inkT[k]=t;db.collection('data/users/'+dbUser).doc(inkDoc(k)).set({v:JSON.stringify({t,s:ink[k]||[]})}).then(()=>{if(inkT[k]===t){delete inkDirty[k];keepInk()}syncOK()},inkFail)}
+const inkBusy={};
+function inkUnion(a,b){const has=new Set(a.map(sj));return[...a,...b.filter(x=>!has.has(sj(x)))]}
+function inkParse(v){const o=JSON.parse(v);return Array.isArray(o)?{s:o,t:0}:{s:o.s||[],t:o.t||0}}
+async function pushInk(k){if(!db||!dbUser)return;if(inkBusy[k]){inkBusy[k]=2;return}inkBusy[k]=1;
+  const doc=db.collection('data/users/'+dbUser).doc(inkDoc(k));
+  try{for(let n=0;n<8;n++){inkBusy[k]=1;const t=inkT[k]=inkT[k]||Date.now(),v=JSON.stringify({t,s:ink[k]||[]});
+      if(!doc.save)await doc.set({v});
+      else{const q=await doc.save(v,inkR[k]||0);
+        if(!q.ok){const c=inkParse(q.v);inkR[k]=q.rev;ink[k]=inkUnion(c.s,ink[k]||[]);inkT[k]=Math.max(Date.now(),c.t+1);keepInk();if(inkKey()===k&&!stroke)drawInk();continue}
+        inkR[k]=q.rev}
+      if(inkT[k]===t&&inkBusy[k]===1){delete inkDirty[k];keepInk();syncOK();break}}}
+  catch(e){inkFail()}finally{delete inkBusy[k]}}
 function flushInk(){Object.keys(inkDirty).forEach(pushInk)}
-function eraseCloudInk(){if(sb&&dbUser)sb.from('planner_docs').update({v:JSON.stringify({t:Date.now(),s:[]}),updated_at:new Date().toISOString()}).eq('user_id',dbUser).like('key','ink\\_%').then(()=>{},()=>{})}
+function eraseCloudInk(){if(sb&&dbUser)return sb.from('planner_docs').update({v:JSON.stringify({t:Date.now(),s:[]}),updated_at:new Date().toISOString()}).eq('user_id',dbUser).like('key','ink\\_%').then(()=>{},()=>{})}
 function pushDb(){if(db&&dbUser)syncState().then(syncOK,syncFail)}
 /* Syncing the planner between devices. Never a blind overwrite: Maxi keeps the last copy both sides agreed on ("base",
    rounds.base) and, when this device and the cloud both changed since then, merges them item by item (events, to-dos,
@@ -2370,29 +2403,67 @@ function m3(b,l,r,pl){if(l===undefined)return b!==undefined&&sj(b)===sj(r)?undef
     return[...new Set([...(pl?lm:rm).keys(),...(pl?rm:lm).keys()])].map(k=>m3(bm.get(k),lm.get(k),rm.get(k),pl)).filter(x=>x!==undefined)}
   return pl?l:r}
 function getBase(){try{return JSON.parse(localStorage.getItem('rounds.base'))}catch(e){return null}}
-function setBase(t){try{localStorage.setItem('rounds.base',t)}catch(e){}}
-function useCloud(r,t){S=r;fresh=false;try{localStorage.setItem('rounds.v1',t)}catch(e){}setBase(t);applyTheme();render()}
+function getRev(){try{return+localStorage.getItem('rounds.rev')||0}catch(e){return 0}}
+function dropBase(){try{localStorage.removeItem('rounds.rev');localStorage.removeItem('rounds.base')}catch(e){}}
+function setBase(t,rev){try{localStorage.removeItem('rounds.rev');localStorage.setItem('rounds.base',t);if(rev)localStorage.setItem('rounds.rev',String(rev))}catch(e){dropBase()}}
+// Changes a planner in place, so a sheet that's open on an event, habit or project keeps pointing at the real one.
+function graft(o,n){if(o===n)return o;
+  if(Array.isArray(o)&&Array.isArray(n)){const m=new Map(keyed(o)),x=keyed(n).map(([k,v])=>m.has(k)?graft(m.get(k),v):v);o.length=0;for(const v of x)o.push(v);return o}
+  if(isO(o)&&isO(n)){for(const k of Object.keys(o))if(!(k in n))delete o[k];for(const k of Object.keys(n))o[k]=graft(o[k],n[k]);return o}
+  return n}
+// Everything in a planner that someone would miss (the database counts the same way: state_ids in supabase/backups.sql).
+const BKK=['events','habits','projects','goals','subs','labels','sets','cals'];
+function idsOf(x){const o=new Set();for(const k of BKK)for(const e of Array.isArray(x[k])?x[k]:[])if(isO(e)&&e.id!=null)o.add(k+':'+e.id);
+  for(const d of Object.values(x.days||{}))for(const t of d&&d.todo||[])if(t&&t.t)o.add('td:'+(t.i??t.t));return o}
+function useCloud(r,t,rev){lastStamp=Math.max(lastStamp,r.saved||0);S=fresh?r:graft(S,r);fresh=false;keepLocal(t);setBase(t,rev);applyTheme();render()}
+function unsynced(){const b=getBase();return!!(!fresh&&(!b||b.saved!==S.saved)||Object.keys(inkDirty).length)}
 let syncP=null,syncAgain=false;
 function syncState(){if(syncP){syncAgain=true;return syncP}
   syncP=(async()=>{do{syncAgain=false;await sync1()}while(syncAgain)})().finally(()=>{syncP=null});return syncP}
+/* One sync. The account only accepts a planner built on its newest copy (rev, checked by state_save in the database), so two devices saving at
+   the same moment can't overwrite each other: the second one gets the newer copy back, merges and tries again. When only this device changed, it's
+   a single request, so it finishes even if Maxi is being closed. Inside Claude (no rev) it reads first, as before. */
 async function sync1(){const doc=db.collection('data/users/'+dbUser).doc('state');
-  const snap=await doc.get(),v=snap&&(snap.data?snap.data():snap),put=async()=>{const t=JSON.stringify(S);await doc.set({v:t});setBase(t)};
-  if(!v||!v.v)return put();
-  const r=JSON.parse(v.v);
-  if(fresh||S.sample&&!r.sample)return useCloud(r,v.v); // sample data on this device: the account's planner wins
-  if(r.sample&&!S.sample)return put();
-  const base=getBase(),mine=!base||S.saved!==base.saved,theirs=!base||r.saved!==base.saved;
-  if(!theirs)return mine?put():undefined; // cloud unchanged since we last agreed: upload this device's changes
-  if(!mine||sj({...S,saved:0})===sj({...r,saved:0}))return useCloud(r,v.v); // only the cloud changed
-  const m=m3(base||undefined,S,r,(S.saved||0)>=(r.saved||0));m.saved=Date.now();m.v=1;delete m.sample; // both changed: merge
-  S=m;fresh=false;try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}applyTheme();render();return put()}
-let syncMsg='';function syncOK(){if(syncMsg)$('#syncNote').textContent=syncMsg}
-function inkFail(){$('#syncNote').textContent='Couldn\'t upload your latest handwriting just now. It\'s safe on this device and Maxi will keep trying.'}
-function syncFail(){$('#syncNote').textContent='Couldn\'t reach your account just now. Changes are safe on this device and will upload with your next change.'}
+  const put=async rev=>{const t=JSON.stringify(S);if(!doc.save){await doc.set({v:t});setBase(t);return null}
+    const q=await doc.save(t,rev||0);if(q.ok){setBase(t,q.rev);return null}return q};
+  let got,kept=false;
+  {const b=getBase(),rev=getRev();if(doc.save&&rev&&b&&!fresh&&!S.sample&&(S.saved||0)>(b.saved||0)){got=await put(rev);if(!got)return}}
+  for(let n=0;n<8;n++){
+    if(got===undefined){const s=await doc.get();got=s&&(s.data?s.data():s)}
+    if(!got||!got.v){got=await put(0);if(!got)return;continue}
+    const r=JSON.parse(got.v);
+    if(fresh||S.sample&&!r.sample)return useCloud(r,got.v,got.rev); // sample data on this device: the account's planner wins
+    if(r.sample&&!S.sample){got=await put(got.rev);if(!got)return;continue}
+    tdKeep();
+    let base=getBase();if(base&&(S.saved||0)<(base.saved||0))base=null; // this device's own copy is older than the last agreed one (a write failed): add both together
+    const mine=!base||S.saved!==base.saved,theirs=!base||r.saved!==base.saved;
+    if(theirs){
+      const same=sj({...S,saved:0})===sj({...r,saved:0}),m=!mine||same?null:m3(base||undefined,S,r,(S.saved||0)>=(r.saved||0));
+      // About to lose several things this device still has? Put its copy in Backups first. (Then look again: something may have changed meanwhile.)
+      if(!kept&&doc.keep&&!same){const has=idsOf(m||r);let gone=0;for(const x of idsOf(S))if(!has.has(x))gone++;if(gone>=3){await doc.keep(JSON.stringify(S));kept=true;n--;continue}}
+      if(!m)return useCloud(r,got.v,got.rev); // only the account changed
+      m.saved=Math.max(stamp(),(r.saved||0)+1);lastStamp=m.saved;m.v=1;delete m.sample; // both changed: merge
+      S=graft(S,m);fresh=false;keepLocal();applyTheme();render()}
+    else if(!mine){setBase(got.v,got.rev);return}
+    got=await put(got.rev);if(!got)return}
+  throw new Error('sync busy')}
+// Leaving Maxi (or losing the page): upload right now instead of after the short wait.
+function flushNow(){if(!db||!dbUser)return Promise.resolve(false);clearTimeout(saveT);flushInk();return(unsynced()?syncState():Promise.resolve()).then(()=>{syncOK();return!unsynced()},()=>{syncFail();return false})}
+let retryT=null,retryN=0;
+function retrySoon(){if(retryT||!db)return;retryT=setTimeout(()=>{retryT=null;if(!db||!unsynced()){retryN=0;return}flushNow()},[4e3,1e4,3e4,6e4][Math.min(retryN++,3)])}
+window.addEventListener('online',()=>{if(dbUser&&unsynced())flushNow()});
+let syncMsg='';function syncOK(){retryN=0;if(syncMsg)$('#syncNote').textContent=syncMsg}
+function inkFail(){$('#syncNote').textContent='Couldn\'t upload your latest handwriting just now. It\'s safe on this device and Maxi will keep trying.';retrySoon()}
+function syncFail(){retrySoon();$('#syncNote').textContent='Couldn\'t reach your account just now. Changes are safe on this device and Maxi will keep trying.'}
 const inkLoaded=new Set();
 function loadInk(k){if(!db||!dbUser||inkLoaded.has(k))return;inkLoaded.add(k);db.collection('data/users/'+dbUser).doc(inkDoc(k)).get().then(s=>{const d=s&&(s.data?s.data():s);const mine=ink[k]||[],lt=inkT[k]||0;
+  if(inkBusy[k])return; // being uploaded right now, which also brings in the other side
   if(!d||!d.v){if(mine.length||inkDirty[k])pushInk(k);return}
   const o=JSON.parse(d.v),a=Array.isArray(o)?o:(o.s||[]),rt=Array.isArray(o)?0:(o.t||0);
+  if(d.rev){if(d.rev<(inkR[k]||0))return;
+    if(inkDirty[k]||lt>rt&&d.rev!==inkR[k]&&mine.length){pushInk(k);return} // both sides changed: pushInk puts the strokes together
+    if(d.rev===inkR[k]&&lt)return;
+    ink[k]=a;inkT[k]=rt;inkR[k]=d.rev;keepInk();if(inkKey()===k&&!stroke)drawInk();return}
   // older saves had no time: fall back to keeping whichever copy has more strokes
   const theirs=rt||lt?rt>lt:a.length>mine.length;
   if(theirs){ink[k]=a;inkT[k]=rt;delete inkDirty[k];keepInk();if(inkKey()===k&&!stroke)drawInk()}
@@ -3790,7 +3861,7 @@ async function syncCal(c){
   for(const p of items){const o=evOf(p),ex=S.events.find(x=>x.uid===p.uid);
     if(ex){if(o.repeat&&ex.repeat&&ex.repeat.skip)o.repeat.skip=[...new Set([...(o.repeat.skip||[]),...ex.repeat.skip])];Object.assign(ex,{...o,label:ex.label})}
     else{S.events.push({id:uid(),...o});add++}}
-  const n0=S.events.length;S.events=S.events.filter(e=>!(e.cal===c.id&&e.uid&&!uids.has(e.uid)&&(e.repeat||pd(e.start)>=now))); // deleted at the source
+  const n0=S.events.length;if(uids.size)S.events=S.events.filter(e=>!(e.cal===c.id&&e.uid&&!uids.has(e.uid)&&(e.repeat||pd(e.start)>=now))); // deleted at the source (an empty answer is treated as a hiccup, not as everything being deleted)
   c.synced=Date.now();c.err=0;return{add,rm:n0-S.events.length}}
 let calBusy=false;
 async function syncAll(force){if(calBusy||!S.cals&&!S.settings.canvasUrl)return;const due=cals().filter(c=>force||Date.now()-(c.synced||0)>36e5);if(!due.length)return;calBusy=true;let add=0;
@@ -4098,7 +4169,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.24b';
+const APP_V='2026.12.25';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4164,7 +4235,8 @@ $('#dayFrom').onchange=e=>{S.settings.dayFrom=+e.target.value;save();render()};
 $('#dayTo').onchange=e=>{S.settings.dayTo=+e.target.value;save();render()};
 $('#prefLabels').onclick=()=>$('#editLabels').click();
 $('#prefSample').onclick=()=>$('#clearSample').click();
-$('#prefErase').onclick=()=>confirmBox('Erase every event, to-do, page of handwriting and setting? This cannot be undone.',()=>{const f=seed();S={...f,labels:[],events:[],days:{},goals:[],projects:[],habits:[],subs:[],dismissed:[],hidden:[],pomo:{log:[]},sample:false,settings:{...f.settings,theme:S.settings.theme,skin:S.settings.skin,fonts:S.settings.fonts}};const ks=Object.keys(ink);ink={};ks.forEach(saveInk);eraseCloudInk();save();render();toast('Everything erased')});
+$('#prefErase').onclick=()=>confirmBox('Erase every event, to-do, page of handwriting, setting and backup? This cannot be undone.',()=>{const f=seed();S={...f,labels:[],events:[],days:{},goals:[],projects:[],habits:[],subs:[],dismissed:[],hidden:[],pomo:{log:[]},sample:false,settings:{...f.settings,theme:S.settings.theme,skin:S.settings.skin,fonts:S.settings.fonts}};const ks=Object.keys(ink);ink={};if(sb&&dbUser){inkT={};inkDirty={};inkR={};keepInk()}else ks.forEach(saveInk);const w=eraseCloudInk();save();render();toast('Everything erased');
+  if(sb&&dbUser)Promise.all([w,flushNow()]).then(()=>sb.rpc('backup_clear')).catch(()=>{})});
 applyTheme();
 // Planner tab: stay put if already there; otherwise return to the last day/week/month view
 $$('a[data-v=planner]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(view!=='planner')go(mode)}));
@@ -4183,9 +4255,11 @@ async function syncDown(){
 const SB_URL='https://bhuiqfgqppynxzcxmskz.supabase.co',SB_KEY='sb_publishable_NlvW_u9Ot91Pb71HV7K0aA_9h3h7GVT',SB_JS=API&&!NATIVE?'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js':'/vendor/supabase-js-2.120.0.js'; // self-hosted on Maxi's site (see vendor/)
 let sb=null,aMode='in',aBusy=false,oaOn=[];
 // Same shape as Claude's db, so save/ink code works unchanged. Row-level security keeps each person to their own rows.
-function sbDb(uid){return{collection:()=>({doc:k=>({
-  get:async()=>{const{data,error}=await sb.from('planner_docs').select('v').eq('key',k).maybeSingle();if(error)throw error;return data},
-  set:async d=>{const{error}=await sb.from('planner_docs').upsert({user_id:uid,key:k,v:d.v,updated_at:new Date().toISOString()});if(error)throw error}})})}}
+function sbDb(uid){const no=e=>{throw e};return{collection:()=>({doc:k=>({
+  get:async()=>{const{data,error}=await(k==='state'?sb.rpc('state_get'):sb.from('planner_docs').select('v,rev').eq('key',k).maybeSingle());if(error)no(error);return data},
+  // Accepted only if the account hasn't changed since `rev`; otherwise answers {ok:false,v,rev} with the newer copy (supabase/backups.sql)
+  save:async(v,rev)=>{const{data,error}=await(k==='state'?sb.rpc('state_save',{p_v:v,p_base:rev}):sb.rpc('ink_save',{p_key:k,p_v:v,p_base:rev}));if(error||!data)no(error||new Error('save'));return data},
+  keep:async v=>{const{error}=await sb.rpc('state_keep',{p_v:v});if(error&&!error.code)no(error)}})})}}
 const AUTH={
   in:{t:'Sign in',s:'',q:true,b:'Sign in',sw:'New here? Create an account',pw:true,f:true},
   up:{t:'Create your account',s:'Use any email. You\'ll sign in with it on each device.',b:'Create account',sw:'Have an account? Sign in',pw:true,f:false},
@@ -4273,9 +4347,12 @@ $('#tosForm').onsubmit=async e=>{e.preventDefault();if(!$('#tosAgree').checked)r
   if(error){$('#tosGo').disabled=false;$('#tosMsg').textContent='Couldn\'t save that. Check your connection and try again.';return}
   trk('terms_ok');$('#tosScrim').classList.remove('on')};
 $('#tosNo').onclick=async()=>{trk('terms_no');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.replace('/')};
-$('#signOut').onclick=()=>confirmBox('Sign out of Maxi on this device?',async()=>{trk('sign_out');trkFlush();if(NATIVE)await psOff();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()});
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.replace('/')};
+$('#signOut').onclick=()=>confirmBox('Sign out of Maxi on this device?',async()=>{
+  const ok=await Promise.race([flushNow(),new Promise(r=>setTimeout(()=>r(!unsynced()),6000))]); // signing out clears this device, so everything has to be in the account first
+  if(ok)doSignOut();else confirmBox('Some changes on this device haven\'t reached your account yet, and signing out now would lose them. Sign out anyway?',doSignOut)});
+async function doSignOut(){trk('sign_out');trkFlush();if(NATIVE)await psOff();try{await sb.auth.signOut({scope:'local'})}catch(e){}
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()}
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
 $('#delTxt').oninput=()=>{$('#delGo').disabled=$('#delTxt').value.trim().toLowerCase()!=='delete'};
@@ -4284,8 +4361,46 @@ $('#delForm').onsubmit=async e=>{e.preventDefault();if($('#delTxt').value.trim()
   const {error}=await sb.rpc('delete_my_account');
   if(error){db=keep;$('#delGo').disabled=false;$('#delMsg').textContent='Couldn\'t delete your account. Check your connection and try again.';return}
   try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();
   $('#delMsg').textContent='Your account has been deleted.';setTimeout(()=>location.replace('/'),1500)};
+/* ---------- Backups (Dec 25 2026) ----------
+   The database keeps earlier copies of the planner for 30 days by itself (supabase/backups.sql). This list shows them and brings back only what's
+   missing now: nothing that's in the planner today is changed or removed. */
+let bkB=null,bkIt=[];
+const BKN={events:'Events',habits:'Habits',projects:'Projects',goals:'Study goals',subs:'Subscriptions and bills',labels:'Labels',sets:'Planners',cals:'Calendars',todo:'To-dos'};
+const bkDay=d=>d.toLocaleDateString('en-US',{weekday:'short'});
+const bkDt=t=>{const d=new Date(t);return`${bkDay(d)}, ${MON[d.getMonth()].slice(0,3)} ${d.getDate()} · ${d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`};
+async function bkOpen(){bkB=null;$('#bkScrim').classList.add('on');$('#bkBtns').hidden=true;$('#bkH').textContent='Backups';$('#bkSub').textContent='Loading…';$('#bkList').innerHTML='';
+  await flushNow();const{data,error}=await sb.rpc('backup_list');if(bkB)return;
+  if(error){$('#bkSub').textContent='Couldn\'t load your backups. Check your connection and try again.';return}
+  const l=Array.isArray(data)?data:[];$('#bkSub').textContent=l.length?'Pick a time to see what was in your planner then that isn\'t now. You choose what comes back.':'No backups yet. Maxi makes the first one the next time your planner changes.';
+  $('#bkList').innerHTML=l.map(b=>`<button type="button" class="bkr" data-bk="${+b.id}"><span><b>${bkDt(b.at)}</b><small>${+b.events} event${+b.events===1?'':'s'}${+b.habits?`, ${+b.habits} habit${+b.habits===1?'':'s'}`:''}${b.why==='device'?' · saved from one of your devices':''}</small></span>${+b.gone?`<em>${+b.gone} not in Maxi now</em>`:''}</button>`).join('')}
+// What a backup has that the planner doesn't. Friends' shared planners are left alone, and so are calendar items that are already here under another id.
+function bkMissing(B){const o=[],uids=new Set(S.events.map(e=>e.uid).filter(Boolean)),urls=new Set((S.cals||[]).map(c=>c.url)),live=new Set((S.sets||[]).filter(x=>x.sp).map(x=>x.id));
+  for(const k of BKK){const has=new Set((S[k]||[]).map(x=>x.id));for(const x of Array.isArray(B[k])?B[k]:[])if(isO(x)&&x.id!=null&&!has.has(x.id)&&!live.has(x.pl)&&!(k==='events'&&x.uid&&uids.has(x.uid))&&!(k==='cals'&&urls.has(x.url)))o.push({k,x})}
+  const td=(A,D,pl)=>{for(const[d,r]of Object.entries(isO(D)?D:{})){const has=new Set((A&&A[d]&&A[d].todo||[]).map(t=>t.i??t.t));for(const t of r&&r.todo||[])if(t&&t.t&&!has.has(t.i??t.t))o.push({k:'todo',x:t,d,pl})}};
+  td(S.days,B.days,'');for(const[p,D]of Object.entries(isO(B.pdays)?B.pdays:{}))if(!live.has(p))td((S.pdays||{})[p],D,p);
+  return o}
+async function bkShow(id){$('#bkSub').textContent='Loading…';const{data,error}=await sb.rpc('backup_get',{p_id:id});
+  let B=null;try{B=JSON.parse(data)}catch(e){}if(error||!isO(B)){$('#bkSub').textContent='Couldn\'t open that backup. Try again.';return}
+  bkB=B;bkIt=bkMissing(B);$('#bkBtns').hidden=false;$('#bkGo').hidden=!bkIt.length;
+  $('#bkSub').textContent=bkIt.length?'These aren\'t in your planner now. Untick anything you deleted on purpose.':'Everything in this backup is already in your planner.';
+  const when=i=>i.d?fDay(i.d):i.k==='events'?fDay(i.x.start)+(i.x.due||i.x.allday?'':', '+fT(new Date(i.x.start)))+(i.x.repeat?' · repeats':''):'';
+  $('#bkList').innerHTML=Object.keys(BKN).map(k=>{const l=bkIt.map((i,n)=>[i,n]).filter(([i])=>i.k===k);if(k==='events')l.sort((a,b)=>a[0].x.start<b[0].x.start?-1:1);
+    return l.length?`<h4>${BKN[k]}</h4>`+l.map(([i,n])=>`<label class="bkr"><input type="checkbox" data-bi="${n}" checked><span><b>${esc(String(i.x.title||i.x.name||i.x.t||'Untitled'))}</b>${when(i)?`<small>${when(i)}</small>`:''}</span></label>`).join(''):''}).join('');bkCount();$('#bkList').scrollTop=0}
+const fDay=s=>{const d=new Date(String(s).slice(0,10)+'T12:00');return isNaN(d)?'':`${bkDay(d)}, ${MON[d.getMonth()].slice(0,3)} ${d.getDate()}`};
+function bkCount(){const n=$$('#bkList [data-bi]:checked').length;$('#bkGo').textContent=`Bring back ${n}`;$('#bkGo').disabled=!n}
+$('#bkOpen').onclick=()=>{trk('backup_open');bkOpen()};$('#bkX').onclick=()=>$('#bkScrim').classList.remove('on');$('#bkBack').onclick=bkOpen;
+$('#bkList').onclick=e=>{const b=e.target.closest('[data-bk]');if(b)bkShow(+b.dataset.bk)};$('#bkList').onchange=bkCount;
+$('#bkGo').onclick=()=>{const pick=$$('#bkList [data-bi]:checked').map(x=>bkIt[+x.dataset.bi]);if(!pick.length)return;const old=JSON.stringify(S);
+  // an event or to-do needs its label and planner, so those come along even if they were unticked
+  const need=new Set();for(const i of pick){if(i.x.label)need.add('labels:'+i.x.label);if(i.pl||i.x.pl)need.add('sets:'+(i.pl||i.x.pl))}
+  for(const i of bkIt)if(!pick.includes(i)&&need.has(i.k+':'+i.x.id))pick.push(i);
+  for(const i of pick){const x=JSON.parse(JSON.stringify(i.x));
+    if(i.k==='todo'){const D=i.pl?((S.pdays=S.pdays||{})[i.pl]=S.pdays[i.pl]||{}):S.days;const r=D[i.d]=D[i.d]||{};(r.todo=r.todo||[]).push(x)}
+    else{if(i.k==='sets')delete x.sp;(S[i.k]=Array.isArray(S[i.k])?S[i.k]:[]).push(x)}}
+  save();$('#bkScrim').classList.remove('on');render();trk('backup_restore',{n:pick.length});
+  toast(`Brought back ${pick.length} thing${pick.length===1?'':'s'}`,()=>{S=JSON.parse(old);save();render()})};
 /* ---------- Profiles (website only; Supabase table public.profiles, see CLAUDE.md "Profiles") ----------
    First name, optional last name, a unique @, bio, picture (a small JPEG kept in the row) and what they use Maxi for.
    Everyone signed in is asked once: right after sign-up, or on their next visit if they signed up before profiles. */
@@ -4779,7 +4894,7 @@ async function spPush(id){if(!sb||!CIR.on)return;if(spBusy[id]){spBusy[id]=2;ret
       if(uiBusy()){setTimeout(()=>spPull(id),2500);return} // someone else saved first: merge once you're done editing
       spMeta(id,R);spApply(id,m3(b.doc,loc,R.doc,true),R);spSetBase(id,R.rev,R.doc,R.name,R.color);spLocal()}}
   finally{const again=spBusy[id]===2;spBusy[id]=0;if(again)spPush(id)}}
-function spLocal(){S.saved=Date.now();try{localStorage.setItem('rounds.v1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,800);render()}
+function spLocal(){S.saved=stamp();keepLocal();clearTimeout(saveT);saveT=setTimeout(pushDb,300);render()}
 async function spPull(id){if(!sb||!CIR.on)return;if(uiBusy()||spBusy[id]){rtLater('sp'+id,()=>spPull(id),2500);return}
   let r;try{r=await sb.rpc('splan_get',{sid:id})}catch(e){return}if(r.error)return;if(!r.data){spGone(id);return}
   const R=r.data,b=spBase(id),x=plOf(id),had=JSON.stringify(SP[id]||null);spMeta(id,R);
@@ -4868,10 +4983,10 @@ setInterval(()=>{if(!document.hidden)verCheck()},6e5);setTimeout(verCheck,20000)
 async function startCloud(u){
   document.querySelectorAll('#home [data-auth=up]').forEach(b=>b.textContent='Open my planner');document.querySelectorAll('#home [data-auth=in]').forEach(b=>b.hidden=true);
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
-  if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};['rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();render()} // someone else used this device: never mix planners
+  if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};inkR={};['rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();render()} // someone else used this device: never mix planners
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
   db=sbDb(u.id);dbUser=u.id;tosCheck(u);profLoad(u);ciBoot(u.id);rtStart(u.id);
-  $('#acctRow').hidden=false;cloudEmail=u.email||'';$('#fbRow').hidden=false;$('#pFb').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';
+  $('#acctRow').hidden=false;cloudEmail=u.email||'';$('#fbRow').hidden=false;$('#bkRow').hidden=false;$('#pFb').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';
   syncMsg='Saved to your Maxi account. Changes from your other devices show up right away.';$('#syncNote').textContent=syncMsg;
   await syncDown();
 }
@@ -4879,7 +4994,8 @@ function cloudBoot(){
   const jq=new URLSearchParams(location.search).get('join');if(jq&&JOIN_RE.test(jq)){try{localStorage.setItem('maxi.join',jq)}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
   showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession()){if(jnTok()&&!HOME_URL&&!hadSession()){splashDone();showAuth('up','Make a free account (or sign in) to join the shared planner you were invited to.')}else{showHome();splashDone()}}
   const sc=document.createElement('script');sc.src=SB_JS;
-  sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('#aGo').disabled=false;oaCheck();
+  sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:(u,o)=>fetch(u,document.hidden&&o&&typeof o.body==='string'&&o.body.length<5e4?{...o,keepalive:true}:o)}}); // keepalive: a save started while leaving Maxi still arrives
+    $('#aGo').disabled=false;oaCheck();
     let oa=null;try{oa=localStorage.getItem('maxi.oauth');localStorage.removeItem('maxi.oauth')}catch(e){}
     if(/error_description=/.test(location.href)){showAuth('in',oa?'Signing in with '+(oa==='apple'?'Apple':'Google')+' didn\'t finish. Try again, or use your email.':'That link has expired or was already used. Sign in, or ask for a new link.',1);history.replaceState(null,'',location.pathname)}
     else if(oa)trk('sign_in',{p:oa})
@@ -4896,7 +5012,9 @@ function cloudBoot(){
 let pulling=false;
 async function pullCloud(){if(pulling||!db||!dbUser||document.hidden||stroke||document.querySelector('.scrim.on')||!$('#auth').hidden||document.activeElement?.matches('input,textarea,select'))return;
   pulling=true;try{await syncDown()}finally{pulling=false}}
-document.addEventListener('visibilitychange',pullCloud);window.addEventListener('focus',pullCloud);setInterval(pullCloud,30000);
+document.addEventListener('visibilitychange',pullCloud);window.addEventListener('focus',pullCloud);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&dbUser&&unsynced())flushNow()});window.addEventListener('pagehide',()=>{if(dbUser&&unsynced())flushNow()});
+setInterval(pullCloud,30000);
 /* ---------- iPhone/iPad app only (NATIVE): reminders, Home Screen widget, share sheet, status bar, haptics ----------
    All of this is skipped on the website. Plugins come from the app shell in app/ (window.Capacitor.Plugins). */
 function hap(){if(NATIVE&&NP.Haptics)NP.Haptics.impact({style:'LIGHT'}).catch(()=>{})}

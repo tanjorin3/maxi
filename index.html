@@ -3497,7 +3497,9 @@ let focusOn=false,wl=null,fsUs=false;
 function wake(on){try{if(on&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(w=>{wl=w;w.addEventListener('release',()=>{wl=null})}).catch(()=>{});else if(!on&&wl){wl.release();wl=null}}catch(e){}}
 function focusMode(on){focusOn=on;const f=$('#focus');f.classList.toggle('on',on);f.setAttribute('aria-hidden',on?'false':'true');wake(on);
   const d=document,fe=d.fullscreenElement||d.webkitFullscreenElement;
-  try{if(on&&!fe){const r=d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen;if(r)Promise.resolve(r.call(d.documentElement)).then(()=>{fsUs=true}).catch(()=>{})}else if(!on&&fe){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}catch(e){}
+  // never in the app: the web view is the app's root view, so iOS closes Maxi when WebKit moves it to a full-screen window (and #focus already fills the screen)
+  if(NATIVE)sbSync();
+  else try{if(on&&!fe){const r=d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen;if(r)Promise.resolve(r.call(d.documentElement)).then(()=>{fsUs=true}).catch(()=>{})}else if(!on&&fe){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}catch(e){}
   if(on){renderPomo();$('#fx').focus()}else $('#pexp').focus({preventScroll:true})}
 $('#pexp').onclick=()=>focusMode(true);$('#fx').onclick=()=>focusMode(false);$('#fgo').onclick=()=>$('#pgo').click();
 document.addEventListener('keydown',e=>{if(!focusOn)return;if(e.key==='Escape'){e.preventDefault();focusMode(false)}else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('#pgo').click()}},true);
@@ -4246,7 +4248,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.25b';
+const APP_V='2026.12.25c';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5211,7 +5213,7 @@ function widSync(){if(!NP.MaxiWidget)return;try{const t0=sod(new Date()),days=[]
 // status bar text: light on dark backgrounds. iPad shows the planner-cover color behind it, iPhone the page color.
 function lum(el,prop){const c=getComputedStyle(el)[prop].match(/[\d.]+/g);if(!c)return 1;const[r,g,b]=c.map(Number);return(.299*r+.587*g+.114*b)/255}
 var sbLast='';function sbSync(){if(!NP.StatusBar)return;let dark;const over=!$('#home').hidden||!$('#auth').hidden;
-  if(PH||over){const el=!$('#home').hidden?$('#home'):document.body;dark=lum(el,'backgroundColor')<.5}else{const p=document.createElement('i');p.style.color='var(--onc)';document.body.appendChild(p);dark=lum(p,'color')>.5;p.remove()}
+  if((PH||over)&&!focusOn){const el=!$('#home').hidden?$('#home'):document.body;dark=lum(el,'backgroundColor')<.5}else{const p=document.createElement('i');p.style.color='var(--onc)';document.body.appendChild(p);dark=lum(p,'color')>.5;p.remove()}
   const st=dark?'DARK':'LIGHT';if(st!==sbLast){sbLast=st;NP.StatusBar.setStyle({style:st}).catch(()=>{})}}
 var ntPerm='';
 function remRow(){$('#remRow').hidden=false;const l=[evOn()&&'events',dueOn()&&'due dates',tmOn()&&'focus timer',rsH()>=0&&rsDay()+' Reset'].filter(Boolean);

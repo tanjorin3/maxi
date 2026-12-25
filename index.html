@@ -249,6 +249,10 @@ button{cursor:pointer}
 .drow.x .dx{opacity:.8;color:var(--acctext)}
 .drow.x .dgo span,.drow.x .prow2 b{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ink)}
 .drow.x .dgo,.drow.x .prow2{opacity:.5}
+.dhol{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.dhol .chip{width:auto;max-width:100%;font-size:13px;font-weight:650;padding:4px 10px}
+.chip.hol{font-weight:650;cursor:pointer}
+.holr{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}.holr:last-child{border-bottom:0}.holr input{width:20px;height:20px;flex:none;accent-color:#2f9e44}.holr span{flex:1;min-width:0}.holr small{color:var(--soft);font-weight:500;white-space:nowrap}
+.holr.sel{background:color-mix(in srgb,#2f9e44 12%,transparent);border-radius:8px;padding:0 8px;margin:0 -8px}
 .chip.x{text-decoration:line-through;opacity:.6}
 .plist .drow{gap:0;border-bottom:1px solid var(--line)}.plist .drow:last-child{border-bottom:0}
 .plist .drow .prow2{border-bottom:0;flex:1;min-width:0;padding-right:4px}
@@ -1113,7 +1117,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 .prow2.free{min-height:40px;padding-top:6px;padding-bottom:6px;background:var(--field)}
 .prow2.free span span{font-weight:650;font-size:13px}
 .prow2.free i{background:none;border-left:2px dashed var(--line)}
-.prow2.due time{color:var(--c)}
+.prow2.due{margin-bottom:0}.prow2.due time{color:var(--c)}
 .pempty{padding:18px 16px;color:var(--soft);font-size:14.5px;margin:0}
 .phone .todo{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:2px 14px}
 .phone .todo label:last-child{border-bottom:0}
@@ -1552,6 +1556,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
         <div class="card">
           <div class="prow"><div><b>Week starts on</b><small>For the week page, month page and weekly totals</small></div><div class="seg" id="wsSeg"><button data-ws="0">Sunday</button><button data-ws="1">Monday</button></div></div>
           <div class="prow"><div><b>Planner hours</b><small>The hours shown on day and week pages</small></div><div style="display:flex;gap:8px;align-items:center"><select id="dayFrom" aria-label="Day starts"></select><span>to</span><select id="dayTo" aria-label="Day ends"></select></div></div>
+          <div class="prow"><div><b>Holidays</b><small>US holidays on your calendar, and which ones you see</small></div><button class="btn" id="holBtn">Choose</button></div>
           <div class="prow"><div><b>Personalize</b><small>Themes, light or dark, and fonts</small></div><button class="btn" id="prefStyle">Open</button></div>
           <div class="prow" id="remRow" hidden><div><b>Notifications</b><small id="remNote"></small></div><button class="btn" id="ntOpen">Open</button></div>
           <div class="prow" id="widRow" hidden><div><b>Widgets</b><small>What to count down to on your widgets, and which streak to show</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="widCd" aria-label="Countdown widget" style="max-width:100%"></select><select id="widSt" aria-label="Streak on widgets" style="max-width:100%"></select></div></div>
@@ -2100,6 +2105,11 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
   <div class="mrow"><button type="button" class="btn" id="eDel" style="color:#d9480f">Delete</button><button type="button" class="btn" id="eSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send</button><button type="button" class="btn" id="eCopy" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>Copy to…</button><span style="margin-right:auto"></span><button type="button" class="btn" id="eCancel">Cancel</button><button class="btn pri" type="submit">Save</button></div>
 </form></div>
 
+<div class="scrim" id="holScrim"><div class="modal" style="width:min(440px,100%)" role="dialog" aria-labelledby="holH">
+  <h2 id="holH">Holidays</h2><p class="note" id="holSub" style="margin:0 0 4px"></p>
+  <div class="prow"><div><b>Show US holidays</b></div><label class="tgl"><input type="checkbox" role="switch" id="holOn" aria-label="Show US holidays"><i></i></label></div>
+  <p class="note" id="holNote" role="status" style="margin:8px 0 0" hidden></p><div id="holList"></div>
+  <div class="mrow"><button class="btn pri" id="holOk">Done</button></div></div></div>
 <div class="scrim" id="rpScrim"><div class="modal" style="width:min(400px,100%)" role="dialog" aria-labelledby="rpH">
   <h2 id="rpH">Change a repeating event</h2><p class="note" id="rpTxt" style="font-size:14px"></p>
   <div class="rpbtns"><button class="btn pri" id="rpOne">Just this one</button><button class="btn" id="rpAll">All of them</button><button class="btn" id="rpNo">Cancel</button></div>
@@ -2471,13 +2481,75 @@ function loadInk(k){if(!db||!dbUser||inkLoaded.has(k))return;inkLoaded.add(k);db
 
 /* ---------- events ---------- */
 const lab=id=>S.labels.find(l=>l.id===id)||{id,name:'Other',color:'#888',rate:0};
+/* ---------- US holidays (Dec 25 2026, owner's request) ----------
+   Worked out on the spot for any year and never saved as events, so they can't be duplicated by syncing, deleted by accident or counted as busy,
+   due or study time. S.settings.hol 1/0 (missing = on, unless this device is set to another country), S.settings.holX = ids the person doesn't want.
+   The sidebar's Holidays row hides them like a label (id HOLL in S.hidden).
+   No doubles: holOf() reads a title ("Christmas", "Xmas Day", "Labor Day (regional holiday)") as one of these holidays.
+   - An all-day copy from an imported calendar on the same date is folded away (still saved, just not drawn): holFold(), used by occ() and allOcc().
+   - Anything else with that name on that date (typed by hand, or "Labor Day - no classes") wins, and Maxi's own steps aside: holsIn(). */
+const HOLL='holidays',HOLC='#2f9e44';
+const nthD=(y,m,wd,n)=>{const f=new Date(y,m,1);return new Date(y,m,1+((wd-f.getDay()+7)%7)+(n-1)*7)},lastD=(y,m,wd)=>{const l=new Date(y,m+1,0);return new Date(y,m,l.getDate()-((l.getDay()-wd+7)%7))};
+function easter(y){const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,g=(8*b+13)/25|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return new Date(y,(n/31|0)-1,n%31+1)}
+// [id, name, date in a year, other names people and calendars use (after "day", "holiday" and the like are dropped), 1 = federal: gets an "(observed)" day when it falls on a weekend]
+const HOLS=[
+  ['ny',"New Year's Day",y=>new Date(y,0,1),['new years','new year'],1],
+  ['mlk','Martin Luther King Jr. Day',y=>nthD(y,0,1,3),['martin luther king jr','martin luther king','martin luther king junior','dr martin luther king jr','dr martin luther king','mlk','mlk jr','birthday of martin luther king jr']],
+  ['val',"Valentine's Day",y=>new Date(y,1,14),['valentines','valentine','st valentines','saint valentines']],
+  ['pres',"Presidents' Day",y=>nthD(y,1,1,3),['presidents','president','washingtons birthday','george washingtons birthday','presidents washingtons birthday','washingtons birthday presidents']],
+  ['pat',"St. Patrick's Day",y=>new Date(y,2,17),['st patricks','saint patricks','st pattys','st paddys']],
+  ['gf','Good Friday',y=>addD(easter(y),-2),['good friday']],
+  ['eas','Easter Sunday',easter,['easter','easter sunday']],
+  ['mom',"Mother's Day",y=>nthD(y,4,0,2),['mothers','mother']],
+  ['mem','Memorial Day',y=>lastD(y,4,1),['memorial']],
+  ['jun','Juneteenth',y=>new Date(y,5,19),['juneteenth','juneteenth independence'],1],
+  ['dad',"Father's Day",y=>nthD(y,5,0,3),['fathers','father']],
+  ['jul','Independence Day',y=>new Date(y,6,4),['independence','4th of july','fourth of july','july 4th','july 4','july fourth'],1],
+  ['lbr','Labor Day',y=>nthD(y,8,1,1),['labor','labour']],
+  ['col',"Columbus / Indigenous Peoples' Day",y=>nthD(y,9,1,2),['columbus','indigenous peoples','indigenous people','indigenous','columbus indigenous peoples','indigenous peoples columbus','columbus and indigenous peoples']],
+  ['hal','Halloween',y=>new Date(y,9,31),['halloween']],
+  ['vet','Veterans Day',y=>new Date(y,10,11),['veterans','veteran'],1],
+  ['tha','Thanksgiving',y=>nthD(y,10,4,4),['thanksgiving']],
+  ['xev','Christmas Eve',y=>new Date(y,11,24),['christmas eve','xmas eve']],
+  ['xma','Christmas Day',y=>new Date(y,11,25),['christmas','xmas'],1],
+  ['nev',"New Year's Eve",y=>new Date(y,11,31),['new years eve','new year eve']]];
+const holOn=()=>{const h=S.settings.hol;if(h!=null)return!!h;const m=/-([A-Z]{2})\b/.exec(navigator.language||'');return!m||m[1]==='US'};
+const holYs=new Map();function holYear(y){let l=holYs.get(y);if(l)return l;l=[];
+  for(const[id,name,f,,fed]of HOLS){const d=f(y);l.push({id,name,k:dk(d),d});if(fed&&d.getDay()%6===0){const o=addD(d,d.getDay()?-1:1);l.push({id,name:name+' (observed)',k:dk(o),d:o,obs:1})}}
+  holYs.set(y,l);return l}
+// title -> {id, obs, x: it says more than the name ("no classes")} or null
+const holTs=new Map(),HOLN={};HOLS.forEach(h=>h[3].forEach(n=>HOLN[n]=h[0]));
+function holOf(t){t=String(t||'');if(t.length>80)return null;if(holTs.has(t))return holTs.get(t);
+  let n=t.toLowerCase().replace(/['’‘`.]/g,'').replace(/[^a-z0-9]+/g,' ').trim(),x=0,obs=0;
+  n=n.replace(/\bday off for\b|\bobserved\b|\bsubstitute\b|\bin lieu\b/g,()=>{obs=1;return' '})
+    .replace(/\b(?:no|classes|class|school|closed|off|university|college|campus|office|offices|break day)\b/g,()=>{x=1;return' '})
+    .replace(/\b(?:the|day|days|holiday|holidays|regional|public|federal|national|legal|bank|us|usa|united states|happy|merry|observance)\b/g,' ').replace(/ +/g,' ').trim();
+  const id=Object.hasOwn(HOLN,n)?HOLN[n]:'',o=id?{id,obs,x}:null;if(holTs.size>4000)holTs.clear();holTs.set(t,o);return o}
+function holAt(t,d){const h=holOf(t);if(!h)return null;const k=dk(d),y=d.getFullYear();return[...holYear(y),...(d.getMonth()===11?holYear(y+1):[])].some(o=>o.id===h.id&&o.k===k)?h:null}
+const holFold=(e,s)=>{if(!e.allday||!e.due||e.sub||!e.src||!holOn())return false;const h=holAt(e.title,s);return!!h&&!h.x};
+function holsIn(a,b,os){if(!holOn()||S.hidden.includes(HOLL))return[];const no=S.settings.holX||[],mine=new Set();
+  for(const o of os||[]){const h=holOf(o.ev.title);if(h&&(!h.x||o.ev.allday)&&(o.ev.allday||!o.ev.due))mine.add(h.id+dk(o.s))}
+  const out=[];for(let y=a.getFullYear();y<=b.getFullYear()+1;y++)for(const h of holYear(y))if(h.d>=sod(a)&&h.d<b&&!no.includes(h.id)&&!mine.has(h.id+h.k))out.push(h);
+  return out.sort((x,y)=>x.d-y.d)}
+const holChip=h=>`<button class="chip hol" data-hol="${h.id}|${h.k}" style="--c:${HOLC}">${esc(h.name)}</button>`,
+  holRow=h=>`<button class="prow2 due hol" data-hol="${h.id}|${h.k}" style="--c:${HOLC}"><time>All<small>day</small></time><i></i><span><b>${esc(h.name)}</b><span>Holiday</span></span></button>`;
+// The holidays sheet: opened from Settings, or by tapping a holiday (which then sits first, marked)
+let holSel='';
+function holDraw(){const now=sod(new Date()),no=S.settings.holX||[],on=holOn();$('#holOn').checked=on;$('#holList').hidden=!on;
+  const nx=id=>[now.getFullYear(),now.getFullYear()+1].flatMap(holYear).find(h=>h.id===id&&!h.obs&&h.d>=now);
+  $('#holList').innerHTML=HOLS.map(h=>({id:h[0],n:h[1],d:nx(h[0]).d})).sort((a,b)=>a.id===holSel?-1:b.id===holSel?1:a.d-b.d).map(h=>`<label class="holr${h.id===holSel?' sel':''}"><input type="checkbox" data-holx="${h.id}" ${no.includes(h.id)?'':'checked'}><span>${esc(h.n)}</span><small>${DOW[h.d.getDay()]}, ${MON[h.d.getMonth()].slice(0,3)} ${h.d.getDate()}${h.d.getFullYear()!==now.getFullYear()?', '+h.d.getFullYear():''}</small></label>`).join('');
+  $('#holNote').textContent=!on?'':S.hidden.includes(HOLL)?'Holidays are hidden right now. Tap Holidays in your labels to show them again.':'';$('#holNote').hidden=!$('#holNote').textContent}
+function holOpen(ref){const[id,k]=String(ref||'').split('|');holSel=id||'';const h=id&&holYear(pd(k).getFullYear()).find(x=>x.id===id&&x.k===k);
+  $('#holH').textContent=h?h.name:'Holidays';$('#holSub').textContent=h?DOWL[h.d.getDay()]+', '+MON[h.d.getMonth()]+' '+h.d.getDate()+'. Maxi adds holidays for you. Untick any you don\'t want to see.':'US holidays show up on your calendar by themselves, every year. If a calendar you imported has them too, you\'ll only see each one once.';
+  holDraw();$('#holScrim').classList.add('on');$('#holScrim .modal').scrollTop=0;trk('holidays_open')}
+const holLab=ph=>holOn()?`<button class="${ph?'':'lab '}${S.hidden.includes(HOLL)?'off':''}" data-lab="${HOLL}" aria-pressed="${!S.hidden.includes(HOLL)}" title="Show or hide"><i style="background:${HOLC}"></i><span>Holidays</span></button>`:'';
 function occ(a,b,all){ // occurrences overlapping [a,b)
   const out=[],pv=PLV();
   for(const e of S.events){
     if(!all&&S.hidden.includes(e.label))continue;
     if((e.pl||'')!==pv)continue;
     const s0=pd(e.start),e0=pd(e.end||e.start),dur=e0-s0;
-    const push=s=>{const en=new Date(+s+dur);if((e.due?s>=a&&s<b:s<b&&en>a))out.push({ev:e,s,e:en,c:lab(e.label).color})};
+    const push=s=>{const en=new Date(+s+dur);if((e.due?s>=a&&s<b:s<b&&en>a)&&!holFold(e,s))out.push({ev:e,s,e:en,c:lab(e.label).color})};
     if(e.repeat){const sk=e.repeat.skip;for(const s of reps(e.repeat,s0,new Date(a-dur),b))if(!sk||!sk.includes(dk(s)))push(s)}
     else push(s0);
   }
@@ -2533,7 +2605,8 @@ const GUIDE={
     ['Write','tap the pen button, then use Apple Pencil.'],
     ['Notes','type in it, or write with Apple Pencil. The arrows make it a full page.'],
     ['Pin','a to-do to carry it to the next day.'],
-    ['Spot','to-dos in Week and Month: a small check with a number. Tap the day to see them.']]},
+    ['Spot','to-dos in Week and Month: a small check with a number. Tap the day to see them.'],
+    ['Holidays','are already there. Tap one to choose which you see.']]},
   study:{t:'Study',k:'#7c4dff',steps:[
     ['Pick','an exam under Coming up, or type your own.'],
     ['Choose','open times, then tap <span class="gk">Add</span>.'],
@@ -2664,7 +2737,7 @@ function renderSide(){
   for(let i=0;i<42;i++){const d=addD(st,i),k=dk(d);h+=`<button data-day="${k}" class="${d.getMonth()!==m?'o ':''}${k===t?'t ':''}${k===sel?'s':''}">${d.getDate()}</button>`}
   $('#mini').innerHTML=h;
   const M=mon(new Date()),hb=hoursBy(M,addD(M,7));
-  $('#labs').innerHTML=LABS().map(l=>`<button class="lab ${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" title="Show or hide"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span><em>${hb[l.id]?fH(hb[l.id]):''}</em></button>`).join('');
+  $('#labs').innerHTML=LABS().map(l=>`<button class="lab ${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" title="Show or hide"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span><em>${hb[l.id]?fH(hb[l.id]):''}</em></button>`).join('')+holLab();
 }
 
 /* ---------- planner ---------- */
@@ -2692,13 +2765,13 @@ function renderPlanner(){tdKeep();
 function dayView(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1);
   $('#title').textContent=DOWL[d.getDay()].slice(0,3)+', '+MON[d.getMonth()].slice(0,3)+' '+d.getDate();
-  const os=occ(ds,de),tm=layout(os.filter(timed)),hb={};tm.forEach(o=>{hb[o.ev.label]=(hb[o.ev.label]||0)+(Math.min(o.e,de)-Math.max(o.s,ds))/36e5});
+  const os=occ(ds,de),hs=holsIn(ds,de,os),tm=layout(os.filter(timed)),hb={};tm.forEach(o=>{hb[o.ev.label]=(hb[o.ev.label]||0)+(Math.min(o.e,de)-Math.max(o.s,ds))/36e5});
   const sum=Object.entries(hb).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([l,h])=>`${fH(h)} ${esc(lab(l).name.split(' ·')[0].toLowerCase())}`).join('<br>');
   let hrs='';for(let h=H0;h<H1;h++)hrs+=`<div class="hr"><span>${h%12||12}${h<12?'a':'p'}</span></div>`;
   const now=new Date(),nl=dk(now)===k&&now.getHours()>=H0&&now.getHours()<H1?`<div class="nowl" style="top:${yPct(now)}%"></div>`:'';
   const dueSoon=dueList(ds,addD(ds,8));
   pg.className='daygrid'+(NB?' nbig':'');
-  pg.innerHTML=`<section class="pg left"><header class="ph"><div class="dnum">${d.getDate()}</div><div><div class="dname">${DOWL[d.getDay()]}</div><div class="dmeta">${MON[d.getMonth()]} ${d.getFullYear()} · week ${weekNo(d)}</div></div><div class="dsum">${sum||'Open day'}</div></header>${habRow(k)}
+  pg.innerHTML=`<section class="pg left"><header class="ph"><div class="dnum">${d.getDate()}</div><div><div class="dname">${DOWL[d.getDay()]}</div><div class="dmeta">${MON[d.getMonth()]} ${d.getFullYear()} · week ${weekNo(d)}</div>${hs.length?`<div class="dhol">${hs.map(holChip).join('')}</div>`:''}</div><div class="dsum">${sum||'Open day'}</div></header>${habRow(k)}
   <div class="tl" id="tl">${hrs}${nl}${tm.map(o=>evHTML(o,d)).join('')}</div></section><div class="ring"></div>
   <section class="pg right"><h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="dgo" data-ev="${o.ev.id}"><time>${dk(o.s)===k?tD(o):DOW[o.s.getDay()]+' '+tD(o)}</time><span>${esc(o.ev.title)}${subAmt(o.ev)}</span></button>${dxBtn(o)}</div>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
   ${(x=>x?`<h3>Shift tasks</h3><div class="shbox">${x}</div>`:'')(shiftBox(ds))}<h3>To-do</h3><div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" data-k="${k}" data-pl="${PLV()}" placeholder="Add a to-do…"></label></div>
@@ -2712,13 +2785,13 @@ let dueOpen=false;
 function weekView(pg){
   const M=mon(cur),E=addD(M,7),t=dk(new Date());
   $('#title').textContent=MON[M.getMonth()].slice(0,3)+' '+M.getDate()+' – '+(M.getMonth()!==addD(M,6).getMonth()?MON[addD(M,6).getMonth()].slice(0,3)+' ':'')+addD(M,6).getDate();
-  const os=occ(M,E),narrow=innerWidth<700;
+  const os=occ(M,E),hs=holsIn(M,E,os),narrow=innerWidth<700;
   let head='<div></div>',ad=dueOpen?'<div><button class="wmore" data-wmore="0" aria-label="Show fewer due items" title="Show fewer" style="width:100%;text-align:center;font-size:16px">⌃</button></div>':'<div></div>',cols='';
   let hl='';for(let h=H0;h<H1;h++)hl+=`<span style="top:${(h-H0)/(H1-H0)*100}%">${h%12||12}${h<12?'a':'p'}</span>`;
   for(let i=0;i<7;i++){const d=addD(M,i),k=dk(d),de=addD(d,1);
     head+=`<div class="wh ${k===t?'t':''}" data-dropday="${k}" data-day="${k}" data-go="day"><div class="w">${DOW[d.getDay()]}</div><div class="n">${d.getDate()}</div>${tdMark(k)}</div>`;
     const dl=os.filter(o=>o.ev.due&&dk(o.s)===k),cut=dueOpen?dl.length:(dl.length>3?2:dl.length);
-    ad+=`<div class="wad" data-dropday="${k}">${dl.slice(0,cut).map(o=>`<button class="chip${isX(o)?' x':''}" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${narrow||o.ev.allday?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${dl.length>cut?`<button class="wmore" data-wmore="1">+${dl.length-cut} more</button>`:''}${dueOpen&&dl.length>3?`<button class="wmore" data-wmore="0">Show less</button>`:''}</div>`;
+    ad+=`<div class="wad" data-dropday="${k}">${hs.filter(h=>h.k===k).map(holChip).join('')}${dl.slice(0,cut).map(o=>`<button class="chip${isX(o)?' x':''}" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${narrow||o.ev.allday?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${dl.length>cut?`<button class="wmore" data-wmore="1">+${dl.length-cut} more</button>`:''}${dueOpen&&dl.length>3?`<button class="wmore" data-wmore="0">Show less</button>`:''}</div>`;
     const tm=layout(os.filter(o=>timed(o)&&o.s<de&&o.e>d));
     const now=new Date(),nl=k===t&&now.getHours()>=H0&&now.getHours()<H1?`<div class="nowl" style="top:${yPct(now)}%;left:0"></div>`:'';
     cols+=`<div class="wcol ${k===t?'t':''}" data-col="${k}">${nl}${tm.map(o=>evHTML(o,d,true)).join('')}</div>`;
@@ -2732,10 +2805,10 @@ function weekView(pg){
 function monthView(pg){
   const y=cur.getFullYear(),m=cur.getMonth(),st=mon(new Date(y,m,1)),t=dk(new Date());
   $('#title').textContent=MON[m]+' '+y;
-  const os=occ(st,addD(st,42));
+  const os=occ(st,addD(st,42)),hs=holsIn(st,addD(st,42),os);
   let h=wkDays().map(i=>`<div class="dh">${DOW[i]}</div>`).join('');
-  for(let i=0;i<42;i++){const d=addD(st,i),k=dk(d),de=addD(d,1);const list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===k:o.e>d));
-    h+=`<div class="mcell ${d.getMonth()!==m?'o ':''}${k===t?'t':''}" data-dropday="${k}" data-day="${k}" data-go="day"><span class="n">${d.getDate()}</span>${tdMark(k)}${list.slice(0,list.length>3?2:3).map(o=>`<button class="chip${o.ev.due&&isX(o)?' x':''}" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${o.ev.due?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${list.length>3?`<span class="more">+${list.length-2} more</span>`:''}</div>`}
+  for(let i=0;i<42;i++){const d=addD(st,i),k=dk(d),de=addD(d,1);const list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===k:o.e>d)),hd=hs.filter(h=>h.k===k),room=Math.max(1,3-hd.length),cut=list.length>room?Math.max(hd.length?0:1,room-1):room;
+    h+=`<div class="mcell ${d.getMonth()!==m?'o ':''}${k===t?'t':''}" data-dropday="${k}" data-day="${k}" data-go="day"><span class="n">${d.getDate()}</span>${tdMark(k)}${hd.map(holChip).join('')}${list.slice(0,cut).map(o=>`<button class="chip${o.ev.due&&isX(o)?' x':''}" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}">${o.ev.due?'':fT(o.s)+' '}${esc(o.ev.title)}</button>`).join('')}${list.length>cut?`<span class="more">+${list.length-cut} more</span>`:''}</div>`}
   pg.className='';pg.innerHTML=`<div class="month">${h}</div>`;
 }
 
@@ -2816,6 +2889,7 @@ document.addEventListener('click',e=>{
   const nb=e.target.closest('[data-nbig]');if(nb){notesBig(!NB);return}
   const wm=e.target.closest('[data-wmore]');if(wm){dueOpen=wm.dataset.wmore==='1';render();return}
   const dx=e.target.closest('[data-dx]');if(dx){e.stopPropagation();togX(dx.dataset.dx);return}
+  const hb=e.target.closest('[data-hol]');if(hb){e.stopPropagation();holOpen(hb.dataset.hol);return}
   const evb=e.target.closest('[data-ev]');if(evb){e.stopPropagation();openEv(evb.dataset.ev);return}
   const lb=e.target.closest('[data-lab]');if(lb){const id=lb.dataset.lab;S.hidden=S.hidden.includes(id)?S.hidden.filter(x=>x!==id):[...S.hidden,id];save();render();return}
   const dy=e.target.closest('[data-day]');if(dy){cur=pd(dy.dataset.day);if(dy.dataset.go||view!=='planner'){mode='day';go('day')}else render();return}
@@ -3910,15 +3984,15 @@ function pRow(o,day,past){const e=o.ev,l=lab(e.label),ds=sod(day),de=addD(ds,1);
   if(e.due)return `<button class="prow2 due" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc(l.name)}${subAmt(e)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
   const s=o.s<ds?null:o.s,en=o.e>de?null:o.e;
   return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc([e.loc,l.name].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
-function pDots(list,k){const c=[...new Set(list.map(o=>o.c))].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}${k&&tdOpen(k)?'<b title="Has to-dos"></b>':''}</span>`}
+function pDots(list,k,hs){const c=[...new Set([...(hs||[]).some(h=>h.k===k)?[HOLC]:[],...list.map(o=>o.c)])].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}${k&&tdOpen(k)?'<b title="Has to-dos"></b>':''}</span>`}
 function pDay(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1),now=new Date(),isT=k===dk(now),W=mon(d),t=dk(now);
   $('#pTitle').innerHTML=(dk(d)===dk(new Date())?'Today':DOWL[d.getDay()])+' <em>|</em> '+longDate(d);
-  const wk=occ(W,addD(W,7));
+  const wk=occ(W,addD(W,7)),wh=holsIn(W,addD(W,7),wk);
   let strip='<button class="ar" data-pshift="-7" aria-label="Previous week">‹</button>';
-  for(let i=0;i<7;i++){const x=addD(W,i),xk=dk(x),xe=addD(x,1);strip+=`<button class="${xk===t?'t ':''}${xk===k?'s':''}" data-day="${xk}" aria-label="${DOWL[x.getDay()]} ${x.getDate()}"><span class="w">${'SMTWTFS'[x.getDay()]}</span><span class="n">${x.getDate()}</span>${pDots(wk.filter(o=>o.s<xe&&(o.ev.due?dk(o.s)===xk:o.e>x)),xk)}</button>`}
+  for(let i=0;i<7;i++){const x=addD(W,i),xk=dk(x),xe=addD(x,1);strip+=`<button class="${xk===t?'t ':''}${xk===k?'s':''}" data-day="${xk}" aria-label="${DOWL[x.getDay()]} ${x.getDate()}"><span class="w">${'SMTWTFS'[x.getDay()]}</span><span class="n">${x.getDate()}</span>${pDots(wk.filter(o=>o.s<xe&&(o.ev.due?dk(o.s)===xk:o.e>x)),xk,wh)}</button>`}
   strip+='<button class="ar" data-pshift="7" aria-label="Next week">›</button>';
-  const os=occ(ds,de),tm=os.filter(timed),dues=os.filter(o=>o.ev.due);
+  const os=occ(ds,de),tm=os.filter(timed),dues=os.filter(o=>o.ev.due),hd=wh.filter(h=>h.k===k);
   let card='';
   if(isT){const nw=tm.find(o=>o.s<=now&&o.e>now),nx=tm.find(o=>o.s>now);const bits=[];
     if(nw)bits.push(`<div style="--c:${esc(nw.c)}"><span><small>Now</small><b>${esc(nw.ev.title)}</b><span>until ${fT(nw.e)} · ${dur((nw.e-now)/6e4)} left</span></span></div>`);
@@ -3931,7 +4005,7 @@ function pDay(pg){
   const hr=habRow(k),sb=shiftBox(ds);
   pg.innerHTML=`<div class="pstrip">${strip}</div>${card}${hr?`<div class="phd"><h3>Habits</h3></div>${hr}`:''}${sb?`<div class="phd"><h3>Shift tasks</h3></div><div class="shbox">${sb}</div>`:''}
   <div class="phd"><h3>Schedule</h3><small>${tm.length?fH(tm.reduce((n,o)=>n+(Math.min(o.e,de)-Math.max(o.s,ds))/36e5,0))+' booked':''}</small></div>
-  <div class="plist">${dues.map(o=>pRow(o,d)).join('')}${rows||(dues.length?'':'<p class="pempty">Nothing scheduled. Tap + to add a class, shift or anything else.</p>')}</div>
+  <div class="plist">${hd.map(holRow).join('')}${dues.map(o=>pRow(o,d)).join('')}${rows||(dues.length||hd.length?'':'<p class="pempty">Nothing scheduled. Tap + to add a class, shift or anything else.</p>')}</div>
   <div class="phd"><h3>Due soon</h3><small>next 7 days</small></div>
   <div class="plist">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="prow2 due" data-ev="${o.ev.id}"><time>${DOW[o.s.getDay()]}<small>${tD(o)}</small></time><i></i><span><b>${esc(o.ev.title)}</b><span>${esc(lab(o.ev.label).name)}${subAmt(o.ev)}</span></span></button>${dxBtn(o)}</div>`).join(''):'<p class="pempty">Nothing due this week.</p>'}</div>
   <div class="phd"><h3>To-do</h3><small>${(n=>n?n+' left':'')(todoRows(k).filter(r=>!r.done).length)}</small></div>
@@ -3941,20 +4015,20 @@ function pSeg(lbl){return `<div class="pseg"><button class="ar" data-pshift="-1"
 function pWeek(pg){
   const M=mon(cur),E=addD(M,7),t=dk(new Date()),L=addD(M,6);
   $('#pTitle').textContent=MON[M.getMonth()].slice(0,3)+' '+M.getDate()+' – '+(M.getMonth()!==L.getMonth()?MON[L.getMonth()].slice(0,3)+' ':'')+L.getDate();
-  const os=occ(M,E);let h=pSeg();
-  for(let i=0;i<7;i++){const d=addD(M,i),k=dk(d),de=addD(d,1);const list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===k:o.e>d));
+  const os=occ(M,E),hs=holsIn(M,E,os);let h=pSeg();
+  for(let i=0;i<7;i++){const d=addD(M,i),k=dk(d),de=addD(d,1);const list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===k:o.e>d)),hd=hs.filter(h=>h.k===k);
     const hrs=list.filter(timed).reduce((n,o)=>n+(Math.min(o.e,de)-Math.max(o.s,d))/36e5,0);
-    h+=`<div class="pwk ${k===t?'t':''}"><button class="dh" data-day="${k}" data-go="day"><b>${d.getDate()}</b><span>${k===t?'Today':DOWL[d.getDay()]}</span>${tdMark(k)}<em>${hrs?fH(hrs)+' booked':'Free'}</em></button>${list.length?`<div class="plist">${list.map(o=>pRow(o,d)).join('')}</div>`:''}</div>`}
+    h+=`<div class="pwk ${k===t?'t':''}"><button class="dh" data-day="${k}" data-go="day"><b>${d.getDate()}</b><span>${k===t?'Today':DOWL[d.getDay()]}</span>${tdMark(k)}<em>${hrs?fH(hrs)+' booked':'Free'}</em></button>${list.length||hd.length?`<div class="plist">${hd.map(holRow).join('')}${list.map(o=>pRow(o,d)).join('')}</div>`:''}</div>`}
   pg.innerHTML=h;
 }
 function pMonth(pg){
   const y=cur.getFullYear(),m=cur.getMonth(),st=mon(new Date(y,m,1)),t=dk(new Date()),sel=dk(cur);
   $('#pTitle').textContent=MON[m]+' '+y;
-  const os=occ(st,addD(st,42));let g=wkDays().map(i=>`<div class="dh">${'SMTWTFS'[i]}</div>`).join('');
+  const os=occ(st,addD(st,42)),hs=holsIn(st,addD(st,42),os);let g=wkDays().map(i=>`<div class="dh">${'SMTWTFS'[i]}</div>`).join('');
   for(let i=0;i<42;i++){const d=addD(st,i),k=dk(d),de=addD(d,1);if(i===35&&d.getMonth()!==m)break;const list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===k:o.e>d));
-    g+=`<button class="${d.getMonth()!==m?'o ':''}${k===t?'t ':''}${k===sel?'s':''}" data-msel="${k}" aria-label="${DOWL[d.getDay()]} ${d.getDate()}"><span class="n">${d.getDate()}</span>${pDots(list,k)}</button>`}
-  const ds=sod(cur),de=addD(ds,1),list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===sel:o.e>ds));
-  pg.innerHTML=pSeg()+`<div class="pmon">${g}</div><div class="phd"><h3>${sel===t?'Today':DOWL[cur.getDay()]}, ${MON[cur.getMonth()].slice(0,3)}. ${ord(cur.getDate())}</h3><small><button class="pill" data-day="${sel}" data-go="day" style="border:0;background:none;color:var(--h3);font-weight:700;font-size:14px;padding:6px 0">Open day ›</button></small></div><div class="plist">${(n=>n?`<button class="ptdrow" data-day="${sel}" data-go="day">${tdMark(sel)} To-do<span>Open ›</span></button>`:'')(tdOpen(sel))}${list.length?list.map(o=>pRow(o,cur)).join(''):(tdOpen(sel)?'':'<p class="pempty">Nothing on this day.</p>')}</div>`;
+    g+=`<button class="${d.getMonth()!==m?'o ':''}${k===t?'t ':''}${k===sel?'s':''}" data-msel="${k}" aria-label="${DOWL[d.getDay()]} ${d.getDate()}"><span class="n">${d.getDate()}</span>${pDots(list,k,hs)}</button>`}
+  const ds=sod(cur),de=addD(ds,1),list=os.filter(o=>o.s<de&&(o.ev.due?dk(o.s)===sel:o.e>ds)),hd=hs.filter(h=>h.k===sel);
+  pg.innerHTML=pSeg()+`<div class="pmon">${g}</div><div class="phd"><h3>${sel===t?'Today':DOWL[cur.getDay()]}, ${MON[cur.getMonth()].slice(0,3)}. ${ord(cur.getDate())}</h3><small><button class="pill" data-day="${sel}" data-go="day" style="border:0;background:none;color:var(--h3);font-weight:700;font-size:14px;padding:6px 0">Open day ›</button></small></div><div class="plist">${(n=>n?`<button class="ptdrow" data-day="${sel}" data-go="day">${tdMark(sel)} To-do<span>Open ›</span></button>`:'')(tdOpen(sel))}${hd.map(holRow).join('')}${list.length?list.map(o=>pRow(o,cur)).join(''):(tdOpen(sel)||hd.length?'':'<p class="pempty">Nothing on this day.</p>')}</div>`;
 }
 function renderPhone(){
   const sub=['study','money','import','prefs','privacy','style','circles','notifs'].includes(view)&&!tmr;
@@ -3967,9 +4041,12 @@ function renderPhone(){
   $('#tabs [data-tab=cal]').setAttribute('href','#'+calMode);
   $('#v-study').classList.toggle('tmr',tmr);
   renderA2hs();
-  if(view==='more')$('#pLabs').innerHTML=LABS().map(l=>`<button class="${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" aria-pressed="${!S.hidden.includes(l.id)}"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span></button>`).join('')||'<span class="note">No labels yet.</span>';
+  if(view==='more')$('#pLabs').innerHTML=LABS().map(l=>`<button class="${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" aria-pressed="${!S.hidden.includes(l.id)}"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span></button>`).join('')+holLab(1)||'<span class="note">No labels yet.</span>';
 }
 $('#pBack').onclick=()=>{if(view==='circles'&&CIR.th){CIR.th=null;CIR.items=[];renderCircles();ciNav();return}go(view==='privacy'||view==='notifs'?'prefs':'more')};
+$('#holBtn').onclick=()=>holOpen();$('#holOk').onclick=()=>$('#holScrim').classList.remove('on');
+$('#holOn').onchange=e=>{S.settings.hol=e.target.checked?1:0;if(e.target.checked)S.hidden=S.hidden.filter(x=>x!==HOLL);save();render();holDraw();trk('holidays_on',{on:e.target.checked?1:0})};
+$('#holList').onchange=e=>{const id=e.target.dataset.holx;if(!id)return;S.settings.holX=(S.settings.holX||[]).filter(x=>x!==id);if(!e.target.checked)S.settings.holX.push(id);save();render();trk('holiday_pick',{on:e.target.checked?1:0})};
 $('#prefPriv').onclick=()=>go('privacy');$('#prefStyle').onclick=()=>go('style');$('#privBack').onclick=()=>go('prefs');$('#ntOpen').onclick=()=>go('notifs');$('#ntBack').onclick=()=>go('prefs');
 $('#tabs [data-tab=today]').addEventListener('click',e=>{e.preventDefault();cur=sod(new Date());go('day')});
 $('#pToday').onclick=()=>{cur=sod(new Date());render()};
@@ -4169,7 +4246,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.25';
+const APP_V='2026.12.25b';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5033,7 +5110,7 @@ function oneEach(l){const out=[],at=new Map(),nm=e=>String(e.title||'').trim().r
   return out}
 // every planner's events (occ() only gives the planner you're in), skipping hidden labels
 function allOcc(a,b){const out=[];for(const e of S.events){if(S.hidden.includes(e.label))continue;const s0=pd(e.start),e0=pd(e.end||e.start),dur=e0-s0;
-  const push=s=>{const en=new Date(+s+dur);if(e.due?s>=a&&s<b:s<b&&en>a)out.push({ev:e,s,e:en})};
+  const push=s=>{const en=new Date(+s+dur);if((e.due?s>=a&&s<b:s<b&&en>a)&&!holFold(e,s))out.push({ev:e,s,e:en})};
   if(e.repeat){const sk=e.repeat.skip;for(const s of reps(e.repeat,s0,new Date(a-dur),b))if(!sk||!sk.includes(dk(s)))push(s)}else push(s0)}
   return oneEach(out.sort((x,y)=>x.s-y.s))}
 /* Notifications (Settings > Notifications, app only). The on/off switch is per device (localStorage maxi.notif, like the iOS permission); the categories sync:
@@ -5127,6 +5204,7 @@ function widRow(){const r=$('#widRow');if(!r||r.contains(document.activeElement)
 function widSync(){if(!NP.MaxiWidget)return;try{const t0=sod(new Date()),days=[];
   for(let i=0;i<9;i++){const d=addD(t0,i),k=dk(d),n=addD(d,1);
     const ev=allOcc(d,n).slice(0,14).map(o=>({t:String(o.ev.title||'').slice(0,80),s:+o.s,e:+o.e,c:lab(o.ev.label).color||'#888888',due:o.ev.due?1:0,ad:o.ev.allday?1:0,x:o.ev.xo&&o.ev.xo.includes(k)?1:0}));
+    if(!ev.length)holsIn(d,n,[]).slice(0,2).forEach(h=>ev.push({t:h.name,s:+d,e:+n-6e4,c:HOLC,due:0,ad:1,x:0}));
     const open=todoRows(k,S.days).filter(r=>!r.done&&(!r.c||i===0));
     days.push({k,ev,td:open.slice(0,8).map(r=>({t:String(r.x.t||'').slice(0,80),p:r.x.p?1:0})),tn:open.length})}
   const data=JSON.stringify({v:2,days,...widExtra(t0)});if(data===widLast)return;widLast=data;NP.MaxiWidget.set({data}).catch(()=>{widLast=''})}catch(e){}}

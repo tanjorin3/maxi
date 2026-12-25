@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: swiftc -parse -D WIDGET_RENDER app/ios/App/MaxiWidget/*.swift app/widget-shots/main.swift
+      - run: swiftc -parse -D WIDGET_RENDER app/ios/App/MaxiWidget/*.swift app/widget-shots/main.swift && swiftc -parse app/ios/App/MaxiWidget/*.swift app/ios/App/App/MaxiBridge.swift
   draw:
     strategy:
       fail-fast: false

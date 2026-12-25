@@ -3,6 +3,7 @@ import Foundation
 
 /// The focus timer on the Lock Screen and in the Dynamic Island. Compiled into both the app (MaxiBridge.swift
 /// starts and updates it) and the widget (MaxiTimerLive.swift draws it), so the two always agree on what it carries.
+@available(iOS 16.1, *) // the app still runs on iOS 16.0
 struct MaxiTimerAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         /// "focus", "short" or "long"

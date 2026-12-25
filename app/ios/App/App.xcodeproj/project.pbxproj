@@ -22,6 +22,9 @@
 		AA0000000000000000000012 /* MaxiWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000011 /* MaxiWidget.swift */; };
 		AA0000000000000000000016 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000015 /* PrivacyInfo.xcprivacy */; };
 		AA0000000000000000000018 /* MaxiWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* MaxiWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AA0000000000000000000032 /* MaxiTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000031 /* MaxiTimer.swift */; };
+		AA0000000000000000000033 /* MaxiTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000031 /* MaxiTimer.swift */; };
+		AA0000000000000000000035 /* MaxiTimerLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000034 /* MaxiTimerLive.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -68,6 +71,8 @@
 		AA0000000000000000000014 /* MaxiWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MaxiWidget.entitlements; sourceTree = "<group>"; };
 		AA0000000000000000000015 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		AA0000000000000000000017 /* MaxiWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MaxiWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000031 /* MaxiTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaxiTimer.swift; sourceTree = "<group>"; };
+		AA0000000000000000000034 /* MaxiTimerLive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaxiTimerLive.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -131,6 +136,8 @@
 			isa = PBXGroup;
 			children = (
 				AA0000000000000000000011 /* MaxiWidget.swift */,
+				AA0000000000000000000031 /* MaxiTimer.swift */,
+				AA0000000000000000000034 /* MaxiTimerLive.swift */,
 				AA0000000000000000000013 /* Info.plist */,
 				AA0000000000000000000014 /* MaxiWidget.entitlements */,
 				AA0000000000000000000015 /* PrivacyInfo.xcprivacy */,
@@ -256,6 +263,7 @@
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
 				AA0000000000000000000002 /* MaxiBridge.swift in Sources */,
+				AA0000000000000000000032 /* MaxiTimer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -264,6 +272,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA0000000000000000000012 /* MaxiWidget.swift in Sources */,
+				AA0000000000000000000033 /* MaxiTimer.swift in Sources */,
+				AA0000000000000000000035 /* MaxiTimerLive.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

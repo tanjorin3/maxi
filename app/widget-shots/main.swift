@@ -43,6 +43,25 @@ import WidgetKit
             }
         }
     }
+    // the focus timer's Lock Screen card, in the theme of the last file and in plain colors
+    let th = args.last.flatMap { FileManager.default.contents(atPath: $0) }.flatMap { try? JSONDecoder().decode(WPayload.self, from: $0) }?.th
+    let theme = th.map { ["paper": $0.paper, "ink": $0.ink, "soft": $0.soft, "head": $0.head, "acc": $0.acc] } ?? [:]
+    let end = Date(timeIntervalSince1970: 1_798_156_800)
+    let timers: [(String, TimerState, Bool)] = [
+        ("focus", TimerState(mode: "focus", subject: "Pharmacology exam", end: end, left: 1093, total: 1500, theme: theme), false),
+        ("paused", TimerState(mode: "focus", subject: "Pharmacology exam", end: nil, left: 1093, total: 1500, theme: theme), false),
+        ("break", TimerState(mode: "short", subject: "", end: end, left: 200, total: 300, theme: theme), false),
+        ("done", TimerState(mode: "focus", subject: "Pharmacology exam", end: end, left: 0, total: 1500, theme: theme), true),
+    ]
+    for (id, state, done) in timers {
+        for scheme in [ColorScheme.light, .dark] {
+            let r = ImageRenderer(content: TimerCard(state: state, done: done).frame(width: 370)
+                .background(state.color("paper", scheme)).clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .environment(\.colorScheme, scheme))
+            r.scale = 3
+            if let png = r.uiImage?.pngData() { try! png.write(to: URL(fileURLWithPath: "\(out)/timer-\(id)-\(scheme == .dark ? "dark" : "light").png")) }
+        }
+    }
     print("done")
 }
 MainActor.assumeIsolated { renderAll() }

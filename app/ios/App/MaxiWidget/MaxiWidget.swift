@@ -794,6 +794,7 @@ struct MaxiWidgets: WidgetBundle {
         WeekWidget()
         TodosWidget()
         ExamWidget()
+        MaxiTimerLive()
     }
 }
 #endif

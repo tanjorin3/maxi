@@ -1,6 +1,7 @@
 import UIKit
 import Capacitor
 import WidgetKit
+import ActivityKit
 
 /// Registers Maxi's own small plugin with the web page (index.html calls it as Capacitor.Plugins.MaxiWidget).
 class MaxiBridgeViewController: CAPBridgeViewController {
@@ -16,7 +17,10 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "MaxiWidgetPlugin"
     public let jsName = "MaxiWidget"
     public let pluginMethods: [CAPPluginMethod] = [
-        CAPPluginMethod(name: "set", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "set", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "timer", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "timerEnd", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openSettings", returnType: CAPPluginReturnPromise)
     ]
 
     static let appGroup = "group.com.maxicalendar.app"
@@ -33,5 +37,53 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         store.set(data, forKey: "widget")
         WidgetCenter.shared.reloadAllTimelines()
         call.resolve()
+    }
+
+    /// Starts the focus timer on the Lock Screen, or updates the one that's there (pause, resume, new colors).
+    @objc func timer(_ call: CAPPluginCall) {
+        guard #available(iOS 16.2, *), ActivityAuthorizationInfo().areActivitiesEnabled else {
+            call.resolve()
+            return
+        }
+        let end = call.getDouble("end") ?? 0, run = call.getBool("run") ?? false
+        let theme = (call.getString("theme") ?? "").data(using: .utf8).flatMap { try? JSONDecoder().decode([String: [String]].self, from: $0) } ?? [:]
+        let state = MaxiTimerAttributes.ContentState(
+            mode: call.getString("mode") ?? "focus",
+            subject: String((call.getString("subject") ?? "").prefix(60)),
+            end: run && end > 0 ? Date(timeIntervalSince1970: end / 1000) : nil,
+            left: max(0, call.getDouble("left") ?? 0),
+            total: max(1, call.getDouble("total") ?? 1500),
+            theme: theme)
+        let content = ActivityContent(state: state, staleDate: state.end)
+        Task { @MainActor in
+            let live = Activity<MaxiTimerAttributes>.activities.filter { $0.activityState == .active || $0.activityState == .stale }
+            if let first = live.first {
+                await first.update(content)
+                for extra in live.dropFirst() { await extra.end(nil, dismissalPolicy: .immediate) }
+            } else {
+                _ = try? Activity.request(attributes: MaxiTimerAttributes(), content: content, pushType: nil)
+            }
+            call.resolve()
+        }
+    }
+
+    /// Takes the timer off the Lock Screen.
+    @objc func timerEnd(_ call: CAPPluginCall) {
+        guard #available(iOS 16.2, *) else {
+            call.resolve()
+            return
+        }
+        Task { @MainActor in
+            for a in Activity<MaxiTimerAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) }
+            call.resolve()
+        }
+    }
+
+    /// Opens Maxi's notification settings in the iOS Settings app.
+    @objc func openSettings(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { UIApplication.shared.open(url) }
+            call.resolve()
+        }
     }
 }

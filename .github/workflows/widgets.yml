@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: swiftc -parse -D WIDGET_RENDER app/ios/App/MaxiWidget/MaxiWidget.swift app/widget-shots/main.swift
+      - run: swiftc -parse -D WIDGET_RENDER app/ios/App/MaxiWidget/*.swift app/widget-shots/main.swift
   draw:
     strategy:
       fail-fast: false
@@ -31,7 +31,7 @@ jobs:
           xcodebuild -version
           mkdir -p "$RUNNER_TEMP/shots"
           xcrun -sdk iphonesimulator swiftc -target arm64-apple-ios17.0-simulator -D WIDGET_RENDER \
-            app/ios/App/MaxiWidget/MaxiWidget.swift app/widget-shots/main.swift -o "$RUNNER_TEMP/render"
+            app/ios/App/MaxiWidget/*.swift app/widget-shots/main.swift -o "$RUNNER_TEMP/render"
       - name: Draw in the Simulator
         env:
           SIMCTL_CHILD_TZ: America/Chicago

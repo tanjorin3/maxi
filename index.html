@@ -310,6 +310,18 @@ label[for=eEnd]{position:relative}.enxt{position:absolute;right:2px;top:0;font-s
 #v-planner:not(.on) .fab,#v-planner:not(.on) .inkbar{display:none}
 .tool{width:40px;height:40px;border-radius:10px;border:0;background:none;display:grid;place-items:center;color:var(--soft)}
 .tool.on{background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.tgl{position:relative;display:inline-flex;align-items:center;min-height:44px;flex:none;cursor:pointer}
+.tgl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tgl i{width:51px;height:31px;border-radius:16px;background:var(--line);position:relative;transition:background .18s}
+.tgl i::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:transform .18s}
+.tgl input:checked+i{background:#22a565}.tgl input:checked+i::after{transform:translateX(20px)}
+.tgl input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.tgl i,.tgl i::after{transition:none}}
+#v-notifs .prow{flex-wrap:nowrap}#v-notifs .prow>div:first-child{min-width:0;flex:1}
+.ntset{display:flex;align-items:center;gap:12px;flex:none}
+.phone #v-notifs #ntCats .prow{flex-wrap:wrap;position:relative;gap:8px;padding-right:64px}
+.phone #ntCats .prow>div:first-child{flex-basis:100%}.phone #ntCats .tgl{position:absolute;right:0;top:12px}
+.phone #ntBack{display:none}
 .sw{width:28px;height:28px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);padding:0}
 .sw.on{box-shadow:0 0 0 2px var(--ink)}
 .vr{width:1px;height:26px;background:var(--line);margin:0 2px}
@@ -1376,7 +1388,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
     <nav class="mnav" id="mnav"><button type="button" class="mpl" id="mPlBtn" hidden aria-label="Switch planner"><i class="pldot"></i><span id="mPlName">Main planner</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#day" data-v="planner">Planner</a><a href="#study" data-v="study" class="stuN">Study</a><a href="#money" data-v="money">Money</a><a href="#import" data-v="import">Import</a><a href="#style" data-v="style">Personalize</a><a href="#circles" data-v="circles" id="mnavCirc" hidden>Circles</a><a href="#prefs" data-v="prefs">Settings</a></nav>
     <div class="sampnote updbar" id="updBar" hidden role="status"><div><b>Maxi just got an update.</b> <span>Reload to get the newest version.</span></div><button class="btn pri" id="updGo">Reload</button><button class="x" id="updX" aria-label="Later">×</button></div>
     <div class="sampnote" id="sampNote" hidden role="note"><div><b>This is sample data.</b> <span id="sampHow">It's a pretend week to show how Maxi works.</span></div><button class="btn pri" id="sampGo">Clear it</button><button class="x" id="sampX" aria-label="Hide this note">×</button></div>
-    <div class="scrim" id="remScrim"><div class="modal sampcard" role="dialog" aria-modal="true" aria-labelledby="remH"><h2 id="remH">Get reminders?</h2><p class="sub">Maxi can remind you 15 minutes before your classes, shifts and other events, and at 8 AM on the day something is due. You can change this any time in Settings.</p><div class="sampbtns"><button class="btn pri" id="remYes">Turn on reminders</button><button class="btn" id="remNo">Not now</button></div></div></div>
+    <div class="scrim" id="remScrim"><div class="modal sampcard" role="dialog" aria-modal="true" aria-labelledby="remH"><h2 id="remH">Turn on notifications?</h2><p class="sub">Maxi can tell you before your classes, shifts and other events, on the day something is due, when your focus timer ends, and once a week for a quick reset. Pick which ones you want in Settings &gt; Notifications.</p><div class="sampbtns"><button class="btn pri" id="remYes">Turn on notifications</button><button class="btn" id="remNo">Not now</button></div></div></div>
     <div class="scrim" id="sampScrim"><div class="modal sampcard" role="dialog" aria-modal="true" aria-labelledby="sampH"><div class="samptag">Sample week</div><h2 id="sampH">This planner is just an example</h2><p class="sub">Every class, shift and to-do you see here is made up, so you can look around and see how Maxi works. When you're ready, clear it and start your own planner. Your labels stay so you can rename them.</p><div class="sampbtns"><button class="btn pri" id="sampClear">Clear sample data</button><button class="btn" id="sampLook">Look around first</button></div></div></div>
     <div class="content">
       <section class="view" id="v-planner">
@@ -1533,7 +1545,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
           <div class="prow"><div><b>Week starts on</b><small>For the week page, month page and weekly totals</small></div><div class="seg" id="wsSeg"><button data-ws="0">Sunday</button><button data-ws="1">Monday</button></div></div>
           <div class="prow"><div><b>Planner hours</b><small>The hours shown on day and week pages</small></div><div style="display:flex;gap:8px;align-items:center"><select id="dayFrom" aria-label="Day starts"></select><span>to</span><select id="dayTo" aria-label="Day ends"></select></div></div>
           <div class="prow"><div><b>Personalize</b><small>Themes, light or dark, and fonts</small></div><button class="btn" id="prefStyle">Open</button></div>
-          <div class="prow" id="remRow" hidden><div><b>Reminders</b><small id="remNote">Notifications on this device before your events and on the day things are due</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="remEv" aria-label="Event reminders"></select><select id="remDue" aria-label="Due-date reminders"></select></div></div>
+          <div class="prow" id="remRow" hidden><div><b>Notifications</b><small id="remNote"></small></div><button class="btn" id="ntOpen">Open</button></div>
           <div class="prow" id="widRow" hidden><div><b>Widgets</b><small>What to count down to on your widgets, and which streak to show</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="widCd" aria-label="Countdown widget" style="max-width:100%"></select><select id="widSt" aria-label="Streak on widgets" style="max-width:100%"></select></div></div>
           <div class="prow" id="focRow" hidden><div><b>Study or Focus</b><small id="focNote">Which planning page you see. Automatic picks from what you told Maxi you use it for.</small></div><select id="focSel" aria-label="Study or Focus page"><option value="auto">Automatic</option><option value="study">Study</option><option value="focus">Focus</option><option value="both">Both</option></select></div>
           <div class="prow" id="labRow"><div><b>Labels</b><small>Names, colors, hourly rates and tracked hours</small></div><button class="btn" id="prefLabels">Edit labels</button></div>
@@ -1583,11 +1595,26 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
         </div>
         </div>
       </section>
+      <section class="view" id="v-notifs">
+        <div class="pgrid pone">
+        <div class="card">
+          <button type="button" class="lgback" id="ntBack">‹ Settings</button>
+          <div class="prow ntmain"><div><b>Push notifications</b><small id="ntNote"></small></div><label class="tgl"><input type="checkbox" role="switch" data-nt="all" aria-label="Push notifications"><i></i></label></div>
+          <button type="button" class="btn" id="ntSys" hidden>Open iPhone settings</button>
+        </div>
+        <div class="card" id="ntCats" hidden>
+          <div class="prow"><div><b>Events</b><small>Before classes, shifts and everything else on your calendar</small></div><div class="ntset"><select id="remEv" aria-label="When to remind you about events"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="ev" aria-label="Event notifications"><i></i></label></div></div>
+          <div class="prow"><div><b>Due dates</b><small>Assignments, bills and anything else with a due date</small></div><div class="ntset"><select id="remDue" aria-label="When to remind you about due dates"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="due" aria-label="Due date notifications"><i></i></label></div></div>
+          <div class="prow"><div><b>Focus timer</b><small>A live countdown on your Lock Screen, and an alert when time's up. It matches your widget look.</small></div><div class="ntset"><label class="tgl"><input type="checkbox" role="switch" data-nt="tm" aria-label="Focus timer notifications"><i></i></label></div></div>
+          <div class="prow"><div><b id="ntRsN">Sunday Reset</b><small>A friendly nudge to set up your week, on the day your week starts</small></div><div class="ntset"><select id="ntRsH" aria-label="Weekly reset time"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="rs" aria-label="Weekly reset notification"><i></i></label></div></div>
+        </div>
+        </div>
+      </section>
       <section class="view" id="v-privacy">
         <div class="card legal" style="max-width:760px">
           <button type="button" class="lgback" id="privBack">‹ Settings</button>
 <!-- legal:start (same text as privacy.html; keep both in sync) -->
-<p class="lgdate">Last updated December 23, 2026</p>
+<p class="lgdate">Last updated December 24, 2026</p>
 <p>Maxi is a planner made by a student, for students. This page explains, in plain language, what Maxi keeps about you, where it goes, what you can do about it, and the rules for using Maxi. In it, “Maxi”, “we” and “us” mean Maxi and the people who run it, and “you” means you, the person using it.</p>
 <div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it, unless you choose to share something with a friend in Circles.</li><li>Right now Maxi is free: no ads, and your data isn't sold or shared for advertising.</li><li>Maxi counts how its pages and buttons get used, just for statistics, to get better. It never sees what you write, and you can turn that off.</li><li><b>Never put patient information in Maxi.</b> Write “Clinical, 7a–7p”, not a patient's name, room or health details.</li><li>You can see, get a copy of, change or delete your data, or your whole account, at any time.</li></ul></div>
 
@@ -1639,7 +1666,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 <h4>Cookies and storage on your device</h4>
 <p>Maxi doesn't use advertising or tracking cookies. It saves your planner, your sign-in and your settings in your browser's own storage on your device, so Maxi works quickly and offline. The usage counts use a random code saved the same way. Signing out clears your planner from that device.</p>
 <h4>The iPhone and iPad app</h4>
-<p>The Maxi app for iPhone and iPad is the same Maxi with the same account, rules and choices. If you turn on reminders, they're scheduled on your device by iOS, and the Home Screen and Lock Screen widget reads a short summary of your next few days that the app keeps on your device. Neither sends anything extra to Maxi or anyone else. You can turn reminders off in Maxi's Settings or in your device's Settings app.</p>
+<p>The Maxi app for iPhone and iPad is the same Maxi with the same account, rules and choices. If you turn on notifications, they're scheduled on your device by iOS, and the widgets and Lock Screen timer read a short summary of your next few days, or the timer you started, that the app keeps on your device. Neither sends anything extra to Maxi or anyone else. You can turn notifications off in Maxi's Settings or in your device's Settings app.</p>
 <h4>How long we keep things</h4>
 <ul>
 <li>Your account, profile, planner and what you share: until you delete them or your account.</li>
@@ -2414,7 +2441,7 @@ const inPL=x=>(x.pl||'')===PLV(),LABS=()=>S.labels.filter(inPL),MLABS=()=>S.labe
 function DAYS(){const v=PLV();if(!v)return S.days;S.pdays=S.pdays||{};return S.pdays[v]=S.pdays[v]||{}}
 const CIR={on:false,list:[],t:0,busy:false,res:null,msg:'',sure:null};
 let view='planner',mode='day',cur=sod(new Date()),miniM=new Date(cur.getFullYear(),cur.getMonth(),1);
-function route(){const h=location.hash.slice(1);tmr=false;if(['day','week','month'].includes(h)){view='planner';mode=h;if(h!=='day')calMode=h}else if(['study','money','import','prefs','privacy','style'].includes(h))view=h;else if(h==='circles'){view=CIR.on?'circles':'planner'}else if(h==='timer'){view='study';tmr=PH}else if(h==='more'){view=PH?'more':'prefs'}else{view='planner'}render();if(PH)$('.content').scrollTop=0;trkView()}
+function route(){const h=location.hash.slice(1);tmr=false;if(['day','week','month'].includes(h)){view='planner';mode=h;if(h!=='day')calMode=h}else if(['study','money','import','prefs','privacy','style'].includes(h))view=h;else if(h==='notifs')view=NATIVE?'notifs':'prefs';else if(h==='circles'){view=CIR.on?'circles':'planner'}else if(h==='timer'){view='study';tmr=PH}else if(h==='more'){view=PH?'more':'prefs'}else{view='planner'}render();if(PH)$('.content').scrollTop=0;trkView()}
 window.addEventListener('hashchange',route);
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
@@ -2511,7 +2538,7 @@ addEventListener('pagehide',()=>{if(tdKeep())render()});document.addEventListene
 function render(){tdKeep();natTick();
   H0=S.settings.dayFrom??6;H1=S.settings.dayTo??23;wdC.clear();focNav();
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
-  $$('.nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(view==='privacy'?'prefs':view)));
+  $$('.nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(view==='privacy'||view==='notifs'?'prefs':view)));
   $('#navCtl').style.display=view==='planner'?'contents':'none';
   $('#newEv').hidden=$('#snap').hidden=$('#shareB').hidden=$('#pShare').hidden=view!=='planner';
   $$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
@@ -2524,6 +2551,7 @@ function render(){tdKeep();natTick();
   if(view==='money')renderMoney();
   if(view==='import'){$('#title').textContent='Import';renderCals()}
   if(view==='prefs'||view==='style')renderPrefs();
+  if(view==='notifs')ntRender();
   if(view==='privacy')$('#title').textContent='Privacy & terms';
   if(view==='circles')renderCircles();
   helpTop();
@@ -3280,6 +3308,7 @@ function renderPomo(){
   const c=$('#pchip');c.classList.toggle('on',P.run);c.textContent=`${t} ${PM[P.m][1]}`;const pc=$('#pPomo');if(pc){pc.classList.toggle('on',P.run&&!tmr);pc.textContent=t}
   // browser tab shows "Maxi | 24:13" while the timer runs
   const dt=P.run?'Maxi | '+t:'Maxi';if(document.title!==dt)document.title=dt;
+  if(NATIVE)tmSync();
 }
 function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.4);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.45)})}catch(e){}}
 // what the timer is for: {s: name shown and logged, p: project id or undefined}
@@ -3848,7 +3877,7 @@ function pMonth(pg){
   pg.innerHTML=pSeg()+`<div class="pmon">${g}</div><div class="phd"><h3>${sel===t?'Today':DOWL[cur.getDay()]}, ${MON[cur.getMonth()].slice(0,3)}. ${ord(cur.getDate())}</h3><small><button class="pill" data-day="${sel}" data-go="day" style="border:0;background:none;color:var(--h3);font-weight:700;font-size:14px;padding:6px 0">Open day ›</button></small></div><div class="plist">${(n=>n?`<button class="ptdrow" data-day="${sel}" data-go="day">${tdMark(sel)} To-do<span>Open ›</span></button>`:'')(tdOpen(sel))}${list.length?list.map(o=>pRow(o,cur)).join(''):(tdOpen(sel)?'':'<p class="pempty">Nothing on this day.</p>')}</div>`;
 }
 function renderPhone(){
-  const sub=['study','money','import','prefs','privacy','style','circles'].includes(view)&&!tmr;
+  const sub=['study','money','import','prefs','privacy','style','circles','notifs'].includes(view)&&!tmr;
   $('#pBack').hidden=!sub;
   if(view!=='planner')$('#pTitle').textContent=tmr?'Timer':view==='more'?'More':$('#title').textContent;
   const onToday=view==='planner'&&(mode==='day'?dk(cur)===dk(new Date()):mode==='week'?dk(mon(cur))===dk(mon(new Date())):cur.getMonth()===new Date().getMonth()&&cur.getFullYear()===new Date().getFullYear());
@@ -3860,8 +3889,8 @@ function renderPhone(){
   renderA2hs();
   if(view==='more')$('#pLabs').innerHTML=LABS().map(l=>`<button class="${S.hidden.includes(l.id)?'off':''}" data-lab="${l.id}" aria-pressed="${!S.hidden.includes(l.id)}"><i style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span></button>`).join('')||'<span class="note">No labels yet.</span>';
 }
-$('#pBack').onclick=()=>{if(view==='circles'&&CIR.th){CIR.th=null;CIR.items=[];renderCircles();ciNav();return}go(view==='privacy'?'prefs':'more')};
-$('#prefPriv').onclick=()=>go('privacy');$('#prefStyle').onclick=()=>go('style');$('#privBack').onclick=()=>go('prefs');
+$('#pBack').onclick=()=>{if(view==='circles'&&CIR.th){CIR.th=null;CIR.items=[];renderCircles();ciNav();return}go(view==='privacy'||view==='notifs'?'prefs':'more')};
+$('#prefPriv').onclick=()=>go('privacy');$('#prefStyle').onclick=()=>go('style');$('#privBack').onclick=()=>go('prefs');$('#ntOpen').onclick=()=>go('notifs');$('#ntBack').onclick=()=>go('prefs');
 $('#tabs [data-tab=today]').addEventListener('click',e=>{e.preventDefault();cur=sod(new Date());go('day')});
 $('#pToday').onclick=()=>{cur=sod(new Date());render()};
 $('#pSnap').onclick=()=>$('#snap').click();
@@ -4060,7 +4089,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.23b';
+const APP_V='2026.12.24';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4235,9 +4264,9 @@ $('#tosForm').onsubmit=async e=>{e.preventDefault();if(!$('#tosAgree').checked)r
   if(error){$('#tosGo').disabled=false;$('#tosMsg').textContent='Couldn\'t save that. Check your connection and try again.';return}
   trk('terms_ok');$('#tosScrim').classList.remove('on')};
 $('#tosNo').onclick=async()=>{trk('terms_no');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.replace('/')};
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.replace('/')};
 $('#signOut').onclick=()=>confirmBox('Sign out of Maxi on this device?',async()=>{trk('sign_out');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()});
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()});
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
 $('#delTxt').oninput=()=>{$('#delGo').disabled=$('#delTxt').value.trim().toLowerCase()!=='delete'};
@@ -4246,7 +4275,7 @@ $('#delForm').onsubmit=async e=>{e.preventDefault();if($('#delTxt').value.trim()
   const {error}=await sb.rpc('delete_my_account');
   if(error){db=keep;$('#delGo').disabled=false;$('#delMsg').textContent='Couldn\'t delete your account. Check your connection and try again.';return}
   try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.base','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();
   $('#delMsg').textContent='Your account has been deleted.';setTimeout(()=>location.replace('/'),1500)};
 /* ---------- Profiles (website only; Supabase table public.profiles, see CLAUDE.md "Profiles") ----------
    First name, optional last name, a unique @, bio, picture (a small JPEG kept in the row) and what they use Maxi for.
@@ -4880,24 +4909,55 @@ function allOcc(a,b){const out=[];for(const e of S.events){if(S.hidden.includes(
   const push=s=>{const en=new Date(+s+dur);if(e.due?s>=a&&s<b:s<b&&en>a)out.push({ev:e,s,e:en})};
   if(e.repeat){const sk=e.repeat.skip;for(const s of reps(e.repeat,s0,new Date(a-dur),b))if(!sk||!sk.includes(dk(s)))push(s)}else push(s0)}
   return oneEach(out.sort((x,y)=>x.s-y.s))}
-const REM_EV=[[-1,'No event reminders'],[0,'Events: when they start'],[5,'Events: 5 min before'],[10,'Events: 10 min before'],[15,'Events: 15 min before'],[30,'Events: 30 min before'],[60,'Events: 1 hour before']],
-  REM_DUE=[['off','No due-date reminders'],['m8','Due items: 8 AM that day'],['e19','Due items: 7 PM the day before']];
-const remOn=()=>(S.settings.remEv!=null&&S.settings.remEv>=0)||(!!S.settings.remDue&&S.settings.remDue!=='off');
-var remLast='',remBusy=false;
-async function remSync(){const LN=NP.LocalNotifications;if(!LN||remBusy)return;remBusy=true;
-  try{const st=S.settings,lead=st.remEv,dm=st.remDue,now=Date.now(),list=[];
-    if(remOn()&&!S.sample){
-      for(const o of allOcc(new Date(now-864e5),new Date(now+15*864e5))){const e=o.ev,l=lab(e.label),pre=l&&l.name&&l.name!=='Other'?l.name+' · ':'';
-        if(!e.due){if(lead==null||lead<0)continue;const at=+o.s-lead*6e4;if(at<=now+5e3)continue;
-          list.push({at,title:e.title||'Event',body:(lead?'In '+(lead>=60?'1 hour':lead+' min')+' · ':'Now · ')+pre+fT(o.s)+'–'+fT(o.e)+(e.loc?' · '+e.loc:''),day:dk(o.s)})}
-        else{if(!dm||dm==='off'||(e.xo&&e.xo.includes(dk(o.s))))continue;const d0=sod(o.s),at=dm==='e19'?+d0-5*36e5:+d0+8*36e5;if(at<=now+5e3)continue;
-          list.push({at,title:e.title||'Due',body:(dm==='e19'?'Due tomorrow':'Due today')+(e.allday?'':' at '+fT(o.s))+(pre?' · '+pre.slice(0,-3):''),day:dk(o.s)})}}
-      list.sort((x,y)=>x.at-y.at);list.length=Math.min(list.length,60)} // iOS keeps at most 64 waiting
-    const sig=JSON.stringify(list);if(sig===remLast)return;
-    try{const p=await LN.getPending();if(p&&p.notifications&&p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))})}catch(e){}
-    if(list.length){const pr=await LN.checkPermissions();if(pr.display!=='granted'){remLast='';return}
-      await LN.schedule({notifications:list.map((n,i)=>({id:i+1,title:n.title,body:n.body,schedule:{at:new Date(n.at)},extra:{day:n.day}}))})}
-    remLast=sig}catch(e){remLast=''}finally{remBusy=false}}
+/* Notifications (Settings > Notifications, app only). The on/off switch is per device (localStorage maxi.notif, like the iOS permission); the categories sync:
+   remEv minutes before (-1 off), remDue off|m8|e19, ntTm 0 = no timer, ntRs hour of the weekly reset (-1 off, missing = 10 AM).
+   Ids: 1-58 events and due dates, 800 weekly reset, 900 timer. */
+const REM_EV=[[0,'When it starts'],[5,'5 minutes before'],[10,'10 minutes before'],[15,'15 minutes before'],[30,'30 minutes before'],[60,'1 hour before']],
+  REM_DUE=[['m8','8 AM that day'],['e19','7 PM the day before']];
+const ntGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ntPut=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const ntOn=()=>ntGet('maxi.notif')==='1';
+const evOn=()=>S.settings.remEv!=null&&S.settings.remEv>=0,dueOn=()=>!!S.settings.remDue&&S.settings.remDue!=='off',tmOn=()=>S.settings.ntTm!==0,rsH=()=>S.settings.ntRs??10,rsDay=()=>wkStart()?'Monday':'Sunday';
+var remLast='',remBusy=false,remAgain=false;
+// what a notification says: title in bold, "in 15 minutes — 5p-9:30p", then the place on its own line
+function remText(o,lead,dm){const e=o.ev,loc=String(e.loc||'').trim(),end=loc?'\n'+loc:'';
+  if(e.due)return{title:e.title||'Due',body:(dm==='e19'?'Due tomorrow':'Due today')+(e.allday?'':' — '+fT(o.s))+end};
+  return{title:e.title||'Event',body:(lead?'in '+(lead>=60?'1 hour':lead+' minutes'):'now')+' — '+fT(o.s)+'-'+fT(o.e)+end}}
+async function remSync(){const LN=NP.LocalNotifications;if(!LN)return;if(remBusy){remAgain=true;return}remBusy=true;
+  try{const st=S.settings,lead=st.remEv,dm=st.remDue,now=Date.now(),list=[];let rs=null;
+    if(ntOn()&&!S.sample){
+      for(const o of allOcc(new Date(now-864e5),new Date(now+15*864e5))){const e=o.ev;let at;
+        if(!e.due){if(!evOn())continue;at=+o.s-lead*6e4}
+        else{if(!dueOn()||(e.xo&&e.xo.includes(dk(o.s))))continue;const d0=sod(o.s);at=dm==='e19'?+d0-5*36e5:+d0+8*36e5}
+        if(at>now+5e3)list.push({at,...remText(o,lead,dm),day:dk(o.s)})}
+      list.sort((x,y)=>x.at-y.at);list.length=Math.min(list.length,58); // iOS keeps at most 64 waiting
+      if(rsH()>=0)rs={title:rsDay()+' Reset! 🌞',body:'Take a few minutes to update your week, make plans with friends, or schedule a study sesh! 😎',on:{weekday:wkStart()?2:1,hour:rsH(),minute:0}}}
+    const sig=JSON.stringify([list,rs]);if(sig===remLast)return;
+    try{const p=await LN.getPending(),old=(p&&p.notifications||[]).filter(n=>+n.id!==900);if(old.length)await LN.cancel({notifications:old.map(n=>({id:n.id}))})}catch(e){}
+    if(list.length||rs){const pr=await LN.checkPermissions();if(pr.display!=='granted'){remLast='';return}
+      const out=list.map((n,i)=>({id:i+1,title:n.title,body:n.body,sound:'default',schedule:{at:new Date(n.at)},extra:{day:n.day}}));
+      if(rs)out.push({id:800,title:rs.title,body:rs.body,sound:'default',schedule:{on:rs.on},extra:{go:'week'}}); // repeats every week by itself, even if Maxi isn't opened
+      await LN.schedule({notifications:out})}
+    remLast=sig}catch(e){remLast=''}finally{remBusy=false;if(remAgain){remAgain=false;remSync()}}}
+/* The focus timer outside the app: a live countdown on the Lock Screen and Dynamic Island (MaxiTimer.swift) in the widgets' look, and an alert at the end.
+   Runs from renderPomo(), so it only acts when something changed. The timer is also kept in localStorage (maxi.pomo), because iOS may close Maxi in the background. */
+var tmReady=false,tmLast='',tmBusy=false;
+function tmState(){const tot=P.len||PM[P.m][0]*60,left=Math.max(0,P.left);if(!P.run&&left>=tot-.5)return null;
+  return{run:!!P.run,m:P.m,tot,end:P.run?Math.round(P.end/1000)*1000:0,left:P.run?0:Math.round(left),s:psubVal().s}}
+function tmText(t){const min=pn(+(t.tot/60).toFixed(1)),mins=min+' minute'+(min==='1'?'':'s'),gen=/^General (focus|review)$/.test(t.s);
+  if(t.m!=='focus')return{title:"Break's over! 💪",body:gen?'Ready for another round?':'Ready to get back to '+t.s+'?'};
+  return{title:"Time's up! 🎉",body:mins+' of '+(gen?'focus':t.s)+' done — take a '+((P.count+1)%4?5:15)+' minute break'}}
+async function tmSync(){if(!tmReady||tmBusy)return;
+  const t=tmState(),on=ntOn()&&tmOn(),sig=JSON.stringify([t,on,S.settings.widLook,S.settings.skin,S.settings.theme]);if(sig===tmLast)return;tmLast=sig;tmBusy=true;
+  try{if(t)ntPut('maxi.pomo',JSON.stringify({m:P.m,len:P.len,left:P.left,run:P.run,end:P.end,count:P.count,sub:$('#psub').value}));else localStorage.removeItem('maxi.pomo')}catch(e){}
+  const W=NP.MaxiWidget,LN=NP.LocalNotifications;
+  try{if(W){if(t&&on)await W.timer({run:t.run,end:t.end,left:t.left,total:t.tot,mode:t.m,subject:/^General /.test(t.s)?'':String(t.s).slice(0,60),theme:JSON.stringify(widTheme(widLook()))});else await W.timerEnd()}}catch(e){}
+  try{if(LN){await LN.cancel({notifications:[{id:900}]});
+    if(t&&t.run&&on&&t.end>Date.now()+1e3&&(await LN.checkPermissions()).display==='granted')await LN.schedule({notifications:[{id:900,...tmText(t),sound:'default',foreground:false,schedule:{at:new Date(t.end)},extra:{go:'timer'}}]})}}catch(e){}
+  tmBusy=false;tmSync()}
+function tmRestore(){try{const o=JSON.parse(ntGet('maxi.pomo')||'null');
+  if(o&&PM[o.m]&&!P.run&&(!o.run||Date.now()-o.end<12*36e5)){P={m:o.m,len:+o.len||undefined,left:o.run?(o.end-Date.now())/1000:+o.left||0,run:!!o.run,end:+o.end||0,count:+o.count||0};
+    const sel=$('#psub');renderPomo();if(o.sub&&[...sel.options].some(x=>x.value===o.sub))sel.value=o.sub}}catch(e){}
+  tmReady=true;renderPomo()}
 // Home and Lock Screen widgets: the next 9 days of events and open to-dos (the widgets show 7, so they stay full for a couple of days without opening maxi), the streak,
 // today's habits, upcoming exams and the theme colors, saved where the widgets can read it (app group). Nothing leaves the device.
 var widLast='';
@@ -4948,30 +5008,47 @@ function lum(el,prop){const c=getComputedStyle(el)[prop].match(/[\d.]+/g);if(!c)
 var sbLast='';function sbSync(){if(!NP.StatusBar)return;let dark;const over=!$('#home').hidden||!$('#auth').hidden;
   if(PH||over){const el=!$('#home').hidden?$('#home'):document.body;dark=lum(el,'backgroundColor')<.5}else{const p=document.createElement('i');p.style.color='var(--onc)';document.body.appendChild(p);dark=lum(p,'color')>.5;p.remove()}
   const st=dark?'DARK':'LIGHT';if(st!==sbLast){sbLast=st;NP.StatusBar.setStyle({style:st}).catch(()=>{})}}
-function remRow(){const r=$('#remRow');if(!r||r.contains(document.activeElement))return;r.hidden=false;const st=S.settings,ev=st.remEv==null?-1:st.remEv,du=st.remDue||'off';
-  $('#remEv').innerHTML=REM_EV.map(([v,t])=>`<option value="${v}"${v===ev?' selected':''}>${t}</option>`).join('');
-  $('#remDue').innerHTML=REM_DUE.map(([v,t])=>`<option value="${v}"${v===du?' selected':''}>${t}</option>`).join('')}
-async function remAllow(){const LN=NP.LocalNotifications;if(!LN)return false;try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();return p.display==='granted'}catch(e){return false}}
-async function remPick(){const ev=+$('#remEv').value,du=$('#remDue').value;S.settings.remEv=ev;S.settings.remDue=du;try{localStorage.setItem('maxi.remAsk','1')}catch(e){}save();
-  if(remOn()&&!await remAllow())$('#remNote').textContent='Notifications are off for Maxi. Turn them on in the Settings app > Notifications > Maxi.';remLast='';remSync();trk('reminders',{ev,du})}
-var natT=null;function natTick(){if(!NATIVE)return;clearTimeout(natT);natT=setTimeout(()=>{sbSync();remSync();widSync();remRow();widRow();remAsk()},700)}
-// ask once, after the planner is showing, whether to turn reminders on
-function remAsk(){let asked='1';try{asked=localStorage.getItem('maxi.remAsk')}catch(e){}
-  if(asked||S.settings.remEv!=null||$('#app').inert||!$('#home').hidden||!$('#auth').hidden||document.querySelector('.scrim.on')||document.getElementById('splash'))return;
-  try{localStorage.setItem('maxi.remAsk','1')}catch(e){}$('#remScrim').classList.add('on')}
+var ntPerm='';
+function remRow(){$('#remRow').hidden=false;const l=[evOn()&&'events',dueOn()&&'due dates',tmOn()&&'focus timer',rsH()>=0&&rsDay()+' Reset'].filter(Boolean);
+  $('#remNote').textContent=!ntOn()?'Off on this device':ntPerm==='denied'?'Turned off in your device settings':l.length?'On for '+(l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]):'On, but nothing is picked'}
+function ntRender(){$('#title').textContent='Notifications';if($('#v-notifs').contains(document.activeElement)&&document.activeElement.tagName==='SELECT')return;
+  const on=ntOn(),den=on&&ntPerm==='denied',st=S.settings,dev=/iPad/.test(navigator.userAgent)||!PH?'iPad':'iPhone';
+  $('#ntNote').textContent=den?`Notifications for Maxi are turned off in your ${dev} settings. Allow them there, then come back.`:on?'On for this device. Pick what you want to hear about below.':'Off for this device. Turn them on to pick what you want to hear about.';
+  $('#ntSys').hidden=!den;$('#ntSys').textContent=`Open ${dev} settings`;$('#ntCats').hidden=!on||den;
+  const v={all:on&&!den,ev:evOn(),due:dueOn(),tm:tmOn(),rs:rsH()>=0};$$('[data-nt]').forEach(b=>b.checked=v[b.dataset.nt]);
+  const op=(id,l,val,show)=>{const e=$(id);e.hidden=!show;e.innerHTML=l.map(([a,t])=>`<option value="${a}"${a===val?' selected':''}>${t}</option>`).join('')};
+  op('#remEv',REM_EV,evOn()?st.remEv:15,v.ev);op('#remDue',REM_DUE,dueOn()?st.remDue:'m8',v.due);
+  op('#ntRsH',Array.from({length:16},(_,i)=>i+7).map(h=>[h,(h%12||12)+(h<12?' AM':' PM')]),rsH()>=0?rsH():10,v.rs);$('#ntRsN').textContent=rsDay()+' Reset'}
+async function remAllow(){const LN=NP.LocalNotifications;if(!LN)return false;try{let p=await LN.checkPermissions();if(p.display!=='granted'&&p.display!=='denied')p=await LN.requestPermissions();ntPerm=p.display;return p.display==='granted'}catch(e){return false}}
+function ntDone(){remLast='';remSync();tmSync();remRow();if(view==='notifs')ntRender()}
+// turning everything on: nothing picked yet (or it was all off) starts with the usual ones
+async function ntAll(on,ask){ntPut('maxi.remAsk','1');ntPut('maxi.notif',on?'1':'0');
+  if(on){const st=S.settings;if(!evOn()&&!dueOn()){st.remEv=15;st.remDue='m8';save()}await remAllow()}
+  ntDone();trk('notifications',{on:on?1:0,ok:ntPerm==='granted'?1:0,...(ask?{ask:1}:{})})}
+async function ntCheck(){const LN=NP.LocalNotifications;if(!LN)return;try{ntPerm=(await LN.checkPermissions()).display}catch(e){return}
+  // from before the switch existed: on where it was asked and allowed; elsewhere (a second device, a reinstall) remAsk() asks
+  if(ntGet('maxi.notif')==null&&!S.sample){const none=S.settings.remEv===-1&&!dueOn();if(ntGet('maxi.remAsk')||none){ntPut('maxi.notif',ntPerm==='granted'&&!none?'1':'0');remLast='';remSync();tmSync()}}
+  remRow();if(view==='notifs')ntRender()}
+var natT=null;function natTick(){if(!NATIVE)return;clearTimeout(natT);natT=setTimeout(()=>{sbSync();remSync();widSync();ntCheck();widRow();remAsk()},700)}
+// ask once on each device, after the planner is showing
+function remAsk(){if(ntGet('maxi.remAsk')||ntGet('maxi.notif')!=null||(S.settings.remEv===-1&&!dueOn())||$('#app').inert||!$('#home').hidden||!$('#auth').hidden||document.querySelector('.scrim.on')||document.getElementById('splash'))return;
+  ntPut('maxi.remAsk','1');$('#remScrim').classList.add('on')}
 if(NATIVE){
-  $('#remEv').onchange=remPick;$('#remDue').onchange=remPick;
+  const cat=(k,o)=>{Object.assign(S.settings,o);save();ntDone();trk('notif_set',{k,v:String(Object.values(o)[0])})};
+  $('#remEv').onchange=e=>{const v=+e.target.value;e.target.blur();cat('ev',{remEv:v})};$('#remDue').onchange=e=>{const v=e.target.value;e.target.blur();cat('due',{remDue:v})};$('#ntRsH').onchange=e=>{const v=+e.target.value;e.target.blur();cat('rs',{ntRs:v})};
+  $('#v-notifs').addEventListener('change',e=>{const k=e.target.dataset.nt,on=e.target.checked;if(!k)return;hap();
+    if(k==='all')ntAll(on);else cat(k,k==='ev'?{remEv:on?15:-1}:k==='due'?{remDue:on?'m8':'off'}:k==='tm'?{ntTm:on?1:0}:{ntRs:on?10:-1})});
+  $('#ntSys').onclick=()=>{if(NP.MaxiWidget)NP.MaxiWidget.openSettings().catch(()=>{})};
   $('#widCd').onchange=()=>{widSet('cd',$('#widCd').value);trk('widget_pick',{k:'countdown',auto:$('#widCd').value?0:1})};$('#widSt').onchange=()=>{widSet('st',$('#widSt').value);trk('widget_pick',{k:'streak',auto:$('#widSt').value?0:1})};
-  $('#remYes').onclick=async()=>{$('#remScrim').classList.remove('on');S.settings.remEv=15;S.settings.remDue='m8';save();
-    if(!await remAllow()){S.settings.remEv=-1;S.settings.remDue='off';save();toast('Notifications are off. You can turn them on later in Settings.')}else toast('Reminders on. Change them any time in Settings.');
-    remLast='';remSync();trk('reminders',{ev:S.settings.remEv,du:S.settings.remDue,ask:1})};
-  $('#remNo').onclick=()=>{$('#remScrim').classList.remove('on');S.settings.remEv=-1;S.settings.remDue='off';save();trk('reminders',{ev:-1,du:'off',ask:1})};
+  $('#remYes').onclick=async()=>{$('#remScrim').classList.remove('on');await ntAll(true,1);toast(ntPerm==='granted'?'Notifications are on. Pick which ones in Settings.':'Notifications are off for now. You can turn them on in Settings.')};
+  $('#remNo').onclick=()=>{$('#remScrim').classList.remove('on');ntAll(false,1)};
   $$('a[href^="/"]').forEach(a=>{a.href=SITE_URL+a.getAttribute('href');a.target='_blank'}); // website pages (privacy, terms) open in Safari
   const openDay=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k||''))k=dk(new Date());if(!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));cur=pd(k);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);go('day')};
-  if(NP.LocalNotifications)NP.LocalNotifications.addListener('localNotificationActionPerformed',a=>{try{openDay(a.notification.extra.day)}catch(e){openDay()}});
-  if(NP.App)NP.App.addListener('appUrlOpen',d=>{const m=String(d&&d.url||'').match(/^maxi:\/\/day\/?(\d{4}-\d{2}-\d{2})?/);if(m)openDay(m[1])}); // from the widget
+  const openGo=g=>{if(!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));if(g==='week'){cur=sod(new Date());miniM=new Date(cur.getFullYear(),cur.getMonth(),1);go('week')}else go(PH?'timer':'study')};
+  if(NP.LocalNotifications)NP.LocalNotifications.addListener('localNotificationActionPerformed',a=>{const x=a.notification&&a.notification.extra||{};x.go?openGo(x.go):openDay(x.day)});
+  if(NP.App)NP.App.addListener('appUrlOpen',d=>{const m=String(d&&d.url||'').match(/^maxi:\/\/day\/?(\d{4}-\d{2}-\d{2})?/);if(m)openDay(m[1]);else if(/^maxi:\/\/timer/.test(d&&d.url||''))openGo('timer')}); // from the widget or the Lock Screen timer
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){remLast='';widLast='';natTick()}});
-  setInterval(()=>{if(!document.hidden)natTick()},15*6e4);setTimeout(natTick,4000);
+  setInterval(()=>{if(!document.hidden)natTick()},15*6e4);setTimeout(natTick,4000);tmRestore();
 }
 const C=window.claude;
 if(C&&C.use){splashDone();

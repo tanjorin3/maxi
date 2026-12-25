@@ -39,6 +39,8 @@
 	<string>Maxi opens your photos when you pick a schedule screenshot to add your shifts, or a profile picture.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Maxi saves pictures of your day, week or month to your photos when you choose Save Image.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

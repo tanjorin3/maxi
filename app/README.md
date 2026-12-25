@@ -3,7 +3,8 @@
 The App Store version of Maxi. It's the same `index.html` as maxicalendar.com, bundled inside a native app shell made with [Capacitor](https://capacitorjs.com) 9, plus a few things a website can't do:
 
 - **Opens with no internet.** The page, Supabase's library and the screenshot reader are inside the app, and your planner is kept on the device, so it opens offline and syncs when you're back online.
-- **Reminders.** Notifications before events (default 15 min) and at 8 AM on the day something is due, scheduled on the device by iOS (`@capacitor/local-notifications`). Maxi asks once after you first reach the planner; Settings > Reminders changes it. Tapping a reminder opens that day.
+- **Notifications.** Before events (default 15 min), at 8 AM on the day something is due, when the focus timer ends, and a weekly Sunday (or Monday) Reset, all scheduled on the device by iOS (`@capacitor/local-notifications`). Maxi asks once on each device; Settings > Notifications changes them. Tapping one opens that day, the timer or the week.
+- **Focus timer on the Lock Screen** and in the Dynamic Island (a Live Activity), in the same look as the widgets.
 - **Home Screen and Lock Screen widgets:** Today in Maxi, Next 7 days, and for the Lock Screen also to-dos left and a countdown to your next exam. Tapping one opens that day (`maxi://day/YYYY-MM-DD`).
 - **Share sheet** for share pictures (Save Image, Messages, Instagram…), and a light tap of haptic feedback when you check off a to-do.
 

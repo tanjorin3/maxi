@@ -640,6 +640,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lrow .dotc{width:26px;height:26px;border-radius:7px;border:0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,200%);visibility:hidden;background:var(--ink);color:var(--paper);padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:60;transition:transform .25s;font-weight:600;max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0);visibility:visible}
+.savedpop{position:fixed;width:max-content;max-width:calc(100vw - 32px);left:50%;top:50%;transform:translate(-50%,-50%);z-index:98;pointer-events:none;display:grid;justify-items:center;gap:10px;padding:22px 26px;border-radius:20px;background:rgba(20,22,34,.88);color:#fff;font:700 16px/1.25 var(--fT);text-align:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.savedpop.on{opacity:1;visibility:visible;transition-duration:.18s}
 .toast button{border:0;background:var(--accent);color:var(--onacc);border-radius:8px;padding:6px 12px;font-weight:700}.toast button{flex:none}
 .note{font-size:12.5px;color:var(--soft)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -2264,6 +2266,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 <div class="mrow"><span style="flex:1"></span><button type="button" class="btn" id="mdNo">Cancel</button><button class="btn pri" id="mdGo" hidden>Send report</button></div></form></div>
 <div class="scrim" id="cfScrim"><div class="modal" style="width:min(400px,100%)"><h2 id="cfTxt"></h2><div class="mrow"><button class="btn" id="cfNo">Cancel</button><button class="btn pri" id="cfYes">Yes</button></div></div></div>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn" hidden>Undo</button></div>
+<div class="savedpop" id="savedPop" role="status"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span id="savedTxt"></span></div>
 
 <script>
 {
@@ -3101,6 +3104,8 @@ $('#clearSample').onclick=()=>confirmBox('Remove all sample events, labels stay?
 let cfFn=null;function confirmBox(t,fn){$('#cfTxt').textContent=t;cfFn=fn;$('#cfScrim').classList.add('on')}
 $('#cfYes').onclick=()=>{$('#cfScrim').classList.remove('on');cfFn&&cfFn()};$('#cfNo').onclick=()=>$('#cfScrim').classList.remove('on');
 let tT=null,tFn=null;function toast(t,undo){$('#toastTxt').textContent=t;tFn=undo||null;$('#toastBtn').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:2600)}
+// "Saved to camera roll": a small card in the middle of the screen that fades away by itself.
+let svT=null;function savedPop(t){$('#savedTxt').textContent=t;$('#savedPop').classList.add('on');clearTimeout(svT);svT=setTimeout(()=>$('#savedPop').classList.remove('on'),1600)}
 $('#toastBtn').onclick=()=>{tFn&&tFn();$('#toast').classList.remove('on')};
 
 /* ---------- study plan ---------- */
@@ -4248,7 +4253,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.25c';
+const APP_V='2026.12.26';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5098,7 +5103,9 @@ setInterval(pullCloud,30000);
    All of this is skipped on the website. Plugins come from the app shell in app/ (window.Capacitor.Plugins). */
 function hap(){if(NATIVE&&NP.Haptics)NP.Haptics.impact({style:'LIGHT'}).catch(()=>{})}
 async function natShare(blob,name){try{const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
-  const w=await NP.Filesystem.writeFile({path:name,data:b64,directory:'CACHE'});await NP.Share.share({files:[w.uri]})}
+  const w=await NP.Filesystem.writeFile({path:name,data:b64,directory:'CACHE'});const r=await NP.Share.share({files:[w.uri]});
+  // iOS says which choice was tapped; only Save Image puts it in Photos
+  if(/SaveToCameraRoll/i.test(r&&r.activityType||'')){hap();savedPop('Saved to camera roll')}}
   catch(e){if(!/cancel/i.test(String(e&&e.message||e)))toast('Couldn\'t open sharing. Try again.')}}
 // The same thing in two planners (copied with Copy to…, or into a shared planner) counts once: another planner's event at the same start with the same
 // title, or linked by `of` (the event it was copied from). Keeps the crossed-off one, else the main planner's; ids lists every copy.

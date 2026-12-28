@@ -491,6 +491,20 @@ label[for=eEnd]{position:relative}.enxt{position:absolute;right:2px;top:0;font-s
 .hweek button{width:22px;height:22px;border-radius:6px;border:0;background:var(--line);padding:0;font-size:10px;font-weight:800;color:var(--soft)}
 .hweek button.on{background:var(--accent);color:var(--onacc,#fff)}.hweek button.na{background:none;border:1px dashed var(--line)}
 .hweek button.t{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.hsug{display:flex;flex-wrap:wrap;gap:8px}.hsug:empty{display:none}
+.hsug button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:650;font-size:14.5px}
+.hsug button.on{background:color-mix(in srgb,var(--accent) 14%,var(--paper));border-color:var(--accent)}
+#haScrim .hsug{justify-content:center;margin:6px 0}
+.hmn{margin:12px 0 0}#habList>.hsug{margin-top:12px}.hmh{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px}.hmh .ib{font-size:20px;color:var(--ink)}.hmh .ib:disabled{opacity:.35}
+.hmg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.hmg span{font-size:12px;font-weight:700;color:var(--soft)}
+.hmg button{height:40px;border-radius:10px;border:0;background:var(--field);color:var(--ink);font-weight:700;font-size:14px;padding:0}.hmg button.na{background:none;color:var(--soft)}.hmg button:disabled{opacity:.4}
+.hmg button.on{background:var(--accent);color:var(--onacc,#fff)}.hmg button.t{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px}
+.plenb{border:0;background:none;color:var(--acctext);font-weight:700;font-size:14px;min-height:40px;margin:-10px 0 -12px;padding:0 12px}
+.plenw{display:grid;gap:12px;width:min(340px,100%);padding:14px;border-radius:14px;background:var(--field)}.plenw[hidden]{display:none}.plenw .hsug{justify-content:center}
+.plenr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.plenr label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--soft)}.plenr .in{width:100%;text-align:center;min-width:0}
+.mnv{display:flex;align-items:center;gap:8px}.mnv h2{margin:0;flex:1}.mnv .ib{font-size:20px;color:var(--ink)}.mnv .ib:disabled{opacity:.35}
+.hisr{display:grid;grid-template-columns:minmax(74px,auto) minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:4px 0;font-size:15px}.hisr:last-child{border-bottom:0}
+.hisr.on b{color:var(--acctext)}.hisr .hv{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}.hisr .hv small{display:block;color:var(--soft);font-weight:600;font-size:12.5px}
 .hstk.z{color:var(--soft);opacity:.6}
 .hbrest{display:flex!important;margin-top:6px}.hab .hnt{display:flex;align-items:center;gap:8px;min-width:0}.hab .hnt .hstk{flex:none}.habrow .hstk{font-size:12.5px;margin-left:-2px}
 .hstk{display:inline-flex;align-items:center;gap:3px;color:#e8461f;font-weight:800;font-size:13px}.hstk svg{width:13px;height:13px}
@@ -563,7 +577,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scroll{overflow-x:auto}
 /* By label (Money): when the card is narrow, the rate moves under the label's name so Earned always fits */
 .labtab{container-type:inline-size}
-.labtab .lrate{display:none}
+.labtab .lrate{display:none}.mold .mwk{display:none}
 @container (max-width:439px){
   .labtab th,.labtab td{padding-inline:5px}
   .labtab :is(th,td):first-child{padding-left:0;overflow-wrap:anywhere}
@@ -1156,6 +1170,9 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 .pempty{padding:18px 16px;color:var(--soft);font-size:14.5px;margin:0}
 .phone .todo{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:2px 14px}
 .phone .todo label:last-child{border-bottom:0}
+.pnotes{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pnotes .ntxt{display:block;min-height:84px;padding:12px 14px;overflow:hidden;box-sizing:border-box}
+.pinkb{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:0;color:var(--ink)}.pinkb[hidden]{display:none}.pinkb canvas{display:block;width:100%}
 .phone .todo .x,.phone .todo .tpri{width:40px;height:40px;margin-top:-2px}
 .phone .todo .tpri{margin-right:-10px}
 .phone .todo .since{display:none}
@@ -1520,6 +1537,8 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
             <button class="pexp" id="pexp" aria-label="Full-screen timer" title="Full-screen timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
             <h2>Pomodoro</h2>
             <div class="seg" id="pmode"><button data-p="focus">Focus 25</button><button data-p="short">Break 5</button><button data-p="long">Long 15</button></div>
+            <button type="button" class="plenb" id="plenB" aria-expanded="false" aria-controls="plenW">Change lengths</button>
+            <div class="plenw" id="plenW" hidden><div class="hsug" id="plenP"></div><div class="plenr"><label>Focus<input class="in" id="pl_focus" type="number" inputmode="numeric" min="1" max="180"></label><label>Break<input class="in" id="pl_short" type="number" inputmode="numeric" min="1" max="60"></label><label>Long break<input class="in" id="pl_long" type="number" inputmode="numeric" min="1" max="60"></label></div><p class="note" style="margin:0">In minutes. The long break comes after every 4 rounds.</p></div>
             <div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="#7c4dff" stroke-width="14" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0"/></svg><div class="tt"><b id="ptime">25:00</b><span id="plabel">Focus</span></div></div>
             <label class="fld" style="width:min(320px,100%);text-align:left" for="psub"><span id="psubL">Studying</span><select id="psub"></select></label>
             <div class="row"><button class="btn pri" id="pgo" style="min-width:120px;justify-content:center">Start</button><button class="btn" id="pskip">Skip</button><button class="btn" id="preset">Reset</button></div>
@@ -1530,7 +1549,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
             <label class="chk"><input type="checkbox" id="pcal">Log finished focus sessions to the calendar</label>
           </div>
           <div class="card arrc" id="habCard" data-arrn="Habits" hidden>
-            <div class="fchead"><h2 style="margin:0">Habits</h2><button type="button" class="btn" id="habNew">+ New habit</button></div>
+            <div class="fchead"><h2 style="margin:0">Habits</h2><span style="display:flex;gap:8px"><button type="button" class="btn" id="habMo" hidden>Month</button><button type="button" class="btn" id="habNew">+ New habit</button></span></div>
             <p class="sub" style="margin:4px 0 0">Little things to do each day, like water, the gym or reading. Tick them here or at the top of each day. A habit can count only on work days or days off, and rest days (like Sunday off from the gym) never break your streak.</p>
             <div id="habList"></div>
           </div>
@@ -1543,28 +1562,33 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
         <div class="cols wide">
           <div class="scol">
           <div class="card arrc" id="mSumCard" data-arrn="Hours and pay">
-            <h2 id="mHead"></h2>
+            <div class="mnv"><h2 id="mHead"></h2><button type="button" class="ib" id="mBack" aria-label="Previous month">‹</button><button type="button" class="ib" id="mFwd" aria-label="Next month">›</button></div>
             <p class="sub" id="mSub"></p>
             <div class="big" id="mBig"></div>
             <div id="gWrap"><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:650;margin:12px 0 6px"><span id="gTxt"></span><span id="gPct"></span></div>
             <div class="meter" id="gBar"></div></div>
             <div class="kpis" id="kpis"></div>
-            <h3>Hours per week</h3>
+            <h3 id="wHead">Hours per week</h3>
             <div class="legend" id="wLeg"></div>
             <div class="bars" id="wBars"></div>
           </div>
           </div>
           <div class="scol">
           <div class="card arrc" id="mLabCard" data-arrn="By label, this month">
-            <h2>By label, this month</h2>
+            <h2 id="mLabH">By label, this month</h2>
             <p class="sub">Paid hours use each label's hourly rate. Clinical and volunteer hours are tracked so you can see your full load.</p>
-            <div class="scroll labtab"><table><thead><tr><th>Label</th><th class="n">Week</th><th class="n">Month</th><th class="n rt">Rate</th><th class="n">Earned</th></tr></thead><tbody id="mTable"></tbody></table></div>
+            <div class="scroll labtab"><table><thead><tr><th>Label</th><th class="n mwk">Week</th><th class="n">Month</th><th class="n rt">Rate</th><th class="n">Earned</th></tr></thead><tbody id="mTable"></tbody></table></div>
             <label class="chk" style="margin-top:16px"><input type="checkbox" id="goalOn">Work toward a monthly income goal</label>
             <div class="grid2" style="margin-top:12px">
               <label class="fld" for="goal" id="goalW">Monthly income goal ($)<input id="goal" type="number" min="0" step="50"></label>
               <label class="fld" for="tax">Set aside for tax (%)<input id="tax" type="number" min="0" max="50"></label>
             </div>
             <p class="note" style="margin-top:12px">Change hourly rates under Edit labels.</p>
+          </div>
+          <div class="card arrc" id="mHisCard" data-arrn="Past months">
+            <h2 style="margin:0">Past months</h2>
+            <p class="sub" id="hisSub" style="margin:4px 0 6px"></p>
+            <div id="hisList"></div>
           </div>
           <div class="card arrc" id="subCard" data-arrn="Subscriptions and bills">
             <div class="fchead"><h2 style="margin:0">Subscriptions and bills</h2><button type="button" class="btn" id="sbNew">+ Add</button></div>
@@ -2228,9 +2252,11 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
     <div class="mrow"><button type="button" class="btn" id="sbDel" style="margin-right:auto;color:#d9480f">Delete</button><button type="button" class="btn" id="sbBack" style="margin-right:auto">Back</button><button type="button" class="btn" data-sbx>Cancel</button><button class="btn pri" type="submit" id="sbSave">Add</button></div>
   </div>
 </form></div>
+<div class="scrim" id="haScrim"><div class="modal sampcard" role="dialog" aria-modal="true" aria-labelledby="haH"><h2 id="haH">Start a habit?</h2><p class="sub">Pick one or two small things to do each day. They'll sit at the top of your day to tick off, and your streak grows as you go.</p><div class="hsug" id="haList"></div><div class="sampbtns"><button type="button" class="btn pri" id="haGo">Start this habit</button><button type="button" class="btn" id="haOwn">Write my own</button><button type="button" class="btn" id="haNo">Not now</button></div></div></div>
 <div class="scrim" id="habScrim"><form class="modal" id="habForm" style="width:min(420px,100%)" autocomplete="off" role="dialog" aria-labelledby="habH">
   <h2 id="habH">New habit</h2>
   <label class="fld" for="hbName">Habit<input id="hbName" required maxlength="40" placeholder="e.g. Drink water, Gym, Read 10 pages"></label>
+  <div class="hsug" id="hbSug"></div>
   <div class="fld">Counts on<div class="seg" id="hbWhen"><button type="button" data-hw="all">Every day</button><button type="button" data-hw="work">Work days</button><button type="button" data-hw="off">Days off</button></div></div>
   <p class="note" style="margin:0">Work days are days with a shift, clinical or volunteering (any label with Track on).</p>
   <div class="fld">Rest days<div class="rdays hbrest" id="hbRest" role="group" aria-label="Rest days"></div></div>
@@ -2680,11 +2706,12 @@ const GUIDE={
   study:{t:'Study',k:'#7c4dff',steps:[
     ['Pick','an exam under Coming up, or type your own.'],
     ['Choose','open times, then tap <span class="gk">Add</span>.'],
-    ['Focus','with the timer when you sit down.']]},
+    ['Focus','with the timer when you sit down. <span class="gk">Change lengths</span> sets your own times.']]},
   money:{t:'Money',k:'#10b981',steps:[
     ['Hours','fill in from the shifts on your calendar.'],
     ['Pay','is set per label in <span class="gk">Edit labels</span>.'],
     ['Goal','is optional. Turn it on if you want one.'],
+    ['Look back','with the arrows, or tap a month under Past months.'],
     ['Bills','tap <span class="gk">+ Add</span>, search a subscription or type your own, and it goes on your calendar.']]},
   import:{t:'Import',k:'var(--acctext)',steps:[
     ['Screenshot','your schedule, check what Maxi found, then add it.'],
@@ -2765,7 +2792,7 @@ function fitTop(){const t=$('#top'),h=$('#title');t.classList.remove('t1','t2','
   for(const c of ['t1','t1 t2','t1 t3','t1 t2 t3']){if(h.scrollWidth<=h.clientWidth)break;t.className='top '+c}
   h.textContent=was}
 {const ro=new ResizeObserver(()=>fitTop());for(const q of ['#top','#pchip','#mode'])ro.observe($(q))}
-function render(){tdKeep();natTick();
+function render(){tdKeep();natTick();if(view!=='money')mOff=0;
   H0=S.settings.dayFrom??6;H1=S.settings.dayTo??23;wdC.clear();focNav();
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   $$('.nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(view==='privacy'||view==='notifs'?'prefs':view)));
@@ -2948,8 +2975,8 @@ function stXf(s,arr){
   if(s.a){const A=AR[s.a]||AR.pg,[aw,ah]=s.r||[A.w,A.h],wr=A.w/aw,hr=A.h/ah,sc=Math.min(wr,hr),[ox,oy]=s.o||[s.p[0],s.p[1]],bx=A.x+ox*wr,by=A.y+oy*hr;return{sc,wp:s.w,f:(x,y)=>[bx+(x-ox)*sc,by+(y-oy)*sc]}}
   const k=AR.pg.w/1000,L=legFit(arr),Hu=AR.pg.h/k,sc=L.maxY+20>Hu?Hu/(L.maxY+20):1,[ox,oy]=L.o.get(s)||[0,0];
   return{sc,wp:s.w*k,f:(x,y)=>[(ox+(x-ox)*sc)*k,(oy*sc+(y-oy)*sc)*k]}}
-function drawStroke(s,arr){
-  const n=s.p.length/3;if(!n)return;const{sc,wp,f}=stXf(s,arr),q=[];for(let i=0;i<n;i++)q.push(...f(s.p[i*3],s.p[i*3+1]));const W=wp*sc;PTS.set(s,{q,w:W});
+function drawStroke(s,arr,cx=$('#ink').getContext('2d'),xf=stXf(s,arr)){
+  const n=s.p.length/3;if(!n)return;const{sc,wp,f}=xf,q=[];for(let i=0;i<n;i++)q.push(...f(s.p[i*3],s.p[i*3+1]));const W=wp*sc;PTS.set(s,{q,w:W});
   cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle=inkColor(s.c);
   if(s.t==='hl'){cx.globalAlpha=.35;cx.lineWidth=W*5;cx.beginPath();cx.moveTo(q[0],q[1]);for(let i=1;i<n;i++)cx.lineTo(q[i*2],q[i*2+1]);cx.stroke();cx.globalAlpha=1;return}
   if(n===1){cx.fillStyle=cx.strokeStyle;cx.beginPath();cx.arc(q[0],q[1],W*.6,0,7);cx.fill();return}
@@ -2957,7 +2984,7 @@ function drawStroke(s,arr){
   for(let i=1;i<n;i++){const x=q[i*2],y=q[i*2+1],pr=s.p[i*3+2],mx=(x+(q[i*2+2]??x))/2,my=(y+(q[i*2+3]??y))/2;
     cx.lineWidth=W*(.35+pr*1.1);cx.beginPath();cx.moveTo(px,py);cx.quadraticCurveTo(x,y,i<n-1?mx:x,i<n-1?my:y);cx.stroke();px=i<n-1?mx:x;py=i<n-1?my:y}
 }
-function drawInk(){const dpr=devicePixelRatio||1;if(!stroke||!AR)AR=ancRects();cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cv.width,cv.height);const a=ink[inkKey()]||[],big=nbOn(),N=AR.notes,H=cv.height/dpr;DRAWN=new Set();let clip=false;
+function drawInk(){if(PH){pInkDraw();return}const dpr=devicePixelRatio||1;if(!stroke||!AR)AR=ancRects();cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cv.width,cv.height);const a=ink[inkKey()]||[],big=nbOn(),N=AR.notes,H=cv.height/dpr;DRAWN=new Set();let clip=false;
   const one=s=>{const nt=s.a==='notes'&&N&&!big; // the small Notes box shows only what fits in it
     if(nt!==clip){if(nt){cx.save();cx.beginPath();const y=N.st?N.y:0;cx.rect(0,y,cv.width,N.y+N.h+8-y);cx.clip()}else cx.restore();clip=nt}
     if(s.a==='notes'&&N){const{sc,f}=stXf(s,a),oy=(s.o||s.p)[1];let lo=BOX.get(s);if(!lo){lo=[1e9,-1e9];for(let i=1;i<s.p.length;i+=3){lo[0]=Math.min(lo[0],s.p[i]);lo[1]=Math.max(lo[1],s.p[i])}if(s!==stroke)BOX.set(s,lo)}
@@ -3024,7 +3051,7 @@ document.addEventListener('pointerdown',e=>{const t=$('#nTxt');if(!t||PH)return;
   if(e.target===t&&!writing){t.readOnly=false;setTimeout(()=>{if(document.activeElement!==t)t.readOnly=true},900)}},true);
 $('#pages').addEventListener('focusin',e=>{if(e.target.id==='nTxt'&&!writing)e.target.readOnly=false});
 $('#pages').addEventListener('click',e=>{const t=e.target;if(t.id==='nTxt'&&t.readOnly&&!writing){t.readOnly=false;t.focus()}});
-$('#pages').addEventListener('scroll',e=>{const t=e.target;if(t.id!=='nTxt')return;t.parentNode.style.backgroundPositionY=-t.scrollTop+'px';if(!stroke)drawInk()},true);
+$('#pages').addEventListener('scroll',e=>{const t=e.target;if(t.id!=='nTxt'||PH)return;t.parentNode.style.backgroundPositionY=-t.scrollTop+'px';if(!stroke)drawInk()},true);
 scroller.addEventListener('scroll',()=>{if(view==='planner'&&!stroke&&inkPlace())drawInk()},{passive:true});
 document.addEventListener('selectstart',e=>{if(writing&&!e.target.closest?.('input,textarea'))e.preventDefault()});
 cv.addEventListener('contextmenu',e=>{if(writing)e.preventDefault()});
@@ -3170,8 +3197,8 @@ function tdFit(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 function tdFitAll(){for(const t of $$('#pages .tdt'))tdFit(t)}
 new ResizeObserver(()=>{if(view==='planner'&&mode==='day'){tdFitAll();if(!PH){noteFit();if(!stroke)drawInk()}}}).observe($('#pages'));
 let ntT=0,ntLog=0;
-$('#pages').addEventListener('input',e=>{const t=e.target;if(t.id!=='nTxt'||(t.dataset.pl||'')!==PLV())return;const D=DAYS(),k=t.dataset.k,r=D[k]||(D[k]={todo:[]});if(t.value.trim())r.note=t.value;else delete r.note;noteFit();drawInk();clearTimeout(ntT);ntT=setTimeout(save,500);if(!ntLog){ntLog=1;trk('note_type')}});
-$('#pages').addEventListener('focusout',e=>{if(e.target.id==='nTxt'){e.target.readOnly=true;e.target.scrollTop=0;ntLog=0;if(ntT){clearTimeout(ntT);ntT=0;save()}}});
+$('#pages').addEventListener('input',e=>{const t=e.target;if(t.id!=='nTxt'||(t.dataset.pl||'')!==PLV())return;const D=DAYS(),k=t.dataset.k,r=D[k]||(D[k]={todo:[]});if(t.value.trim())r.note=t.value;else delete r.note;if(PH)tdFit(t);else{noteFit();drawInk()}clearTimeout(ntT);ntT=setTimeout(save,500);if(!ntLog){ntLog=1;trk('note_type')}});
+$('#pages').addEventListener('focusout',e=>{if(e.target.id==='nTxt'){if(!PH){e.target.readOnly=true;e.target.scrollTop=0}ntLog=0;if(ntT){clearTimeout(ntT);ntT=0;save()}}});
 $('#pages').addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('tdt'))return;t.dataset.dirty=1;if(/\n/.test(t.value)){const c=t.selectionStart;t.value=t.value.replace(/\s*\n\s*/g,' ');t.selectionStart=t.selectionEnd=Math.min(c,t.value.length)}tdFit(t)});
 $('#pages').addEventListener('keydown',e=>{if(e.target.classList.contains('tdt')&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.id==='tdNew'&&e.key==='Enter'&&e.target.value.trim()){dayRec().todo.push({i:uid(),t:e.target.value.trim(),d:false});e.target.value='';trk('todo_add');save();render();$('#tdNew')?.focus()}});
 const shift=n=>{if(mode==='day')cur=addD(cur,n);else if(mode==='week')cur=addD(cur,7*n);else cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);render()};
@@ -3598,13 +3625,42 @@ const shToasted=new Set();
 setInterval(()=>{if(!focShow()||document.hidden)return;const now=new Date();for(const o of shiftOcc(new Date(+now-3*6e4),new Date(+now+6e4))){const key=o.ev.id+dk(o.s);if(o.s>now||now-o.s>3*6e4||shToasted.has(key))continue;shToasted.add(key);const n=o.ev.tasks.length-taskDone(o).length;if(n)toast(`${o.ev.title} started · ${n} task${n>1?'s':''} on your list`)}},30000);
 
 // habits card (shows on Study, Focus and Both for accounts with Focus on; owner's request)
-function renderHabits(){const now=new Date();
+// Starter ideas (Dec 28 2026, owner): [name, counts on, rest days]
+const HSUG=[['Drink water','all'],['Move for 20 minutes','all'],['Gym','all',[0]],['Read 10 pages','all'],['Take my vitamins','all'],['Sleep by 11','all'],['Stretch','all'],['Pack my bag','work'],['Meal prep','off'],['Tidy my space','off']];
+const hSug=n=>{const h=new Set(habs().map(x=>x.name.toLowerCase()));return HSUG.map((x,i)=>[x,i]).filter(([x])=>!h.has(x[0].toLowerCase())).slice(0,n)};
+const hMake=i=>{const[n,w,r]=HSUG[i],h={id:uid(),name:n,when:w,made:Date.now(),done:[]};if(r)h.rest=r.slice();return h};
+function hAdd(l,src){if(!l.length)return;const old=habs().slice();S.habits=[...old,...l.map(hMake)];trk('habit_add',{n:l.length,sug:src});save();render();toast(l.length>1?`${l.length} habits added. Tick them at the top of each day`:`${HSUG[l[0]][0]} added. Tick it at the top of each day`,()=>{S.habits=old;save();render()})}
+// month view: one habit at a time, any past day can be ticked
+let hMo=null;
+function habMonth(){const l=habs(),h=l.find(x=>x.id===hMo.id)||l[0];hMo.id=h.id;const m=hMo.m,t=sod(new Date()),tk=dk(t),n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),pad0=(m.getDay()-wkDays()[0]+7)%7,made=h.made?dk(new Date(h.made)):'';let did=0,of=0,cells='';
+  for(let i=1;i<=n;i++){const d=new Date(m.getFullYear(),m.getMonth(),i),k=dk(d),dn=habDone(h,k),ap=habOn(h,k)&&(!made||k>=made);if(dn)did++;if(k<=tk&&(ap||dn))of++;cells+=`<button type="button" class="${dn?'on':ap?'':'na'}${k===tk?' t':''}" ${k>tk?'disabled':`data-htg="${h.id}|${k}"`} aria-pressed="${dn}" aria-label="${longDate(d)}">${i}</button>`}
+  return `${l.length>1?`<div class="hsug">${l.map(x=>`<button type="button" data-hmi="${x.id}" class="${x===h?'on':''}">${esc(x.name)}</button>`).join('')}</div>`:`<p class="hmn"><b>${esc(h.name)}</b></p>`}
+  <div class="hmh"><button type="button" class="ib" data-hmm="-1" aria-label="Previous month">‹</button><b>${MON[m.getMonth()]} ${m.getFullYear()}</b><button type="button" class="ib" data-hmm="1" aria-label="Next month" ${m.getFullYear()===t.getFullYear()&&m.getMonth()===t.getMonth()?'disabled':''}>›</button></div>
+  <div class="hmg">${wkDays().map(i=>`<span>${'SMTWTFS'[i]}</span>`).join('')}${'<i></i>'.repeat(pad0)}${cells}</div>
+  <p class="note" style="margin:10px 0 0">${of?`${did} of ${of} days${habStreak(h)?` · ${habStreak(h)}-day streak now`:''}`:'Nothing to count this month'}</p>`}
+$('#habMo').onclick=()=>{hMo=hMo?null:{m:new Date(new Date().getFullYear(),new Date().getMonth(),1),id:null};if(hMo)trk('habit_month');renderHabits()};
+$('#habList').addEventListener('click',e=>{const a=e.target.closest('[data-hmi]'),b=e.target.closest('[data-hmm]'),c=e.target.closest('[data-hs]');
+  if(a){hMo.id=a.dataset.hmi;renderHabits()}else if(b){hMo.m=new Date(hMo.m.getFullYear(),hMo.m.getMonth()+ +b.dataset.hmm,1);renderHabits()}else if(c)hAdd([+c.dataset.hs],1)});
+/* "Start a habit?" (Dec 28 2026, owner): asked once, on the third day someone uses their own planner and has no habits yet.
+   Days are counted on the device (maxi.useDays); S.settings.hbAsk remembers it was asked. */
+let hAsk=null;
+function habAskDay(){let o={};try{o=JSON.parse(localStorage.getItem('maxi.useDays')||'{}')}catch(e){}const t=dk(new Date());if(o.d!==t){o={d:t,n:(+o.n||0)+1};try{localStorage.setItem('maxi.useDays',JSON.stringify(o))}catch(e){}}return o.n}
+function habAskCheck(){if(!FOC.on||!dbUser||S.sample||fresh||S.settings.hbAsk||habs().length||S.events.length<3)return;if(habAskDay()<3)return;
+  if(view!=='planner'||PLV()||document.hidden||uiBusy()||writing||!$('#home').hidden||!$('#auth').hidden||$('#app').inert)return;
+  hAsk=new Set();$('#haList').innerHTML=hSug(8).map(([x,i])=>`<button type="button" data-ha="${i}" aria-pressed="false">${x[0]}</button>`).join('');haDraw();$('#haScrim').classList.add('on');trk('habit_ask')}
+function haDraw(){$$('#haList button').forEach(b=>{const on=hAsk.has(+b.dataset.ha);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const n=hAsk.size;$('#haGo').disabled=!n;$('#haGo').textContent=n>1?`Start ${n} habits`:'Start this habit'}
+function haDone(){$('#haScrim').classList.remove('on');S.settings.hbAsk=dk(new Date());save()}
+$('#haList').onclick=e=>{const b=e.target.closest('[data-ha]');if(!b)return;const i=+b.dataset.ha;hAsk.has(i)?hAsk.delete(i):hAsk.add(i);haDraw()};
+$('#haGo').onclick=()=>{haDone();hAdd([...hAsk],2)};$('#haOwn').onclick=()=>{haDone();openHab(null)};$('#haNo').onclick=()=>{haDone();trk('habit_ask_no')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#haScrim').classList.contains('on'))haDone()});
+setInterval(habAskCheck,20000);
+function renderHabits(){const now=new Date();$('#habMo').hidden=!habs().length;$('#habMo').textContent=hMo?'Week':'Month';if(hMo&&!habs().length)hMo=null;if(hMo){$('#habList').innerHTML=habMonth();return}
   // habits: today's box, the last 7 days, streak
   const t=sod(now),tk=dk(t);
   $('#habList').innerHTML=habs().length?habs().map(h=>{const on=habDone(h,tk),na=!habOn(h,tk),stk=habStreak(h);
     const days=Array.from({length:7},(_,i)=>{const d=addD(t,i-6),k=dk(d),dn=habDone(h,k),ap=habOn(h,k);return `<button type="button" class="${dn?'on':ap?'':'na'}${k===tk?' t':''}" data-htg="${h.id}|${k}" aria-pressed="${dn}" aria-label="${esc(h.name)}, ${DOWL[d.getDay()]}${ap?'':' (doesn\'t count that day)'}" title="${DOWL[d.getDay()]} ${longDate(d)}">${'SMTWTFS'[d.getDay()]}</button>`}).join('');
     return `<div class="hab"><button type="button" class="hchk${on?' on':''}${na&&!on?' na':''}" data-htg="${h.id}|${tk}" aria-pressed="${on}" aria-label="${esc(h.name)} today">${HTICK}</button><div class="hn"><span class="hnt"><b data-hedit="${h.id}" title="Edit">${esc(h.name)}</b><span class="hstk${stk?'':' z'}" title="${stk}-day streak">${FLAME}${stk}</span></span><small>${HWN[h.when||'all']}${restTxt(h)}${na?' · '+((h.rest||[]).includes(t.getDay())?'rest day':'not today'):''}</small></div><div class="hweek">${days}</div></div>`}).join('')
-    :`<p class="empty" style="padding:12px 0 0">No habits yet. Add one, like "Drink water" or "Gym".</p>`;
+    :`<p class="empty" style="padding:12px 0 8px">Tap one to start, or make your own.</p><div class="hsug">${hSug(8).map(([x,i])=>`<button type="button" data-hs="${i}">+ ${x[0]}</button>`).join('')}</div>`;
 }
 function renderFocus(){
   const now=new Date(),M=mon(now),list=projs().slice().sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:(a.made||0)-(b.made||0)),st=soloStreak();
@@ -3645,10 +3701,11 @@ $('#prDel').onclick=()=>{const p=prEd;if(!p)return;const old=S.events.slice(),ol
 $('#projNew').onclick=()=>openProj(null);
 // habit editor
 let hbEd=null,hbW='all',hbR=[];
-function openHab(id){const h=id?habs().find(x=>x.id===id):null;hbEd=h;hbW=h?h.when||'all':'all';hbR=h?(h.rest||[]).slice():[];$('#habH').textContent=h?'Edit habit':'New habit';$('#hbName').value=h?h.name:'';$('#hbDel').hidden=!h;hbSeg();$('#habScrim').classList.add('on');setTimeout(()=>$('#hbName').focus(),50)}
+function openHab(id){const h=id?habs().find(x=>x.id===id):null;hbEd=h;hbW=h?h.when||'all':'all';hbR=h?(h.rest||[]).slice():[];$('#habH').textContent=h?'Edit habit':'New habit';$('#hbName').value=h?h.name:'';$('#hbDel').hidden=!h;$('#hbSug').innerHTML=h?'':hSug(6).map(([x,i])=>`<button type="button" data-hbs="${i}">${x[0]}</button>`).join('');hbSeg();$('#habScrim').classList.add('on');setTimeout(()=>$('#hbName').focus(),50)}
 function hbSeg(){$$('#hbWhen button').forEach(b=>b.classList.toggle('on',b.dataset.hw===hbW));$('#hbRest').innerHTML=[0,1,2,3,4,5,6].map(i=>`<button type="button" data-hr="${i}" class="${hbR.includes(i)?'on':''}" aria-pressed="${hbR.includes(i)}" aria-label="${DOWL[i]}">${'SMTWTFS'[i]}</button>`).join('')}
 $('#hbRest').onclick=e=>{const b=e.target.closest('[data-hr]');if(!b)return;const i=+b.dataset.hr;hbR=hbR.includes(i)?hbR.filter(x=>x!==i):[...hbR,i];if(hbR.length>6)hbR=hbR.filter(x=>x!==i);hbSeg()};
 $('#hbWhen').onclick=e=>{const b=e.target.closest('[data-hw]');if(b){hbW=b.dataset.hw;hbSeg()}};
+$('#hbSug').onclick=e=>{const b=e.target.closest('[data-hbs]');if(!b)return;const[n,w,r]=HSUG[+b.dataset.hbs];$('#hbName').value=n;hbW=w;hbR=(r||[]).slice();hbSeg()};
 $('#hbNo').onclick=()=>$('#habScrim').classList.remove('on');
 $('#habForm').onsubmit=e=>{e.preventDefault();const n=$('#hbName').value.trim().slice(0,40);if(!n)return;const first=!hbEd;
   const rest=hbR.slice().sort();if(hbEd){hbEd.name=n;hbEd.when=hbW;if(rest.length)hbEd.rest=rest;else delete hbEd.rest}else habs().push({id:uid(),name:n,when:hbW,...(rest.length?{rest}:{}),made:Date.now(),done:[]});
@@ -3673,11 +3730,21 @@ $('#eLabel').addEventListener('change',eTkShow);
 
 /* ---------- pomodoro ---------- */
 const PM={focus:[25,'Focus'],short:[5,'Short break'],long:[15,'Long break']};
+// Your own lengths in minutes (Dec 28 2026, owner): S.pomo.len {focus,short,long}, missing = 25/5/15. Log entries carry r = how much of a round they were, so changing lengths never recounts earlier ones.
+const PMX={focus:180,short:60,long:60},pL=m=>{const v=S.pomo.len&&+S.pomo.len[m];return v>=1&&v<=PMX[m]?v:PM[m][0]},pTot=()=>P.len||pL('focus')*60;
+const PPRE=[[25,5,15],[50,10,20],[45,15,30]];
+document.addEventListener('click',e=>{if(!e.target.closest('#pInkB'))return;const c=$('#pInk'),o=document.createElement('canvas'),x=o.getContext('2d');o.width=c.width;o.height=c.height;x.fillStyle=getComputedStyle($('.pnotes')).backgroundColor;x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0);ivOpen(o.toDataURL('image/png'))});
+function plenDraw(){const w=$('#plenW');$('#plenB').setAttribute('aria-expanded',!w.hidden);if(w.hidden)return;
+  $('#plenP').innerHTML=PPRE.map(p=>`<button type="button" data-pp="${p}" class="${pL('focus')===p[0]&&pL('short')===p[1]&&pL('long')===p[2]?'on':''}">${p[0]} / ${p[1]}</button>`).join('');
+  for(const m in PM){const i=$('#pl_'+m);if(document.activeElement!==i)i.value=pL(m)}}
+function plenSet(o){const l={...S.pomo.len,...o},idle=!P.run&&P.left>=pTotM()-.5;for(const m in l){l[m]=Math.max(1,Math.min(PMX[m]||60,Math.round(+l[m]||PM[m][0])));if(l[m]===PM[m][0])delete l[m]}
+  if(Object.keys(l).length)S.pomo.len=l;else delete S.pomo.len;save();trk('pomo_len',{f:pL('focus'),s:pL('short'),l:pL('long')});if(idle)setMode(P.m);else{renderPomo();toast('Your new times start with the next round')}plenDraw()}
+const pTotM=()=>P.len||pL(P.m)*60;
 let P={m:'focus',left:1500,run:false,end:0,count:0},ac=null;
-function renderPomo(){
-  $$('#pmode button').forEach(b=>b.classList.toggle('on',b.dataset.p===P.m));
-  if(P.m==='focus'&&!P.run&&P.left>=(P.len||1500)-.5){const fl=focLen();if(fl!==(P.len||1500)){P.len=fl;P.left=fl}}
-  const tot=P.len||PM[P.m][0]*60,l=Math.max(0,P.left),t=`${pad(Math.floor(l/60))}:${pad(Math.floor(l%60))}`;
+function renderPomo(){if(P.len==null&&!P.run&&P.left===1500)P.len=P.left=P.m==='focus'?focLen():pL(P.m)*60;
+  $$('#pmode button').forEach(b=>{b.classList.toggle('on',b.dataset.p===P.m);b.textContent={focus:'Focus ',short:'Break ',long:'Long '}[b.dataset.p]+pL(b.dataset.p)});
+  if(P.m==='focus'&&!P.run&&P.left>=pTot()-.5){const fl=focLen();if(fl!==pTot()){P.len=fl;P.left=fl}}
+  const tot=P.len||pL(P.m)*60,l=Math.max(0,P.left),t=`${pad(Math.floor(l/60))}:${pad(Math.floor(l%60))}`;
   $('#ptime').textContent=t;$('#plabel').textContent=PM[P.m][1];$('#arc').style.strokeDashoffset=553*(1-l/tot);$('#arc').style.stroke=P.m==='focus'?'#7c4dff':'#12a08a';
   $('#pgo').textContent=P.run?'Pause':(l<tot?'Resume':'Start');
   if(focusOn){$('#ftime').textContent=t;$('#flabel').textContent=PM[P.m][1];$('#farc').style.strokeDashoffset=565.5*(1-l/tot);$('#fgo').textContent=$('#pgo').textContent;const br=P.m!=='focus';$('#fsub').firstChild.textContent=br?'Up next':focMode()==='study'?'Studying':'Working on';$('#fsubj').textContent=psubVal().s}
@@ -3690,7 +3757,7 @@ function renderPomo(){
   const est=pestN(),sv=psubVal(),mine=pomoDone(),left=Math.max(0,est-mine);
   {const pi=$('#pestN');if(document.activeElement!==pi)pi.value=pn(est)}$('#pestDn').disabled=est<=.1;$('#pestUp').disabled=est>=16;
   $('#pdots').innerHTML=Array.from({length:Math.ceil(Math.max(est,mine)-1e-9)},(_,i)=>{const f=Math.max(0,Math.min(1,mine-i)),half=i===Math.floor(est)&&est%1&&mine<=est;return `<i class="${half?'hf':''}" style="background:linear-gradient(90deg,#7c4dff ${f*100}%,var(--line) 0)"></i>`}).join('');
-  let ptx='';if(left<.01)ptx=`All ${pn(est)} done for ${sv.s}`;else{const inF=P.m==='focus',fm=left*25-(inF?((P.len||1500)-Math.max(0,P.left))/60:0),gaps=Math.ceil(left-1e-9)-(inF?1:0);let br=inF?0:Math.max(0,P.left)/60;for(let i=1;i<=gaps;i++)br+=(P.count+i)%4?5:15;if(!inF)br-=(P.count%4?5:15);const tot=Math.max(1,fm+br);ptx=`${pn(+left.toFixed(2))} to go · about ${hm(Math.round(tot))} with breaks · done around ${fT(new Date(Date.now()+tot*6e4))}`}
+  let ptx='';if(left<.01)ptx=`All ${pn(est)} done for ${sv.s}`;else{const inF=P.m==='focus',fm=left*pL('focus')-(inF?(pTot()-Math.max(0,P.left))/60:0),gaps=Math.ceil(left-1e-9)-(inF?1:0);let br=inF?0:Math.max(0,P.left)/60;for(let i=1;i<=gaps;i++)br+=pL((P.count+i)%4?'short':'long');if(!inF)br-=pL(P.count%4?'short':'long');const tot=Math.max(1,fm+br);ptx=`${pn(+left.toFixed(2))} to go · about ${hm(Math.round(tot))} with breaks · done around ${fT(new Date(Date.now()+tot*6e4))}`}
   $('#pestTxt').textContent=ptx;
   $('#plog').textContent=lg.length?`${lg.length} focus session${lg.length>1?'s':''} today · ${lg.reduce((n,x)=>n+x.min,0)} min`:'No focus sessions yet today';
   const c=$('#pchip');c.classList.toggle('on',P.run);c.textContent=`${t} ${PM[P.m][1]}`;const pc=$('#pPomo');if(pc){pc.classList.toggle('on',P.run&&!tmr);pc.textContent=t}
@@ -3704,20 +3771,20 @@ function psubVal(){const sel=$('#psub'),v=sel.value||'',o=sel.selectedOptions&&s
 const pestN=()=>Math.max(.1,Math.min(16,Math.round((S.pomo.est||4)*100)/100));
 const pn=n=>String(+(+n).toFixed(2));
 // rounds finished today for what's picked (a 12.5-minute round counts as half)
-function pomoDone(){const t=dk(new Date()),sv=psubVal();return S.pomo.log.filter(x=>x.d===t&&(sv.p?x.p===sv.p:!x.p&&x.s===sv.s)).reduce((n,x)=>n+(x.min||25)/25,0)}
+function pomoDone(){const t=dk(new Date()),sv=psubVal();return S.pomo.log.filter(x=>x.d===t&&(sv.p?x.p===sv.p:!x.p&&x.s===sv.s)).reduce((n,x)=>n+(x.r||(x.min||25)/25),0)}
 // next focus round: 25 minutes, or what's left of the estimate when that's less (a half round = 12½ minutes)
-function focLen(){const left=pestN()-pomoDone();return Math.round((left>.01&&left<1?left*25:25)*60)}
-function pestRe(){if(P.m==='focus'&&!P.run&&P.left>=(P.len||1500)-.5)setMode('focus');else renderPomo()}
+function focLen(){const left=pestN()-pomoDone();return Math.round((left>.01&&left<1?left:1)*pL('focus')*60)}
+function pestRe(){if(P.m==='focus'&&!P.run&&P.left>=pTot()-.5)setMode('focus');else renderPomo()}
 // + and - step by 1 (owner); the number itself can be typed, any decimal from 0.1 to 16
 const pestSet=v=>{S.pomo.est=Math.round(Math.max(.1,Math.min(16,v))*100)/100;save();pestRe()};
 $('#pestUp').onclick=()=>pestSet(pestN()+1);$('#pestDn').onclick=()=>pestSet(pestN()-1);
 {const pi=$('#pestN');pi.onfocus=()=>pi.select();pi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pi.blur()}else if(e.key==='Escape'){pi.value=pn(pestN());pi.blur()}};
 pi.onchange=pi.onblur=()=>{const v=parseFloat(String(pi.value).replace(',','.'));if(isFinite(v)&&v>0)pestSet(v);pi.value=pn(pestN())}}
 $('#psub').addEventListener('change',pestRe);
-function setMode(m){const len=m==='focus'?focLen():PM[m][0]*60;P={...P,m,len,left:len,run:false};renderPomo()}
+function setMode(m){const len=m==='focus'?focLen():pL(m)*60;P={...P,m,len,left:len,run:false};renderPomo()}
 // mins: time actually focused when a round is skipped partway; at: when the round ended (a timer can end while Maxi is closed)
 function finish(mins,at){let fin='';const end=new Date(at||Date.now());
-  if(P.m==='focus'){P.count++;trk('pomo_done',{full:focusOn?1:0});const{s:sub,p:pj}=psubVal(),lg={d:dk(end),min:+(mins||(P.len||1500)/60).toFixed(1),s:sub,t:+end};if(pj)lg.p=pj;const was=pomoDone();S.pomo.log.push(lg);
+  if(P.m==='focus'){P.count++;trk('pomo_done',{full:focusOn?1:0});const{s:sub,p:pj}=psubVal(),lg={d:dk(end),min:+(mins||pTot()/60).toFixed(1),s:sub,t:+end};if(pL('focus')!==25)lg.r=+(lg.min/pL('focus')).toFixed(3);if(pj)lg.p=pj;const was=pomoDone();S.pomo.log.push(lg);
     if(was<pestN()-.01&&pomoDone()>=pestN()-.01)fin=`That's all ${pn(pestN())} Pomodoros for ${sub}. Nice work!`;
     if(pcalOn()){const e=end,s=new Date(+e-lg.min*6e4),ev={id:'pm'+(+end).toString(36),title:(pj?'Focus: ':'Pomodoro: ')+sub,label:pj?focusLabel():studyLabel(),start:iso(s),end:iso(e)};if(pj)ev.proj=pj;lg.c=1;S.events.push(ev)}save();setMode(P.count%4?'short':'long')}
   else setMode('focus');chime();toast(P.m==='focus'?'Break over. Ready to focus?':fin||(mins?`Logged ${hm(Math.round(mins))} of focus. Take a break.`:'Nice work. Take a break.'));if(view==='planner'||view==='study')render();
@@ -3725,11 +3792,14 @@ function finish(mins,at){let fin='';const end=new Date(at||Date.now());
 setInterval(()=>{if(!P.run)return;P.left=(P.end-Date.now())/1000;if(P.left<=0){P.run=false;finish(0,P.end)}renderPomo()},250);
 $('#pgo').onclick=()=>{if(P.run){P.run=false;P.left=(P.end-Date.now())/1000}else{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}P.run=true;P.end=Date.now()+P.left*1000}renderPomo()};
 // Skip logs only the time really focused (a minute or more); it used to count a whole session
-const pLeft=()=>P.run?(P.end-Date.now())/1000:P.left,pGone=()=>P.m==='focus'?((P.len||1500)-pLeft())/60:0;
+const pLeft=()=>P.run?(P.end-Date.now())/1000:P.left,pGone=()=>P.m==='focus'?(pTot()-pLeft())/60:0;
 $('#pskip').onclick=()=>{const m=pGone();if(P.m==='focus'&&m>=1){P.run=false;finish(m)}else setMode(P.m==='focus'?'short':'focus')};
 // Reset or another mode with a round under way: Undo picks it up where it was
 function pDrop(m){const was={...P},n=pGone();setMode(m);if(n>=1)toast(`Stopped at ${hm(Math.round(n))}. It isn't logged.`,()=>{P=was;renderPomo()})}
 $('#preset').onclick=()=>pDrop(P.m);
+$('#plenB').onclick=()=>{$('#plenW').hidden=!$('#plenW').hidden;$('#plenB').textContent=$('#plenW').hidden?'Change lengths':'Hide lengths';plenDraw()};
+$('#plenP').onclick=e=>{const b=e.target.closest('[data-pp]');if(b){const p=b.dataset.pp.split(',');plenSet({focus:+p[0],short:+p[1],long:+p[2]})}};
+for(const m in PM){const i=$('#pl_'+m);i.onchange=()=>{const v=+i.value;if(v>0)plenSet({[m]:v});i.value=pL(m)};i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();i.blur()}}}
 $('#pmode').onclick=e=>{const b=e.target.closest('[data-p]');if(b)pDrop(b.dataset.p)};
 $('#pchip').onclick=()=>go('study');
 // full-screen timer: just the dial, the logo and what you're studying; × or Escape exits
@@ -3747,29 +3817,42 @@ document.addEventListener('keydown',e=>{if(!focusOn)return;if(e.key==='Escape'){
 document.addEventListener('visibilitychange',()=>{if(focusOn&&document.visibilityState==='visible')wake(true)});
 
 /* ---------- money ---------- */
+// The month on screen (Dec 28 2026, owner: look back at past months): 0 = this month, -1 = last month… Not saved.
+let mOff=0;
 function renderMoney(){
   $('#title').textContent='Money';
-  const st=S.settings,now=new Date(),ms=new Date(now.getFullYear(),now.getMonth(),1),me=new Date(now.getFullYear(),now.getMonth()+1,1);
-  const hm=hoursBy(ms,me),past=hoursBy(ms,now),M=mon(now),hw=hoursBy(M,addD(M,7));
+  const st=S.settings,now=new Date(),old=mOff<0,ms=new Date(now.getFullYear(),now.getMonth()+mOff,1),me=new Date(now.getFullYear(),now.getMonth()+mOff+1,1),mn=MON[ms.getMonth()]+(ms.getFullYear()!==now.getFullYear()?' '+ms.getFullYear():'');
+  const hm=hoursBy(ms,me),past=old?hm:hoursBy(ms,now),M=mon(now),hw=hoursBy(M,addD(M,7));
   const paid=MLABS().filter(l=>l.rate>0),trk=MLABS().filter(l=>l.track||l.rate>0);
   const gross=paid.reduce((n,l)=>n+(hm[l.id]||0)*l.rate,0),earned=paid.reduce((n,l)=>n+(past[l.id]||0)*l.rate,0),net=gross*(1-st.tax/100);
   const ph=paid.reduce((n,l)=>n+(hm[l.id]||0),0),wk=paid.reduce((n,l)=>n+(hw[l.id]||0),0),wkPay=paid.reduce((n,l)=>n+(hw[l.id]||0)*l.rate,0);
-  $('#mHead').textContent=`${MON[now.getMonth()]} income`;
-  $('#mSub').textContent=`Projected from ${fH(ph)} of paid shifts on your calendar this month, before tax.`;
+  $('#mHead').textContent=`${mn} income`;
+  $('#mFwd').disabled=!old;$('#mSub').textContent=old?`From ${fH(ph)} of paid shifts on your calendar, before tax, at the hourly rates you have now.`:`Projected from ${fH(ph)} of paid shifts on your calendar this month, before tax.`;
   $('#mBig').textContent=money(gross);
-  $('#gTxt').textContent=`${money(earned)} earned so far · goal ${money(st.goal)}`;$('#gPct').textContent=st.goal?Math.round(gross/st.goal*100)+'% projected':'';
+  $('#gTxt').textContent=`${money(earned)} ${old?'earned':'earned so far'} · goal ${money(st.goal)}`;$('#gPct').textContent=st.goal?Math.round(gross/st.goal*100)+(old?'% of goal':'% projected'):'';
   $('#gBar').innerHTML=`<i style="width:${st.goal?Math.min(100,earned/st.goal*100):0}%;background:var(--accent)"></i><i style="width:${st.goal?Math.max(0,Math.min(100,gross/st.goal*100)-Math.min(100,earned/st.goal*100)):0}%;background:color-mix(in srgb,var(--accent) 35%,transparent)"></i>`;
   const gOn=st.goalOn!==false;$('#gWrap').hidden=!gOn;$('#goalW').hidden=!gOn;$('#goalOn').checked=gOn;
   let avg4=0;for(let i=1;i<=4;i++){const a=addD(M,-7*i),h=hoursBy(a,addD(a,7));avg4+=paid.reduce((n,l)=>n+(h[l.id]||0),0)/4}
   const gap=Math.max(0,st.goal-gross),avgRate=paid.length?paid.reduce((n,l)=>n+l.rate,0)/paid.length:0;
-  $('#kpis').innerHTML=`<div class="kpi"><b>${fH(wk)}</b><span>paid this week · ${money(wkPay)}</span></div><div class="kpi"><b>${money(net)}</b><span>after ${st.tax}% set aside</span></div>${gOn?`<div class="kpi"><b>${gap&&avgRate?fH(gap/avgRate):'On track'}</b><span>${gap&&avgRate?'more hours to reach goal':'for this month’s goal'}</span></div>`:`<div class="kpi"><b>${fH(avg4)}</b><span>paid hours a week, last 4 weeks</span></div>`}<div class="kpi"><b>${fH(trk.reduce((n,l)=>n+(hw[l.id]||0),0))}</b><span>work + clinical + volunteer this week</span></div>`;
-  const weeks=[];for(let i=-4;i<4;i++){const a=addD(M,i*7);weeks.push([a,hoursBy(a,addD(a,7))])}
+  const load=trk.reduce((n,l)=>n+(hm[l.id]||0),0),wks=(me-ms)/6048e5;
+  if(old)$('#kpis').innerHTML=`<div class="kpi"><b>${fH(ph)}</b><span>paid hours</span></div><div class="kpi"><b>${money(net)}</b><span>after ${st.tax}% set aside</span></div><div class="kpi"><b>${fH(ph/wks)}</b><span>paid hours a week on average</span></div><div class="kpi"><b>${fH(load)}</b><span>work + clinical + volunteer</span></div>`;
+  else $('#kpis').innerHTML=`<div class="kpi"><b>${fH(wk)}</b><span>paid this week · ${money(wkPay)}</span></div><div class="kpi"><b>${money(net)}</b><span>after ${st.tax}% set aside</span></div>${gOn?`<div class="kpi"><b>${gap&&avgRate?fH(gap/avgRate):'On track'}</b><span>${gap&&avgRate?'more hours to reach goal':'for this month’s goal'}</span></div>`:`<div class="kpi"><b>${fH(avg4)}</b><span>paid hours a week, last 4 weeks</span></div>`}<div class="kpi"><b>${fH(trk.reduce((n,l)=>n+(hw[l.id]||0),0))}</b><span>work + clinical + volunteer this week</span></div>`;
+  const weeks=[];if(old)for(let a=mon(ms);a<me;a=addD(a,7))weeks.push([a,hoursBy(new Date(Math.max(a,ms)),new Date(Math.min(addD(a,7),me)))]);else for(let i=-4;i<4;i++){const a=addD(M,i*7);weeks.push([a,hoursBy(a,addD(a,7))])}
+  $('#wHead').textContent=old?`Hours per week in ${MON[ms.getMonth()]}`:'Hours per week';$('#mLabH').textContent=old?`By label, ${mn}`:'By label, this month';$('#mLabCard').classList.toggle('mold',old);
   const mx=Math.max(20,...weeks.map(([,h])=>trk.reduce((n,l)=>n+(h[l.id]||0),0)));
   $('#wLeg').innerHTML=trk.map(l=>`<span><i style="background:${esc(l.color)}"></i>${esc(l.name)}</span>`).join('');
-  $('#wBars').innerHTML=weeks.map(([a,h],i)=>{const tot=trk.reduce((n,l)=>n+(h[l.id]||0),0),pay=paid.reduce((n,l)=>n+(h[l.id]||0)*l.rate,0);return `<div class="bar ${i===4?'cur':''}"><span class="lbl">${i===4?'This week':MON[a.getMonth()].slice(0,3)+' '+a.getDate()}</span><div class="meter" style="background:var(--line2)">${trk.map(l=>`<i style="width:${(h[l.id]||0)/mx*100}%;background:${esc(l.color)}" title="${esc(l.name)} ${fH(h[l.id]||0)}"></i>`).join('')}</div><span class="v">${fH(tot)}${pay?'<br><small style="color:var(--soft);font-weight:600">'+money(pay)+'</small>':''}</span></div>`}).join('');
-  $('#mTable').innerHTML=trk.map(l=>`<tr><td><span style="display:flex;align-items:center;gap:8px"><i style="flex:none;width:10px;height:10px;border-radius:3px;background:${esc(l.color)}"></i><span>${esc(l.name)}${l.rate?`<span class="lrate">$${l.rate.toFixed(2)}/hr</span>`:''}</span></span></td><td class="n">${fH(hw[l.id]||0)}</td><td class="n">${fH(hm[l.id]||0)}</td><td class="n rt">${l.rate?'$'+l.rate.toFixed(2):'–'}</td><td class="n">${l.rate?money((hm[l.id]||0)*l.rate):'–'}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td class="n"><b>${fH(trk.reduce((n,l)=>n+(hw[l.id]||0),0))}</b></td><td class="n"><b>${fH(trk.reduce((n,l)=>n+(hm[l.id]||0),0))}</b></td><td class="rt"></td><td class="n"><b>${money(gross)}</b></td></tr>`;
-  $('#goal').value=st.goal;$('#tax').value=st.tax;renderSubs();
+  $('#wBars').innerHTML=weeks.map(([a,h],i)=>{const tot=trk.reduce((n,l)=>n+(h[l.id]||0),0),pay=paid.reduce((n,l)=>n+(h[l.id]||0)*l.rate,0);return `<div class="bar ${i===4&&!old?'cur':''}"><span class="lbl">${i===4&&!old?'This week':(d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate())(old&&a<ms?ms:a)}</span><div class="meter" style="background:var(--line2)">${trk.map(l=>`<i style="width:${(h[l.id]||0)/mx*100}%;background:${esc(l.color)}" title="${esc(l.name)} ${fH(h[l.id]||0)}"></i>`).join('')}</div><span class="v">${fH(tot)}${pay?'<br><small style="color:var(--soft);font-weight:600">'+money(pay)+'</small>':''}</span></div>`}).join('');
+  $('#mTable').innerHTML=trk.map(l=>`<tr><td><span style="display:flex;align-items:center;gap:8px"><i style="flex:none;width:10px;height:10px;border-radius:3px;background:${esc(l.color)}"></i><span>${esc(l.name)}${l.rate?`<span class="lrate">$${l.rate.toFixed(2)}/hr</span>`:''}</span></span></td><td class="n mwk">${fH(hw[l.id]||0)}</td><td class="n">${fH(hm[l.id]||0)}</td><td class="n rt">${l.rate?'$'+l.rate.toFixed(2):'–'}</td><td class="n">${l.rate?money((hm[l.id]||0)*l.rate):'–'}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td class="n mwk"><b>${fH(trk.reduce((n,l)=>n+(hw[l.id]||0),0))}</b></td><td class="n"><b>${fH(trk.reduce((n,l)=>n+(hm[l.id]||0),0))}</b></td><td class="rt"></td><td class="n"><b>${money(gross)}</b></td></tr>`;
+  $('#goal').value=st.goal;$('#tax').value=st.tax;renderHis(paid,trk);renderSubs();
 }
+// Past months: the last 12 with any tracked or paid hours; tap one to see it above
+function renderHis(paid,trk){const now=new Date(),l=[];for(let i=-1;i>=-12;i--){const a=new Date(now.getFullYear(),now.getMonth()+i,1),b=new Date(now.getFullYear(),now.getMonth()+i+1,1),h=hoursBy(a,b),t=trk.reduce((n,x)=>n+(h[x.id]||0),0);if(t>0)l.push({i,a,t,pay:paid.reduce((n,x)=>n+(h[x.id]||0)*x.rate,0)})}
+  const mx=Math.max(1,...l.map(x=>x.t)),y=l.filter(x=>x.a.getFullYear()===now.getFullYear()),yp=y.reduce((n,x)=>n+x.pay,0);
+  $('#hisSub').textContent=!l.length?'Once a month with shifts is over, it shows up here.':y.length?`${now.getFullYear()} before this month: ${yp?money(yp)+' earned, ':''}${fH(y.reduce((n,x)=>n+x.t,0))} of work, clinicals and volunteering.`:'Tap a month to see it.';
+  $('#hisList').innerHTML=l.map(x=>`<button type="button" class="hisr${x.i===mOff?' on':''}" data-his="${x.i}"><b>${MON[x.a.getMonth()].slice(0,3)}${x.a.getFullYear()!==now.getFullYear()?' '+x.a.getFullYear():''}</b><span class="meter" style="background:var(--line2);margin:0"><i style="width:${x.t/mx*100}%;background:var(--accent)"></i></span><span class="hv">${x.pay?money(x.pay):fH(x.t)}${x.pay?`<small>${fH(x.t)}</small>`:''}</span></button>`).join('')}
+const mGo=n=>{mOff=Math.max(-60,Math.min(0,n));if(mOff)trk('money_past',{back:-mOff});renderMoney()};
+$('#mBack').onclick=()=>mGo(mOff-1);$('#mFwd').onclick=()=>mGo(mOff+1);
+$('#hisList').onclick=e=>{const b=e.target.closest('[data-his]');if(b){mGo(+b.dataset.his);$('#mSumCard').scrollIntoView({behavior:'smooth',block:'start'})}};
 $('#goalOn').onchange=e=>{S.settings.goalOn=e.target.checked;save();renderMoney()};
 $('#goal').onchange=e=>{S.settings.goal=+e.target.value||0;save();renderMoney()};$('#tax').onchange=e=>{S.settings.tax=+e.target.value||0;save();renderMoney()};
 
@@ -4262,8 +4345,17 @@ function pDay(pg){
   <div class="phd"><h3>Due soon</h3><small>next 7 days</small></div>
   <div class="plist">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="prow2 due" data-ev="${o.ev.id}" data-os="${iso(o.s)}"><time>${DOW[o.s.getDay()]}<small>${tD(o)}</small></time><i></i><span><b>${esc(o.ev.title)}</b><span>${esc(lab(o.ev.label).name)}${subAmt(o.ev)}</span></span></button>${dxBtn(o)}</div>`).join(''):'<p class="pempty">Nothing due this week.</p>'}</div>
   <div class="phd"><h3>To-do</h3><small>${(n=>n?n+' left':'')(todoRows(k).filter(r=>!r.done).length)}</small></div>
-  <div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" data-k="${k}" data-pl="${PLV()}" placeholder="Add a to-do…" enterkeyhint="done"></label></div>`;
+  <div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" data-k="${k}" data-pl="${PLV()}" placeholder="Add a to-do…" enterkeyhint="done"></label></div>
+  <div class="phd"><h3>Notes</h3></div>
+  <div class="pnotes"><textarea class="ntxt" id="nTxt" data-k="${k}" data-pl="${PLV()}" placeholder="Tap to type a note" aria-label="Notes for this day" rows="2">${esc((DAYS()[k]||{}).note||'')}</textarea><button type="button" class="pinkb" id="pInkB" hidden aria-label="Your handwriting from iPad. Tap to see it bigger"><canvas id="pInk"></canvas></button></div>`;
+  tdFit($('#nTxt'));loadInk(inkKey());pInkDraw();
 }
+// The day's handwritten Notes from the iPad, below the typed note (Dec 28 2026, owner): shown here, written there. Tap to see it full screen.
+function pInkDraw(){const b=$('#pInkB');if(!b)return;const l=(ink[inkKey()]||[]).filter(s=>s.a==='notes'&&s.p&&s.p.length&&s.r&&s.r[0]);b.hidden=!l.length;if(!l.length)return;
+  const W=b.clientWidth-2,at=s=>{const sc=W/s.r[0],d=s.b||0;return{sc,wp:s.w,f:(x,y)=>[x*sc,(y-d)*sc]}};let y0=1e9,y1=-1e9;
+  for(const s of l){const{sc,f}=at(s);for(let i=1;i<s.p.length;i+=3){const y=f(0,s.p[i])[1];y0=Math.min(y0,y-6*sc);y1=Math.max(y1,y+6*sc)}}
+  const H=Math.max(40,Math.min(4000,y1-y0+16)),dpr=Math.min(3,(devicePixelRatio||1))*(H>1500?.6:1),c=$('#pInk'),x=c.getContext('2d');c.width=W*dpr;c.height=H*dpr;c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,(8-y0)*dpr);
+  for(const s of l)drawStroke(s,l,x,at(s))}
 function pSeg(lbl){return `<div class="pseg"><button class="ar" data-pshift="-1" aria-label="Previous">‹</button><div class="seg"><button data-pm="week" class="${mode==='week'?'on':''}">Week</button><button data-pm="month" class="${mode==='month'?'on':''}">Month</button></div><button class="ar" data-pshift="1" aria-label="Next">›</button></div>`}
 function pWeek(pg){
   const M=mon(cur),E=addD(M,7),t=dk(new Date()),L=addD(M,6);
@@ -4499,7 +4591,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.28m';
+const APP_V='2026.12.28n';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5405,7 +5497,7 @@ async function remSync(){const LN=NP.LocalNotifications;if(!LN)return;if(remBusy
 /* The focus timer outside the app: a live countdown on the Lock Screen and Dynamic Island (MaxiTimer.swift) in the widgets' look, and an alert at the end.
    Runs from renderPomo(), so it only acts when something changed. The timer is also kept in localStorage (maxi.pomo), because iOS may close Maxi in the background. */
 var tmReady=false,tmLast='',tmBusy=false;
-function tmState(){const tot=P.len||PM[P.m][0]*60,left=Math.max(0,P.left);if(!P.run&&left>=tot-.5)return null;
+function tmState(){const tot=P.len||pL(P.m)*60,left=Math.max(0,P.left);if(!P.run&&left>=tot-.5)return null;
   return{run:!!P.run,m:P.m,tot,end:P.run?Math.round(P.end/1000)*1000:0,left:P.run?0:Math.round(left),s:psubVal().s}}
 function tmText(t){const min=pn(+(t.tot/60).toFixed(1)),mins=min+' minute'+(min==='1'?'':'s'),gen=/^General (focus|review)$/.test(t.s);
   if(t.m!=='focus')return{title:"Break's over! 💪",body:gen?'Ready for another round?':'Ready to get back to '+t.s+'?'};

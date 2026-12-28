@@ -921,6 +921,9 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 #imgView .ivx{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:1}
 .csend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px}.csend>span{font-weight:700;font-size:14px;color:var(--soft);margin-right:auto}.cempty.cnone{text-align:center;padding:20px 8px}
 .sflist{display:grid;gap:6px;margin:10px 0 0;max-height:50vh;overflow:auto}.sflist button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:15.5px;text-align:left;cursor:pointer;min-height:56px}.sflist button small{display:block;color:var(--soft);font-weight:600;font-size:13px}.sflist .av{width:40px;height:40px;font-size:20px}
+.scto{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15.5px}.scto>*{min-width:0}.scto small{display:block;color:var(--soft);font-weight:600;font-size:13px}.scto .av{width:40px;height:40px;font-size:20px;flex:none}.modal.scm h2,.modal.scm p{margin:0;overflow-wrap:anywhere}.modal.scm .sclab{font-size:12.5px;font-weight:700;color:var(--soft)}.modal.scm .status:empty{display:none}
+.scbub{padding:16px;border-radius:14px;background:color-mix(in srgb,var(--line) 30%,transparent);display:flex;justify-content:center}.scbub .bub.me{align-self:auto;max-width:100%;min-width:0;justify-items:center}.scbub .bub .bcal{cursor:default}.scbub .bub .bimg{width:min(290px,36vh,100%);cursor:zoom-in;margin:auto}.scbub .bimg+.bcap{display:none}
+.modal.scm .mrow{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:12px 20px 20px;background:var(--paper);z-index:2}.modal.scm .mrow .btn{flex:1;justify-content:center;min-height:46px}.phone .modal.scm .mrow{bottom:calc(-20px - env(safe-area-inset-bottom));margin-bottom:calc(-20px - env(safe-area-inset-bottom));padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .srfrom{margin:0;font-size:13px;font-weight:700;color:var(--soft)}.srm h2{margin:2px 0 0}.srlist{display:grid;gap:4px;max-height:34vh;overflow:auto;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 30%,transparent)}
 .srlist .sr{display:flex;align-items:baseline;gap:8px;font-size:14px}.srlist .sr i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--pc,#888);align-self:center}.srlist .sr em{font-style:normal;color:var(--soft);font-weight:700;min-width:96px;flex:none}.srlist .sr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srlist h4{margin:6px 0 2px;font-size:12.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
 .modal.srm .fld{margin-top:12px}.modal.srm .mrow{display:flex;gap:8px;margin-top:16px}
@@ -2375,6 +2378,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
 <p class="status" id="plMsg"></p>
 <div class="mrow"><button type="button" class="btn cdanger" id="plDel" hidden>Delete</button><button type="button" class="btn" id="plSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Share</button><span style="flex:1"></span><button type="button" class="btn" id="plNo">Cancel</button><button class="btn pri" id="plGo">Create</button></div></form></div>
 <div class="scrim" id="sfScrim"><div class="modal sfm" role="dialog" aria-labelledby="sfH" style="width:min(420px,100%)"><h2 id="sfH">Send to a friend</h2><p class="sub" id="sfSub"></p><div class="sflist" id="sfList"></div><div class="mrow"><button type="button" class="btn" id="sfNo">Cancel</button></div></div></div>
+<div class="scrim" id="scScrim"><div class="modal scm" role="dialog" aria-modal="true" aria-labelledby="scH" style="width:min(420px,100%)"><h2 id="scH"></h2><div class="scto" id="scTo"></div><p class="note" id="scNote" hidden></p><p class="sclab">What they'll see</p><div class="scbub" id="scBub"></div><p class="status" id="scMsg" role="status"></p><div class="mrow"><button type="button" class="btn" id="scNo">Cancel</button><button type="button" class="btn pri" id="scGo">Send</button></div></div></div>
 <div class="scrim" id="gpScrim"><form class="modal gpm" id="gpForm" role="dialog" aria-labelledby="gpH" style="width:min(440px,100%)"><h2 id="gpH">New group</h2><p class="sub" id="gpSub">Share days, weeks and events with a few friends at once. Like everywhere in Maxi, there's no texting, just plans. Each friend gets an invite and joins when they accept.</p>
 <label class="fld">Group name<input id="gpNm" maxlength="40" placeholder="Study group, roommates…" autocomplete="off"></label>
 <div class="fld" id="gpMemW" hidden><span>In the group</span><div class="gpmem" id="gpMem"></div></div>
@@ -3445,7 +3449,7 @@ function shut(s){const on=s.classList.contains('on');s.classList.remove('on');if
   if(s.id==='labScrim')labShut();
   if(s.id==='evScrim'&&evVals()!==evWas)toast(editing?'Closed without saving your changes':'Closed without adding it',()=>s.classList.add('on'),'Go back')}
 $$('.scrim').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)shut(s)}));
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const l=$$('.scrim.on'),rp=l.find(s=>s.id==='rpScrim');(rp?[rp]:l).forEach(shut)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const l=$$('.scrim.on'),rp=l.find(s=>s.id==='rpScrim'||s.id==='scScrim');(rp?[rp]:l).forEach(shut)});
 
 /* ---------- labels ---------- */
 let swFor=null;
@@ -4709,7 +4713,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.28w';
+const APP_V='2026.12.28x';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5416,16 +5420,33 @@ async function dtSync(){if(!sb||!dbUser||!CIR.on||!CIR.syn)return;if(dtSyncing){
   if(dtAgain){dtAgain=false;dtSync()}}
 /* sending */
 let sfJob=null;
-function sendShare(kind,title,payload,to,pre){$('#sfH').textContent=pre?'Share with a friend':'Send to a friend';$('#sfList').onclick=null;sfJob={kind,title:String(title).slice(0,80)||'Shared',payload,pre};if(to){sfSend(to);return}
+function sendShare(kind,title,payload,to,pre){$('#sfH').textContent=pre?'Share with a friend':'Send to a friend';$('#sfList').onclick=null;sfJob={kind,title:String(title).slice(0,80)||'Shared',payload,pre};if(to){scAsk(to);return}
   const fr=CIR.list.filter(x=>x.rel==='friends');$('#sfSub').textContent=fr.length?'“'+sfJob.title+'” goes to their Circles. They choose whether to add it.':'Add friends in Circles first. Then you can send them events, weeks and planners.';
   $('#sfList').innerHTML=((CIR.groups||[]).map(g=>`<button type="button" data-sf="g:${esc(g.id)}">${gAv(g)}<span>${esc(g.name)}<small>${esc(gWho(g))}</small></span></button>`).join(''))+fr.map(p=>`<button type="button" data-sf="${esc(p.id)}"><span class="av">${avHTML(p)}</span><span>${esc(profName(p)||p.handle)}<small>@${esc(p.handle)}</small></span></button>`).join('');$('#sfScrim').classList.add('on')}
-async function sfSend(id){const j=sfJob;if(!j||!sb)return;const f=CIR.list.find(x=>x.id===id);$('#sfScrim').classList.remove('on');
-  if(badText(j.title)){toast(BADMSG('“'+j.title+'”')+' Rename it, then send it again.');return}
-  if(j.pre){try{if(!(await j.pre(id)))return}catch(e){toast(isBad(e)?BADMSG('Its name')+' Rename it, then share it again.':'Couldn\'t share that. Check your connection and try again.');return}}
+/* Nothing goes out on one tap (Dec 28 2026, owner): every send lands here first, with who it's for and the bubble exactly as they'll get it.
+   Send ignores the first half second, so a double tap on "Today" can't press it too. */
+let scFor=null;
+const scNth=d=>MON[d.getMonth()]+' '+ord(d.getDate());
+async function scAsk(id,pick){const j=sfJob;if(!j)return;const G=isG(id)?gOf(id):null,f=G?null:CIR.list.find(x=>x.id===id),p=j.payload,ev=j.kind==='event'?[p.ev]:p.events||S.events.filter(e=>e.pl===p.live);
+  if(badText(j.title)){$('#sfScrim').classList.remove('on');toast(BADMSG('“'+j.title+'”')+' Rename it, then send it again.');return}
+  if(j.kind==='planner'&&!p.img){p.img=await plSnap(p.live);if(sfJob!==j)return}
+  $('#sfScrim').classList.remove('on');scFor={id,pick,at:Date.now()};const pl=j.kind==='planner',a=p.from&&pd(p.from),z=p.to&&pd(p.to);
+  $('#scH').textContent=pl?`Share “${j.title}”?`:j.kind==='event'?`Send “${j.title}”?`:p.mode==='day'?`Send your day, ${scNth(a)}?`:p.mode==='week'?`Send your week, ${scNth(a)} to ${scNth(z)}?`:`Send your whole month, ${MON[a.getMonth()]} ${a.getFullYear()}?`;
+  $('#scTo').innerHTML=G?gAv(G)+`<span>To everyone in ${esc(G.name)}<small>${esc(gWho(G))}</small></span>`:f?`<span class="av">${avHTML(f)}</span><span>To ${esc(profName(f)||f.handle)}<small>@${esc(f.handle)}</small></span>`:'';
+  const b=$('#scBub');b.innerHTML=bubHTML({id:'',mine:true,g:G?1:0,kind:j.kind,title:j.title,payload:p,created_at:new Date().toISOString()});b.querySelectorAll('.rxo,.rxbar,.bt').forEach(x=>x.remove());b.querySelectorAll('[data-ci]').forEach(x=>x.removeAttribute('data-ci'));
+  const c=b.querySelector('.bcal');if(c){const d=document.createElement('div');d.className='bcal';d.style.cssText=c.style.cssText;d.innerHTML=c.innerHTML;c.replaceWith(d)}
+  const im=b.querySelector('.bimg');if(im){im.setAttribute('aria-label','See the picture bigger');im.onclick=()=>ivOpen(p.img)}
+  const nt=ev.some(e=>e.notes),lc=j.kind!=='event'&&ev.some(e=>e.loc),x=nt&&lc?'places and notes':nt?'notes':'places',n=$('#scNote');
+  n.textContent=pl?`${G?'Everyone in the group':'They'} can add, change and remove events in it${nt||lc?', and can see the '+x+' on them':''}.`:j.kind==='event'?nt?'Your note goes too: “'+(p.ev.notes.length>200?p.ev.notes.slice(0,200)+'…':p.ev.notes)+'”':'':!ev.length?'There\'s nothing on your calendar then.':nt||lc?`The ${x} on these events go too.`:'';n.hidden=!n.textContent;
+  $('#scMsg').textContent='';$('#scGo').disabled=false;$('#scGo').textContent=pl?'Share':'Send';$('#scNo').textContent=pick?'Back':'Cancel';$('#scScrim').classList.add('on');$('#scScrim .modal').scrollTop=0}
+$('#scNo').onclick=()=>{$('#scScrim').classList.remove('on');if(scFor&&scFor.pick)$('#sfScrim').classList.add('on')};
+$('#scGo').onclick=()=>{if(scFor&&Date.now()-scFor.at>500)sfSend(scFor.id)};
+async function sfSend(id){const j=sfJob;if(!j||!sb||$('#scGo').disabled)return;const f=CIR.list.find(x=>x.id===id),no=t=>{if(sfJob===j&&$('#scScrim').classList.contains('on')){$('#scGo').disabled=false;$('#scMsg').textContent=t}else toast(t)};$('#scGo').disabled=true;$('#scMsg').textContent='';
+  if(j.pre){try{if(!(await j.pre(id)))return}catch(e){no(isBad(e)?BADMSG('Its name')+' Rename it, then share it again.':'Couldn\'t share that. Check your connection and try again.');return}}
   let r;try{r=isG(id)?await sb.rpc('group_send',{g:id.slice(2),k:j.kind,t:j.title,p:j.payload}):await sb.rpc('share_send',{other:id,k:j.kind,t:j.title,p:j.payload})}catch(e){r={error:e}}
-  if(r.error){toast(isBad(r.error)?BADMSG('Its name')+' Rename it, then send it again.':'Couldn\'t send that. Check your connection and try again.');return}
-  trk('share_friend',{k:j.kind});toast('Sent to '+(isG(id)?(gOf(id)||{}).name||'the group':f?f.first_name||'@'+f.handle:'your friend'));if(CIR.th===id)thLoad()}
-$('#sfList').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b)sfSend(b.dataset.sf)});$('#sfNo').onclick=()=>$('#sfScrim').classList.remove('on');
+  if(r.error){no(isBad(r.error)?BADMSG('Its name')+' Rename it, then send it again.':'Couldn\'t send that. Check your connection and try again.');return}
+  if(sfJob===j)$('#scScrim').classList.remove('on');trk('share_friend',{k:j.kind});toast('Sent to '+(isG(id)?(gOf(id)||{}).name||'the group':f?f.first_name||'@'+f.handle:'your friend'));if(CIR.th===id){await thLoad();const m=$('#cMsgs');if(m)m.scrollTop=m.scrollHeight}}
+$('#sfList').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b)scAsk(b.dataset.sf,1)});$('#sfNo').onclick=()=>$('#sfScrim').classList.remove('on');
 function shRangeOf(m,c){c=c||cur;const a=m==='week'?mon(c):m==='month'?new Date(c.getFullYear(),c.getMonth(),1):sod(c);const b=m==='week'?addD(a,7):m==='month'?new Date(a.getFullYear(),a.getMonth()+1,1):addD(a,1);return[a,b]}
 async function shSendDays(m,to){const P0=PL,c=to?new Date():cur,pl=to?'':PLV();if(to)PL='';const[a,b]=shRangeOf(m,c);const os=occ(a,b).filter(noSub);PL=P0; // from a conversation: this week of the main planner
   const z=ME();const t=m==='week'?'Week of '+dShort(a):m==='month'?MON[a.getMonth()]+' '+a.getFullYear():DOWL[a.getDay()]+', '+dShort(a);
@@ -5442,7 +5463,7 @@ $('#eSend').onclick=()=>{const e=editing;if(!e)return;const o=evPay(e);if(e.repe
 $('#shFriend').onclick=()=>{$('#shScrim').classList.remove('on');shSendDays(shMode)};
 $('#plSend').onclick=()=>{const x=plEd;if(!x)return;$('#plEdScrim').classList.remove('on');spShare(x.id)};
 function sePick(){const to=CIR.th,a=sod(new Date()),P0=PL;PL='';const os=occ(a,addD(a,21)).filter(noSub).slice(0,60);PL=P0;
-  $('#sfH').textContent='Send an event';$('#sfSub').textContent=os.length?'Your next three weeks. Tap one to send it.':'Nothing on your calendar in the next three weeks.';
+  $('#sfH').textContent='Send an event';$('#sfSub').textContent=os.length?'Your next three weeks. Pick one. You get to check it before it goes.':'Nothing on your calendar in the next three weeks.';
   $('#sfList').innerHTML=os.map((o,i)=>`<button type="button" data-sei="${i}"><i class="pldot" style="--pc:${esc(o.c)};box-shadow:none"></i><span>${esc(o.ev.title)}<small>${DOW[o.s.getDay()]} ${dShort(o.s)} · ${esc(evWhen({start:iso(o.s),end:iso(o.e),due:o.ev.due,allday:o.ev.allday}))}</small></span></button>`).join('');
   $('#sfList').onclick=e=>{const b=e.target.closest('[data-sei]');if(!b)return;$('#sfList').onclick=null;const o=os[+b.dataset.sei];$('#sfScrim').classList.remove('on');const p=evPay(o.ev,o.s,o.e);sendShare('event',o.ev.title,{ev:p},to)};$('#sfScrim').classList.add('on')}
 /* receiving */

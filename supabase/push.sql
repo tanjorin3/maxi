@@ -145,6 +145,15 @@ begin
   return null;
 exception when others then return null;
 end $$;
+-- notification for a new invite (same switch as other group notifications)
+create or replace function public.push_t_ginvites() returns trigger language plpgsql security definer set search_path to '' as $$
+begin
+  if new.invited_by is not null and new.invited_by<>new.user_id then
+    perform public.push_add(new.user_id,new.invited_by,'groups','gi:'||new.gid,'You''re invited to a group',public.push_name(new.invited_by)||' invited you to '||(select name from public.groups where id=new.gid),jsonb_build_object('go','circles'));
+  end if;
+  return null;
+exception when others then return null;
+end $$;
 create or replace function public.push_t_gmembers() returns trigger language plpgsql security definer set search_path to '' as $$
 begin
   if new.added_by is not null and new.added_by<>new.user_id then
@@ -223,7 +232,8 @@ create or replace function public.push_badge(uid uuid) returns int language sql 
   select ((case when 'friends' = any(c.a) then (select count(*) from public.friendships f where uid in (f.lo,f.hi) and f.status='pending' and f.asker<>uid) else 0 end)
     + (case when c.a && array['shared','planners'] then (select count(*) from public.shares s where s.receiver=uid and s.seen_at is null) else 0 end)
     + (case when 'groups' = any(c.a) then (select count(*) from public.group_members m join public.group_shares s on s.gid=m.gid
-        where m.user_id=uid and s.sender<>uid and s.created_at>m.seen_at and not exists(select 1 from public.blocks b where b.blocker=uid and b.blocked=s.sender)) else 0 end))::int from c $$;
+        where m.user_id=uid and s.sender<>uid and s.created_at>m.seen_at and not exists(select 1 from public.blocks b where b.blocker=uid and b.blocked=s.sender))
+      + (select count(*) from public.group_invites i where i.user_id=uid and not exists(select 1 from public.blocks b where b.blocker=uid and b.blocked=i.invited_by)) else 0 end))::int from c $$;
 -- Called by api/push.js. The id is random and only the database and that function ever see it; each one can be picked up once.
 create or replace function public.push_claim(qid uuid) returns jsonb language plpgsql security definer set search_path to '' as $$
 declare q public.push_queue; t jsonb;
@@ -249,6 +259,7 @@ grant execute on function public.push_claim(uuid), public.push_gone(uuid,text[])
 create or replace trigger push_friends after insert or update on public.friendships for each row execute function public.push_t_friends();
 create or replace trigger push_shares after insert or update of reacts on public.shares for each row execute function public.push_t_shares();
 create or replace trigger push_gshares after insert or update of reacts on public.group_shares for each row execute function public.push_t_gshares();
+create or replace trigger push_ginvites after insert on public.group_invites for each row execute function public.push_t_ginvites();
 create or replace trigger push_gmembers after insert on public.group_members for each row execute function public.push_t_gmembers();
 create or replace trigger push_smembers after insert or update of status on public.splan_members for each row execute function public.push_t_smembers();
 create or replace trigger push_splans after update of doc on public.splans for each row execute function public.push_t_splans();

@@ -203,6 +203,7 @@ button{cursor:pointer}
 .evn[hidden]{display:none}
 .ev b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev small{color:var(--soft);font-size:11.5px;white-space:nowrap}
+.evi.one{display:flex;gap:7px;align-items:baseline;padding-top:3px}.evi.one b{flex:0 1 auto;min-width:0}.evi.one small{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;padding-right:16px}
 .ev:hover{background:color-mix(in srgb,var(--c) 28%,var(--paper))}
 .ev,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* Drag to move (hold), stretch from the little curve at the bottom */
@@ -825,7 +826,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cper .cact{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-self:center}.cper .cact .btn{min-height:40px}.cper .cnote{font-size:13px;font-weight:700;color:var(--soft);align-self:center}
 .circ h3.chd{margin:4px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}.circ h3.chd~h3.chd{margin-top:16px}
 .cempty{margin:6px 0 0;color:var(--soft);font-size:14px}
-.csoon{background:color-mix(in srgb,var(--paper) 70%,var(--line))}.csoon ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}.csoon li b{display:block;font-size:15px}.csoon li span{color:var(--soft);font-size:14px}
+
 .btn.cdanger{color:#d9480f}
 .btn.cmore{min-width:40px;padding:0 8px;color:var(--soft)}.cthead .btn.cmore{margin-left:auto}
 .mdm .cper{padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:8px}.mdm h2{margin-top:4px}
@@ -1635,10 +1636,6 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
           </div>
           <div class="card" id="cReq" hidden></div>
           <div class="card" id="cFr"></div>
-          <div class="card csoon">
-            <h2>Coming to Circles</h2>
-            <ul><li><b>Focus together</b><span>Start a timer with friends and see who's studying.</span></li><li><b>Group streaks</b><span>Keep a streak going together with your study group.</span></li></ul>
-          </div>
         </div>
         <div class="circ cside" id="cSide" hidden><div class="ctabs" id="cTabs" role="tablist" aria-label="Open conversations"></div><div class="pgrid pone circ" id="cThread"></div></div>
         </div>
@@ -1668,7 +1665,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
           <button type="button" class="btn" id="ntSys" hidden>Open iPhone settings</button>
         </div>
         <div class="card" id="ntCats" hidden>
-          <div class="prow"><div><b>Events</b><small>Before classes, shifts and everything else on your calendar</small></div><div class="ntset"><select id="remEv" aria-label="When to remind you about events"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="ev" aria-label="Event notifications"><i></i></label></div></div>
+          <div class="prow"><div><b>Events</b><small>Before classes, shifts and everything else on your calendar, except labels you've hidden</small></div><div class="ntset"><select id="remEv" aria-label="When to remind you about events"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="ev" aria-label="Event notifications"><i></i></label></div></div>
           <div class="prow"><div><b>Due dates</b><small>Assignments, bills and anything else with a due date</small></div><div class="ntset"><select id="remDue" aria-label="When to remind you about due dates"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="due" aria-label="Due date notifications"><i></i></label></div></div>
           <div class="prow"><div><b>Focus timer</b><small>A live countdown on your Lock Screen, and an alert when time's up. It matches your widget look.</small></div><div class="ntset"><label class="tgl"><input type="checkbox" role="switch" data-nt="tm" aria-label="Focus timer notifications"><i></i></label></div></div>
           <div class="prow"><div><b id="ntRsN">Sunday Reset</b><small>A friendly nudge to set up your week, on the day your week starts</small></div><div class="ntset"><select id="ntRsH" aria-label="Weekly reset time"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="rs" aria-label="Weekly reset notification"><i></i></label></div></div>
@@ -2147,12 +2144,12 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
   <div class="enl" id="eNewLab" hidden><button type="button" class="dotc" id="eNlCol" aria-label="Change color" title="Tap to change color"></button><input class="in" id="eNlName" placeholder="New label name" aria-label="New label name" maxlength="40"><button type="button" class="btn pri" id="eNlAdd">Add</button><button type="button" class="btn" id="eNlX" aria-label="Cancel new label">✕</button></div>
   <div style="display:flex;gap:18px;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="eDue">Due date (no duration)</label><label class="chk" id="eCdW" hidden><input type="checkbox" id="eCd1">Show on my countdown widget</label></div>
   <div class="grid2"><label class="fld" for="eRep">Repeat<select id="eRep"><option value="">No repeat</option><option value="day">Every day</option><option value="weekday">Every weekday (Mon–Fri)</option><option value="week">Every week</option><option value="2week">Every 2 weeks</option><option value="month">Every month</option><option value="year">Every year</option><option value="custom">Custom…</option></select></label>
-  <label class="fld" for="eUntil" id="eUntilW">Until<input id="eUntil" type="date"></label></div>
+  <label class="fld" for="eUntil" id="eUntilW"><span>Until <small style="font-weight:500">(empty = no end)</small></span><input id="eUntil" type="date"></label></div>
   <div class="rcust" id="eCust" hidden><div class="rcrow"><span>Every</span><input class="in" id="eCn" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="How often"><select class="in" id="eCu" aria-label="Unit"><option value="d">days</option><option value="w">weeks</option><option value="m">months</option></select></div><div class="rdays" id="eCd" role="group" aria-label="On these days"></div></div>
   <label class="fld" for="eLoc">Location<input id="eLoc" placeholder="Unit, room or store"></label>
   <label class="fld" for="eNotes">Notes<textarea id="eNotes"></textarea></label>
   <div class="etasks" id="eTasksW" hidden><div class="fld" style="margin:0">Tasks for this shift</div><div id="eTasks"></div><input class="in" id="eTaskNew" placeholder="Add a task, then press Enter" maxlength="120" enterkeyhint="done" aria-label="Add a task"></div>
-  <p class="note" id="eSeries" hidden>This event repeats: changes here apply to every one. To change just one, hold it on the calendar and move it.</p>
+  <p class="note" id="eSeries" hidden>This event repeats. When you save or delete, Maxi asks if you mean just this one or all of them.</p>
   <div class="mrow"><button type="button" class="btn" id="eDel" style="color:#d9480f">Delete</button><button type="button" class="btn" id="eSend" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send</button><button type="button" class="btn" id="eCopy" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>Copy to…</button><span style="margin-right:auto"></span><button type="button" class="btn" id="eCancel">Cancel</button><button class="btn pri" type="submit">Save</button></div>
 </form></div>
 
@@ -2163,7 +2160,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
   <div class="mrow"><button class="btn pri" id="holOk">Done</button></div></div></div>
 <div class="scrim" id="rpScrim"><div class="modal" style="width:min(400px,100%)" role="dialog" aria-labelledby="rpH">
   <h2 id="rpH">Change a repeating event</h2><p class="note" id="rpTxt" style="font-size:14px"></p>
-  <div class="rpbtns"><button class="btn pri" id="rpOne">Just this one</button><button class="btn" id="rpAll">All of them</button><button class="btn" id="rpNo">Cancel</button></div>
+  <div class="rpbtns"><button class="btn pri" id="rpOne">Just this one</button><button class="btn" id="rpAft" hidden>This one and later</button><button class="btn" id="rpAll">All of them</button><button class="btn" id="rpNo">Cancel</button></div>
 </div></div>
 
 <div class="scrim" id="labScrim"><div class="modal" style="width:min(600px,100%)">
@@ -2390,7 +2387,7 @@ function seed(){
   const M=isoMon(new Date()),at=(o,h,m=0)=>{const d=addD(M,o);d.setHours(h,m);return iso(d)};
   const until=dk(addD(M,70));
   const L=[{id:'lec',name:'Lectures',color:'#3b6cf6',rate:0,track:false},{id:'clin',name:'Clinicals',color:'#e0467c',rate:0,track:true},{id:'work',name:'Work · Brew & Co.',color:'#f08c00',rate:16.5,track:true},{id:'vol',name:'Volunteering',color:'#12a08a',rate:0,track:true},{id:'study',name:'Study',color:'#7c4dff',rate:0,track:false},{id:'due',name:'Due dates',color:'#5b6475',rate:0,track:false},{id:'life',name:'Life',color:'#ec6aa0',rate:0,track:false}];
-  const E=[];const ev=(title,label,s,e,x={})=>E.push({id:uid(),title,label,start:s,end:e||s,...x});
+  const E=[];const ev=(title,label,s,e,x={})=>E.push({id:uid(),title,label,start:s,end:e||s,...x,sm:1});
   ev('Pathophysiology','lec',at(0,9),at(0,10,50),{loc:'Health Sci 210',repeat:{until}});
   ev('Pathophysiology','lec',at(2,9),at(2,10,50),{loc:'Health Sci 210',repeat:{until}});
   ev('Pharmacology','lec',at(1,13),at(1,14,15),{loc:'Nursing 118',repeat:{until}});
@@ -2406,8 +2403,8 @@ function seed(){
   ev('Patho exam 3','due',at(9,9),null,{due:true,src:'canvas'});
   ev('Dosage calc practice set','due',at(8,23,59),null,{due:true,src:'canvas'});
   ev('Study: Patho ch. 18 renal','study',at(5,15),at(5,16,30));
-  const days={};days[dk(new Date())]={todo:[{t:'Finish care plan nursing diagnoses',d:false,p:true},{t:'Drug cards: anticoagulants',d:false},{t:'Email clinical instructor about Friday',d:true},{t:'Print SBAR sheet',d:false},{t:'Pick up pay stub',d:false}]};
-  const g0={id:'g0',title:'Patho exam 3',due:at(9,9),hours:4,time:true};E.forEach(e=>{if(e.title.startsWith('Study: Patho'))e.goal='g0'});
+  const days={};days[dk(new Date())]={todo:[{t:'Finish care plan nursing diagnoses',d:false,p:true},{t:'Drug cards: anticoagulants',d:false},{t:'Email clinical instructor about Friday',d:true},{t:'Print SBAR sheet',d:false},{t:'Pick up pay stub',d:false}].map(x=>({...x,sm:1}))};
+  const g0={id:'g0',sm:1,title:'Patho exam 3',due:at(9,9),hours:4,time:true};E.forEach(e=>{if(e.title.startsWith('Study: Patho'))e.goal='g0'});
   return {v:1,sample:true,goals:[g0],dismissed:[],labels:L,events:E,days,hidden:[],settings:{goal:1200,tax:10,target:12,block:50,from:'08:00',to:'22:00',pcal:false},pomo:{log:[]},saved:Date.now()};
 }
 
@@ -2781,8 +2778,13 @@ function sampNote(){let off=false;try{off=localStorage.getItem('maxi.sampnote')=
 }
 function sampDone(){sampSeen=true;try{sessionStorage.setItem('maxi.sampSeen','1')}catch(e){}$('#sampScrim').classList.remove('on');sampNote()}
 function clearSample(){const old=JSON.stringify(S),oi=JSON.parse(JSON.stringify(ink));
-  S.events=[];S.days={};S.goals=[];S.projects=[];S.habits=[];S.subs=[];S.sample=false;const ks=Object.keys(ink);ink={};ks.forEach(saveInk);save();sampDone();render();trk('sample_clear');
-  toast('Sample data cleared',()=>{S=JSON.parse(old);ink=oi;Object.keys(ink).forEach(saveInk);save();render()})}
+  // only the made-up things go: anything the person added while looking around stays (Dec 28 2026). Older samples aren't tagged (sm), so those go by name.
+  const f=seed(),et=new Set(f.events.map(e=>e.title+'|'+e.label)),tt=new Set(Object.values(f.days)[0].todo.map(t=>t.t)),old0=!S.events.some(e=>e.sm);
+  S.events=S.events.filter(e=>!(e.sm||old0&&!e.uid&&et.has(e.title+'|'+e.label)));S.goals=(S.goals||[]).filter(g=>!(g.sm||g.id==='g0'));
+  for(const k of Object.keys(S.days)){const d=S.days[k];d.todo=(d.todo||[]).filter(t=>!(t.sm||tt.has(t.t)));if(!d.todo.length&&!d.note)delete S.days[k]}
+  const kept=S.events.length+S.goals.length+Object.values(S.days).reduce((n,d)=>n+d.todo.length+(d.note?1:0),0);
+  S.sample=false;const ks=Object.keys(ink);ink={};ks.forEach(saveInk);save();sampDone();render();trk('sample_clear');
+  toast('Sample data cleared'+(kept?`. The ${kept===1?'thing':kept+' things'} you added stayed`:''),()=>{S=JSON.parse(old);ink=oi;Object.keys(ink).forEach(saveInk);save();render()})}
 $('#sampClear').onclick=clearSample;$('#sampLook').onclick=sampDone;
 $('#sampScrim').addEventListener('click',e=>{if(e.target.id==='sampScrim')sampDone()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sampScrim').classList.contains('on'))sampDone()});
@@ -2832,7 +2834,7 @@ function dayView(pg){
   pg.className='daygrid'+(NB?' nbig':'');
   pg.innerHTML=`<section class="pg left"><header class="ph"><div class="dnum">${d.getDate()}</div><div><div class="dname">${DOWL[d.getDay()]}</div><div class="dmeta">${MON[d.getMonth()]} ${d.getFullYear()} · week ${weekNo(d)}</div>${hs.length?`<div class="dhol">${hs.map(holChip).join('')}</div>`:''}</div><div class="dsum">${sum||'Open day'}</div></header>${habRow(k)}
   <div class="tl" id="tl">${hrs}${nl}${tm.map(o=>evHTML(o,d)).join('')}</div></section><div class="ring"></div>
-  <section class="pg right"><h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="dgo" data-ev="${o.ev.id}"><time>${dk(o.s)===k?tD(o):DOW[o.s.getDay()]+' '+tD(o)}</time><span>${esc(o.ev.title)}${subAmt(o.ev)}</span></button>${dxBtn(o)}</div>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
+  <section class="pg right"><h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="dgo" data-ev="${o.ev.id}" data-os="${iso(o.s)}"><time>${dk(o.s)===k?tD(o):DOW[o.s.getDay()]+' '+tD(o)}</time><span>${esc(o.ev.title)}${subAmt(o.ev)}</span></button>${dxBtn(o)}</div>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
   ${(x=>x?`<h3>Shift tasks</h3><div class="shbox">${x}</div>`:'')(shiftBox(ds))}<h3>To-do</h3><div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" data-k="${k}" data-pl="${PLV()}" placeholder="Add a to-do…"></label></div>
   <h3 class="nh">Notes<button class="nexp" data-nbig aria-label="${NB?'Back to the day page':'Make Notes a full page'}" title="${NB?'Back to the day page':'Full page'}">${NB?NEXPI[1]:NEXPI[0]}</button></h3><div class="notes"><textarea class="ntxt" id="nTxt" data-k="${k}" data-pl="${PLV()}" placeholder="Type a note, or tap the pen to write" aria-label="Notes for this day">${esc((DAYS()[k]||{}).note||'')}</textarea></div></section>`;
 }
@@ -2939,7 +2941,8 @@ $('#sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;penC=b.d
 $('#undo').onclick=()=>{const k=inkKey(),u=redo[k+'u'];if(!u||!u.length)return;(redo[k]=redo[k]||[]).push(ink[k]||[]);ink[k]=u.pop();drawInk();saveInk(k)};
 $('#redo').onclick=()=>{const k=inkKey(),r=redo[k];if(!r||!r.length)return;(redo[k+'u']=redo[k+'u']||[]).push(ink[k]||[]);ink[k]=r.pop();drawInk();saveInk(k)};
 $('#clearInk').onclick=()=>{const k=inkKey();if(!(ink[k]||[]).length)return;const old=ink[k];(redo[k+'u']=redo[k+'u']||[]).push(old);ink[k]=[];drawInk();saveInk(k);toast('Page cleared',()=>{ink[k]=old;drawInk();saveInk(k)})};
-function fitNotes(){for(const n of $$('#pages .evn')){n.hidden=false;n.style.webkitLineClamp='';const box=n.parentNode,lh=parseFloat(getComputedStyle(n).lineHeight)||15,room=box.clientHeight-6-(n.offsetTop-box.offsetTop)-(box.parentNode.querySelector('.grip')?6:0),k=Math.floor(room/lh);if(k<1)n.hidden=true;else n.style.webkitLineClamp=k}}
+function fitNotes(){for(const x of $$('#tl .evi')){x.classList.remove('one');const sm=x.querySelector('small');if(sm&&sm.offsetTop+sm.offsetHeight>x.clientHeight)x.classList.add('one')}
+  for(const n of $$('#pages .evn')){n.hidden=false;n.style.webkitLineClamp='';const box=n.parentNode,lh=parseFloat(getComputedStyle(n).lineHeight)||15,room=box.clientHeight-6-(n.offsetTop-box.offsetTop)-(box.parentNode.querySelector('.grip')?6:0),k=Math.floor(room/lh);if(k<1)n.hidden=true;else n.style.webkitLineClamp=k}}
 new ResizeObserver(()=>{if(view==='planner'&&mode!=='month'&&!PH)fitNotes()}).observe($('#pages'));
 const roInk=new ResizeObserver(()=>{if(view==='planner'&&!PH)sizeInk()});roInk.observe($('#spread'));
 
@@ -2949,10 +2952,10 @@ document.addEventListener('click',e=>{
   const wm=e.target.closest('[data-wmore]');if(wm){dueOpen=wm.dataset.wmore==='1';render();return}
   const dx=e.target.closest('[data-dx]');if(dx){e.stopPropagation();togX(dx.dataset.dx);return}
   const hb=e.target.closest('[data-hol]');if(hb){e.stopPropagation();holOpen(hb.dataset.hol);return}
-  const evb=e.target.closest('[data-ev]');if(evb){e.stopPropagation();openEv(evb.dataset.ev);return}
+  const evb=e.target.closest('[data-ev]');if(evb){e.stopPropagation();openEv(evb.dataset.ev,null,evb.dataset.os);return}
   const lb=e.target.closest('[data-lab]');if(lb){const id=lb.dataset.lab;S.hidden=S.hidden.includes(id)?S.hidden.filter(x=>x!==id):[...S.hidden,id];save();render();return}
   const dy=e.target.closest('[data-day]');if(dy){cur=pd(dy.dataset.day);if(dy.dataset.go||view!=='planner'){mode='day';go('day')}else render();return}
-  const tx=e.target.closest('[data-tx]');if(tx){const r=tdRef(tx.dataset.tx);if(r){r.list.splice(r.i,1);save();render()}return}
+  const tx=e.target.closest('[data-tx]');if(tx){tdKeep();const r=tdRef(tx.dataset.tx);if(r){const{k,i,x}=r,pl=PLV();r.list.splice(i,1);save();render();toast('To-do removed',()=>{const D=pl?((S.pdays=S.pdays||{})[pl]=S.pdays[pl]||{}):S.days,d=D[k]=D[k]||{todo:[]};d.todo=d.todo||[];d.todo.splice(Math.min(i,d.todo.length),0,x);save();render()})}return}
   const tp=e.target.closest('[data-tp]');if(tp){togPri(tp.dataset.tp);return}
 });
 $('#pages').addEventListener('click',e=>{ // tap empty hour = new event
@@ -3015,16 +3018,13 @@ function dApply(ev,os,ns,ne){
   const before=JSON.stringify(S.events),undo=()=>{S.events=JSON.parse(before);save();render()};
   const what=+ns!==+os?'Moved to '+tipTxt(ns,ev.due?null:ne):'Now ends '+tipTxt(ne);
   const all=()=>{const s0=new Date(+pd(ev.start)+(ns-os));ev.start=iso(s0);ev.end=iso(new Date(+s0+(ne-ns)));
-    const dd=Math.round((sod(ns)-sod(os))/864e5);if(ev.repeat){if(ev.repeat.dom)ev.repeat.dom=ns.getDate();if(ev.repeat.days&&dd%7)ev.repeat.days=ev.repeat.days.map(d=>((d+dd)%7+7)%7).sort();ev.repeat.skip=undefined}};
+    const dd=Math.round((sod(ns)-sod(os))/864e5);if(ev.repeat){if(ev.repeat.dom)ev.repeat.dom=ns.getDate();if(ev.repeat.days&&dd%7)ev.repeat.days=ev.repeat.days.map(d=>((d+dd)%7+7)%7).sort();ev.repeat.skip=skipBy(ev.repeat.skip,dd)}};
   trk('drag',{what:String(what).split(' ')[0].toLowerCase().replace(/[^a-z]/g,''),rep:ev.repeat?1:0});
   if(!ev.repeat){all();save();render();toast(what,undo);return}
   render();
-  $('#rpTxt').textContent=`“${ev.title}” repeats (${(REP[ev.repeat.every||'week']||'custom').toLowerCase()}). Change just ${DOW[os.getDay()]} ${MON[os.getMonth()].slice(0,3)} ${os.getDate()}, or every one?`;
-  $('#rpScrim').classList.add('on');
-  const close=()=>{$('#rpScrim').classList.remove('on');$('#rpOne').onclick=$('#rpAll').onclick=$('#rpNo').onclick=null};
-  $('#rpOne').onclick=()=>{close();ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];const{id,repeat,uid:_u,...rest}=ev;S.events.push({...rest,id:uid(),start:iso(ns),end:iso(ev.due?ns:ne)});save();render();toast(what,undo)};
-  $('#rpAll').onclick=()=>{close();all();save();render();toast(what+' (all of them)',undo)};
-  $('#rpNo').onclick=()=>{close();render()};
+  askSeries('Change a repeating event',`“${ev.title}” repeats (${(REP[ev.repeat.every||'week']||'custom').toLowerCase()}). Change just ${rpDay(os)}, or every one?`,ev,os,{
+    one:()=>{ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];const{id,repeat,uid:_u,sm,...rest}=ev;S.events.push({...rest,id:uid(),start:iso(ns),end:iso(ev.due?ns:ne)});save();render();toast(what,undo)},
+    all:()=>{all();save();render();toast(what+' (all of them)',undo)},no:render});
 }
 function dayRec(){const k=dk(cur),D=DAYS();if(!D[k])D[k]={todo:[]};return D[k]}
 /* To-dos. Flagged ones (p, the red !!) carry forward: they show on every later day until checked off.
@@ -3071,14 +3071,17 @@ let editing=null;
 function labOpts(sel){return LABS().map(l=>`<option value="${l.id}" ${l.id===sel?'selected':''}>${esc(l.name)}</option>`).join('')}
 // New events start on the chosen day at the next whole hour. Late at night that hour would be past midnight and land on the next day, so it stops at 11 PM.
 function newAt(day){const d=new Date(day);d.setHours(Math.min(new Date().getHours()+1,23),0,0,0);return d}
-function openEv(id,at){
-  const e=id?S.events.find(x=>x.id===id):null;if(e&&e.sub&&subOf(e.sub)){openSub(e.sub);return}editing=e;
-  const s=e?pd(e.start):at||newAt(cur),en=e?pd(e.end||e.start):new Date(+s+36e5);
+// os: the day tapped of a repeating event (its start). The form then shows that day, and Save and Delete ask "just this one?" (askSeries).
+let edOs=null,evWas='';
+const evVals=()=>JSON.stringify([...$$('#evForm input,#evForm select,#evForm textarea')].map(x=>x.type==='checkbox'?x.checked:x.value).concat([cDays,eTk.map(t=>t.t)]));
+function openEv(id,at,os){
+  const e=id?S.events.find(x=>x.id===id):null;if(e&&e.sub&&subOf(e.sub)){openSub(e.sub);return}editing=e;edOs=e&&e.repeat&&os?pd(os):null;
+  const s=edOs||(e?pd(e.start):at||newAt(cur)),en=e?new Date(+s+(pd(e.end||e.start)-pd(e.start))):new Date(+s+36e5);
   $('#evH').textContent=e?'Edit event':'New event';$('#eTitle').value=e?.title||'';evLabOpts(e?.label||(LABS()[0]||{}).id||'');
   $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);eS0=tk(s);eNextChk();$('#eDue').checked=!!e?.due;$('#eCdW').hidden=!NATIVE;$('#eCd1').checked=!!e&&(S.settings.wid||{}).cd===e.id;
   const r=e?.repeat;$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
-  $('#eUntil').value=r?.until||dk(addD(s,70));$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
-  $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eCopy').hidden=!e||!PLN.on||!SETS().length;$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();$('#evScrim').classList.add('on');
+  $('#eUntil').value=r?.until||'';$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
+  $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eCopy').hidden=!e||!PLN.on||!SETS().length;$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();$('#evScrim').classList.add('on');evWas=evVals();
   // Only a new event starts in the title box; opening one you already have never brings up the keyboard (owner, Dec 28 2026).
   if(!e)setTimeout(()=>$('#eTitle').focus(),50);
 }
@@ -3097,7 +3100,7 @@ $('#eNlName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#eNlAdd').
 $('#eNlX').onclick=()=>{$('#eNewLab').hidden=true;$('#eLabel').value=evLabPrev||(LABS()[0]||{}).id||'';};
 // End follows Start (owner, Dec 15 2026): moving Start moves End by the same amount, keeping the event's length.
 // An End earlier than Start means the event runs past midnight (night shifts), so the form says "next day" rather than silently allowing it.
-let cDays=[],eS0='';
+let cDays=[],eS0='',eUt='';
 const tMin=v=>{const m=/^(\d\d):(\d\d)/.exec(v||'');return m?+m[1]*60+ +m[2]:null},mTk=m=>{m=((m%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 function eNextChk(){const a=tMin($('#eStart').value),b=tMin($('#eEnd').value);$('#eNext').hidden=$('#eDue').checked||a==null||b==null||b>a}
 function eStartMoved(){const a0=tMin(eS0),a=tMin($('#eStart').value),b=tMin($('#eEnd').value);
@@ -3108,25 +3111,64 @@ $('#eEnd').addEventListener('input',eNextChk);$('#eEnd').addEventListener('chang
 function syncEvForm(){const r=$('#eRep').value;$('#eUntilW').style.visibility=r?'':'hidden';$('#eEnd').disabled=$('#eDue').checked;eNextChk();
   $('#eCust').hidden=r!=='custom';const w=$('#eCu').value==='w';$('#eCd').hidden=!w;
   if(w)$('#eCd').innerHTML=[0,1,2,3,4,5,6].map(i=>`<button type="button" data-cd="${i}" class="${cDays.includes(i)?'on':''}" aria-pressed="${cDays.includes(i)}" aria-label="${DOWL[i]}">${'SMTWTFS'[i]}</button>`).join('')}
-$('#eRep').onchange=()=>{if($('#eRep').value==='custom'&&!cDays.length)cDays=[pd($('#eDate').value||dk(new Date())).getDay()];syncEvForm()};$('#eDue').onchange=syncEvForm;$('#eCu').onchange=syncEvForm;
+$('#eRep').onchange=()=>{if($('#eRep').value==='custom'&&!cDays.length)cDays=[pd($('#eDate').value||dk(new Date())).getDay()];
+  // a new class or shift usually ends with the term, so those start with an end date; monthly and yearly ones (birthdays) keep going. Empty = no end.
+  if(!editing?.repeat){const v=$('#eRep').value,u=v&&v!=='month'&&v!=='year'?dk(addD(pd($('#eDate').value||dk(new Date())),112)):'';if(!eUt||$('#eUntil').value===eUt||!$('#eUntil').value)$('#eUntil').value=eUt=u}
+  syncEvForm()};$('#eDue').onchange=syncEvForm;$('#eCu').onchange=syncEvForm;
 $('#eCd').onclick=e=>{const b=e.target.closest('[data-cd]');if(!b)return;const i=+b.dataset.cd;cDays=cDays.includes(i)?cDays.filter(x=>x!==i):[...cDays,i];syncEvForm()};
-function repOf(s){const v=$('#eRep').value;if(!v)return undefined;const r={until:$('#eUntil').value||dk(addD(s,70))};if(v!=='week')r.every=v;
+function repOf(s){const v=$('#eRep').value;if(!v)return undefined;const r={};if($('#eUntil').value)r.until=$('#eUntil').value;if(v!=='week')r.every=v;
   if(v==='custom'){r.n=Math.max(1,Math.min(99,parseInt($('#eCn').value)||1));r.unit=$('#eCu').value;if(r.unit==='w')r.days=cDays.length?[...cDays].sort():[s.getDay()]}
-  if(editing?.repeat?.skip&&editing.start===iso(s))r.skip=editing.repeat.skip;return r}
+  if(editing?.repeat?.skip&&iso(edOs||pd(editing.start))===iso(s))r.skip=editing.repeat.skip;return r}
 $('#eCancel').onclick=()=>$('#evScrim').classList.remove('on');
+// "Just this one", "This one and later" or "All of them": fn gets one, after or all
+function askSeries(h,t,ev,os,fn){$('#rpH').textContent=h;$('#rpTxt').textContent=t;const c=()=>$('#rpScrim').classList.remove('on');
+  $('#rpAft').hidden=!fn.after||dk(os)<=dk(pd(ev.start));$('#rpOne').onclick=()=>{c();fn.one()};$('#rpAft').onclick=()=>{c();fn.after()};$('#rpAll').onclick=()=>{c();fn.all()};$('#rpNo').onclick=()=>{c();fn.no&&fn.no()};$('#rpScrim').classList.add('on')}
+const rpDay=d=>`${DOW[d.getDay()]} ${MON[d.getMonth()].slice(0,3)} ${d.getDate()}`;
+// days removed from a series move along when the whole series moves to other days
+const skipBy=(l,dd)=>l&&l.length?dd?l.map(k=>dk(addD(pd(k),dd))):l:undefined;
+// Save on a repeating event opened from one of its days
+function saveSeries(ev,os,o,s){const before=JSON.stringify(S.events),undo=()=>{S.events=JSON.parse(before);save();render()};
+  const dd=Math.round((sod(s)-sod(os))/864e5),len=pd(o.end)-s,done=t=>{$('#evScrim').classList.remove('on');save();render();toast(t,undo)},R=r=>JSON.stringify(r&&[r.every||'week',r.n||0,r.unit||0,r.days||0,r.until||0]);
+  calMine(ev,o);
+  const all=()=>{const n=addD(pd(ev.start),dd);n.setHours(s.getHours(),s.getMinutes(),0,0);const r=o.repeat;
+    if(r){r.skip=skipBy(ev.repeat.skip,dd);if(ev.repeat.dom)r.dom=dd?s.getDate():ev.repeat.dom;if(dd%7&&r.days&&JSON.stringify(r.days)===JSON.stringify(ev.repeat.days))r.days=r.days.map(d=>((d+dd)%7+7)%7).sort();Object.assign(ev,o,{start:iso(n),end:iso(new Date(+n+len))})}
+    else if(dk(os)>dk(pd(ev.start))){const{id,repeat,uid:_u,sm,...x}=ev;S.events.push({...x,...o,repeat:undefined,id:uid()});ev.repeat.until=dk(addD(os,-1));calCut(ev)} // the ones before this stay
+    else Object.assign(ev,o);
+    delete ev.sm;done(r?'Every one updated':'Stopped repeating')};
+  if(R(o.repeat)!==R(ev.repeat)){all();return} // the repeat itself was changed, so it's about the whole series
+  const rest=()=>{const{id,repeat,uid:_u,sm,...x}=ev;return{...x,...o,id:uid()}};
+  askSeries('Change a repeating event',`“${ev.title}” repeats. Change just ${rpDay(os)}, or more of them?`,ev,os,{all,
+    one:()=>{const c=rest();delete c.repeat;ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];S.events.push(c);done('Just this one updated')},
+    after:()=>{const c=rest();c.repeat={...ev.repeat,skip:skipBy((ev.repeat.skip||[]).filter(k=>k>=dk(os)),dd)};if(dd%7&&c.repeat.days)c.repeat.days=c.repeat.days.map(d=>((d+dd)%7+7)%7).sort();
+      ev.repeat.until=dk(addD(os,-1));calCut(ev);S.events.push(c);done('This one and later ones updated')}})}
 $('#evForm').onsubmit=e=>{e.preventDefault();
   if($('#eLabel').value==='__newlab'){if($('#eNlName').value.trim())nlCreate();else{$('#eLabel').value=evLabPrev||(LABS()[0]||{}).id||''}}
   const s=pd($('#eDate').value+'T'+($('#eStart').value||'09:00'));let en=pd($('#eDate').value+'T'+($('#eEnd').value||$('#eStart').value||'10:00'));if(en<=s&&!$('#eDue').checked)en=addD(en,1);
   const o={title:$('#eTitle').value.trim()||'Untitled',label:$('#eLabel').value,start:iso(s),end:$('#eDue').checked?iso(s):iso(en),due:$('#eDue').checked||undefined,allday:$('#eDue').checked&&editing&&editing.allday||undefined,repeat:repOf(s),loc:$('#eLoc').value.trim()||undefined,notes:$('#eNotes').value.trim()||undefined};
   if(!$('#eTasksW').hidden){const nv=$('#eTaskNew').value.trim();if(nv)eTk.push({i:uid(),t:nv.slice(0,120)});const tl=eTk.filter(t=>t.t.trim()).map(t=>({i:t.i,t:t.t.trim()}));o.tasks=tl.length?tl:undefined}
-  trk(editing?'event_edit':'event_add',{due:o.due?1:0,tasks:o.tasks?o.tasks.length:0,rep:o.repeat?(o.repeat.every||'week'):'',notes:o.notes?1:0,loc:o.loc?1:0,src:editing&&editing.src||''});if(editing)Object.assign(editing,o);else S.events.push({id:uid(),...o,...(PLV()?{pl:PLV()}:{})});
+  const ser=editing&&editing.repeat&&edOs;
+  if(ser&&evVals()===evWas){$('#evScrim').classList.remove('on');return}
+  trk(editing?'event_edit':'event_add',{due:o.due?1:0,tasks:o.tasks?o.tasks.length:0,rep:o.repeat?(o.repeat.every||'week'):'',notes:o.notes?1:0,loc:o.loc?1:0,src:editing&&editing.src||''});
+  if(NATIVE&&ser){const on=$('#eCd1').checked;if(on!==(widPick().cd===editing.id))widSet('cd',on?editing.id:'')}
+  if(ser){saveSeries(editing,edOs,o,s);return}
+  if(editing){calMine(editing,o);Object.assign(editing,o);delete editing.sm}else S.events.push({id:uid(),...o,...(PLV()?{pl:PLV()}:{})});
   if(NATIVE){const id=(editing||S.events[S.events.length-1]).id,on=$('#eCd1').checked;if(on!==(widPick().cd===id))widSet('cd',on?id:'')}
   $('#evScrim').classList.remove('on');save();render();toast(editing?'Event updated':'Event added');
 };
-$('#eDel').onclick=()=>{const e=editing;if(!e)return;trk('event_delete',{src:e.src||''});const i=S.events.indexOf(e);S.events.splice(i,1);$('#evScrim').classList.remove('on');save();render();toast('Deleted “'+e.title+'”',()=>{S.events.splice(i,0,e);save();render()})};
+$('#eDel').onclick=()=>{const e=editing;if(!e)return;
+  if(e.repeat&&edOs){let back=()=>{};const os=edOs,before=JSON.stringify(S.events),go=(t,f)=>()=>{trk('event_delete',{src:e.src||'',rep:1});f();$('#evScrim').classList.remove('on');save();render();toast(t,()=>{S.events=JSON.parse(before);back();save();render()})};
+    askSeries('Delete a repeating event',`“${e.title}” repeats. Delete just ${rpDay(os)}, or more of them?`,e,os,{
+      one:go('Deleted '+rpDay(os),()=>{e.repeat.skip=[...(e.repeat.skip||[]),dk(os)]}),
+      after:go('Deleted this one and later ones',()=>{e.repeat.until=dk(addD(os,-1));calCut(e)}),
+      all:go('Deleted all of “'+e.title+'”',()=>{back=calGone([e]);S.events=S.events.filter(x=>x!==e)})});return}
+  trk('event_delete',{src:e.src||''});const i=S.events.indexOf(e),back=calGone([e]);S.events.splice(i,1);$('#evScrim').classList.remove('on');save();render();toast('Deleted “'+e.title+'”',()=>{back();S.events.splice(i,0,e);save();render()})};
 $('#newEv').onclick=()=>openEv(null);
-$$('.scrim').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)s.classList.remove('on')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.scrim.on').forEach(s=>s.classList.remove('on'))});
+// Tapping outside a sheet closes it. An event form with changes offers to bring it back, and label changes show on the calendar right away.
+function shut(s){const on=s.classList.contains('on');s.classList.remove('on');if(!on)return;
+  if(s.id==='labScrim')labShut();
+  if(s.id==='evScrim'&&evVals()!==evWas)toast(editing?'Closed without saving your changes':'Closed without adding it',()=>s.classList.add('on'),'Go back')}
+$$('.scrim').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)shut(s)}));
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const l=$$('.scrim.on'),rp=l.find(s=>s.id==='rpScrim');(rp?[rp]:l).forEach(shut)});
 
 /* ---------- labels ---------- */
 let swFor=null;
@@ -3136,7 +3178,9 @@ $('#labList').addEventListener('input',e=>{const t=e.target;if(t.dataset.ln)S.la
 $('#labList').addEventListener('change',e=>{const t=e.target;if(t.dataset.lt){S.labels[+t.dataset.lt].track=t.checked;save()}});
 $('#labList').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]'),ld=e.target.closest('[data-ld]');
   if(sw){swFor=+sw.dataset.sw;const cur=S.labels[swFor].color,cust=!SW.includes(cur);$('#labSw').hidden=false;$('#labWheel').hidden=true;$('#labSw').innerHTML=SW.map(c=>`<button style="background:${c}" data-col="${c}" class="${cur===c?'on':''}" aria-label="${c}"></button>`).join('')+`<button class="cwb ${cust?'on':''}" data-wheel aria-label="Pick any color" title="Pick any color"><i ${cust?`style="background:${esc(cur)}"`:''}></i></button>`}
-  if(ld){const i=+ld.dataset.ld,l=S.labels[i];if(S.events.some(x=>x.label===l.id)){confirmBox(`Delete “${l.name}” and its ${S.events.filter(x=>x.label===l.id).length} events?`,()=>{S.events=S.events.filter(x=>x.label!==l.id);S.labels.splice(i,1);save();renderLabList();render()})}else{S.labels.splice(i,1);save();renderLabList();render()}}});
+  if(ld){const i=+ld.dataset.ld,l=S.labels[i],n=S.events.filter(x=>x.label===l.id).length,gone=()=>{const old=JSON.stringify([S.events,S.labels]),back=calGone(S.events.filter(x=>x.label===l.id));S.events=S.events.filter(x=>x.label!==l.id);S.labels=S.labels.filter(x=>x!==l);$('#labSw').hidden=$('#labWheel').hidden=true;swFor=null;save();renderLabList();render();
+      toast(`Deleted “${l.name}”`+(n?` and ${n} event${n===1?'':'s'}`:''),()=>{[S.events,S.labels]=JSON.parse(old);back();save();renderLabList();render()})};
+    n?confirmBox(`Delete “${l.name}” and its ${n} event${n===1?'':'s'}?`,gone):gone()}});
 $('#labSw').addEventListener('click',e=>{if(e.target.closest('[data-wheel]')&&swFor!=null){cwOpen(S.labels[swFor].color);return}const b=e.target.closest('[data-col]');if(!b||swFor==null)return;S.labels[swFor].color=b.dataset.col;save();renderLabList();$('#labSw').hidden=true;render()});
 /* color wheel: hue around, saturation from the center, brightness slider */
 const cw={h:0,s:1,v:1,img:null};
@@ -3155,13 +3199,14 @@ $('#cwHex').oninput=()=>{const v=hex2hsv($('#cwHex').value);if(v){[cw.h,cw.s,cw.
 $('#cwNo').onclick=()=>{$('#labWheel').hidden=true};
 $('#cwOk').onclick=()=>{if(swFor==null)return;S.labels[swFor].color=hsv2hex(cw.h,cw.s,cw.v);save();renderLabList();$('#labWheel').hidden=true;$('#labSw').hidden=true;render()};
 $('#labAdd').onclick=()=>{S.labels.push({id:uid(),name:'New label',color:SW[S.labels.length%SW.length],rate:0,track:false,...(PLV()?{pl:PLV()}:{})});save();renderLabList();$('#labList').lastElementChild.querySelector('input').select()};
-$('#labDone').onclick=()=>{$('#labScrim').classList.remove('on');render()};
-$('#clearSample').onclick=()=>confirmBox('Remove all sample events, labels stay?',clearSample);
+function labShut(){let ch=0;S.labels.forEach(l=>{if(!String(l.name||'').trim()){l.name='Label';ch=1}});if(ch)save();render()}
+$('#labDone').onclick=()=>{$('#labScrim').classList.remove('on');labShut()};
+$('#clearSample').onclick=()=>confirmBox('Remove the sample week? Your labels and anything you added yourself stay.',clearSample);
 
 /* ---------- confirm + toast ---------- */
 let cfFn=null;function confirmBox(t,fn){$('#cfTxt').textContent=t;cfFn=fn;$('#cfScrim').classList.add('on')}
 $('#cfYes').onclick=()=>{$('#cfScrim').classList.remove('on');cfFn&&cfFn()};$('#cfNo').onclick=()=>$('#cfScrim').classList.remove('on');
-let tT=null,tFn=null;function toast(t,undo){$('#toastTxt').textContent=t;tFn=undo||null;$('#toastBtn').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:2600)}
+let tT=null,tFn=null;function toast(t,undo,btn){$('#toastTxt').textContent=t;$('#toastBtn').textContent=btn||'Undo';tFn=undo||null;$('#toastBtn').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:2600)}
 // "Saved to camera roll": a small card in the middle of the screen that fades away by itself.
 let svT=null;function savedPop(t){$('#savedTxt').textContent=t;$('#savedPop').classList.add('on');clearTimeout(svT);svT=setTimeout(()=>$('#savedPop').classList.remove('on'),1600)}
 $('#toastBtn').onclick=()=>{tFn&&tFn();$('#toast').classList.remove('on')};
@@ -3175,7 +3220,14 @@ const courseOf=lid=>lid?trueCourse(lab(lid).name):'';
 const goalColor=g=>courseOf(g.label)?lab(g.label).color:'#7c4dff';
 const goalSess=g=>S.events.filter(e=>e.goal===g.id);
 // minutes studied (already over) and still planned for a goal; "need" is whatever the person picked
-function goalMins(g){const now=new Date();let done=0,plan=0;for(const e of goalSess(g)){const m=(pd(e.end)-pd(e.start))/6e4;if(pd(e.end)<=now)done+=m;else plan+=m}return{done,plan,need:done+plan}}
+function goalMins(g){const now=new Date();let done=0,plan=0;for(const e of goalSess(g)){const m=(pd(e.end)-pd(e.start))/6e4;if(pd(e.end)<=now)done+=m;else plan+=m}done+=studyPomo(g.title);return{done,plan,need:done+plan}}
+// Minutes a finished Pomodoro adds: none if it's on the calendar already (c), and not the part done during a planned session. Older entries don't know when they ended (t).
+let pmC=new Map(),pmK='',pmS=[];
+function pomoMin(x,proj){if(x.c)return 0;if(!x.t)return proj?x.min:0;
+  const key=S.saved+'|'+S.events.length;if(key!==pmK){pmK=key;pmC.clear();const sl=S.labels.filter(l=>l.id==='focus'||/study|focus/i.test(l.name)).map(l=>l.id);pmS=S.events.filter(e=>!e.repeat&&!e.due&&(e.goal||e.proj||sl.includes(e.label))).map(e=>[+pd(e.start),+pd(e.end)])}
+  if(!pmC.has(x.t)){const a=x.t-x.min*6e4;let o=0;for(const[s,e]of pmS)o+=Math.max(0,Math.min(e,x.t)-Math.max(s,a));pmC.set(x.t,Math.max(0,x.min-o/6e4))}
+  return pmC.get(x.t)}
+const studyPomo=(title,from)=>S.pomo.log.reduce((n,x)=>x.p||title&&x.s!==title||x.s==='General focus'||from&&pd(x.d)<sod(from)?n:n+pomoMin(x),0);
 // free start times on one day for a session of `len` minutes (respects lectures, shifts, clinicals and recovery time)
 function daySlots(d,len,until,skip){
   const st=S.settings,[fh,fm]=st.from.split(':').map(Number),[th,tm]=st.to.split(':').map(Number),L=len*6e4,now=new Date();
@@ -3246,8 +3298,10 @@ function renderStudy(){
   const fm=focMode();$('#title').textContent=FOCN[fm][0];
   $('#studyCard').hidden=fm==='focus';$('#focCard').hidden=$('#shiftCard').hidden=fm==='study';$('#habCard').hidden=!FOC.on;if(fm!=='study')renderFocus();else if(FOC.on)renderHabits();
   S.goals=S.goals||[];S.dismissed=S.dismissed||[];S.goals.forEach(g=>{if(!g.label&&g.ev){const e=S.events.find(e=>e.id===g.ev.split("@")[0]);if(e)g.label=e.label}});
+  // an exam that moved on the calendar (dragged, edited or updated by Canvas) moves here too
+  let gch=0;S.goals.forEach(g=>{const e=g.ev&&S.events.find(e=>e.id===g.ev.split('@')[0]);if(!e||e.repeat||!e.due)return;const d=iso(pd(e.start));if(g.due!==d){g.due=d;g.ev=e.id+'@'+d.slice(0,10);g.time=!/T23:59$/.test(d);gch=1}});if(gch)save();
   const st=S.settings,now=new Date();$('#sTarget').value=st.target;$('#sBlock').value=st.block;$('#sFrom').value=st.from;$('#sTo').value=st.to;$('#pcal').checked=pcalOn();
-  const M=mon(now),sl=studyLabel(),done=hoursBy(M,now)[sl]||0,plan=hoursBy(now,addD(M,7))[sl]||0;
+  const M=mon(now),sl=studyLabel(),done=(hoursBy(M,now)[sl]||0)+studyPomo(null,M)/60,plan=hoursBy(now,addD(M,7))[sl]||0;
   $('#tgtTxt').textContent=`This week: ${fH(done)} studied · ${fH(plan)} planned · goal ${st.target}h`;$('#tgtPct').textContent=Math.round((done+plan)/st.target*100)+'%';
   const pc=x=>Math.min(100,x/st.target*100);
   $('#tgtBar').innerHTML=`<i style="width:${pc(done)}%;background:#7c4dff"></i><i style="width:${Math.max(0,pc(done+plan)-pc(done))}%;background:color-mix(in srgb,#7c4dff 35%,transparent)"></i>`;
@@ -3378,7 +3432,7 @@ const projSess=p=>p?S.events.filter(e=>e.proj===p.id):[];
 // minutes on a project: done (sessions that ended, plus Pomodoros not already on the calendar) and still planned. `from` limits "done" to after that time.
 function projMins(p,from){const now=new Date();let done=0,plan=0;
   for(const e of projSess(p)){const s=pd(e.start),en=pd(e.end),m=(en-s)/6e4;if(en<=now){if(!from||s>=from)done+=m}else plan+=m}
-  for(const x of S.pomo.log)if(x.p===p.id&&!x.c&&(!from||pd(x.d)>=sod(from)))done+=x.min;return{done,plan}}
+  for(const x of S.pomo.log)if(x.p===p.id&&(!from||pd(x.d)>=sod(from)))done+=pomoMin(x,1);return{done,plan}}
 // Days with study or focus time: a finished Pomodoro, or a study/focus session that has ended. pid limits it to one project.
 function actDays(pid){const now=new Date(),set=new Set(),sl=S.labels.filter(l=>l.id==='focus'||/study|focus/i.test(l.name)).map(l=>l.id);
   for(const x of S.pomo.log)if(!pid||x.p===pid)set.add(x.d);
@@ -3399,12 +3453,12 @@ function habStreak(h){let d=sod(new Date()),cur=0;const made=h.made?dk(new Date(
   if(habOn(h,dk(d))&&!habDone(h,dk(d)))d=addD(d,-1);
   for(let i=0;i<400;i++,d=addD(d,-1)){const k=dk(d);if(k<made&&!habDone(h,k))break;if(!habOn(h,k)&&!habDone(h,k))continue;if(habDone(h,k))cur++;else break}
   return cur}
-function habTog(id,k){const h=habs().find(x=>x.id===id);if(!h)return;h.done=h.done||[];const on=!h.done.includes(k);h.done=on?[...h.done,k]:h.done.filter(x=>x!==k);
+function habTog(id,k){const h=habs().find(x=>x.id===id);if(!h)return;if(k>dk(new Date())){toast('You can tick that when the day comes');return}h.done=h.done||[];const on=!h.done.includes(k);h.done=on?[...h.done,k]:h.done.filter(x=>x!==k);
   // keep the list short: a year back is plenty for streaks
   const cut=dk(addD(new Date(),-400));h.done=h.done.filter(x=>x>=cut).sort();trk('habit_tick',{on:on?1:0});save();render()}
 const HWN={all:'Every day',work:'Work days',off:'Days off'};
 // the row of habit checkboxes at the top of a day (iPad day page, phone Today)
-function habRow(k){if(!FOC.on)return '';const l=habs().filter(h=>habOn(h,k)||habDone(h,k));if(!l.length)return '';
+function habRow(k){if(!FOC.on)return '';const l=habs().filter(h=>habDone(h,k)||habOn(h,k)&&(!h.made||k>=dk(new Date(h.made))));if(!l.length)return '';
   return `<div class="habrow" role="group" aria-label="Habits">${l.map(h=>{const on=habDone(h,k);return `<button type="button" class="${on?'on':''}" data-htg="${h.id}|${k}" aria-pressed="${on}"><i>${HTICK}</i><span>${esc(h.name)}</span>${(st=>st?`<b class="hstk" aria-label="${st}-day streak">${FLAME}${st}</b>`:'')(habStreak(h))}</button>`}).join('')}</div>`}
 // shifts with a task list
 const shiftOcc=(a,b)=>occ(a,b,true).filter(o=>timed(o)&&o.ev.tasks&&o.ev.tasks.length);
@@ -3437,7 +3491,7 @@ function renderHabits(){const now=new Date();
 }
 function renderFocus(){
   const now=new Date(),M=mon(now),list=projs().slice().sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:(a.made||0)-(b.made||0)),st=soloStreak();
-  const wk=list.reduce((n,p)=>n+projMins(p,M).done,0),sl=S.labels.find(l=>/study/i.test(l.name)),sw=sl?(hoursBy(M,now)[sl.id]||0)*60:0;
+  const wk=list.reduce((n,p)=>n+projMins(p,M).done,0),sl=S.labels.find(l=>/study/i.test(l.name)),sw=(sl?(hoursBy(M,now)[sl.id]||0)*60:0)+studyPomo(null,M);
   $('#fStreak').className='streak'+(st.cur?'':' off');$('#fStreak').innerHTML=st.cur?`${FLAME}${st.cur}-day streak`:`${FLAME}No streak yet`;
   $('#fStreak').title=st.cur?(st.today?'You focused today. Keep it going tomorrow.':'Focus today to keep it going.'):'Finish a Pomodoro or a focus session to start one.';
   $('#fStats').innerHTML=`<div><b>${hm(Math.round(wk+(focMode()==='both'?sw:0)))||'0m'}</b><small>${focMode()==='both'?'Studied + focused':'Focused'} this week</small></div><div><b>${st.cur} day${st.cur===1?'':'s'}</b><small>Streak${st.cur&&!st.today?' · do one today':''}</small></div><div><b>${st.best} day${st.best===1?'':'s'}</b><small>Best streak</small></div>`;
@@ -3525,7 +3579,7 @@ function renderPomo(){
   const c=$('#pchip');c.classList.toggle('on',P.run);c.textContent=`${t} ${PM[P.m][1]}`;const pc=$('#pPomo');if(pc){pc.classList.toggle('on',P.run&&!tmr);pc.textContent=t}
   // browser tab shows "Maxi | 24:13" while the timer runs
   const dt=P.run?'Maxi | '+t:'Maxi';if(document.title!==dt)document.title=dt;
-  if(NATIVE)tmSync();
+  if(NATIVE)tmSync();else tmWeb();
 }
 function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.4);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.45)})}catch(e){}}
 // what the timer is for: {s: name shown and logged, p: project id or undefined}
@@ -3544,16 +3598,22 @@ $('#pestUp').onclick=()=>pestSet(pestN()+1);$('#pestDn').onclick=()=>pestSet(pes
 pi.onchange=pi.onblur=()=>{const v=parseFloat(String(pi.value).replace(',','.'));if(isFinite(v)&&v>0)pestSet(v);pi.value=pn(pestN())}}
 $('#psub').addEventListener('change',pestRe);
 function setMode(m){const len=m==='focus'?focLen():PM[m][0]*60;P={...P,m,len,left:len,run:false};renderPomo()}
-function finish(){let fin='';
-  if(P.m==='focus'){P.count++;trk('pomo_done',{full:focusOn?1:0});const{s:sub,p:pj}=psubVal(),lg={d:dk(new Date()),min:+((P.len||1500)/60).toFixed(1),s:sub};if(pj)lg.p=pj;const was=pomoDone();S.pomo.log.push(lg);
+// mins: time actually focused when a round is skipped partway; at: when the round ended (a timer can end while Maxi is closed)
+function finish(mins,at){let fin='';const end=new Date(at||Date.now());
+  if(P.m==='focus'){P.count++;trk('pomo_done',{full:focusOn?1:0});const{s:sub,p:pj}=psubVal(),lg={d:dk(end),min:+(mins||(P.len||1500)/60).toFixed(1),s:sub,t:+end};if(pj)lg.p=pj;const was=pomoDone();S.pomo.log.push(lg);
     if(was<pestN()-.01&&pomoDone()>=pestN()-.01)fin=`That's all ${pn(pestN())} Pomodoros for ${sub}. Nice work!`;
-    if(pcalOn()){const e=new Date(),s=new Date(+e-lg.min*6e4),ev={id:uid(),title:(pj?'Focus: ':'Pomodoro: ')+sub,label:pj?focusLabel():studyLabel(),start:iso(s),end:iso(e)};if(pj){ev.proj=pj;lg.c=1}S.events.push(ev)}save();setMode(P.count%4?'short':'long')}
-  else setMode('focus');chime();toast(P.m==='focus'?'Break over. Ready to focus?':fin||'Nice work. Take a break.');if(view==='planner'||view==='study')render();
+    if(pcalOn()){const e=end,s=new Date(+e-lg.min*6e4),ev={id:'pm'+(+end).toString(36),title:(pj?'Focus: ':'Pomodoro: ')+sub,label:pj?focusLabel():studyLabel(),start:iso(s),end:iso(e)};if(pj)ev.proj=pj;lg.c=1;S.events.push(ev)}save();setMode(P.count%4?'short':'long')}
+  else setMode('focus');chime();toast(P.m==='focus'?'Break over. Ready to focus?':fin||(mins?`Logged ${hm(Math.round(mins))} of focus. Take a break.`:'Nice work. Take a break.'));if(view==='planner'||view==='study')render();
 }
-setInterval(()=>{if(!P.run)return;P.left=(P.end-Date.now())/1000;if(P.left<=0){P.run=false;finish()}renderPomo()},250);
+setInterval(()=>{if(!P.run)return;P.left=(P.end-Date.now())/1000;if(P.left<=0){P.run=false;finish(0,P.end)}renderPomo()},250);
 $('#pgo').onclick=()=>{if(P.run){P.run=false;P.left=(P.end-Date.now())/1000}else{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}P.run=true;P.end=Date.now()+P.left*1000}renderPomo()};
-$('#pskip').onclick=()=>{P.run=false;finish()};$('#preset').onclick=()=>setMode(P.m);
-$('#pmode').onclick=e=>{const b=e.target.closest('[data-p]');if(b)setMode(b.dataset.p)};
+// Skip logs only the time really focused (a minute or more); it used to count a whole session
+const pLeft=()=>P.run?(P.end-Date.now())/1000:P.left,pGone=()=>P.m==='focus'?((P.len||1500)-pLeft())/60:0;
+$('#pskip').onclick=()=>{const m=pGone();if(P.m==='focus'&&m>=1){P.run=false;finish(m)}else setMode(P.m==='focus'?'short':'focus')};
+// Reset or another mode with a round under way: Undo picks it up where it was
+function pDrop(m){const was={...P},n=pGone();setMode(m);if(n>=1)toast(`Stopped at ${hm(Math.round(n))}. It isn't logged.`,()=>{P=was;renderPomo()})}
+$('#preset').onclick=()=>pDrop(P.m);
+$('#pmode').onclick=e=>{const b=e.target.closest('[data-p]');if(b)pDrop(b.dataset.p)};
 $('#pchip').onclick=()=>go('study');
 // full-screen timer: just the dial, the logo and what you're studying; × or Escape exits
 let focusOn=false,wl=null,fsUs=false;
@@ -3716,7 +3776,10 @@ $('#sbDel').onclick=()=>{const x=sbEd;if(!x)return;const old=JSON.stringify([S.s
 /* ---------- import: review table ---------- */
 let pending=[];
 function labFor(kind){const re={work:/work|job|shift/i,clin:/clinic(al)?s?$|clinical/i,vol:/volunt/i,canvas:/due|canvas/i}[kind];return(MLABS().find(l=>re&&re.test(l.name))||MLABS()[0]||{}).id}
-function conflicts(it){const s=pd(it.date+'T'+it.start),e=pd(it.date+'T'+it.end);if(e<=s)e.setDate(e.getDate()+1);return occ(s,e,true).filter(o=>timed(o)&&o.ev.label!==it.label)}
+function conflicts(it){const s=pd(it.date+'T'+it.start),e=pd(it.date+'T'+it.end);if(e<=s)e.setDate(e.getDate()+1);return occ(s,e,true).filter(o=>timed(o)&&(o.ev.label!==it.label||it.src==='shot'||it.src==='text'))}
+// the same shift is already on the calendar (a schedule snapped twice)
+function already(p){if(p.src!=='shot'&&p.src!=='text')return false;const d=pd(p.date);if(isNaN(d))return false;
+  return occ(d,addD(d,1),true).some(o=>dk(o.s)===p.date&&!!p.due===!!o.ev.due&&(p.due?o.ev.title.toLowerCase()===String(p.title).toLowerCase():tk(o.s)===p.start&&tk(o.e)===p.end))}
 // A screenshot of a job with no label yet: suggest one named after the workplace ("Work · LifeCafe").
 let newLab=null,bulk=null;
 const JOBW={work:'Work',clin:'Clinicals',vol:'Volunteering'};
@@ -3732,7 +3795,7 @@ function suggestLabel(items,kind){newLab=null;if(!JOBW[kind])return;const rows=i
   newLab={on:true,name:JOBW[kind]+(place?' · '+place:''),color:SW.find(c=>!used.has(c))||SW[2],rate:''};rows.forEach(x=>x.label='__new')}
 function showReview(items,title,sub){
   if(items.some(x=>x.src==='shot'||x.src==='text'))suggestLabel(items,$('#shotKind').value);else newLab=null;bulk=null;$('#rvNew').innerHTML='';
-  pending=items.map(x=>({on:true,...x}));$('#review').hidden=false;$('#rvTitle').textContent=title;$('#rvSub').textContent=sub;renderReview();$('#review').scrollIntoView({behavior:'smooth',block:'start'});
+  pending=items.map(x=>({on:!already(x),...x}));{const n=pending.filter(p=>!p.on).length;if(n)sub+=` ${n===1?'One is':n+' are'} already on your calendar, so ${n===1?'it\'s':'they\'re'} unticked.`}$('#review').hidden=false;$('#rvTitle').textContent=title;$('#rvSub').textContent=sub;renderReview();$('#review').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderReview(){
   $('#rvNew').hidden=!newLab;
@@ -3740,8 +3803,8 @@ function renderReview(){
   const opts=sel=>(newLab&&newLab.on?`<option value="__new" ${sel==='__new'?'selected':''}>${esc(newLab.name||'New label')} (new)</option>`:'')+labOpts(sel);
   const n=pending.filter(p=>p.on).length;
   const all=(i,f)=>bulk&&bulk.i===i&&bulk.f===f&&n>1?`<label class="allchk"><input type="checkbox" data-all="1">Change for all shifts?</label>`:'';
-  $('#rvBody').innerHTML=pending.map((p,i)=>{const cf=p.due?[]:conflicts(p);return `<tr><td class="c"><input type="checkbox" data-ri="${i}" data-f="on" ${p.on?'checked':''} aria-label="Include"></td><td><input data-ri="${i}" data-f="title" value="${esc(p.title)}" aria-label="Title">${all(i,'title')}${p.repeat?`<div class="rvrep">Repeats ${esc(repTxt(p.repeat))}</div>`:''}${p.allday?'<div class="rvrep">All day</div>':''}${cf.length?`<div class="warn">Overlaps ${esc(cf[0].ev.title)} ${fT(cf[0].s)}</div>`:''}</td><td><input type="date" data-ri="${i}" data-f="date" value="${esc(p.date)}"></td><td><input type="time" data-ri="${i}" data-f="start" value="${esc(p.start)}">${all(i,'start')}</td><td><input type="time" data-ri="${i}" data-f="end" value="${esc(p.end)}" ${p.due?'disabled':''}>${all(i,'end')}</td><td><select data-ri="${i}" data-f="label">${opts(p.label)}</select>${all(i,'label')}</td></tr>`}).join('');
-  $('#rvAdd').textContent=`Add ${pending.filter(p=>p.on).length} to calendar`;
+  $('#rvBody').innerHTML=pending.map((p,i)=>{const dup=already(p),cf=p.due||dup?[]:conflicts(p);return `<tr><td class="c"><input type="checkbox" data-ri="${i}" data-f="on" ${p.on?'checked':''} aria-label="Include"></td><td><input data-ri="${i}" data-f="title" value="${esc(p.title)}" aria-label="Title">${all(i,'title')}${p.repeat?`<div class="rvrep">Repeats ${esc(repTxt(p.repeat))}</div>`:''}${p.allday?'<div class="rvrep">All day</div>':''}${dup?'<div class="rvrep">Already on your calendar</div>':''}${cf.length?`<div class="warn">Overlaps ${esc(cf[0].ev.title)} ${fT(cf[0].s)}</div>`:''}</td><td><input type="date" data-ri="${i}" data-f="date" value="${esc(p.date)}"></td><td><input type="time" data-ri="${i}" data-f="start" value="${esc(p.start)}">${all(i,'start')}</td><td><input type="time" data-ri="${i}" data-f="end" value="${esc(p.end)}" ${p.due?'disabled':''}>${all(i,'end')}</td><td><select data-ri="${i}" data-f="label">${opts(p.label)}</select>${all(i,'label')}</td></tr>`}).join('');
+  $('#rvAdd').textContent=n?`Add ${n} to calendar`:'Nothing ticked';$('#rvAdd').disabled=!n;
 }
 $('#rvBody').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.all){if(t.checked&&bulk){const{f,v}=bulk;pending.forEach(p=>{if(p.on&&!(p.due&&f==='end'))p[f]=v});const n=pending.filter(p=>p.on).length;bulk=null;renderReview();toast(`Changed for all ${n}`)}return}
@@ -3757,7 +3820,8 @@ $('#rvAdd').onclick=()=>{const add=pending.filter(p=>p.on&&p.date&&p.start);cons
   if(pendCal&&add.some(p=>p.cal===pendCal.id)&&!cals().includes(pendCal))cals().push(pendCal);pendCal=null;
   trk('import_add',{n:add.length,of:pending.length,cal:pendCal||add.some(p=>p.cal)?1:0});
   for(const p of add){const o=evOf(p);
-    const ex=p.uid&&S.events.find(x=>x.uid===p.uid);if(ex){Object.assign(ex,o);upd++}else{const id=uid();S.events.push({id,...o});ids.push(id)}}
+    const ex=p.uid&&S.events.find(x=>x.uid===p.uid);if(p.uid&&p.cal){const c=cals().find(c=>c.id===p.cal);if(c&&c.gone)c.gone=c.gone.filter(u=>u!==p.uid)}
+    if(ex){Object.assign(ex,calKeep(ex,o));upd++}else{const id=uid();S.events.push({id,...o});ids.push(id)}}
   if(S.sample&&add.length)S.sample=S.sample;
   save();pending=[];$('#review').hidden=true;
   const first=add[0];if(first){cur=pd(first.date)}
@@ -3995,10 +4059,17 @@ $('#icsLink').onclick=async()=>{
   catch(e){const bad=/http (400|401|403|404|410)/.test(e.message);
     $('#icsStatus').textContent=bad?`${kind==='other'?'That calendar':who} didn't accept that link. Copy a fresh one and paste it again.`:/not ics/.test(e.message)?'That link didn\'t return a calendar. Check that you copied the calendar link itself.':`Couldn't reach ${kind==='other'?'that calendar':who} just now. Check your internet and try again, or use a .ics file below.`;$('#icsAlt').open=!bad}
 };
+/* What the person did to events from a subscribed calendar survives its hourly update (Dec 28 2026): deleted ones stay deleted (cal.gone, their uids),
+   a series they ended early stays ended (ev.cut), and a title, place or note they wrote themselves is kept (ev.mine, field names). Times still follow the source. */
+function calGone(l){const add=[];for(const e of l){const c=e.cal&&e.uid&&(S.cals||[]).find(c=>c.id===e.cal);if(c&&!(c.gone||[]).includes(e.uid)){c.gone=[...(c.gone||[]),e.uid].slice(-1000);add.push([c.id,e.uid])}}
+  return()=>{for(const[id,u]of add){const c=(S.cals||[]).find(c=>c.id===id);if(c){c.gone=(c.gone||[]).filter(x=>x!==u);if(!c.gone.length)delete c.gone}}}}
+function calCut(e){if(e.cal&&e.uid)e.cut=e.repeat.until}
+function calMine(e,o){if(!e.cal||!e.uid)return;const m=['title','loc','notes'].filter(f=>(e[f]||'')!==(o[f]||''));if(m.length)e.mine=[...new Set([...(e.mine||[]),...m])]}
+function calKeep(e,o){for(const f of e.mine||[])delete o[f];if(e.cut&&o.repeat&&!(o.repeat.until<e.cut))o.repeat.until=e.cut;return o}
 async function syncCal(c){
-  const t=await getFeed(c.url),{items,uids}=prepICS(t,c),now=new Date();let add=0;
-  for(const p of items){const o=evOf(p),ex=S.events.find(x=>x.uid===p.uid);
-    if(ex){if(o.repeat&&ex.repeat&&ex.repeat.skip)o.repeat.skip=[...new Set([...(o.repeat.skip||[]),...ex.repeat.skip])];Object.assign(ex,{...o,label:ex.label})}
+  const t=await getFeed(c.url),{items,uids}=prepICS(t,c),now=new Date(),no=new Set(c.gone||[]);let add=0;
+  for(const p of items){if(no.has(p.uid))continue;const o=evOf(p),ex=S.events.find(x=>x.uid===p.uid);
+    if(ex){if(o.repeat&&ex.repeat&&ex.repeat.skip)o.repeat.skip=[...new Set([...(o.repeat.skip||[]),...ex.repeat.skip])];Object.assign(ex,{...calKeep(ex,o),label:ex.label})}
     else{S.events.push({id:uid(),...o});add++}}
   const n0=S.events.length;if(uids.size)S.events=S.events.filter(e=>!(e.cal===c.id&&e.uid&&!uids.has(e.uid)&&(e.repeat||pd(e.start)>=now))); // deleted at the source (an empty answer is treated as a hiccup, not as everything being deleted)
   c.synced=Date.now();c.err=0;return{add,rm:n0-S.events.length}}
@@ -4046,9 +4117,9 @@ function fitWin(){if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scr
 fitWin();['resize','orientationchange','pageshow'].forEach(t=>addEventListener(t,()=>{fitWin();[60,250,600].forEach(d=>setTimeout(fitWin,d))}));
 const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?' '+r+'m':''):r+'m'};
 function pRow(o,day,past){const e=o.ev,l=lab(e.label),ds=sod(day),de=addD(ds,1);
-  if(e.due)return `<button class="prow2 due" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc(l.name)}${subAmt(e)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
+  if(e.due)return `<button class="prow2 due" data-ev="${e.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc(l.name)}${subAmt(e)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
   const s=o.s<ds?null:o.s,en=o.e>de?null:o.e;
-  return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc([e.loc,l.name].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
+  return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc([e.loc,l.name].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
 function pDots(list,k,hs){const c=[...new Set([...(hs||[]).some(h=>h.k===k)?[HOLC]:[],...list.map(o=>o.c)])].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}${k&&tdOpen(k)?'<b title="Has to-dos"></b>':''}</span>`}
 function pDay(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1),now=new Date(),isT=k===dk(now),W=mon(d),t=dk(now);
@@ -4072,7 +4143,7 @@ function pDay(pg){
   <div class="phd"><h3>Schedule</h3><small>${tm.length?fH(tm.reduce((n,o)=>n+(Math.min(o.e,de)-Math.max(o.s,ds))/36e5,0))+' booked':''}</small></div>
   <div class="plist">${hd.map(holRow).join('')}${dues.map(o=>pRow(o,d)).join('')}${rows||(dues.length||hd.length?'':'<p class="pempty">Nothing scheduled. Tap + to add a class, shift or anything else.</p>')}</div>
   <div class="phd"><h3>Due soon</h3><small>next 7 days</small></div>
-  <div class="plist">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="prow2 due" data-ev="${o.ev.id}"><time>${DOW[o.s.getDay()]}<small>${tD(o)}</small></time><i></i><span><b>${esc(o.ev.title)}</b><span>${esc(lab(o.ev.label).name)}${subAmt(o.ev)}</span></span></button>${dxBtn(o)}</div>`).join(''):'<p class="pempty">Nothing due this week.</p>'}</div>
+  <div class="plist">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="prow2 due" data-ev="${o.ev.id}" data-os="${iso(o.s)}"><time>${DOW[o.s.getDay()]}<small>${tD(o)}</small></time><i></i><span><b>${esc(o.ev.title)}</b><span>${esc(lab(o.ev.label).name)}${subAmt(o.ev)}</span></span></button>${dxBtn(o)}</div>`).join(''):'<p class="pempty">Nothing due this week.</p>'}</div>
   <div class="phd"><h3>To-do</h3><small>${(n=>n?n+' left':'')(todoRows(k).filter(r=>!r.done).length)}</small></div>
   <div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" data-k="${k}" data-pl="${PLV()}" placeholder="Add a to-do…" enterkeyhint="done"></label></div>`;
 }
@@ -4311,7 +4382,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.28d';
+const APP_V='2026.12.28h';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5193,21 +5264,24 @@ const evOn=()=>S.settings.remEv!=null&&S.settings.remEv>=0,dueOn=()=>!!S.setting
 var remLast='',remBusy=false,remAgain=false;
 // what a notification says: title in bold, "in 15 minutes — 5p-9:30p", then the place on its own line
 function remText(o,lead,dm){const e=o.ev,loc=String(e.loc||'').trim(),end=loc?'\n'+loc:'';
-  if(e.due)return{title:e.title||'Due',body:(dm==='e19'?'Due tomorrow':'Due today')+(e.allday?'':' — '+fT(o.s))+end};
-  return{title:e.title||'Event',body:(lead?'in '+(lead>=60?'1 hour':lead+' minutes'):'now')+' — '+fT(o.s)+'-'+fT(o.e)+end}}
+  if(e.due){const w=dm==='e19'?'tomorrow':'today',day=e.allday&&!e.sub&&e.src!=='canvas'; // an all-day event from another calendar (a birthday, a trip) isn't "due"
+    return{title:e.title||(day?'Event':'Due'),body:(day?w[0].toUpperCase()+w.slice(1):'Due '+(w==='tomorrow'&&!e.allday&&o.s.getHours()<3?'tonight':w))+(e.allday?'':' — '+fT(o.s))+end}}
+  return{title:e.title||'Event',body:(lead?'in '+(lead>=60?'1 hour':lead+' minutes'):'now')+' — '+fT(o.s)+(+o.e>+o.s?'-'+fT(o.e):'')+end}}
 async function remSync(){const LN=NP.LocalNotifications;if(!LN)return;if(remBusy){remAgain=true;return}remBusy=true;
   try{const st=S.settings,lead=st.remEv,dm=st.remDue,now=Date.now(),list=[];let rs=null;
     if(ntOn()&&!S.sample){
-      for(const o of allOcc(new Date(now-864e5),new Date(now+15*864e5))){const e=o.ev;let at;
+      for(const o of allOcc(new Date(now-864e5),new Date(now+15*864e5))){const e=o.ev;let at,dw=dm;
         if(!e.due){if(!evOn())continue;at=+o.s-lead*6e4}
-        else{if(!dueOn()||(e.xo&&e.xo.includes(dk(o.s))))continue;const d0=sod(o.s);at=dm==='e19'?+d0-5*36e5:+d0+8*36e5}
-        if(at>now+5e3)list.push({at,...remText(o,lead,dm),day:dk(o.s)})}
+        else{if(!dueOn()||(e.xo&&e.xo.includes(dk(o.s))))continue;const d0=sod(o.s);
+          if(!e.allday&&o.s.getHours()<9)dw='e19'; // due at midnight or first thing: 8 AM that day would be too late, so the evening before
+          at=dw==='e19'?+d0-5*36e5:+d0+8*36e5}
+        if(at>now+5e3)list.push({at,...remText(o,lead,dw),day:dk(o.s),pl:e.pl||''})}
       list.sort((x,y)=>x.at-y.at);list.length=Math.min(list.length,58); // iOS keeps at most 64 waiting
       if(rsH()>=0)rs={title:rsDay()+' Reset! 🌞',body:'Take a few minutes to update your week, make plans with friends, or schedule a study sesh! 😎',on:{weekday:wkStart()?2:1,hour:rsH(),minute:0}}}
     const sig=JSON.stringify([list,rs]);if(sig===remLast)return;
     try{const p=await LN.getPending(),old=(p&&p.notifications||[]).filter(n=>+n.id!==900);if(old.length)await LN.cancel({notifications:old.map(n=>({id:n.id}))})}catch(e){}
     if(list.length||rs){const pr=await LN.checkPermissions();if(pr.display!=='granted'){remLast='';return}
-      const out=list.map((n,i)=>({id:i+1,title:n.title,body:n.body,sound:'default',schedule:{at:new Date(n.at)},extra:{day:n.day}}));
+      const out=list.map((n,i)=>({id:i+1,title:n.title,body:n.body,sound:'default',schedule:{at:new Date(n.at)},extra:{day:n.day,pl:n.pl}}));
       if(rs)out.push({id:800,title:rs.title,body:rs.body,sound:'default',schedule:{on:rs.on},extra:{go:'week'}}); // repeats every week by itself, even if Maxi isn't opened
       await LN.schedule({notifications:out})}
     remLast=sig}catch(e){remLast=''}finally{remBusy=false;if(remAgain){remAgain=false;remSync()}}}
@@ -5227,6 +5301,9 @@ async function tmSync(){if(!tmReady||tmBusy)return;
   try{if(LN){await LN.cancel({notifications:[{id:900}]});
     if(t&&t.run&&on&&t.end>Date.now()+1e3&&(await LN.checkPermissions()).display==='granted')await LN.schedule({notifications:[{id:900,...tmText(t),sound:'default',foreground:false,schedule:{at:new Date(t.end)},extra:{go:'timer'}}]})}}catch(e){}
   tmBusy=false;tmSync()}
+// On the website the timer is only kept on the device, so a reload or an update doesn't lose it.
+function tmWeb(){if(!tmReady)return;const t=tmState(),sig=t?[P.m,P.len,P.run?P.end:P.left,P.count,$('#psub').value].join('|'):'';if(sig===tmLast)return;tmLast=sig;
+  if(t)ntPut('maxi.pomo',JSON.stringify({m:P.m,len:P.len,left:P.left,run:P.run,end:P.end,count:P.count,sub:$('#psub').value}));else try{localStorage.removeItem('maxi.pomo')}catch(e){}}
 function tmRestore(){try{const o=JSON.parse(ntGet('maxi.pomo')||'null');
   if(o&&PM[o.m]&&!P.run&&(!o.run||Date.now()-o.end<12*36e5)){P={m:o.m,len:+o.len||undefined,left:o.run?(o.end-Date.now())/1000:+o.left||0,run:!!o.run,end:+o.end||0,count:+o.count||0};
     const sel=$('#psub');renderPomo();if(o.sub&&[...sel.options].some(x=>x.value===o.sub))sel.value=o.sub}}catch(e){}
@@ -5275,7 +5352,7 @@ function widSync(){if(!NP.MaxiWidget)return;try{const t0=sod(new Date()),days=[]
     const ev=allOcc(d,n).slice(0,14).map(o=>({t:String(o.ev.title||'').slice(0,80),s:+o.s,e:+o.e,c:lab(o.ev.label).color||'#888888',due:o.ev.due?1:0,ad:o.ev.allday?1:0,x:o.ev.xo&&o.ev.xo.includes(k)?1:0}));
     if(!ev.length)holsIn(d,n,[]).slice(0,2).forEach(h=>ev.push({t:h.name,s:+d,e:+n-6e4,c:HOLC,due:0,ad:1,x:0}));
     const open=todoRows(k,S.days).filter(r=>!r.done&&(!r.c||i===0));
-    days.push({k,ev,td:open.slice(0,8).map(r=>({t:String(r.x.t||'').slice(0,80),p:r.x.p?1:0})),tn:open.length})}
+    days.push({k,ev,td:open.slice(0,8).map(r=>({t:String(r.x.t||'').slice(0,80),p:r.x.p?1:0})),tn:open.length,...(i&&FOC.on?{hb:habs().filter(h=>habOn(h,k)).slice(0,6).map(h=>String(h.name||'').slice(0,40))}:{})})}
   const data=JSON.stringify({v:2,days,...widExtra(t0)});if(data===widLast)return;widLast=data;NP.MaxiWidget.set({data}).catch(()=>{widLast=''})}catch(e){}}
 // status bar text: light on dark backgrounds. iPad shows the planner-cover color behind it, iPhone the page color.
 function lum(el,prop){const c=getComputedStyle(el)[prop].match(/[\d.]+/g);if(!c)return 1;const[r,g,b]=c.map(Number);return(.299*r+.587*g+.114*b)/255}
@@ -5314,9 +5391,11 @@ async function psSync(){const PN=NP.PushNotifications;if(!PN||!sb||!dbUser||!CIR
     else if(!psTok){if(!psReg){psReg=true;PN.register().catch(()=>{psReg=false})}}
     else{const c=psCats(),sig=JSON.stringify([dbUser,psTok,c]);if(sig!==psLast){const r=await sb.rpc('push_set',{t:psTok,c});if(!r.error){psLast=sig;ntPut('maxi.push',psTok)}}}}catch(e){}
   psBusy=false}
+// A tap can be what starts Maxi, while the sign-in check still covers the planner: wait for it (up to 12s) instead of dropping the tap.
+async function natReady(){for(let i=0;i<48&&(!$('#auth').hidden||!$('#home').hidden);i++)await new Promise(ok=>setTimeout(ok,250));return $('#auth').hidden&&$('#home').hidden}
 async function openPush(x){for(let i=0;i<48&&!CIR.on;i++)await new Promise(ok=>setTimeout(ok,250));
   if(!CIR.on||!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(s=>s.classList.remove('on'));const id=String(x.id||'');
-  if(x.go==='planner'&&plOf(id)){plSet(id);return}
+  if(x.go==='planner'&&plOf(id)){if(/^\d{4}-\d{2}-\d{2}$/.test(x.day||'')){cur=pd(x.day);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);plSet(id);go('day')}else plSet(id);return}
   await ciLoad();go('circles');if(x.go==='thread'&&(isG(id)?gOf(id):CIR.list.some(p=>p.id===id&&p.rel==='friends')))thOpen(id)}
 var natT=null;function natTick(){if(!NATIVE)return;clearTimeout(natT);natT=setTimeout(()=>{sbSync();remSync();widSync();ntCheck();widRow();remAsk()},700)}
 // ask once on each device, after the planner is showing
@@ -5333,9 +5412,11 @@ if(NATIVE){
   $('#remYes').onclick=async()=>{$('#remScrim').classList.remove('on');await ntAll(true,1);toast(ntPerm==='granted'?'Notifications are on. Pick which ones in Settings.':'Notifications are off for now. You can turn them on in Settings.')};
   $('#remNo').onclick=()=>{$('#remScrim').classList.remove('on');ntAll(false,1)};
   $$('a[href^="/"]').forEach(a=>{a.href=SITE_URL+a.getAttribute('href');a.target='_blank'}); // website pages (privacy, terms) open in Safari
-  const openDay=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k||''))k=dk(new Date());if(!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));cur=pd(k);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);go('day')};
-  const openGo=g=>{if(!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));if(g==='week'){cur=sod(new Date());miniM=new Date(cur.getFullYear(),cur.getMonth(),1);go('week')}else go(PH?'timer':'study')};
-  if(NP.LocalNotifications)NP.LocalNotifications.addListener('localNotificationActionPerformed',a=>{const x=a.notification&&a.notification.extra||{};x.go?openGo(x.go):openDay(x.day)});
+  // pl: the planner the event is in ('' = main; undefined, from a widget = stay where you are)
+  const toPl=id=>{id=id&&plOf(id)?id:'';if(id!==PL)plSet(id)};
+  const openDay=async(k,pl)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k||''))k=dk(new Date());if(!await natReady())return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));cur=pd(k);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);if(pl!==undefined)toPl(pl);go('day')};
+  const openGo=async g=>{if(!await natReady())return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));if(g==='week'){toPl('');cur=sod(new Date());miniM=new Date(cur.getFullYear(),cur.getMonth(),1);go('week')}else go(PH?'timer':'study')};
+  if(NP.LocalNotifications)NP.LocalNotifications.addListener('localNotificationActionPerformed',a=>{const x=a.notification&&a.notification.extra||{};x.go?openGo(x.go):openDay(x.day,x.pl)});
   if(NP.PushNotifications){NP.PushNotifications.addListener('registration',t=>{psTok=String(t&&t.value||'').toLowerCase();psSync();if(view==='notifs')ntRender()});NP.PushNotifications.addListener('registrationError',()=>{});
     NP.PushNotifications.addListener('pushNotificationActionPerformed',a=>openPush(a.notification&&a.notification.data||{}))}
   if(NP.App)NP.App.addListener('appUrlOpen',d=>{const m=String(d&&d.url||'').match(/^maxi:\/\/day\/?(\d{4}-\d{2}-\d{2})?/);if(m)openDay(m[1]);else if(/^maxi:\/\/timer/.test(d&&d.url||''))openGo('timer')}); // from the widget or the Lock Screen timer
@@ -5350,6 +5431,7 @@ if(C&&C.use){splashDone();
     await syncDown();
   }).catch(()=>{});
 }else cloudBoot();
+if(!NATIVE)tmRestore();
 }
 </script>
 </body>

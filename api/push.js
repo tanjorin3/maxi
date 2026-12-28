@@ -66,7 +66,7 @@ module.exports = async (req, res) => {
   const data = job.data || {};
   const payload = JSON.stringify({
     aps: { alert: { title: job.title || 'Maxi', body: job.body || '' }, ...(data.q ? {} : { sound: 'default' }), 'thread-id': 'circles-' + (data.id || 'friends') },
-    go: data.go, id: data.id,
+    go: data.go, id: data.id, day: data.day || undefined,
   });
   const client = http2.connect(HOST);
   client.on('error', () => {});

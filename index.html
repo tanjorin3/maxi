@@ -1632,7 +1632,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
           <button type="button" class="btn" id="ntSys" hidden>Open iPhone settings</button>
         </div>
         <div class="card" id="ntCats" hidden>
-          <div class="prow"><div><b>Events</b><small>Before classes, shifts and everything else on your calendar</small></div><div class="ntset"><select id="remEv" aria-label="When to remind you about events"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="ev" aria-label="Event notifications"><i></i></label></div></div>
+          <div class="prow"><div><b>Events</b><small>Before classes, shifts and everything else on your calendar, except labels you've hidden</small></div><div class="ntset"><select id="remEv" aria-label="When to remind you about events"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="ev" aria-label="Event notifications"><i></i></label></div></div>
           <div class="prow"><div><b>Due dates</b><small>Assignments, bills and anything else with a due date</small></div><div class="ntset"><select id="remDue" aria-label="When to remind you about due dates"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="due" aria-label="Due date notifications"><i></i></label></div></div>
           <div class="prow"><div><b>Focus timer</b><small>A live countdown on your Lock Screen, and an alert when time's up. It matches your widget look.</small></div><div class="ntset"><label class="tgl"><input type="checkbox" role="switch" data-nt="tm" aria-label="Focus timer notifications"><i></i></label></div></div>
           <div class="prow"><div><b id="ntRsN">Sunday Reset</b><small>A friendly nudge to set up your week, on the day your week starts</small></div><div class="ntset"><select id="ntRsH" aria-label="Weekly reset time"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="rs" aria-label="Weekly reset notification"><i></i></label></div></div>
@@ -5157,21 +5157,24 @@ const evOn=()=>S.settings.remEv!=null&&S.settings.remEv>=0,dueOn=()=>!!S.setting
 var remLast='',remBusy=false,remAgain=false;
 // what a notification says: title in bold, "in 15 minutes — 5p-9:30p", then the place on its own line
 function remText(o,lead,dm){const e=o.ev,loc=String(e.loc||'').trim(),end=loc?'\n'+loc:'';
-  if(e.due)return{title:e.title||'Due',body:(dm==='e19'?'Due tomorrow':'Due today')+(e.allday?'':' — '+fT(o.s))+end};
-  return{title:e.title||'Event',body:(lead?'in '+(lead>=60?'1 hour':lead+' minutes'):'now')+' — '+fT(o.s)+'-'+fT(o.e)+end}}
+  if(e.due){const w=dm==='e19'?'tomorrow':'today',day=e.allday&&!e.sub&&e.src!=='canvas'; // an all-day event from another calendar (a birthday, a trip) isn't "due"
+    return{title:e.title||(day?'Event':'Due'),body:(day?w[0].toUpperCase()+w.slice(1):'Due '+(w==='tomorrow'&&!e.allday&&o.s.getHours()<3?'tonight':w))+(e.allday?'':' — '+fT(o.s))+end}}
+  return{title:e.title||'Event',body:(lead?'in '+(lead>=60?'1 hour':lead+' minutes'):'now')+' — '+fT(o.s)+(+o.e>+o.s?'-'+fT(o.e):'')+end}}
 async function remSync(){const LN=NP.LocalNotifications;if(!LN)return;if(remBusy){remAgain=true;return}remBusy=true;
   try{const st=S.settings,lead=st.remEv,dm=st.remDue,now=Date.now(),list=[];let rs=null;
     if(ntOn()&&!S.sample){
-      for(const o of allOcc(new Date(now-864e5),new Date(now+15*864e5))){const e=o.ev;let at;
+      for(const o of allOcc(new Date(now-864e5),new Date(now+15*864e5))){const e=o.ev;let at,dw=dm;
         if(!e.due){if(!evOn())continue;at=+o.s-lead*6e4}
-        else{if(!dueOn()||(e.xo&&e.xo.includes(dk(o.s))))continue;const d0=sod(o.s);at=dm==='e19'?+d0-5*36e5:+d0+8*36e5}
-        if(at>now+5e3)list.push({at,...remText(o,lead,dm),day:dk(o.s)})}
+        else{if(!dueOn()||(e.xo&&e.xo.includes(dk(o.s))))continue;const d0=sod(o.s);
+          if(!e.allday&&o.s.getHours()<9)dw='e19'; // due at midnight or first thing: 8 AM that day would be too late, so the evening before
+          at=dw==='e19'?+d0-5*36e5:+d0+8*36e5}
+        if(at>now+5e3)list.push({at,...remText(o,lead,dw),day:dk(o.s),pl:e.pl||''})}
       list.sort((x,y)=>x.at-y.at);list.length=Math.min(list.length,58); // iOS keeps at most 64 waiting
       if(rsH()>=0)rs={title:rsDay()+' Reset! 🌞',body:'Take a few minutes to update your week, make plans with friends, or schedule a study sesh! 😎',on:{weekday:wkStart()?2:1,hour:rsH(),minute:0}}}
     const sig=JSON.stringify([list,rs]);if(sig===remLast)return;
     try{const p=await LN.getPending(),old=(p&&p.notifications||[]).filter(n=>+n.id!==900);if(old.length)await LN.cancel({notifications:old.map(n=>({id:n.id}))})}catch(e){}
     if(list.length||rs){const pr=await LN.checkPermissions();if(pr.display!=='granted'){remLast='';return}
-      const out=list.map((n,i)=>({id:i+1,title:n.title,body:n.body,sound:'default',schedule:{at:new Date(n.at)},extra:{day:n.day}}));
+      const out=list.map((n,i)=>({id:i+1,title:n.title,body:n.body,sound:'default',schedule:{at:new Date(n.at)},extra:{day:n.day,pl:n.pl}}));
       if(rs)out.push({id:800,title:rs.title,body:rs.body,sound:'default',schedule:{on:rs.on},extra:{go:'week'}}); // repeats every week by itself, even if Maxi isn't opened
       await LN.schedule({notifications:out})}
     remLast=sig}catch(e){remLast=''}finally{remBusy=false;if(remAgain){remAgain=false;remSync()}}}
@@ -5278,9 +5281,11 @@ async function psSync(){const PN=NP.PushNotifications;if(!PN||!sb||!dbUser||!CIR
     else if(!psTok){if(!psReg){psReg=true;PN.register().catch(()=>{psReg=false})}}
     else{const c=psCats(),sig=JSON.stringify([dbUser,psTok,c]);if(sig!==psLast){const r=await sb.rpc('push_set',{t:psTok,c});if(!r.error){psLast=sig;ntPut('maxi.push',psTok)}}}}catch(e){}
   psBusy=false}
+// A tap can be what starts Maxi, while the sign-in check still covers the planner: wait for it (up to 12s) instead of dropping the tap.
+async function natReady(){for(let i=0;i<48&&(!$('#auth').hidden||!$('#home').hidden);i++)await new Promise(ok=>setTimeout(ok,250));return $('#auth').hidden&&$('#home').hidden}
 async function openPush(x){for(let i=0;i<48&&!CIR.on;i++)await new Promise(ok=>setTimeout(ok,250));
   if(!CIR.on||!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(s=>s.classList.remove('on'));const id=String(x.id||'');
-  if(x.go==='planner'&&plOf(id)){plSet(id);return}
+  if(x.go==='planner'&&plOf(id)){if(/^\d{4}-\d{2}-\d{2}$/.test(x.day||'')){cur=pd(x.day);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);plSet(id);go('day')}else plSet(id);return}
   await ciLoad();go('circles');if(x.go==='thread'&&(isG(id)?gOf(id):CIR.list.some(p=>p.id===id&&p.rel==='friends')))thOpen(id)}
 var natT=null;function natTick(){if(!NATIVE)return;clearTimeout(natT);natT=setTimeout(()=>{sbSync();remSync();widSync();ntCheck();widRow();remAsk()},700)}
 // ask once on each device, after the planner is showing
@@ -5297,9 +5302,11 @@ if(NATIVE){
   $('#remYes').onclick=async()=>{$('#remScrim').classList.remove('on');await ntAll(true,1);toast(ntPerm==='granted'?'Notifications are on. Pick which ones in Settings.':'Notifications are off for now. You can turn them on in Settings.')};
   $('#remNo').onclick=()=>{$('#remScrim').classList.remove('on');ntAll(false,1)};
   $$('a[href^="/"]').forEach(a=>{a.href=SITE_URL+a.getAttribute('href');a.target='_blank'}); // website pages (privacy, terms) open in Safari
-  const openDay=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k||''))k=dk(new Date());if(!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));cur=pd(k);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);go('day')};
-  const openGo=g=>{if(!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));if(g==='week'){cur=sod(new Date());miniM=new Date(cur.getFullYear(),cur.getMonth(),1);go('week')}else go(PH?'timer':'study')};
-  if(NP.LocalNotifications)NP.LocalNotifications.addListener('localNotificationActionPerformed',a=>{const x=a.notification&&a.notification.extra||{};x.go?openGo(x.go):openDay(x.day)});
+  // pl: the planner the event is in ('' = main; undefined, from a widget = stay where you are)
+  const toPl=id=>{id=id&&plOf(id)?id:'';if(id!==PL)plSet(id)};
+  const openDay=async(k,pl)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k||''))k=dk(new Date());if(!await natReady())return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));cur=pd(k);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);if(pl!==undefined)toPl(pl);go('day')};
+  const openGo=async g=>{if(!await natReady())return;$$('.scrim.on').forEach(x=>x.classList.remove('on'));if(g==='week'){toPl('');cur=sod(new Date());miniM=new Date(cur.getFullYear(),cur.getMonth(),1);go('week')}else go(PH?'timer':'study')};
+  if(NP.LocalNotifications)NP.LocalNotifications.addListener('localNotificationActionPerformed',a=>{const x=a.notification&&a.notification.extra||{};x.go?openGo(x.go):openDay(x.day,x.pl)});
   if(NP.PushNotifications){NP.PushNotifications.addListener('registration',t=>{psTok=String(t&&t.value||'').toLowerCase();psSync();if(view==='notifs')ntRender()});NP.PushNotifications.addListener('registrationError',()=>{});
     NP.PushNotifications.addListener('pushNotificationActionPerformed',a=>openPush(a.notification&&a.notification.data||{}))}
   if(NP.App)NP.App.addListener('appUrlOpen',d=>{const m=String(d&&d.url||'').match(/^maxi:\/\/day\/?(\d{4}-\d{2}-\d{2})?/);if(m)openDay(m[1]);else if(/^maxi:\/\/timer/.test(d&&d.url||''))openGo('timer')}); // from the widget or the Lock Screen timer

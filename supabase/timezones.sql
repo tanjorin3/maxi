@@ -1,4 +1,4 @@
--- Run after push.sql. NOT APPLIED to Supabase yet (Dec 28 2026): remove this line once it is.
+-- Run once, after push.sql (applied to Supabase Dec 28 2026 as notification_time_zones). It edits functions from push.sql in place, so running push.sql again undoes it: run this after.
 -- Time zones (Dec 28 2026): event times are written in the event's own zone (e.tz); notifications say them in the receiver's.
 alter table public.push_devices add column if not exists tz text;
 create or replace function public.push_set(t text, c text[], z text) returns void language plpgsql security definer set search_path to '' as $$

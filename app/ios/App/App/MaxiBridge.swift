@@ -27,6 +27,23 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
 
     static let appGroup = "group.com.maxicalendar.app"
 
+    /// Listens for the Apple Pencil's double tap and squeeze, which web pages can't hear.
+    override public func load() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let web = self.bridge?.webView else { return }
+            let pencil = UIPencilInteraction()
+            pencil.delegate = self
+            web.addInteraction(pencil)
+        }
+    }
+
+    /// Tells the page (window.maxiPencil in index.html), following what the person chose in Settings > Apple Pencil.
+    fileprivate func pencil(_ action: UIPencilPreferredAction) {
+        guard action != .ignore else { return }
+        let what = action == .switchPrevious ? "previous" : "eraser"
+        bridge?.webView?.evaluateJavaScript("window.maxiPencil&&window.maxiPencil('\(what)')", completionHandler: nil)
+    }
+
     @objc func set(_ call: CAPPluginCall) {
         guard let data = call.getString("data"), data.count < 200_000 else {
             call.reject("No data")
@@ -104,5 +121,21 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             if let url = URL(string: UIApplication.openNotificationSettingsURLString) { UIApplication.shared.open(url) }
             call.resolve()
         }
+    }
+}
+
+extension MaxiWidgetPlugin: UIPencilInteractionDelegate {
+    public func pencilInteractionDidTap(_ interaction: UIPencilInteraction) {
+        pencil(UIPencilInteraction.preferredTapAction)
+    }
+
+    @available(iOS 17.5, *)
+    public func pencilInteraction(_ interaction: UIPencilInteraction, didReceiveTap tap: UIPencilInteraction.Tap) {
+        pencil(UIPencilInteraction.preferredTapAction)
+    }
+
+    @available(iOS 17.5, *)
+    public func pencilInteraction(_ interaction: UIPencilInteraction, didReceiveSqueeze squeeze: UIPencilInteraction.Squeeze) {
+        if squeeze.phase == .ended { pencil(UIPencilInteraction.preferredSqueezeAction) }
     }
 }

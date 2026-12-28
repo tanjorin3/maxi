@@ -111,7 +111,6 @@ Things a website can't do well, saved for the iPhone and iPad app:
 - **Live Activity countdown** on the Lock Screen and Dynamic Island: "Clinical in 45 min", or the Pomodoro timer.
 - **Push reminders:** "Shift in 1 hour", "Assignment due tonight", the Sunday Reset. (Web push already works for people who add maxi to their Home Screen, so a first version can come before the app.)
 - **Canvas auto-sync** for schools whose feeds only let apps read them, not web pages.
-- **Apple Pencil double-tap and squeeze** to switch to the eraser.
 - **Full-screen spacing** without the browser's bars.
 - Sign in with Apple and Google are already built on the website, ready for the App Store.
 

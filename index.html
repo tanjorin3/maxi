@@ -541,6 +541,16 @@ th{text-align:left;font-size:12.5px;color:var(--soft);font-weight:700;padding:8p
 td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scroll{overflow-x:auto}
+/* By label (Money): when the card is narrow, the rate moves under the label's name so Earned always fits */
+.labtab{container-type:inline-size}
+.labtab .lrate{display:none}
+@container (max-width:439px){
+  .labtab th,.labtab td{padding-inline:5px}
+  .labtab :is(th,td):first-child{padding-left:0;overflow-wrap:anywhere}
+  .labtab :is(th,td):last-child{padding-right:0}
+  .labtab .rt{display:none}
+  .labtab .lrate{display:block;font-size:12.5px;color:var(--soft)}
+}
 .drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;display:grid;gap:10px;justify-items:center;background:var(--field)}
 .drop.hot{border-color:var(--accent)}
 .drop img{max-height:220px;max-width:100%;border-radius:8px}
@@ -1509,7 +1519,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
           <div class="card arrc" id="mLabCard" data-arrn="By label, this month">
             <h2>By label, this month</h2>
             <p class="sub">Paid hours use each label's hourly rate. Clinical and volunteer hours are tracked so you can see your full load.</p>
-            <div class="scroll"><table><thead><tr><th>Label</th><th class="n">Week</th><th class="n">Month</th><th class="n">Rate</th><th class="n">Earned</th></tr></thead><tbody id="mTable"></tbody></table></div>
+            <div class="scroll labtab"><table><thead><tr><th>Label</th><th class="n">Week</th><th class="n">Month</th><th class="n rt">Rate</th><th class="n">Earned</th></tr></thead><tbody id="mTable"></tbody></table></div>
             <label class="chk" style="margin-top:16px"><input type="checkbox" id="goalOn">Work toward a monthly income goal</label>
             <div class="grid2" style="margin-top:12px">
               <label class="fld" for="goal" id="goalW">Monthly income goal ($)<input id="goal" type="number" min="0" step="50"></label>
@@ -3544,7 +3554,7 @@ function renderMoney(){
   const mx=Math.max(20,...weeks.map(([,h])=>trk.reduce((n,l)=>n+(h[l.id]||0),0)));
   $('#wLeg').innerHTML=trk.map(l=>`<span><i style="background:${esc(l.color)}"></i>${esc(l.name)}</span>`).join('');
   $('#wBars').innerHTML=weeks.map(([a,h],i)=>{const tot=trk.reduce((n,l)=>n+(h[l.id]||0),0),pay=paid.reduce((n,l)=>n+(h[l.id]||0)*l.rate,0);return `<div class="bar ${i===4?'cur':''}"><span class="lbl">${i===4?'This week':MON[a.getMonth()].slice(0,3)+' '+a.getDate()}</span><div class="meter" style="background:var(--line2)">${trk.map(l=>`<i style="width:${(h[l.id]||0)/mx*100}%;background:${esc(l.color)}" title="${esc(l.name)} ${fH(h[l.id]||0)}"></i>`).join('')}</div><span class="v">${fH(tot)}${pay?'<br><small style="color:var(--soft);font-weight:600">'+money(pay)+'</small>':''}</span></div>`}).join('');
-  $('#mTable').innerHTML=trk.map(l=>`<tr><td><span style="display:flex;align-items:center;gap:8px"><i style="flex:none;width:10px;height:10px;border-radius:3px;background:${esc(l.color)}"></i>${esc(l.name)}</span></td><td class="n">${fH(hw[l.id]||0)}</td><td class="n">${fH(hm[l.id]||0)}</td><td class="n">${l.rate?'$'+l.rate.toFixed(2):'–'}</td><td class="n">${l.rate?money((hm[l.id]||0)*l.rate):'–'}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td class="n"><b>${fH(trk.reduce((n,l)=>n+(hw[l.id]||0),0))}</b></td><td class="n"><b>${fH(trk.reduce((n,l)=>n+(hm[l.id]||0),0))}</b></td><td></td><td class="n"><b>${money(gross)}</b></td></tr>`;
+  $('#mTable').innerHTML=trk.map(l=>`<tr><td><span style="display:flex;align-items:center;gap:8px"><i style="flex:none;width:10px;height:10px;border-radius:3px;background:${esc(l.color)}"></i><span>${esc(l.name)}${l.rate?`<span class="lrate">$${l.rate.toFixed(2)}/hr</span>`:''}</span></span></td><td class="n">${fH(hw[l.id]||0)}</td><td class="n">${fH(hm[l.id]||0)}</td><td class="n rt">${l.rate?'$'+l.rate.toFixed(2):'–'}</td><td class="n">${l.rate?money((hm[l.id]||0)*l.rate):'–'}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td class="n"><b>${fH(trk.reduce((n,l)=>n+(hw[l.id]||0),0))}</b></td><td class="n"><b>${fH(trk.reduce((n,l)=>n+(hm[l.id]||0),0))}</b></td><td class="rt"></td><td class="n"><b>${money(gross)}</b></td></tr>`;
   $('#goal').value=st.goal;$('#tax').value=st.tax;renderSubs();
 }
 $('#goalOn').onchange=e=>{S.settings.goalOn=e.target.checked;save();renderMoney()};
@@ -4265,7 +4275,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.28c';
+const APP_V='2026.12.28d';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

@@ -38,7 +38,7 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     /// Tells the page (window.maxiPencil in index.html), following what the person chose in Settings > Apple Pencil.
-    fileprivate func pencil(_ action: UIPencilPreferredAction) {
+    @MainActor fileprivate func pencil(_ action: UIPencilPreferredAction) {
         guard action != .ignore else { return }
         let what = action == .switchPrevious ? "previous" : "eraser"
         bridge?.webView?.evaluateJavaScript("window.maxiPencil&&window.maxiPencil('\(what)')", completionHandler: nil)

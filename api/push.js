@@ -29,12 +29,13 @@ function bearer() {
   return (pass = head + '.' + sig.toString('base64url'));
 }
 
-function sendOne(client, token, payload, auth) {
+function sendOne(client, token, payload, auth, same) {
   return new Promise((done) => {
     const q = client.request({
       ':method': 'POST', ':path': '/3/device/' + token, authorization: 'bearer ' + auth,
       'apns-topic': APP_ID, 'apns-push-type': 'alert', 'apns-priority': '10',
       'apns-expiration': String(Math.floor(Date.now() / 1000) + 86400), 'content-type': 'application/json',
+      ...(same ? { 'apns-collapse-id': same } : {}), // replaces the earlier one on the phone instead of stacking up
     });
     let status = 0, text = '';
     q.setEncoding('utf8');
@@ -64,12 +65,12 @@ module.exports = async (req, res) => {
 
   const data = job.data || {};
   const payload = JSON.stringify({
-    aps: { alert: { title: job.title || 'Maxi', body: job.body || '' }, sound: 'default', 'thread-id': 'circles-' + (data.id || 'friends') },
+    aps: { alert: { title: job.title || 'Maxi', body: job.body || '' }, ...(data.q ? {} : { sound: 'default' }), 'thread-id': 'circles-' + (data.id || 'friends') },
     go: data.go, id: data.id,
   });
   const client = http2.connect(HOST);
   client.on('error', () => {});
-  const out = await Promise.all(job.tokens.map((t) => sendOne(client, t, payload, auth)));
+  const out = await Promise.all(job.tokens.map((t) => sendOne(client, t, payload, auth, data.c && String(data.c).slice(0, 64))));
   client.close();
   const gone = out.filter((r) => r.status === 410 || r.reason === 'BadDeviceToken' || r.reason === 'DeviceTokenNotForTopic').map((r) => r.token);
   if (gone.length) { try { await rpc('push_gone', { qid: id, t: gone }); } catch (e) {} }

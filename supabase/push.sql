@@ -60,7 +60,7 @@ declare q uuid;
 begin
   if not public.push_wants(uid,act,c) then return; end if;
   if k is not null and exists(select 1 from public.push_queue where ckey=k and user_id=uid and created_at>now()-interval '1 hour') then return; end if;
-  if (select count(*) from public.push_queue where user_id=uid and created_at>now()-interval '1 hour') >= 60 then return; end if;
+  if (select count(*) from public.push_queue where user_id=uid and coalesce(ckey,'') not like 'sp:%' and created_at>now()-interval '1 hour') >= 60 then return; end if;
   insert into public.push_queue(user_id,actor,cat,ckey,title,body,data) values(uid,act,c,k,left(tt,120),left(bb,240),d) returning id into q;
   perform public.push_post(q);
 end $$;
@@ -165,9 +165,11 @@ begin
   return null;
 exception when others then return null;
 end $$;
--- A change in a shared planner waits 2 minutes for more (10 at most), so a burst of edits is one notification.
+-- A change in a shared planner goes out as soon as it's saved (owner, Dec 28 2026: they used to wait 2 minutes and felt late). Changes by the
+-- same person within 5 minutes of each other share data.c, so on the phone the newest replaces the last ("Maya made 3 changes") instead of
+-- piling up; data.q = no sound, when the last one was under a minute ago.
 create or replace function public.push_t_splans() returns trigger language plpgsql security definer set search_path to '' as $$
-declare act uuid := new.updated_by; c jsonb; m record; q record; k text; v jsonb; cur jsonb;
+declare act uuid := new.updated_by; c jsonb; m record; q record; k text; v jsonb; cur jsonb; n int; o jsonb; nm text; b text; nid uuid;
 begin
   if act is null or new.doc is not distinct from old.doc then return null; end if;
   if not exists(select 1 from public.splan_members sm where sm.splan=new.id and sm.status='joined' and public.push_wants(sm.user_id,act,'planners')) then return null; end if;
@@ -175,12 +177,16 @@ begin
        b as (select e->>'id' i, e - 'by' e from jsonb_array_elements(coalesce(new.doc->'events','[]')) e where e ? 'id'),
        z as (select coalesce(a.i,b.i) i, case when a.i is null then 'add' when b.i is null then 'del' else 'edit' end o, coalesce(b.e,a.e) e
              from a full join b on a.i=b.i where a.e is distinct from b.e limit 200)
-  select jsonb_object_agg(i, jsonb_build_object('o',o,'e',jsonb_build_object('title',left(e->>'title',120),'start',e->'start','end',e->'end','due',e->'due','allday',e->'allday'))) into c from z;
+  select jsonb_object_agg(i, jsonb_build_object('o',z.o,'e',jsonb_build_object('title',left(e->>'title',120),'start',e->'start','end',e->'end','due',e->'due','allday',e->'allday'))) into c from z;
   if (new.doc->'todos') is distinct from (old.doc->'todos') then c := coalesce(c,'{}') || '{"~todo":{"o":"todo"}}'; end if;
   if c is null then return null; end if;
+  nm := public.push_name(act);
   for m in select user_id from public.splan_members where splan=new.id and status='joined' loop
     if not public.push_wants(m.user_id,act,'planners') then continue; end if;
-    select id, chg, created_at into q from public.push_queue where ckey='sp:'||new.id||act and user_id=m.user_id and posted_at is null for update;
+    if (select count(*) from public.push_queue where user_id=m.user_id and ckey like 'sp:%' and created_at>now()-interval '1 hour') >= 60 then continue; end if;
+    select id, chg, data, created_at into q from public.push_queue where ckey='sp:'||new.id||act and user_id=m.user_id and chg is not null
+      and created_at>now()-interval '5 minutes' order by created_at desc limit 1 for update;
+    cur := c;
     if found then
       cur := q.chg;
       for k, v in select * from jsonb_each(c) loop
@@ -188,33 +194,26 @@ begin
         elsif cur->k->>'o'='add' then cur := cur || jsonb_build_object(k, v || '{"o":"add"}');
         else cur := cur || jsonb_build_object(k, v); end if;
       end loop;
-      update public.push_queue set chg=cur, send_after=least(q.created_at+interval '10 minutes', now()+interval '2 minutes') where id=q.id;
-    else
-      insert into public.push_queue(user_id,actor,cat,ckey,data,chg,send_after)
-        values(m.user_id,act,'planners','sp:'||new.id||act,jsonb_build_object('go','planner','id',new.id),c,now()+interval '2 minutes');
+      update public.push_queue set chg=null where id=q.id;
     end if;
+    select count(*) into n from jsonb_object_keys(cur);
+    if n<2 then
+      select value into o from jsonb_each(case when n=0 then c else cur end) limit 1; -- n=0: added, then removed again
+      b := nm || case o->>'o' when 'add' then ' added '||public.push_ev(o->'e') when 'edit' then ' changed '||public.push_ev(o->'e') when 'del' then ' removed '||coalesce(o->'e'->>'title','an event') else ' updated the to-dos' end;
+    else b := nm||' made '||n||' changes'; end if;
+    nid := gen_random_uuid();
+    insert into public.push_queue(id,user_id,actor,cat,ckey,title,body,chg,data)
+      values(nid,m.user_id,act,'planners','sp:'||new.id||act,left(new.name,120),left(b,240),cur,
+        jsonb_build_object('go','planner','id',new.id,'c',coalesce(q.data->>'c',nid::text),'q',coalesce(q.created_at>now()-interval '1 minute',false)));
+    perform public.push_post(nid);
   end loop;
   return null;
 exception when others then return null;
 end $$;
-create or replace function public.push_flush() returns void language plpgsql security definer set search_path to '' as $$
-declare q record; n int; o jsonb; nm text; pn text; b text;
-begin
-  for q in select * from public.push_queue where posted_at is null and send_after<=now() order by send_after limit 200 for update skip locked loop
-    select count(*) into n from jsonb_object_keys(q.chg);
-    select name into pn from public.splans where id=q.data->>'id';
-    if n=0 or pn is null or not public.push_wants(q.user_id,q.actor,'planners')
-      or not exists(select 1 from public.splan_members where splan=q.data->>'id' and user_id=q.user_id and status='joined') then delete from public.push_queue where id=q.id; continue; end if;
-    nm := public.push_name(q.actor);
-    if n=1 then
-      select value into o from jsonb_each(q.chg);
-      b := nm || case o->>'o' when 'add' then ' added '||public.push_ev(o->'e') when 'edit' then ' changed '||public.push_ev(o->'e') when 'del' then ' removed '||coalesce(o->'e'->>'title','an event') else ' updated the to-dos' end;
-    else b := nm||' made '||n||' changes'; end if;
-    update public.push_queue set title=left(pn,120), body=left(b,240), chg=null where id=q.id;
-    perform public.push_post(q.id);
-  end loop;
-  delete from public.push_queue where created_at < now()-interval '2 days';
-end $$;
+-- Tidying only (nothing waits here any more): forgets what changed after 5 minutes and old rows after 2 days.
+create or replace function public.push_flush() returns void language sql security definer set search_path to '' as $$
+  update public.push_queue set chg=null where chg is not null and created_at < now()-interval '5 minutes';
+  delete from public.push_queue where created_at < now()-interval '2 days' $$;
 
 -- Called by api/push.js. The id is random and only the database and that function ever see it; each one can be picked up once.
 create or replace function public.push_claim(qid uuid) returns jsonb language plpgsql security definer set search_path to '' as $$

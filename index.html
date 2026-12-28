@@ -4253,7 +4253,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.26';
+const APP_V='2026.12.28';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4968,12 +4968,14 @@ function spOwn(id){const m=SP[id];return!m||m.owner===dbUser}
 function spOwner(id){const m=SP[id];if(!m)return'';if(m.owner===dbUser)return'Your planner';const o=m.members.find(x=>x.id===m.owner);return o?(o.handle?'@'+o.handle+"'s planner":(o.first_name||'Their')+"'s planner"):''}
 function spWith(id){const m=SP[id];if(!m)return'Shared';const o=m.members.filter(x=>x.id!==dbUser),j=o.filter(x=>x.status==='joined'),nm=x=>x.first_name||(x.handle?'@'+x.handle:'a friend');
   if(!j.length)return o.length?'Shared · waiting for '+nm(o[0])+' to join':'Shared · only you so far';return'Shared with '+(j.length<3?j.map(nm).join(' and '):nm(j[0])+' and '+(j.length-1)+' others')}
-function spSoon(){if(!(S.sets||[]).some(x=>x.sp))return;clearTimeout(spT);spT=setTimeout(()=>SETS().filter(x=>x.sp).forEach(x=>spPush(x.id)),500)}
+function spSoon(){if(!(S.sets||[]).some(x=>x.sp))return;clearTimeout(spT);spT=setTimeout(spNow,500)}
+function spNow(){clearTimeout(spT);spT=null;SETS().filter(x=>x.sp).forEach(x=>spPush(x.id))} // also runs at once when leaving Maxi, so friends hear about a change right away
+const spNet=m=>/fetch|load failed|network|connection/i.test(m||'')&&setTimeout(spSoon,8e3); // no signal: try again soon
 async function spPush(id){if(!sb||!CIR.on)return;if(spBusy[id]){spBusy[id]=2;return}spBusy[id]=1;
   try{for(let i=0;i<4;i++){const b=spBase(id),x=plOf(id);if(!b||!x||!x.sp)return;spStamp(id);const loc=spDoc(id);
       if(sj(loc)===sj(b.doc)&&x.name===b.n&&x.color===b.c)return;
-      let r;try{r=await sb.rpc('splan_save',{sid:id,base:b.rev,n:x.name,c:x.color,d:loc})}catch(e){return}
-      if(r.error){if(/not a member/.test(r.error.message||''))spGone(id);return}
+      let r;try{r=await sb.rpc('splan_save',{sid:id,base:b.rev,n:x.name,c:x.color,d:loc})}catch(e){spNet(e.message);return}
+      if(r.error){if(/not a member/.test(r.error.message||''))spGone(id);else spNet(r.error.message);return}
       const R=r.data||{};if(R.ok){spSetBase(id,R.rev,loc,x.name,x.color);if(SP[id])SP[id].rev=R.rev;return}
       if(uiBusy()){setTimeout(()=>spPull(id),2500);return} // someone else saved first: merge once you're done editing
       spMeta(id,R);spApply(id,m3(b.doc,loc,R.doc,true),R);spSetBase(id,R.rev,R.doc,R.name,R.color);spLocal()}}
@@ -5097,7 +5099,7 @@ let pulling=false;
 async function pullCloud(){if(pulling||!db||!dbUser||document.hidden||stroke||document.querySelector('.scrim.on')||!$('#auth').hidden||document.activeElement?.matches('input,textarea,select'))return;
   pulling=true;try{await syncDown()}finally{pulling=false}}
 document.addEventListener('visibilitychange',pullCloud);window.addEventListener('focus',pullCloud);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&dbUser&&unsynced())flushNow()});window.addEventListener('pagehide',()=>{if(dbUser&&unsynced())flushNow()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&spT)spNow();if(document.hidden&&dbUser&&unsynced())flushNow()});window.addEventListener('pagehide',()=>{if(spT)spNow();if(dbUser&&unsynced())flushNow()});
 setInterval(pullCloud,30000);
 /* ---------- iPhone/iPad app only (NATIVE): reminders, Home Screen widget, share sheet, status bar, haptics ----------
    All of this is skipped on the website. Plugins come from the app shell in app/ (window.Capacitor.Plugins). */

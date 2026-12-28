@@ -1767,7 +1767,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
 <li><b>Anthropic (Claude)</b> reads a screenshot when you use Snap shifts while signed in. The image goes to Claude, the shifts come back, and Maxi doesn't store the image. Under Anthropic's terms for apps like Maxi, it isn't used to train their models.</li>
 <li><b>Resend</b> sends sign-up and password emails, and passes your feedback to us by email.</li>
 <li><b>Apple and Google</b> confirm who you are when you choose “Continue with Apple” or “Continue with Google”. They see that you signed in to Maxi.</li>
-<li><b>Apple (notifications):</b> if you turn on Circles notifications in the iPhone or iPad app, Maxi keeps an address for that device and which kinds you picked, and sends each notification (like “Maya sent you an event” and its title and time) through Apple. The text is erased from our server once it's handed to be sent (within two days at the latest), and the address is removed when you turn notifications off, sign out or delete your account.</li>
+<li><b>Apple (notifications):</b> if you turn on Circles notifications in the iPhone or iPad app, Maxi keeps an address for that device, its time zone (so times read right) and which kinds you picked, and sends each notification (like “Maya sent you an event” and its title and time) through Apple. The text is erased from our server once it's handed to be sent (within two days at the latest), and the address is removed when you turn notifications off, sign out or delete your account.</li>
 <li><b>Calendars you link:</b> if you add a Canvas, Google Calendar, Apple Calendar or other calendar link, Maxi's server fetches that calendar for you. The link is saved in your planner, not on the server.</li>
 <li><b>jsDelivr and Google Fonts</b> deliver code and fonts to your browser. They see your IP address, like any website you load.</li>
 </ul>
@@ -2189,6 +2189,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
     <label class="fld" for="eEnd">End <span class="enxt" id="eNext" hidden>next day</span><input id="eEnd" type="time"></label>
     <label class="fld" for="eLast" id="eLastW" hidden>Last day<input id="eLast" type="date"></label>
   </div>
+  <p class="note" id="eTz" style="margin:-4px 0 0" hidden></p>
   <div class="enl" id="eNewLab" hidden><button type="button" class="dotc" id="eNlCol" aria-label="Change color" title="Tap to change color"></button><input class="in" id="eNlName" placeholder="New label name" aria-label="New label name" maxlength="40"><button type="button" class="btn pri" id="eNlAdd">Add</button><button type="button" class="btn" id="eNlX" aria-label="Cancel new label">✕</button></div>
   <div style="display:flex;gap:18px;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="eAll">All day</label><label class="chk"><input type="checkbox" id="eDue">Due date (no duration)</label><label class="chk" id="eCdW" hidden><input type="checkbox" id="eCd1">Show on my countdown widget</label></div>
   <div class="grid2"><label class="fld" for="eRep">Repeat<select id="eRep"><option value="">No repeat</option><option value="day">Every day</option><option value="weekday">Every weekday (Mon–Fri)</option><option value="week">Every week</option><option value="2week">Every 2 weeks</option><option value="month">Every month</option><option value="year">Every year</option><option value="custom">Custom…</option></select></label>
@@ -2353,7 +2354,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
 <div class="mrow"><button type="button" class="btn cdanger" id="gpLeave" hidden>Leave group</button><span style="flex:1"></span><button type="button" class="btn" id="gpNo">Cancel</button><button class="btn pri" id="gpGo">Create group</button></div></form></div>
 <div class="scrim" id="jnScrim"><div class="modal" role="dialog" aria-labelledby="jnH" style="width:min(400px,100%)"><p class="srfrom" id="jnFrom"></p><h2 id="jnH"></h2><p class="sub" id="jnSub"></p><p class="status" id="jnMsg"></p><div class="mrow"><span style="flex:1"></span><button type="button" class="btn" id="jnNo">Not now</button><button type="button" class="btn pri" id="jnGo">Join planner</button></div></div></div>
 <div id="imgView" hidden role="dialog" aria-label="Picture"><button type="button" class="ivx" aria-label="Close picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt=""></div>
-<div class="scrim" id="srScrim"><form class="modal srm" id="srForm" role="dialog" aria-labelledby="srH" style="width:min(480px,100%)"><p class="srfrom" id="srFrom"></p><h2 id="srH"></h2><p class="sub" id="srSub"></p><button type="button" class="srimg" id="srImg" hidden aria-label="See the picture bigger"><img alt=""><span class="zh" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><div class="srlist" id="srList"></div>
+<div class="scrim" id="srScrim"><form class="modal srm" id="srForm" role="dialog" aria-labelledby="srH" style="width:min(480px,100%)"><p class="srfrom" id="srFrom"></p><h2 id="srH"></h2><p class="sub" id="srSub"></p><button type="button" class="srimg" id="srImg" hidden aria-label="See the picture bigger"><img alt=""><span class="zh" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="note" id="srTz" hidden></p><div class="srlist" id="srList"></div>
 <label class="fld">Add to<select id="srTo"></select></label>
 <label class="fld" id="srNmW" hidden>Name of the new planner<input id="srNm" maxlength="40"></label>
 <div class="fld" id="srLabW"><span>Keep their labels</span><small class="plhint">None are picked to start, so their events come in gray. Pick a label to bring its name and color with it.</small><div class="pllabs" id="srLabs"></div></div>
@@ -2420,6 +2421,40 @@ const tk=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const pd=s=>{const[a,b]=String(s).split('T');const[y,m,d]=a.split('-').map(Number);const[h,mi]=(b||'0:0').split(':').map(Number);return new Date(y,m-1,d,h||0,mi||0)};
 const iso=d=>dk(d)+'T'+tk(d);
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+/* Time zones (Dec 28 2026, owner: shared planners ignored them). An event may carry tz (like "America/Chicago"): its start, end, repeat rule and
+   the day keys in repeat.skip, xo and tdone are then that zone's clock and calendar, and everyone sees it at the same real moment on their own clock.
+   No tz = just the time as written (your own planner, all-day events, older data). Events in shared planners get one from the person who added them
+   (spStamp), and so does anything sent to a friend (evPay). Always read times with evS(e) / evE(e), and day keys with okey(e, start). To change an
+   event, call evLocal() first: it turns the event into this device's clock and hands back a function that turns it back into its own zone. */
+const zF=new Map();function zFmt(z){if(zF.has(z))return zF.get(z);let f=null;try{f=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'})}catch(e){}zF.set(z,f);return f}
+const okTz=z=>typeof z==='string'&&z.length<60&&/^[A-Za-z][\w+\/-]*$/.test(z)&&!!zFmt(z);
+let meZ='',meT=0;function ME(){if(Date.now()-meT>3e4){meT=Date.now();try{meZ=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!okTz(meZ))meZ=''}return meZ}
+const evTz=e=>e.tz&&!e.allday&&e.tz!==ME()&&okTz(e.tz)?e.tz:''; // only when it isn't this device's own zone
+const fUTC=s=>{const[a,b]=String(s).split('T'),[y,m,d]=a.split('-').map(Number),[h,mi]=(b||'0:0').split(':').map(Number);return Date.UTC(y,m-1,d,h||0,mi||0)},uISO=u=>new Date(u).toISOString().slice(0,16); // a clock time as plain numbers, no zone
+function zOff(ms,z){const p={};for(const x of zFmt(z).formatToParts(ms))p[x.type]=+x.value;return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-Math.floor(ms/1e3)*1e3}
+function zTo(s,z){const u=fUTC(s);let t=u-zOff(u,z);t=u-zOff(t,z);return new Date(t)} // clock time in zone z -> the real moment
+const zAt=(d,z)=>uISO(+d+zOff(+d,z)); // a real moment -> clock time in zone z
+const evS=e=>{const z=evTz(e);return z?zTo(e.start,z):pd(e.start)},evE=e=>{const z=evTz(e);return z?zTo(e.end||e.start,z):pd(e.end||e.start)};
+const okey=(e,s)=>{const z=evTz(e);return z?zAt(s,z).slice(0,10):dk(s)}; // the day an occurrence belongs to, the same for everyone
+// starts of an event around [a,b): one, or each time it repeats
+function evRuns(e,a,b,dur){const z=evTz(e);if(!e.repeat)return[evS(e)];const sk=e.repeat.skip,w=z?27*36e5:0;
+  const l=reps(e.repeat,pd(e.start),new Date(a-dur-36e5-w),new Date(+b+w)).filter(s=>!sk||!sk.includes(dk(s)));return z?l.map(s=>zTo(iso(s),z)):l}
+// Moves an event's clock by ms: its times, and any days that shift with them (11 PM in Los Angeles is the next day in New York)
+function evShift(e,ms){if(!ms)return e;const u=fUTC(e.start),n=u+ms,dd=Math.floor(n/864e5)-Math.floor(u/864e5),k=x=>uISO(fUTC(x)+dd*864e5).slice(0,10);
+  if(e.end)e.end=uISO(fUTC(e.end)+ms);e.start=uISO(n);if(!dd)return e;
+  const r=e.repeat;if(r){if(r.until)r.until=k(r.until);if(r.skip)r.skip=r.skip.map(k);if(r.every==='weekday'){r.every='custom';r.n=1;r.unit='w';r.days=[1,2,3,4,5]}
+    if(r.days){r.days=r.days.map(d=>((d+dd)%7+7)%7).sort();if(r.every==='custom'&&r.unit==='w'&&(r.n||1)===1&&r.days.join()==='1,2,3,4,5'){r.every='weekday';delete r.n;delete r.unit;delete r.days}}}
+  if(e.xo)e.xo=e.xo.map(k);if(e.tdone)e.tdone=Object.fromEntries(Object.entries(e.tdone).map(([d,v])=>[k(d),v]));return e}
+// how far this device's clock is ahead of the event's own, at the occurrence starting at os
+const evGap=(e,os)=>{const z=evTz(e);return z?fUTC(iso(os))-fUTC(zAt(os,z)):0};
+const evHere=(e,os)=>evShift(JSON.parse(JSON.stringify(e)),evGap(e,os||evS(e))); // a copy on this device's clock, to show in a form
+function evLocal(ev,os,ns){const h=evTz(ev),g=evGap(ev,os||evS(ev)),g2=h&&ns?fUTC(iso(ns))-fUTC(zAt(ns,h)):g,had=new Set(S.events.map(e=>e.id)),sh=!!(plOf(ev.pl)||{}).sp;evShift(ev,g);
+  const sig=e=>[e.start,e.end,!!e.allday].join(),was=sig(ev); // ns: where the occurrence ends up, in case that's on the other side of a clock change
+  return()=>{for(const e of[ev,...S.events.filter(e=>!had.has(e.id))]){const same=e===ev&&sig(e)===was;if(e.allday)delete e.tz;else if(h){if(same)evShift(e,-g);else if(e.repeat)evShift(e,-g2);else{e.start=zAt(pd(e.start),h);e.end=zAt(pd(e.end||e.start),h)}}
+    else if(!e.tz&&sh&&!same&&ME())e.tz=ME()}}}
+// "Eastern Time"
+function tzName(z,d){for(const n of['longGeneric','long'])try{const p=new Intl.DateTimeFormat('en-US',{timeZone:z,timeZoneName:n}).formatToParts(d||new Date()).find(x=>x.type==='timeZoneName');if(p&&!/GMT/.test(p.value))return p.value}catch(e){}return z.split('/').pop().replace(/_/g,' ')+' time'}
+const tzFar=(z,d)=>okTz(z)&&!!ME()&&zOff(+d,z)!==zOff(+d,ME()); // that clock reads differently from this one at d
 const sod=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const isoMon=d=>{const x=sod(d);return addD(x,-((x.getDay()+6)%7))};
 const wkStart=()=>{try{return S&&S.settings&&S.settings.weekStart===1?1:0}catch(e){return 0}}; // 0 Sunday (default), 1 Monday
@@ -2664,20 +2699,19 @@ function occ(a,b,all){ // occurrences overlapping [a,b)
   for(const e of S.events){
     if(!all&&S.hidden.includes(e.label))continue;
     if((e.pl||'')!==pv)continue;
-    const s0=pd(e.start),e0=pd(e.end||e.start),dur=e0-s0;
+    const dur=evE(e)-evS(e);
     const push=s=>{const en=new Date(+s+dur);if(occIn(e,s,en,a,b)&&!holFold(e,s))out.push({ev:e,s,e:en,c:lab(e.label).color})};
-    if(e.repeat){const sk=e.repeat.skip;for(const s of reps(e.repeat,s0,new Date(a-dur-36e5),b))if(!sk||!sk.includes(dk(s)))push(s)}
-    else push(s0);
+    for(const s of evRuns(e,a,b,dur))push(s);
   }
   return out.sort((x,y)=>x.s-y.s);
 }
 const timed=o=>!o.ev.due;
 // Crossed-off due items: ev.xo lists the occurrence dates crossed out (kept, not deleted)
-const isX=o=>!!(o.ev.xo&&o.ev.xo.includes(dk(o.s)));
+const isX=o=>!!(o.ev.xo&&o.ev.xo.includes(okey(o.ev,o.s)));
 const XI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   BACK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
 function dueList(a,b){const all=occ(a,b).filter(o=>o.ev.due&&!adv(o.ev));return[...all.filter(o=>!isX(o)).slice(0,5),...all.filter(isX).slice(0,5)]}
-const dxBtn=o=>{const x=isX(o);return `<button class="dx" data-dx="${o.ev.id}|${dk(o.s)}" aria-label="${x?'Bring back':'Cross off'} ${esc(o.ev.title)}" title="${x?'Bring back':'Cross off'}">${x?BACK:XI}</button>`};
+const dxBtn=o=>{const x=isX(o);return `<button class="dx" data-dx="${o.ev.id}|${okey(o.ev,o.s)}" aria-label="${x?'Bring back':'Cross off'} ${esc(o.ev.title)}" title="${x?'Bring back':'Cross off'}">${x?BACK:XI}</button>`};
 function togX(ref){const[id,d]=ref.split('|'),ev=S.events.find(e=>e.id===id);if(!ev)return;const was=(ev.xo||[]).includes(d);
   const set=on=>{const l=(ev.xo||[]).filter(x=>x!==d);if(on)l.push(d);if(l.length)ev.xo=l;else delete ev.xo;save();render()};
   set(!was);toast(was?'Brought back':'Crossed off',()=>set(was))}
@@ -3147,7 +3181,7 @@ $('#pages').addEventListener('pointerdown',e=>{
   if(writing||PH||D||e.button>0)return;
   const el=e.target.closest('.ev,.chip[data-ev]');if(!el||el.closest('.dhol'))return;
   const ev=S.events.find(x=>x.id===el.dataset.ev);if(!ev||!el.dataset.os)return;
-  const os=pd(el.dataset.os),dur=pd(ev.end||ev.start)-pd(ev.start),grip=!!e.target.closest('.grip');
+  const os=pd(el.dataset.os),dur=evE(ev)-evS(ev),grip=!!e.target.closest('.grip');
   D={el,ev,os,oe:new Date(+os+dur),dur,id:e.pointerId,x0:e.clientX,y0:e.clientY,chip:el.classList.contains('chip'),kind:grip?'size':'move',on:false};
   if(!D.chip){const c=el.closest('#tl,.wcol');D.grab=minAt(c,e.clientY)-(os.getHours()*60+os.getMinutes())+(sod(os)<colDay(c)?(colDay(c)-sod(os))/6e4:0)}
   else if(evSp(ev)){const t=dropAt(e.clientX,e.clientY);D.off=t?Math.round((pd(t)-sod(os))/864e5):0} // a bar grabbed on its 3rd day stays 3 days in
@@ -3188,13 +3222,14 @@ function dApply(ev,os,ns,ne){
   const before=JSON.stringify(S.events),undo=()=>{S.events=JSON.parse(before);save();render()};
   const sp=evSp(ev),fix=x=>{if(ev.allday&&ev.due)x.end=iso(addD(pd(x.start),sp));return x}; // all-day ones keep their number of days
   const what=+ns!==+os?'Moved to '+(ev.allday?rpDay(ns):tipTxt(ns,ev.due?null:ne)):'Now ends '+tipTxt(ne);
-  const all=()=>{const s0=new Date(+pd(ev.start)+(ns-os));ev.start=iso(s0);ev.end=iso(new Date(+s0+(ne-ns)));fix(ev);
-    const dd=Math.round((sod(ns)-sod(os))/864e5);if(ev.repeat){if(ev.repeat.dom)ev.repeat.dom=ns.getDate();if(ev.repeat.days&&dd%7)ev.repeat.days=ev.repeat.days.map(d=>((d+dd)%7+7)%7).sort();ev.repeat.skip=skipBy(ev.repeat.skip,dd)}};
+  let bk;
+  const all=()=>{bk=evLocal(ev,os,ns);const s0=new Date(+pd(ev.start)+(ns-os));ev.start=iso(s0);ev.end=iso(new Date(+s0+(ne-ns)));fix(ev);
+    const dd=Math.round((sod(ns)-sod(os))/864e5);if(ev.repeat){if(ev.repeat.dom)ev.repeat.dom=ns.getDate();if(ev.repeat.days&&dd%7)ev.repeat.days=ev.repeat.days.map(d=>((d+dd)%7+7)%7).sort();ev.repeat.skip=skipBy(ev.repeat.skip,dd)}bk()};
   trk('drag',{what:String(what).split(' ')[0].toLowerCase().replace(/[^a-z]/g,''),rep:ev.repeat?1:0});
   if(!ev.repeat){all();save();render();toast(what,undo);return}
   render();
   askSeries('Change a repeating event',`“${ev.title}” repeats (${(REP[ev.repeat.every||'week']||'custom').toLowerCase()}). Change just ${rpDay(os)}, or every one?`,ev,os,{
-    one:()=>{ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];const{id,repeat,uid:_u,sm,...rest}=ev;const id2=uid(),rv=(S.settings.evRem||{})[ev.id];S.events.push(fix({...rest,id:id2,start:iso(ns),end:iso(ev.due?ns:ne)}));if(rv!=null)remPut(id2,rv);save();render();toast(what,undo)},
+    one:()=>{bk=evLocal(ev,os,ns);ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];const{id,repeat,uid:_u,sm,...rest}=ev;const id2=uid(),rv=(S.settings.evRem||{})[ev.id];S.events.push(fix({...rest,id:id2,start:iso(ns),end:iso(ev.due?ns:ne)}));if(rv!=null)remPut(id2,rv);bk();save();render();toast(what,undo)},
     all:()=>{all();save();render();toast(what+' (all of them)',undo)},no:render});
 }
 function dayRec(){const k=dk(cur),D=DAYS();if(!D[k])D[k]={todo:[]};return D[k]}
@@ -3247,6 +3282,10 @@ function labOpts(sel){return LABS().map(l=>`<option value="${l.id}" ${l.id===sel
 function newAt(day){const d=new Date(day);d.setHours(Math.min(new Date().getHours()+1,23),0,0,0);return d}
 // os: the day tapped of a repeating event (its start). The form then shows that day, and Save and Delete ask "just this one?" (askSeries).
 let edOs=null,evWas='';
+// The form is always on this device's clock. A line under the times says what the event's own clock reads when that's different.
+function eTzSet(e,s,en){const p=$('#eTz'),far=e&&e.tz&&!e.allday&&tzFar(e.tz,s),sh=(plOf(e?e.pl:PLV())||{}).sp;p.hidden=!far&&!sh;
+  if(far){const f=d=>fT(pd(zAt(d,e.tz)));p.textContent=`Shown in your time. It's ${DOW[pd(zAt(s,e.tz)).getDay()]} ${f(s)}${!e.due&&en>s?'–'+f(en):''} in ${tzName(e.tz,s)}, where it was added.`}
+  else p.textContent='Everyone in this planner sees it in their own time zone.'}
 const evVals=()=>JSON.stringify([...$$('#evForm input,#evForm select,#evForm textarea')].map(x=>x.type==='checkbox'?x.checked:x.value).concat([cDays,eTk.map(t=>t.t)]));
 // Remind me (owner, Dec 28 2026): this event's own reminder, on top of Settings > Notifications. Shown in the app, and on the website once the app has been set up.
 const EREM=[[0,'When it starts'],[5,'5 minutes before'],[10,'10 minutes before'],[15,'15 minutes before'],[30,'30 minutes before'],[60,'1 hour before'],[120,'2 hours before'],[1440,'1 day before']];
@@ -3263,10 +3302,10 @@ const eRemAll=()=>{$('#eRemW').hidden=eRemNo||$('#eAll').checked};$('#eAll').add
 $('#eRem').onchange=()=>{$('#eRemC').hidden=$('#eRem').value!=='c'};$('#eDue').addEventListener('change',()=>eRemOpts($('#eRem').value));
 function openEv(id,at,os){
   const e=id?S.events.find(x=>x.id===id):null;if(e&&e.sub&&subOf(e.sub)){openSub(e.sub);return}editing=e;edOs=e&&e.repeat&&os?pd(os):null;
-  const s=edOs||(e?pd(e.start):at||newAt(cur)),en=e?new Date(+s+(pd(e.end||e.start)-pd(e.start))):new Date(+s+36e5);
+  const s=edOs||(e?evS(e):at||newAt(cur)),en=e?new Date(+s+(evE(e)-evS(e))):new Date(+s+36e5);
   $('#evH').textContent=e?'Edit event':'New event';$('#eTitle').value=e?.title||'';evLabOpts(e?.label||(LABS()[0]||{}).id||'');
   $('#eDate').value=dk(s);const ad=!!e&&adv(e);$('#eAll').checked=ad;eD0=dk(s);$('#eLast').value=dk(addD(s,e?evSp(e):0));$('#eStart').value=ad?'09:00':tk(s);$('#eEnd').value=ad?'10:00':tk(en);eS0=$('#eStart').value;$('#eDue').checked=!!e?.due&&!ad;eNextChk();$('#eCdW').hidden=!NATIVE;$('#eCd1').checked=!!e&&(S.settings.wid||{}).cd===e.id;
-  const r=e?.repeat;$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
+  const r=e&&evHere(e,s).repeat;eTzSet(e,s,en);$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
   $('#eUntil').value=r?.until||'';$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
   $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eCopy').hidden=!e||!PLN.on||!SETS().length;$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();eRemSet(e);$('#evScrim').classList.add('on');evWas=evVals();
   // Only a new event starts in the title box; opening one you already have never brings up the keyboard (owner, Dec 28 2026).
@@ -3311,28 +3350,29 @@ $('#eRep').onchange=()=>{if($('#eRep').value==='custom'&&!cDays.length)cDays=[pd
 $('#eCd').onclick=e=>{const b=e.target.closest('[data-cd]');if(!b)return;const i=+b.dataset.cd;cDays=cDays.includes(i)?cDays.filter(x=>x!==i):[...cDays,i];syncEvForm()};
 function repOf(s){const v=$('#eRep').value;if(!v)return undefined;const r={};if($('#eUntil').value)r.until=$('#eUntil').value;if(v!=='week')r.every=v;
   if(v==='custom'){r.n=Math.max(1,Math.min(99,parseInt($('#eCn').value)||1));r.unit=$('#eCu').value;if(r.unit==='w')r.days=cDays.length?[...cDays].sort():[s.getDay()]}
-  if(editing?.repeat?.skip&&iso(edOs||pd(editing.start))===iso(s))r.skip=editing.repeat.skip;return r}
+  return r}
 $('#eCancel').onclick=()=>$('#evScrim').classList.remove('on');
 // "Just this one", "This one and later" or "All of them": fn gets one, after or all
 function askSeries(h,t,ev,os,fn){$('#rpH').textContent=h;$('#rpTxt').textContent=t;const c=()=>$('#rpScrim').classList.remove('on');
-  $('#rpAft').hidden=!fn.after||dk(os)<=dk(pd(ev.start));$('#rpOne').onclick=()=>{c();fn.one()};$('#rpAft').onclick=()=>{c();fn.after()};$('#rpAll').onclick=()=>{c();fn.all()};$('#rpNo').onclick=()=>{c();fn.no&&fn.no()};$('#rpScrim').classList.add('on')}
+  $('#rpAft').hidden=!fn.after||okey(ev,os)<=ev.start.slice(0,10);$('#rpOne').onclick=()=>{c();fn.one()};$('#rpAft').onclick=()=>{c();fn.after()};$('#rpAll').onclick=()=>{c();fn.all()};$('#rpNo').onclick=()=>{c();fn.no&&fn.no()};$('#rpScrim').classList.add('on')}
 const rpDay=d=>`${DOW[d.getDay()]} ${MON[d.getMonth()].slice(0,3)} ${d.getDate()}`;
 // days removed from a series move along when the whole series moves to other days
 const skipBy=(l,dd)=>l&&l.length?dd?l.map(k=>dk(addD(pd(k),dd))):l:undefined;
 // Save on a repeating event opened from one of its days
 function saveSeries(ev,os,o,s){const before=JSON.stringify(S.events),undo=()=>{S.events=JSON.parse(before);save();render()};
-  const dd=Math.round((sod(s)-sod(os))/864e5),len=pd(o.end)-s,done=t=>{$('#evScrim').classList.remove('on');save();render();toast(t,undo)},R=r=>JSON.stringify(r&&[r.every||'week',r.n||0,r.unit||0,r.days||0,r.until||0]);
+  const dd=Math.round((sod(s)-sod(os))/864e5),len=pd(o.end)-s,done=t=>{bk();$('#evScrim').classList.remove('on');save();render();toast(t,undo)},R=r=>JSON.stringify(r&&[r.every||'week',r.n||0,r.unit||0,r.days||0,r.until||0]);
   calMine(ev,o);
-  const all=()=>{const n=addD(pd(ev.start),dd);n.setHours(s.getHours(),s.getMinutes(),0,0);const r=o.repeat;
+  let bk;const go=()=>{bk=evLocal(ev,os,s)};
+  const all=()=>{go();const n=addD(pd(ev.start),dd);n.setHours(s.getHours(),s.getMinutes(),0,0);const r=o.repeat;
     if(r){r.skip=skipBy(ev.repeat.skip,dd);if(ev.repeat.dom)r.dom=dd?s.getDate():ev.repeat.dom;if(dd%7&&r.days&&JSON.stringify(r.days)===JSON.stringify(ev.repeat.days))r.days=r.days.map(d=>((d+dd)%7+7)%7).sort();Object.assign(ev,o,{start:iso(n),end:iso(new Date(+n+len))})}
     else if(dk(os)>dk(pd(ev.start))){const{id,repeat,uid:_u,sm,...x}=ev;const id2=uid();S.events.push({...x,...o,repeat:undefined,id:id2});remPut(id2,eRemVal());ev.repeat.until=dk(addD(os,-1));calCut(ev)} // the ones before this stay
     else Object.assign(ev,o);
     if(r)remPut(ev.id,eRemVal());delete ev.sm;done(r?'Every one updated':'Stopped repeating')};
-  if(R(o.repeat)!==R(ev.repeat)){all();return} // the repeat itself was changed, so it's about the whole series
+  if(R(o.repeat)!==R(evHere(ev,os).repeat)){all();return} // the repeat itself was changed, so it's about the whole series
   const rest=()=>{const{id,repeat,uid:_u,sm,...x}=ev,id2=uid(),v=eRemVal();if(v!=null)setTimeout(()=>{remPut(id2,v);save()});return{...x,...o,id:id2}}; // the new part keeps the reminder picked in the form
   askSeries('Change a repeating event',`“${ev.title}” repeats. Change just ${rpDay(os)}, or more of them?`,ev,os,{all,
-    one:()=>{const c=rest();delete c.repeat;ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];S.events.push(c);done('Just this one updated')},
-    after:()=>{const c=rest();c.repeat={...ev.repeat,skip:skipBy((ev.repeat.skip||[]).filter(k=>k>=dk(os)),dd)};if(dd%7&&c.repeat.days)c.repeat.days=c.repeat.days.map(d=>((d+dd)%7+7)%7).sort();
+    one:()=>{go();const c=rest();delete c.repeat;ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];S.events.push(c);done('Just this one updated')},
+    after:()=>{go();const c=rest();c.repeat={...ev.repeat,skip:skipBy((ev.repeat.skip||[]).filter(k=>k>=dk(os)),dd)};if(dd%7&&c.repeat.days)c.repeat.days=c.repeat.days.map(d=>((d+dd)%7+7)%7).sort();
       ev.repeat.until=dk(addD(os,-1));calCut(ev);S.events.push(c);done('This one and later ones updated')}})}
 $('#evForm').onsubmit=e=>{e.preventDefault();const ad=$('#eAll').checked;if(ad)eLastFix();
   if($('#eLabel').value==='__newlab'){if($('#eNlName').value.trim())nlCreate();else{$('#eLabel').value=evLabPrev||(LABS()[0]||{}).id||''}}
@@ -3344,7 +3384,7 @@ $('#evForm').onsubmit=e=>{e.preventDefault();const ad=$('#eAll').checked;if(ad)e
   trk(editing?'event_edit':'event_add',{due:o.due&&!ad?1:0,ad:ad?1:0,days:ad?evSp(o)+1:0,tasks:o.tasks?o.tasks.length:0,rep:o.repeat?(o.repeat.every||'week'):'',notes:o.notes?1:0,loc:o.loc?1:0,src:editing&&editing.src||''});
   if(NATIVE&&ser){const on=$('#eCd1').checked;if(on!==(widPick().cd===editing.id))widSet('cd',on?editing.id:'')}
   if(ser){saveSeries(editing,edOs,o,s);return}
-  if(editing){calMine(editing,o);Object.assign(editing,o);delete editing.sm}else S.events.push({id:uid(),...o,...(PLV()?{pl:PLV()}:{})});
+  if(editing){calMine(editing,o);const bk=evLocal(editing);if(editing.repeat?.skip&&o.repeat&&o.start===editing.start)o.repeat.skip=editing.repeat.skip;Object.assign(editing,o);delete editing.sm;bk()}else S.events.push({id:uid(),...o,...(PLV()?{pl:PLV()}:{})});
   if(!$('#eRemW').hidden)remPut((editing||S.events[S.events.length-1]).id,eRemVal());
   if(NATIVE){const id=(editing||S.events[S.events.length-1]).id,on=$('#eCd1').checked;if(on!==(widPick().cd===id))widSet('cd',on?id:'')}
   $('#evScrim').classList.remove('on');save();render();toast(editing?'Event updated':'Event added');
@@ -3352,8 +3392,8 @@ $('#evForm').onsubmit=e=>{e.preventDefault();const ad=$('#eAll').checked;if(ad)e
 $('#eDel').onclick=()=>{const e=editing;if(!e)return;
   if(e.repeat&&edOs){let back=()=>{};const os=edOs,before=JSON.stringify(S.events),go=(t,f)=>()=>{trk('event_delete',{src:e.src||'',rep:1});f();$('#evScrim').classList.remove('on');save();render();toast(t,()=>{S.events=JSON.parse(before);back();save();render()})};
     askSeries('Delete a repeating event',`“${e.title}” repeats. Delete just ${rpDay(os)}, or more of them?`,e,os,{
-      one:go('Deleted '+rpDay(os),()=>{e.repeat.skip=[...(e.repeat.skip||[]),dk(os)]}),
-      after:go('Deleted this one and later ones',()=>{e.repeat.until=dk(addD(os,-1));calCut(e)}),
+      one:go('Deleted '+rpDay(os),()=>{e.repeat.skip=[...(e.repeat.skip||[]),okey(e,os)]}),
+      after:go('Deleted this one and later ones',()=>{e.repeat.until=dk(addD(pd(okey(e,os)),-1));calCut(e)}),
       all:go('Deleted all of “'+e.title+'”',()=>{back=calGone([e]);S.events=S.events.filter(x=>x!==e)})});return}
   trk('event_delete',{src:e.src||''});const i=S.events.indexOf(e),back=calGone([e]);S.events.splice(i,1);$('#evScrim').classList.remove('on');save();render();toast('Deleted “'+e.title+'”',()=>{back();S.events.splice(i,0,e);save();render()})};
 $('#newEv').onclick=()=>openEv(null);
@@ -3419,7 +3459,7 @@ function goalMins(g){const now=new Date();let done=0,plan=0;for(const e of goalS
 // Minutes a finished Pomodoro adds: none if it's on the calendar already (c), and not the part done during a planned session. Older entries don't know when they ended (t).
 let pmC=new Map(),pmK='',pmS=[];
 function pomoMin(x,proj){if(x.c)return 0;if(!x.t)return proj?x.min:0;
-  const key=S.saved+'|'+S.events.length;if(key!==pmK){pmK=key;pmC.clear();const sl=S.labels.filter(l=>l.id==='focus'||/study|focus/i.test(l.name)).map(l=>l.id);pmS=S.events.filter(e=>!e.repeat&&!e.due&&(e.goal||e.proj||sl.includes(e.label))).map(e=>[+pd(e.start),+pd(e.end)])}
+  const key=S.saved+'|'+S.events.length;if(key!==pmK){pmK=key;pmC.clear();const sl=S.labels.filter(l=>l.id==='focus'||/study|focus/i.test(l.name)).map(l=>l.id);pmS=S.events.filter(e=>!e.repeat&&!e.due&&(e.goal||e.proj||sl.includes(e.label))).map(e=>[+evS(e),+evE(e)])}
   if(!pmC.has(x.t)){const a=x.t-x.min*6e4;let o=0;for(const[s,e]of pmS)o+=Math.max(0,Math.min(e,x.t)-Math.max(s,a));pmC.set(x.t,Math.max(0,x.min-o/6e4))}
   return pmC.get(x.t)}
 const studyPomo=(title,from)=>S.pomo.log.reduce((n,x)=>x.p||title&&x.s!==title||x.s==='General focus'||from&&pd(x.d)<sod(from)?n:n+pomoMin(x),0);
@@ -3494,7 +3534,7 @@ function renderStudy(){
   $('#studyCard').hidden=fm==='focus';$('#focCard').hidden=$('#shiftCard').hidden=fm==='study';$('#habCard').hidden=!FOC.on;if(fm!=='study')renderFocus();else if(FOC.on)renderHabits();
   S.goals=S.goals||[];S.dismissed=S.dismissed||[];S.goals.forEach(g=>{if(!g.label&&g.ev){const e=S.events.find(e=>e.id===g.ev.split("@")[0]);if(e)g.label=e.label}});
   // an exam that moved on the calendar (dragged, edited or updated by Canvas) moves here too
-  let gch=0;S.goals.forEach(g=>{const e=g.ev&&S.events.find(e=>e.id===g.ev.split('@')[0]);if(!e||e.repeat||!e.due)return;const d=iso(pd(e.start));if(g.due!==d){g.due=d;g.ev=e.id+'@'+d.slice(0,10);g.time=!/T23:59$/.test(d);gch=1}});if(gch)save();
+  let gch=0;S.goals.forEach(g=>{const e=g.ev&&S.events.find(e=>e.id===g.ev.split('@')[0]);if(!e||e.repeat||!e.due)return;const d=iso(evS(e));if(g.due!==d){g.due=d;g.ev=e.id+'@'+d.slice(0,10);g.time=!/T23:59$/.test(d);gch=1}});if(gch)save();
   const st=S.settings,now=new Date();$('#sTarget').value=st.target;$('#sBlock').value=st.block;$('#sFrom').value=st.from;$('#sTo').value=st.to;$('#pcal').checked=pcalOn();
   const M=mon(now),sl=studyLabel(),done=(hoursBy(M,now)[sl]||0)+studyPomo(null,M)/60,plan=hoursBy(now,addD(M,7))[sl]||0;
   $('#tgtTxt').textContent=`This week: ${fH(done)} studied · ${fH(plan)} planned · goal ${st.target}h`;$('#tgtPct').textContent=Math.round((done+plan)/st.target*100)+'%';
@@ -3631,7 +3671,7 @@ function projMins(p,from){const now=new Date();let done=0,plan=0;
 // Days with study or focus time: a finished Pomodoro, or a study/focus session that has ended. pid limits it to one project.
 function actDays(pid){const now=new Date(),set=new Set(),sl=S.labels.filter(l=>l.id==='focus'||/study|focus/i.test(l.name)).map(l=>l.id);
   for(const x of S.pomo.log)if(!pid||x.p===pid)set.add(x.d);
-  for(const e of S.events){if(e.repeat||e.due)continue;if(pid?e.proj!==pid:!(e.proj||e.goal||sl.includes(e.label)))continue;if(pd(e.end)<=now)set.add(dk(pd(e.start)))}
+  for(const e of S.events){if(e.repeat||e.due)continue;if(pid?e.proj!==pid:!(e.proj||e.goal||sl.includes(e.label)))continue;if(evE(e)<=now)set.add(dk(evS(e)))}
   return set}
 // The solo streak: days in a row with study or focus time. Today not done yet doesn't break it. Circles can read this as is: {cur,best,today,last}.
 function soloStreak(pid){const days=actDays(pid);let d=sod(new Date());const today=days.has(dk(d));if(!today)d=addD(d,-1);let cur=0;while(days.has(dk(d))){cur++;d=addD(d,-1)}
@@ -3657,10 +3697,10 @@ function habRow(k){if(!FOC.on)return '';const l=habs().filter(h=>habDone(h,k)||h
   return `<div class="habrow" role="group" aria-label="Habits">${l.map(h=>{const on=habDone(h,k);return `<button type="button" class="${on?'on':''}" data-htg="${h.id}|${k}" aria-pressed="${on}"><i>${HTICK}</i><span>${esc(h.name)}</span>${(st=>st?`<b class="hstk" aria-label="${st}-day streak">${FLAME}${st}</b>`:'')(habStreak(h))}</button>`}).join('')}</div>`}
 // shifts with a task list
 const shiftOcc=(a,b)=>occ(a,b,true).filter(o=>timed(o)&&o.ev.tasks&&o.ev.tasks.length);
-const taskDone=o=>(o.ev.tdone&&o.ev.tdone[dk(o.s)])||[];
+const taskDone=o=>(o.ev.tdone&&o.ev.tdone[okey(o.ev,o.s)])||[];
 // edit: the Focus page's card, where every upcoming shift shows with a box to add tasks (and × to remove them)
 function shiftHTML(o,showDay,edit){const k=dk(o.s),tl=o.ev.tasks||[],dn=taskDone(o),now=new Date(),on=o.s<=now&&o.e>now,left=tl.filter(t=>!dn.includes(t.i)).length;
-  return `<div class="shsh" style="--c:${esc(o.c)}"><h4><i></i>${esc(o.ev.title)}<small>${showDay?(k===dk(now)?'Today':DOW[o.s.getDay()]+' '+longDate(o.s))+' · ':''}${fT(o.s)}–${fT(o.e)}${tl.length?(left?' · '+left+' left':' · all done'):''}</small>${on?'<span class="now">Now</span>':''}</h4>${tl.map(t=>{const d=dn.includes(t.i);return `<div class="strow"><label class="stask${d?' done':''}"><input type="checkbox" data-stk="${o.ev.id}|${k}|${t.i}" ${d?'checked':''}><span>${esc(t.t)}</span></label>${edit?`<button type="button" class="stx" data-stx="${o.ev.id}|${t.i}" aria-label="Remove task">×</button>`:''}</div>`}).join('')}${edit?`<input class="in stadd" data-sadd="${o.ev.id}" maxlength="120" enterkeyhint="done" placeholder="${tl.length?'Add another task':'Add a task for this shift'}${o.ev.repeat?' (every time)':''}" aria-label="Add a task for ${esc(o.ev.title)}">`:''}</div>`}
+  return `<div class="shsh" style="--c:${esc(o.c)}"><h4><i></i>${esc(o.ev.title)}<small>${showDay?(k===dk(now)?'Today':DOW[o.s.getDay()]+' '+longDate(o.s))+' · ':''}${fT(o.s)}–${fT(o.e)}${tl.length?(left?' · '+left+' left':' · all done'):''}</small>${on?'<span class="now">Now</span>':''}</h4>${tl.map(t=>{const d=dn.includes(t.i);return `<div class="strow"><label class="stask${d?' done':''}"><input type="checkbox" data-stk="${o.ev.id}|${okey(o.ev,o.s)}|${t.i}" ${d?'checked':''}><span>${esc(t.t)}</span></label>${edit?`<button type="button" class="stx" data-stx="${o.ev.id}|${t.i}" aria-label="Remove task">×</button>`:''}</div>`}).join('')}${edit?`<input class="in stadd" data-sadd="${o.ev.id}" maxlength="120" enterkeyhint="done" placeholder="${tl.length?'Add another task':'Add a task for this shift'}${o.ev.repeat?' (every time)':''}" aria-label="Add a task for ${esc(o.ev.title)}">`:''}</div>`}
 // upcoming shifts: anything on a tracked label (shift, clinical, volunteering)
 const upShifts=(a,b)=>occ(a,b,true).filter(o=>timed(o)&&!o.ev.due&&(o.ev.tasks&&o.ev.tasks.length||lab(o.ev.label).track));
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-sadd]');if(!t||e.key!=='Enter')return;e.preventDefault();const v=t.value.trim().slice(0,120),ev=S.events.find(x=>x.id===t.dataset.sadd);if(!v||!ev)return;
@@ -4625,7 +4665,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.28t';
+const APP_V='2026.12.28u';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4841,7 +4881,7 @@ async function bkShow(id){$('#bkSub').textContent='Loading…';const{data,error}
   let B=null;try{B=JSON.parse(data)}catch(e){}if(error||!isO(B)){$('#bkSub').textContent='Couldn\'t open that backup. Try again.';return}
   bkB=B;bkIt=bkMissing(B);$('#bkBtns').hidden=false;$('#bkGo').hidden=!bkIt.length;
   $('#bkSub').textContent=bkIt.length?'These aren\'t in your planner now. Untick anything you deleted on purpose.':'Everything in this backup is already in your planner.';
-  const when=i=>i.d?fDay(i.d):i.k==='events'?fDay(i.x.start)+(i.x.due||i.x.allday?'':', '+fT(new Date(i.x.start)))+(i.x.repeat?' · repeats':''):'';
+  const when=i=>i.d?fDay(i.d):i.k==='events'?fDay(iso(evS(i.x)))+(i.x.due||i.x.allday?'':', '+fT(evS(i.x)))+(i.x.repeat?' · repeats':''):'';
   $('#bkList').innerHTML=Object.keys(BKN).map(k=>{const l=bkIt.map((i,n)=>[i,n]).filter(([i])=>i.k===k);if(k==='events')l.sort((a,b)=>a[0].x.start<b[0].x.start?-1:1);
     return l.length?`<h4>${BKN[k]}</h4>`+l.map(([i,n])=>`<label class="bkr"><input type="checkbox" data-bi="${n}" checked><span><b>${esc(String(i.x.title||i.x.name||i.x.t||'Untitled'))}</b>${when(i)?`<small>${when(i)}</small>`:''}</span></label>`).join(''):''}).join('');bkCount();$('#bkList').scrollTop=0}
 const fDay=s=>{const d=new Date(String(s).slice(0,10)+'T12:00');return isNaN(d)?'':`${bkDay(d)}, ${MON[d.getMonth()].slice(0,3)} ${d.getDate()}`};
@@ -5122,7 +5162,7 @@ $('#plDel').onclick=()=>{const x=plEd;if(!x||x.sp&&!spOwn(x.id))return;const n=p
    Tapping their bubble opens #srScrim: a preview, "Add to" (main, a planner, or a new planner) and "Keep their labels" (none
    picked, so events come in gray). Adding copies; nothing stays linked (owner chose copies first, live shared planners later). */
 CIR.un={};CIR.th=null;CIR.items=[];
-const evPay=(e,s,en)=>{const o={title:String(e.title||'').slice(0,200),start:s?iso(s):e.start,end:en?iso(en):e.end};['loc','notes'].forEach(k=>{if(e[k])o[k]=String(e[k]).slice(0,1000)});if(e.due)o.due=true;if(e.allday)o.allday=true;
+const evPay=(e,s,en)=>{const o={title:String(e.title||'').slice(0,200),start:s?iso(s):e.start,end:en?iso(en):e.end};['loc','notes'].forEach(k=>{if(e[k])o[k]=String(e[k]).slice(0,1000)});if(e.due)o.due=true;if(e.allday)o.allday=true;else{const z=s?ME():okTz(e.tz)?e.tz:ME();if(z)o.tz=z}
   const l=e.label&&S.labels.find(x=>x.id===e.label);if(l)o.lab={name:l.name,color:l.color};return o};
 addEventListener('resize',()=>{if(view==='circles'&&CIR.on){const w=!PH&&($('.content')?.clientWidth||innerWidth)>=860;if(w!==$('#cWrap').classList.contains('wide'))renderCircles()}});
 /* ---------- Groups (Dec 16 2026, owner's request) ----------
@@ -5178,11 +5218,11 @@ async function thOpen(id){if(CIR.th===id&&CIR.items.length)return;CIR.tabs=CIR.t
 async function thLoad(){const id=CIR.th;if(!id||!sb)return;if(!document.hidden)icSeen(id);const G=isG(id);let r;try{r=G?await sb.rpc('group_thread',{g:id.slice(2)}):await sb.rpc('share_thread',{other:id})}catch(e){return}
   if(r.error||CIR.th!==id)return;CIR.items=(r.data||[]).map(it=>G?Object.assign(it,{g:1,my_react:(it.reacts||{})[dbUser]||null,rxAll:Object.entries(it.reacts||{}).filter(([u])=>u!==dbUser).map(([,x])=>x),added_at:it.added?1:null}):it);if(CIR.un)delete CIR.un[id];ciNav();if(view==='circles')renderCircles()}
 const shWhen=d=>{const t=new Date(d),n=new Date();return (dk(t)===dk(n)?'':DOW[t.getDay()]+' '+MON[t.getMonth()].slice(0,3)+' '+t.getDate()+' · ')+fT(t)};
-const evWhen=o=>{const s=pd(o.start),e=pd(o.end||o.start);return o.allday?'All day'+(evSp(o)?' · '+dShort(s)+' – '+dShort(addD(s,evSp(o))):''):o.due?'Due '+fT(s):fT(s)+(+e>+s?'–'+fT(e):'')};
+const evWhen=o=>{const s=evS(o),e=evE(o);return o.allday?'All day'+(evSp(o)?' · '+dShort(s)+' – '+dShort(addD(s,evSp(o))):''):o.due?'Due '+fT(s):fT(s)+(+e>+s?'–'+fT(e):'')};
 const dShort=d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate();
 function bubHTML(it){const p=it.payload||{},me=it.mine,sid=esc(it.id);let inner='';
   const act=me?'':it.added_at?`<span class="bdone">Added ✓</span><button type="button" class="btn" data-ci="sopen" data-sid="${sid}">Look again</button>`:`<button type="button" class="btn pri" data-ci="sopen" data-sid="${sid}">Look and add</button>`;
-  if(it.kind==='event'){const o=p.ev||{},s0=pd(o.start),col=o.lab&&o.lab.color||'#ff5a3c';
+  if(it.kind==='event'){const o=p.ev||{},s0=evS(o),col=o.lab&&o.lab.color||'#ff5a3c';
     inner=`<button type="button" class="bcal" data-ci="sopen" data-sid="${sid}" style="--pc:${esc(col)}"><span class="bdt"><small>${MON[s0.getMonth()].slice(0,3)}</small><b>${s0.getDate()}</b></span><span class="bin"><b>${esc(o.title||it.title)}</b><span>${DOWL[s0.getDay()]} · ${esc(evWhen(o))}${o.repeat?' · repeats':''}</span>${o.loc?`<span>${esc(o.loc)}</span>`:''}</span></button>`}
   else{const ev=Array.isArray(p.events)?p.events:[],td=it.kind==='planner'?Object.values(p.todos||{}).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0):0;
     const cap=it.kind==='planner'?`<span class="bcap"><i style="--pc:${esc(/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#2443c9')}"></i><b>${esc(it.title)}</b><span>${p.live?`${SPI}Shared planner · ${it.g?'everyone in it':'you both'} can edit`:`Planner · ${ev.length} event${ev.length===1?'':'s'}${td?` · ${td} to-do${td===1?'':'s'}`:''}`}</span></span>`:`<span class="bcap"><b>${esc(it.title)}</b><span>${ev.length} event${ev.length===1?'':'s'}${p.busy?' · times only':''}</span></span>`;
@@ -5217,10 +5257,10 @@ async function sfSend(id){const j=sfJob;if(!j||!sb)return;const f=CIR.list.find(
 $('#sfList').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b)sfSend(b.dataset.sf)});$('#sfNo').onclick=()=>$('#sfScrim').classList.remove('on');
 function shRangeOf(m,c){c=c||cur;const a=m==='week'?mon(c):m==='month'?new Date(c.getFullYear(),c.getMonth(),1):sod(c);const b=m==='week'?addD(a,7):m==='month'?new Date(a.getFullYear(),a.getMonth()+1,1):addD(a,1);return[a,b]}
 async function shSendDays(m,to){const P0=PL,c=to?new Date():cur,pl=to?'':PLV();if(to)PL='';const[a,b]=shRangeOf(m,c);const os=occ(a,b).filter(noSub);PL=P0; // from a conversation: this week of the main planner
-  const t=m==='week'?'Week of '+dShort(a):m==='month'?MON[a.getMonth()]+' '+a.getFullYear():DOWL[a.getDay()]+', '+dShort(a);
+  const z=ME();const t=m==='week'?'Week of '+dShort(a):m==='month'?MON[a.getMonth()]+' '+a.getFullYear():DOWL[a.getDay()]+', '+dShort(a);
   const nm=to||$('#shNames').checked,img=await shSnap(m,c,pl);
-  sendShare('days',t,{from:dk(a),to:dk(addD(b,-1)),mode:m,img,busy:nm?undefined:true,events:os.slice(0,500).map(o=>{const p=evPay(o.ev,o.s,o.e);if(!nm){p.title=o.ev.due&&!adv(o.ev)?'Something due':'Busy';delete p.loc;delete p.notes;delete p.lab}return p})},to)}
-async function plSnap(id){const now=sod(new Date()),ev=S.events.filter(e=>e.pl===id).map(e=>pd(e.start)).sort((a,b)=>a-b);const d=ev.find(t=>t>=now)||ev[ev.length-1]||now;return shSnap('week',d,id)}
+  sendShare('days',t,{from:dk(a),to:dk(addD(b,-1)),mode:m,img,tz:z||undefined,busy:nm?undefined:true,events:os.slice(0,500).map(o=>{const p=evPay(o.ev,o.s,o.e);if(!nm){p.title=o.ev.due&&!adv(o.ev)?'Something due':'Busy';delete p.loc;delete p.notes;delete p.lab}return p})},to)}
+async function plSnap(id){const now=sod(new Date()),ev=S.events.filter(e=>e.pl===id).map(evS).sort((a,b)=>a-b);const d=ev.find(t=>t>=now)||ev[ev.length-1]||now;return shSnap('week',d,id)}
 function plPay(id){const x=plOf(id);const ev=S.events.filter(e=>e.pl===id).slice(0,1000).map(e=>{const o=evPay(e);if(e.repeat)o.repeat=JSON.parse(JSON.stringify(e.repeat));return o});
   const td={};Object.entries((S.pdays||{})[id]||{}).forEach(([k,d])=>{const l=(d.todo||[]).filter(t=>!t.d).map(t=>({t:String(t.t).slice(0,300)}));if(l.length)td[k]=l});
   return{name:x.name,color:x.color,labels:S.labels.filter(l=>l.pl===id).map(l=>({name:l.name,color:l.color})),events:ev,todos:td}}
@@ -5241,7 +5281,7 @@ function srOpen(it){srIt=it;srPick=new Set();const p=it.payload||{},ev=srEvents(
   $('#srFrom').textContent=me?'You sent this · '+shWhen(it.created_at):'From '+(f?profName(f)||'@'+f.handle:'a friend')+' · '+shWhen(it.created_at);$('#srH').textContent=it.title;
   const td=it.kind==='planner'?Object.entries(p.todos||{}).filter(([k,a])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(a)):[];
   $('#srSub').textContent=it.kind==='planner'?'A planner with '+ev.length+' event'+(ev.length===1?'':'s')+(td.length?' and its to-dos':'')+'.':it.kind==='days'?ev.length+' event'+(ev.length===1?'':'s')+'.':'';
-  let last='';$('#srImg').hidden=!okImg(p.img);if(okImg(p.img))$('#srImg img').src=p.img;$('#srList').innerHTML=ev.slice(0,300).map(o=>{const s=pd(o.start),d=dk(s),hd=d!==last&&ev.length>1?`<h4>${DOW[s.getDay()]} ${dShort(s)}</h4>`:'';last=d;return hd+`<div class="sr"><i style="--pc:${esc(o.lab&&o.lab.color||'#888')}"></i><em>${ev.length>1?esc(evWhen(o)):DOW[s.getDay()]+' '+dShort(s)+' · '+esc(evWhen(o))}</em><span>${esc(o.title)}${o.repeat?' (repeats)':''}</span></div>`}).join('')+(td.length?`<h4>To-do</h4>`+td.flatMap(([k,a])=>a.slice(0,50).map(x=>`<div class="sr"><i style="--pc:var(--line)"></i><span>${esc(x&&x.t||'')}</span></div>`)).join(''):'')||'<p class="note">Nothing in it.</p>';
+  let last='';$('#srImg').hidden=!okImg(p.img);if(okImg(p.img))$('#srImg img').src=p.img;$('#srList').innerHTML=ev.slice(0,300).map(o=>{const s=evS(o),d=dk(s),hd=d!==last&&ev.length>1?`<h4>${DOW[s.getDay()]} ${dShort(s)}</h4>`:'';last=d;return hd+`<div class="sr"><i style="--pc:${esc(o.lab&&o.lab.color||'#888')}"></i><em>${ev.length>1?esc(evWhen(o)):DOW[s.getDay()]+' '+dShort(s)+' · '+esc(evWhen(o))}</em><span>${esc(o.title)}${o.repeat?' (repeats)':''}</span></div>`}).join('')+(td.length?`<h4>To-do</h4>`+td.flatMap(([k,a])=>a.slice(0,50).map(x=>`<div class="sr"><i style="--pc:var(--line)"></i><span>${esc(x&&x.t||'')}</span></div>`)).join(''):'')||'<p class="note">Nothing in it.</p>';
   const opts=[['','Main planner'],...(PLN.on?(S.sets||[]).map(x=>[x.id,x.name]):[]),...(PLN.on?[['new','+ New planner']]:[])];
   $('#srTo').innerHTML=opts.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('');$('#srTo').value=it.kind==='planner'&&PLN.on?'new':PLV();
   $('#srNm').value=String(p.name||it.title).slice(0,40);srTo();
@@ -5250,6 +5290,7 @@ function srOpen(it){srIt=it;srPick=new Set();const p=it.payload||{},ev=srEvents(
   $('#srList').hidden=false;
   if(p.live){const x=plOf(p.live),inIt=x&&x.sp;$('#srSub').textContent='A shared planner. When anyone in it makes a change, everyone sees it right away. It stays separate from your main planner.';
     $('#srList').innerHTML='';$('#srList').hidden=true;$('#srTo').closest('.fld').hidden=true;$('#srNmW').hidden=true;$('#srLabW').hidden=true;$('#srGo').hidden=me&&!inIt;$('#srGo').textContent=inIt?'Open planner':'Join planner'}
+  const zp=$('#srTz'),far=okImg(p.img)&&p.tz&&tzFar(p.tz,ev[0]?evS(ev[0]):new Date(it.created_at));zp.hidden=!far;if(far)zp.textContent='The picture shows '+tzName(p.tz)+'. '+(p.live?'In the planner, times are':'The times below are')+' in your own time zone.';
   $('#srScrim').classList.add('on')}
 let srLabs=[],srWho=null;
 $('#srRep').onclick=()=>{if(srIt&&srWho)mdOpen(srWho,srIt,'rep')};
@@ -5310,7 +5351,7 @@ $('#srForm').onsubmit=async e=>{e.preventDefault();const it=srIt;if(!it)return;c
   const keep=new Map();srLabs.forEach((l,i)=>{if(!srPick.has(i))return;const nm=String(l.name).slice(0,40),col=/^#[0-9a-f]{6}$/i.test(l.color||'')?l.color:'#888888';
     let x=S.labels.find(y=>(y.pl||'')===T&&y.name.toLowerCase()===nm.toLowerCase());if(!x){x={id:uid(),name:nm,color:col,rate:0,track:false,...(T?{pl:T}:{})};S.labels.push(x)}keep.set(nm.toLowerCase(),x.id)});
   let n=0;for(const o of srEvents(it)){if(!o||!okDate(o.start))continue;const ev={id:uid(),title:String(o.title||'Untitled').slice(0,200),label:o.lab&&keep.get(String(o.lab.name).slice(0,40).toLowerCase())||'',start:o.start,end:okDate(o.end)?o.end:o.start,src:'share',...(T?{pl:T}:{})};
-    if(o.loc)ev.loc=String(o.loc).slice(0,1000);if(o.notes)ev.notes=String(o.notes).slice(0,1000);if(o.due)ev.due=true;if(o.allday)ev.allday=true;if(it.kind!=='days'){const r=srRepeat(o.repeat);if(r)ev.repeat=r}
+    if(o.loc)ev.loc=String(o.loc).slice(0,1000);if(o.notes)ev.notes=String(o.notes).slice(0,1000);if(o.due)ev.due=true;if(o.allday)ev.allday=true;else if(okTz(o.tz))ev.tz=o.tz;if(it.kind!=='days'){const r=srRepeat(o.repeat);if(r)ev.repeat=r}
     S.events.push(ev);n++}
   let t=0;if(it.kind==='planner'&&p.todos&&typeof p.todos==='object'){const D=T?((S.pdays=S.pdays||{})[T]=(S.pdays[T]||{})):S.days;
     for(const[k,a]of Object.entries(p.todos)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!Array.isArray(a))continue;const r=(D[k]=D[k]||{todo:[]});r.todo=r.todo||[];for(const x of a.slice(0,100)){if(x&&x.t){r.todo.push({i:uid(),t:String(x.t).slice(0,300),d:false});t++}}}}
@@ -5348,9 +5389,10 @@ function spBase(id){try{return JSON.parse(localStorage.getItem('maxi.spb.'+id))}
 function spSetBase(id,rev,doc,n,c){try{localStorage.setItem('maxi.spb.'+id,JSON.stringify({rev,doc,n,c}))}catch(e){}}
 function spWho(u){const m=SP[Object.keys(SP).find(k=>SP[k].members.some(x=>x.id===u))];const x=m&&m.members.find(y=>y.id===u);return x&&x.handle?'@'+x.handle:u===dbUser&&typeof prof!=='undefined'&&prof&&prof.handle?'@'+prof.handle:''}
 function spBy(e){if(!e||!e.by||!e.pl)return'';const x=plOf(e.pl);if(!x||!x.sp)return'';const h=spWho(e.by);return h?`<small class="evby">${esc(h)}</small>`:''}
-function spStamp(id){if(!dbUser)return;for(const e of S.events)if(e.pl===id&&!e.by)e.by=dbUser}
+// who added it, and the time zone they added it in. Only the person who added an event can tell its zone, so others' older ones wait for their own device.
+function spStamp(id){if(!dbUser)return;for(const e of S.events)if(e.pl===id){if(!e.by)e.by=dbUser;if(e.by===dbUser&&!e.tz&&!e.allday&&ME())e.tz=ME()}}
 function spDoc(id){return{events:S.events.filter(e=>e.pl===id),labels:S.labels.filter(l=>l.pl===id),todos:(S.pdays||{})[id]||{}}}
-function spApply(id,d,meta){d=isO(d)?d:{};const ev=(Array.isArray(d.events)?d.events:[]).filter(e=>isO(e)&&typeof e.id==='string'&&okDate(e.start)).slice(0,3000).map(e=>{const o={...e,pl:id};delete o.cal;delete o.uid;delete o.goal;delete o.proj;if(!okDate(o.end))o.end=o.start;if(o.repeat){const r=srRepeat(o.repeat);if(r)o.repeat=r;else delete o.repeat}return o});
+function spApply(id,d,meta){d=isO(d)?d:{};const ev=(Array.isArray(d.events)?d.events:[]).filter(e=>isO(e)&&typeof e.id==='string'&&okDate(e.start)).slice(0,3000).map(e=>{const o={...e,pl:id};delete o.cal;delete o.uid;delete o.goal;delete o.proj;if(!okDate(o.end))o.end=o.start;if(o.tz&&!okTz(o.tz))delete o.tz;if(o.repeat){const r=srRepeat(o.repeat);if(r)o.repeat=r;else delete o.repeat}return o});
   const lb=(Array.isArray(d.labels)?d.labels:[]).filter(l=>isO(l)&&typeof l.id==='string'&&typeof l.name==='string').slice(0,200).map(l=>({...l,pl:id,color:/^#[0-9a-f]{6}$/i.test(l.color||'')?l.color:'#888888'}));
   const td={};if(isO(d.todos))for(const[k,v]of Object.entries(d.todos)){if(/^\d{4}-\d\d-\d\d$/.test(k)&&isO(v)&&Array.isArray(v.todo))td[k]={...v,todo:v.todo.filter(t=>isO(t)&&typeof t.t==='string').slice(0,200)}}
   S.events=S.events.filter(e=>e.pl!==id).concat(ev);S.labels=S.labels.filter(l=>l.pl!==id).concat(lb);S.pdays=S.pdays||{};S.pdays[id]=td;
@@ -5386,11 +5428,11 @@ function spDrop(id){const x=plOf(id);if(x)delete x.sp;delete SP[id];try{localSto
 function spGone(id){const x=plOf(id);if(!x||!x.sp)return;spDrop(id);save();render();toast(`“${x.name}” isn't shared anymore. Your copy stays in your planners.`)}
 async function spAll(){if(!sb||!CIR.on||!PLN.on)return;let r;try{r=await sb.rpc('splan_mine')}catch(e){return}if(r.error||!Array.isArray(r.data))return;
   const ids=new Set(r.data.map(x=>x.id));SETS().filter(x=>x.sp&&!ids.has(x.id)).forEach(x=>spGone(x.id));
-  for(const R of r.data){const b=spBase(R.id),x=plOf(R.id);if(!x||!x.sp||!b||b.rev!==R.rev||!SP[R.id])await spPull(R.id)}}
+  for(const R of r.data){const b=spBase(R.id),x=plOf(R.id);if(!x||!x.sp||!b||b.rev!==R.rev||!SP[R.id])await spPull(R.id);else spPush(R.id)}}
 async function spMake(x){const id=x.id;if(x.sp)return;if(badText(x.name))throw new Error('bad_text');spStamp(id);const d=spDoc(id);const r=await sb.rpc('splan_make',{sid:id,n:x.name,c:x.color,d});if(r.error)throw r.error;x.sp=true;spSetBase(id,r.data.rev,d,x.name,x.color);spMeta(id,r.data);save()}
 async function spShare(id,to){const x=plOf(id);if(!x)return;
   const pre=async fid=>{await spMake(x);
-    const r2=isG(fid)?await sb.rpc('splan_invite_group',{sid:id,g:fid.slice(2)}):await sb.rpc('splan_invite',{sid:id,other:fid});if(r2.error)throw r2.error;sfJob.payload.img=await plSnap(id);sfJob.payload.n=plCount(id);sfJob.payload.name=x.name;sfJob.payload.color=x.color;
+    const r2=isG(fid)?await sb.rpc('splan_invite_group',{sid:id,g:fid.slice(2)}):await sb.rpc('splan_invite',{sid:id,other:fid});if(r2.error)throw r2.error;sfJob.payload.img=await plSnap(id);sfJob.payload.n=plCount(id);sfJob.payload.tz=ME()||undefined;sfJob.payload.name=x.name;sfJob.payload.color=x.color;
     setTimeout(()=>spPull(id),1500);render();return true};
   sendShare('planner',x.name,{live:id,name:x.name,color:x.color},to,pre)}
 async function spJoin(it){const id=it.payload.live,x0=plOf(id);if(x0&&x0.sp){$('#srScrim').classList.remove('on');plSet(id);return}
@@ -5512,9 +5554,9 @@ function oneEach(l){const out=[],at=new Map(),nm=e=>String(e.title||'').trim().r
     k.pls.push(pl(o.ev));if(better){k.o=o;out[k.i]=o}k.o.ids=ids}
   return out}
 // every planner's events (occ() only gives the planner you're in), skipping hidden labels
-function allOcc(a,b){const out=[];for(const e of S.events){if(S.hidden.includes(e.label))continue;const s0=pd(e.start),e0=pd(e.end||e.start),dur=e0-s0;
+function allOcc(a,b){const out=[];for(const e of S.events){if(S.hidden.includes(e.label))continue;const dur=evE(e)-evS(e);
   const push=s=>{const en=new Date(+s+dur);if(occIn(e,s,en,a,b)&&!holFold(e,s))out.push({ev:e,s,e:en})};
-  if(e.repeat){const sk=e.repeat.skip;for(const s of reps(e.repeat,s0,new Date(a-dur-36e5),b))if(!sk||!sk.includes(dk(s)))push(s)}else push(s0)}
+  for(const s of evRuns(e,a,b,dur))push(s)}
   return oneEach(out.sort((x,y)=>x.s-y.s))}
 /* Notifications (Settings > Notifications, app only). The on/off switch is per device (localStorage maxi.notif, like the iOS permission); the categories sync:
    remEv minutes before (-1 off), remDue off|m8|e19, ntTm 0 = no timer, ntRs hour of the weekly reset (-1 off, missing = 10 AM).
@@ -5540,7 +5582,7 @@ function remDues(l,eve){const day=adv(l[0].ev) /* an all-day event (a birthday, 
    off ("event id|day"), `sn` is what the snoozed copy says when the time in it would be wrong. A snoozed copy is always a quiet one, ids 1000000 and up. */
 async function remSync(){const LN=NP.LocalNotifications;if(!LN)return;if(remBusy){remAgain=true;return}remBusy=true;
   try{const st=S.settings,lead=st.remEv,dm=st.remDue,now=Date.now(),list=[];let rs=null;
-    if(ntOn()&&!S.sample){const dues=new Map(),far=Math.max(0,...Object.values(st.evRem||{}).map(Number).filter(n=>n<=43200)),end=now+15*864e5,x=o=>(o.ids||[o.ev.id]).map(i=>i+'|'+dk(o.s));
+    if(ntOn()&&!S.sample){const dues=new Map(),far=Math.max(0,...Object.values(st.evRem||{}).map(Number).filter(n=>n<=43200)),end=now+15*864e5,x=o=>(o.ids||[o.ev.id]).map(i=>i+'|'+okey(S.events.find(e=>e.id===i)||o.ev,o.s));
       for(const o of allOcc(new Date(now-864e5),new Date(end+far*6e4))){const e=o.ev,own=(o.ids||[e.id]).map(i=>(st.evRem||{})[i]).find(v=>v!=null);
         if(own===-1||isX(o))continue;
         const n=own!=null&&!e.allday?own:!e.due&&evOn()?lead:null; // its own reminder works even with that category off
@@ -5676,7 +5718,7 @@ async function psOff(){const t=ntGet('maxi.push');if(!t||!sb)return;try{const r=
 async function psSync(){const PN=NP.PushNotifications;if(!PN||!sb||!dbUser||!CIR.on||psBusy)return;psBusy=true;
   try{if(!ntOn()||ntPerm!=='granted'){if(ntPerm)await psOff()}
     else if(!psTok){if(!psReg){psReg=true;PN.register().catch(()=>{psReg=false})}}
-    else{const c=[...psCats(),'badge'],sig=JSON.stringify([dbUser,psTok,c]);if(sig!==psLast){const r=await sb.rpc('push_set',{t:psTok,c});if(!r.error){psLast=sig;ntPut('maxi.push',psTok)}}}}catch(e){}
+    else{const c=[...psCats(),'badge'],z=ME(),sig=JSON.stringify([dbUser,psTok,c,z]);if(sig!==psLast){let r=await sb.rpc('push_set',{t:psTok,c,z});if(r.error)r=await sb.rpc('push_set',{t:psTok,c});if(!r.error){psLast=sig;ntPut('maxi.push',psTok)}}}}catch(e){}
   psBusy=false}
 // A tap can be what starts Maxi, while the sign-in check still covers the planner: wait for it (up to 12s) instead of dropping the tap.
 async function natReady(){for(let i=0;i<48&&(!$('#auth').hidden||!$('#home').hidden);i++)await new Promise(ok=>setTimeout(ok,250));return $('#auth').hidden&&$('#home').hidden}

@@ -12,6 +12,7 @@ import WidgetKit
         ("today-large", .today, .systemLarge, CGSize(width: 338, height: 354)),
         ("week-medium", .week, .systemMedium, CGSize(width: 338, height: 158)),
         ("week-large", .week, .systemLarge, CGSize(width: 338, height: 354)),
+        ("week-ipad", .week, .systemExtraLarge, CGSize(width: 716, height: 344)),
         ("lock-next", .today, .accessoryRectangular, CGSize(width: 160, height: 72)),
         ("lock-week", .week, .accessoryRectangular, CGSize(width: 160, height: 72)),
         ("lock-exam-wide", .exam, .accessoryRectangular, CGSize(width: 160, height: 72)),

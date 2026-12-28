@@ -18,6 +18,8 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "MaxiWidget"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "set", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "taps", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "tapsDone", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "timer", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "timerEnd", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openSettings", returnType: CAPPluginReturnPromise)
@@ -36,6 +38,23 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         store.set(data, forKey: "widget")
         WidgetCenter.shared.reloadAllTimelines()
+        call.resolve()
+    }
+
+    /// To-dos and habits checked off on a widget since Maxi was last open (WidgetTap in MaxiWidget.swift), as JSON.
+    @objc func taps(_ call: CAPPluginCall) {
+        call.resolve(["data": UserDefaults(suiteName: Self.appGroup)?.string(forKey: "widgetTaps") ?? "[]"])
+    }
+
+    /// Forgets the ones the page has saved in the planner: everything tapped up to `at` (ms).
+    @objc func tapsDone(_ call: CAPPluginCall) {
+        let at = call.getDouble("at") ?? 0
+        if let store = UserDefaults(suiteName: Self.appGroup), let data = store.string(forKey: "widgetTaps")?.data(using: .utf8),
+           let all = (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]] {
+            let rest = all.filter { (($0["at"] as? NSNumber)?.doubleValue ?? 0) > at }
+            if rest.isEmpty { store.removeObject(forKey: "widgetTaps") }
+            else if let out = try? JSONSerialization.data(withJSONObject: rest) { store.set(String(data: out, encoding: .utf8), forKey: "widgetTaps") }
+        }
         call.resolve()
     }
 

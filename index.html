@@ -4346,7 +4346,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.28h';
+const APP_V='2026.12.28i';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5300,10 +5300,10 @@ const isExam=o=>EXAMY.test(o.ev.title||'')&&!isStudy(o);
 function widExams(){const a=widAhead(),id=widPick().cd;return[...a.filter(o=>o.ids.includes(id)).slice(0,3),...a.filter(isExam).slice(0,5)]
   .map(o=>({t:String(o.ev.title||'').slice(0,60),s:widWhen(o),c:lab(o.ev.label).color||'#888888',w:EXAMY.test(o.ev.title||'')?'Exam':o.ev.due?'Due':'Event'}))}
 function widStreak(t0){const h=FOC.on&&habs().find(h=>h.id===widPick().st);
-  if(h){const cur=habStreak(h),dn=habDone(h,dk(t0));return{cur,last:cur?dk(dn?t0:addD(t0,-1)):null,n:String(h.name||'').slice(0,40),h:1}}
+  if(h){const cur=habStreak(h),dn=habDone(h,dk(t0));return{cur,last:cur?dk(dn?t0:addD(t0,-1)):null,n:String(h.name||'').slice(0,40),h:1,i:h.id}}
   const st=soloStreak();return{cur:st.cur,last:st.last,n:focMode()==='focus'?'Focus':'Study',h:0}}
 function widExtra(t0){const k=dk(t0),rows=todoRows(k,S.days);
-  return{st:widStreak(t0),hk:k,hb:FOC.on?habs().filter(h=>habOn(h,k)).slice(0,6).map(h=>({t:String(h.name||'').slice(0,40),d:habDone(h,k)?1:0})):[],done:rows.filter(r=>r.done).length,ex:widExams(),
+  return{st:widStreak(t0),hk:k,hb:FOC.on?habs().filter(h=>habOn(h,k)).slice(0,6).map(h=>({t:String(h.name||'').slice(0,40),d:habDone(h,k)?1:0,i:h.id})):[],done:rows.filter(r=>r.done).length,ex:widExams(),
     th:widTheme(widLook())}}
 // Settings row: which exam, assignment or event to count down to, and which streak to show
 function widRow(){const r=$('#widRow');if(!r||r.contains(document.activeElement))return;r.hidden=false;const p=widPick(),a=widAhead(),seen=new Set(),nx=a.find(isExam);
@@ -5311,12 +5311,21 @@ function widRow(){const r=$('#widRow');if(!r||r.contains(document.activeElement)
   $('#widCd').innerHTML=`<option value="">Countdown: next exam${nx?' ('+esc(String(nx.ev.title).slice(0,30))+')':''}</option>`+big.map(o=>`<option value="${esc(o.ev.id)}"${o.ids.includes(p.cd)?' selected':''}>${esc(String(o.ev.title||'').slice(0,40))} · ${MON[o.s.getMonth()].slice(0,3)} ${o.s.getDate()}</option>`).join('');
   const hs=FOC.on?habs():[];
   $('#widSt').innerHTML=`<option value="">Streak: ${focMode()==='focus'?'focus':'study'} days</option>`+hs.map(h=>`<option value="${esc(h.id)}"${h.id===p.st?' selected':''}>Streak: ${esc(h.name)}</option>`).join('')}
+// to-dos and habits checked off on a widget wait in the app group until Maxi is open; put them in the planner, then let the widget forget them
+var widTapOn=false;async function widTaps(){if(!NP.MaxiWidget||widTapOn)return;widTapOn=true;try{
+  const l=JSON.parse((await NP.MaxiWidget.taps()).data||'[]');if(!Array.isArray(l)||!l.length)return;let n=0;
+  for(const p of l){const on=!!p.on;
+    if(p.k==='h'){const h=habs().find(h=>h.id===p.i);if(h&&/^\d{4}-\d\d-\d\d$/.test(p.d)&&habDone(h,p.d)!==on){h.done=on?[...(h.done||[]),p.d]:h.done.filter(x=>x!==p.d);n++;if(on)trk('habit_tick',{on:1,wid:1})}}
+    else{const x=((S.days[p.d]||{}).todo||[]).find(x=>p.i?x.i===p.i:!x.i&&String(x.t||'').slice(0,80)===p.t);
+      if(x&&!!x.d!==on){x.d=on;if(on&&x.p)x.dd=p.n;else delete x.dd;n++;trk(on?'todo_done':'todo_undone',{pin:x.p?1:0,wid:1})}}}
+  if(n){save();if(!uiBusy())render();widSync()}
+  await NP.MaxiWidget.tapsDone({at:Math.max(...l.map(p=>+p.at||0))})}catch(e){}finally{widTapOn=false}}
 function widSync(){if(!NP.MaxiWidget)return;try{const t0=sod(new Date()),days=[];
   for(let i=0;i<9;i++){const d=addD(t0,i),k=dk(d),n=addD(d,1);
     const ev=allOcc(d,n).slice(0,14).map(o=>({t:String(o.ev.title||'').slice(0,80),s:+o.s,e:+o.e,c:lab(o.ev.label).color||'#888888',due:o.ev.due?1:0,ad:o.ev.allday?1:0,x:o.ev.xo&&o.ev.xo.includes(k)?1:0}));
     if(!ev.length)holsIn(d,n,[]).slice(0,2).forEach(h=>ev.push({t:h.name,s:+d,e:+n-6e4,c:HOLC,due:0,ad:1,x:0}));
     const open=todoRows(k,S.days).filter(r=>!r.done&&(!r.c||i===0));
-    days.push({k,ev,td:open.slice(0,8).map(r=>({t:String(r.x.t||'').slice(0,80),p:r.x.p?1:0})),tn:open.length,...(i&&FOC.on?{hb:habs().filter(h=>habOn(h,k)).slice(0,6).map(h=>String(h.name||'').slice(0,40))}:{})})}
+    days.push({k,ev,td:open.slice(0,8).map(r=>({t:String(r.x.t||'').slice(0,80),p:r.x.p?1:0,i:r.x.i||'',d:r.k})),tn:open.length,...(i&&FOC.on?(l=>({hb:l.map(h=>String(h.name||'').slice(0,40)),hi:l.map(h=>h.id)}))(habs().filter(h=>habOn(h,k)).slice(0,6)):{})})}
   const data=JSON.stringify({v:2,days,...widExtra(t0)});if(data===widLast)return;widLast=data;NP.MaxiWidget.set({data}).catch(()=>{widLast=''})}catch(e){}}
 // status bar text: light on dark backgrounds. iPad shows the planner-cover color behind it, iPhone the page color.
 function lum(el,prop){const c=getComputedStyle(el)[prop].match(/[\d.]+/g);if(!c)return 1;const[r,g,b]=c.map(Number);return(.299*r+.587*g+.114*b)/255}
@@ -5361,7 +5370,7 @@ async function openPush(x){for(let i=0;i<48&&!CIR.on;i++)await new Promise(ok=>s
   if(!CIR.on||!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(s=>s.classList.remove('on'));const id=String(x.id||'');
   if(x.go==='planner'&&plOf(id)){if(/^\d{4}-\d{2}-\d{2}$/.test(x.day||'')){cur=pd(x.day);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);plSet(id);go('day')}else plSet(id);return}
   await ciLoad();go('circles');if(x.go==='thread'&&(isG(id)?gOf(id):CIR.list.some(p=>p.id===id&&p.rel==='friends')))thOpen(id)}
-var natT=null;function natTick(){if(!NATIVE)return;clearTimeout(natT);natT=setTimeout(()=>{sbSync();remSync();widSync();ntCheck();widRow();remAsk()},700)}
+var natT=null;function natTick(){if(!NATIVE)return;clearTimeout(natT);natT=setTimeout(()=>{sbSync();remSync();widTaps().then(widSync);ntCheck();widRow();remAsk()},700)}
 // ask once on each device, after the planner is showing
 function remAsk(){if(ntGet('maxi.remAsk')||ntGet('maxi.notif')!=null||(S.settings.remEv===-1&&!dueOn())||$('#app').inert||!$('#home').hidden||!$('#auth').hidden||document.querySelector('.scrim.on')||document.getElementById('splash'))return;
   ntPut('maxi.remAsk','1');$('#remScrim').classList.add('on')}

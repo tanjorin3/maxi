@@ -1197,6 +1197,23 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 .phone .lrow .chk span{display:none}
 .phone .prow .seg{flex-wrap:wrap}
 .phone #v-import .cols{grid-template-columns:minmax(0,1fr)!important}
+/* Settings (Dec 28 2026): grouped rows, two columns when there's room */
+.setw{container-type:inline-size;max-width:1100px}.setw .profcard{margin-bottom:18px}.setw .profcard .btn{margin-left:auto}
+.setc,.setcol{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-content:start}
+@container(min-width:700px){.setc{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+.sgrp h2{margin:0 0 8px 4px;font-size:17px;font-weight:800;line-height:1.25;color:var(--h3)}
+html:not(.native) .natonly{display:none}
+.scard,.phone .scard{padding:0;overflow:hidden}.sin{margin-top:-1px}
+.setr{display:flex;flex-wrap:nowrap;align-items:center;gap:10px 12px;width:100%;min-height:60px;margin:0;padding:10px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}
+.setr .ic{font-style:normal}.setr .setx{flex:1;min-width:0}
+.setr .setx b{display:block;font-size:16px;font-weight:700;line-height:1.25}.setr .setx small{display:block;margin-top:2px;color:var(--soft);font-size:14px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+button.setr:hover{background:var(--line2)}button.setr:active{background:var(--field)}button.setr:focus-visible{outline:3px solid var(--h3);outline-offset:-3px;border-radius:12px}
+.setr .go{color:var(--soft);font-size:22px;font-weight:600;line-height:1}.setr .sv{color:var(--soft);font-size:15px;font-weight:600;white-space:nowrap}
+.setr select{height:44px;max-width:44%;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 8px;font-size:16px;text-overflow:ellipsis}
+.setr .seg{flex:none}.setr .seg button{height:38px;min-width:52px}.shrs{display:flex;align-items:center;gap:6px;flex:none}.shrs select{max-width:none;width:74px}.phone .shrs select{width:70px;padding:0 4px 0 8px}
+@container(max-width:320px){.setr:has(select){flex-wrap:wrap}.setr:has(select) .setx{flex-basis:calc(100% - 46px)}.setr>select,.setr .shrs{margin-left:46px;max-width:calc(100% - 46px)}}
+.setact{font-size:16px;font-weight:700}.setred,.setred .setx b{color:light-dark(#c2370a,#ff9470)}
+.sabout{margin:14px 4px 0;color:var(--soft);font-size:14px}
 /* How-to guides (Dec 9 2026): ? button + drop-down on each page, full guide in Settings, iPhone guide with pictures */
 .top{position:relative;z-index:25}
 .helpb{flex:none!important;width:40px;height:40px;border:0;background:none;padding:0;display:grid;place-items:center;position:relative;margin:0 0 0 -10px;cursor:pointer}
@@ -1567,24 +1584,43 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
       </section>
       <section class="view" id="v-prefs">
         <button type="button" class="gban" id="guideOpen"><i class="ic">?</i><span><b>How to use Maxi<span class="gnew">New</span></b><small><span class="gpadonly">A quick guide to every page: Planner, Study, Money and Import.</span><span class="gphonly">How the pocket version works, and how it matches your iPad.</span></small></span><b class="go">›</b></button>
-        <div class="pgrid pone">
+        <div class="setw">
         <div class="card profcard" id="profCard" hidden></div>
-        <div class="card">
-          <div class="prow"><div><b>Week starts on</b><small>For the week page, month page and weekly totals</small></div><div class="seg" id="wsSeg"><button data-ws="0">Sunday</button><button data-ws="1">Monday</button></div></div>
-          <div class="prow"><div><b>Planner hours</b><small>The hours shown on day and week pages</small></div><div style="display:flex;gap:8px;align-items:center"><select id="dayFrom" aria-label="Day starts"></select><span>to</span><select id="dayTo" aria-label="Day ends"></select></div></div>
-          <div class="prow"><div><b>Holidays</b><small>US holidays on your calendar, and which ones you see</small></div><button class="btn" id="holBtn">Choose</button></div>
-          <div class="prow"><div><b>Personalize</b><small>Themes, light or dark, and fonts</small></div><button class="btn" id="prefStyle">Open</button></div>
-          <div class="prow" id="remRow" hidden><div><b>Notifications</b><small id="remNote"></small></div><button class="btn" id="ntOpen">Open</button></div>
-          <div class="prow" id="widRow" hidden><div><b>Widgets</b><small>What to count down to on your widgets, and which streak to show</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="widCd" aria-label="Countdown widget" style="max-width:100%"></select><select id="widSt" aria-label="Streak on widgets" style="max-width:100%"></select></div></div>
-          <div class="prow" id="focRow" hidden><div><b>Study or Focus</b><small id="focNote">Which planning page you see. Automatic picks from what you told Maxi you use it for.</small></div><select id="focSel" aria-label="Study or Focus page"><option value="auto">Automatic</option><option value="study">Study</option><option value="focus">Focus</option><option value="both">Both</option></select></div>
-          <div class="prow" id="labRow"><div><b>Labels</b><small>Names, colors, hourly rates and tracked hours</small></div><button class="btn" id="prefLabels">Edit labels</button></div>
-          <div class="prow" id="acctRow" hidden><div><b>Account</b><small id="acctNote"></small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="signOut">Sign out</button><button class="btn" id="delAcct" style="color:#d9480f">Delete account</button></div></div>
-          <div class="prow"><div><b>Your data</b><small id="syncNote">Saved on this device.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="prefSample" hidden>Clear sample data</button><button class="btn" id="prefErase" style="color:#d9480f">Erase everything</button></div></div>
-          <div class="prow" id="bkRow" hidden><div><b>Backups</b><small>Maxi keeps earlier copies of your planner for 30 days. If something goes missing, bring it back here.</small></div><button class="btn" id="bkOpen">See backups</button></div>
-          <div class="prow" id="fbRow" hidden><div><b>Send feedback</b><small>Report a problem, ask a question or tell us what you think</small></div><button class="btn" id="fbOpen">Send feedback</button></div>
-          <div class="prow"><div><b>Privacy &amp; terms</b><small>What Maxi keeps, who helps run it, and the rules</small></div><button class="btn" id="prefPriv">Read</button></div>
-          <div class="prow" id="statsRow" hidden><div><b>Share usage stats</b><small>Helps make Maxi better. Counts which pages and buttons get used and how many people use Maxi, never your events or anything you type.</small></div><label class="chk" style="margin:0"><input type="checkbox" id="statsOn">On</label></div>
-          <div class="prow"><div><b>About</b><small id="aboutTxt">Maxi · student calendar/planner for school, work, and life</small></div></div>
+        <div class="setc">
+        <div class="setcol">
+          <section class="sgrp"><h2>Planner</h2><div class="card scard"><div class="sin">
+            <div class="setr"><i class="ic" style="--c:#2443c9"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span class="setx"><b>Week starts on</b></span><div class="seg" id="wsSeg" role="group" aria-label="Week starts on"><button type="button" data-ws="0" aria-label="Sunday">Sun</button><button type="button" data-ws="1" aria-label="Monday">Mon</button></div></div>
+            <div class="setr"><i class="ic" style="--c:#2443c9"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span class="setx"><b>Planner hours</b></span><div class="shrs"><select id="dayFrom" aria-label="Day starts"></select><span>to</span><select id="dayTo" aria-label="Day ends"></select></div></div>
+            <div id="labRow"><button type="button" class="setr" id="prefLabels"><i class="ic" style="--c:#2443c9"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i><span class="setx"><b>Labels</b><small>Names, colors and pay rates</small></span><span class="sv" id="labVal"></span><b class="go" aria-hidden="true">›</b></button></div>
+            <button type="button" class="setr" id="holBtn"><i class="ic" style="--c:#2443c9"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg></i><span class="setx"><b>Holidays</b><small>US holidays on your calendar</small></span><span class="sv" id="holVal"></span><b class="go" aria-hidden="true">›</b></button>
+            <div id="focRow" hidden><div class="setr"><i class="ic" style="--c:#2443c9"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-4 10 4-10 4z"/><path d="M6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></i><span class="setx"><b>Study or Focus</b><small id="focNote">The planning page you see</small></span><select id="focSel" aria-label="Study or Focus page"><option value="auto">Automatic</option><option value="study">Study</option><option value="focus">Focus</option><option value="both">Both</option></select></div></div>
+          </div></div></section>
+          <section class="sgrp"><h2>Look<span class="natonly"> and notifications</span></h2><div class="card scard"><div class="sin">
+            <button type="button" class="setr" id="prefStyle"><i class="ic" style="--c:#c8325f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.060 11.900l8.070-8.060a2.850 2.850 0 114.030 4.030l-8.060 8.080"/><path d="M7.070 14.940c-1.660 0-3 1.350-3 3.020 0 1.330-2.500 1.520-2 2.020 1.080 1.100 2.490 2.020 4 2.020 2.200 0 4-1.800 4-4.040a3.010 3.010 0 00-3-3.020z"/></svg></i><span class="setx"><b>Personalize</b><small>Theme, light or dark, and fonts</small></span><span class="sv" id="skinVal"></span><b class="go" aria-hidden="true">›</b></button>
+            <div id="remRow" hidden><button type="button" class="setr" id="ntOpen"><i class="ic" style="--c:#c8325f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg></i><span class="setx"><b>Notifications</b><small id="remNote"></small></span><b class="go" aria-hidden="true">›</b></button></div>
+            <div id="widRow" hidden><div class="setr"><i class="ic" style="--c:#c8325f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg></i><span class="setx"><b>Widget countdown</b></span><select id="widCd" aria-label="What your countdown widget counts down to"></select></div><div class="setr"><i class="ic" style="--c:#c8325f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-2 1-3.5 2-4.5.5 1.5 1.5 2 2 2C10 8 10.5 5 12 3z"/></svg></i><span class="setx"><b>Widget streak</b></span><select id="widSt" aria-label="Which streak your widgets show"></select></div></div>
+          </div></div></section>
+        </div>
+        <div class="setcol">
+          <section class="sgrp"><h2>Account and data</h2><div class="card scard"><div class="sin">
+            <div id="acctRow" hidden><div class="setr"><i class="ic" style="--c:#1b7f4d"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.6-7 8-7s8 2.5 8 7"/></svg></i><span class="setx"><b>Account</b><small id="acctNote"></small></span></div></div>
+            <div class="setr"><i class="ic" style="--c:#1b7f4d"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 01-.5-9 6 6 0 0111.5 1.5A3.8 3.8 0 0117.5 18z"/></svg></i><span class="setx"><b>Saving</b><small id="syncNote">Saved on this device.</small></span></div>
+            <div id="bkRow" hidden><button type="button" class="setr" id="bkOpen"><i class="ic" style="--c:#1b7f4d"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7L4 9M4 4v5h5M12 8v4l3 2"/></svg></i><span class="setx"><b>Backups</b><small>Bring back anything missing from the last 30 days</small></span><b class="go" aria-hidden="true">›</b></button></div>
+            <div id="statsRow" hidden><div class="setr"><i class="ic" style="--c:#1b7f4d"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg></i><span class="setx"><b>Share usage stats</b><small>Counts pages, buttons and how many people use Maxi. Never your events or anything you type.</small></span><label class="tgl"><input type="checkbox" role="switch" id="statsOn" aria-label="Share usage stats"><i></i></label></div></div>
+            <div id="outRow" hidden><button type="button" class="setr setact" id="signOut">Sign out</button></div>
+          </div></div></section>
+          <section class="sgrp"><h2>Help and about</h2><div class="card scard"><div class="sin">
+            <button type="button" class="setr" id="guideRow"><i class="ic" style="--c:#7c4dff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 116 2.5c-1.2 1.1-2.5 1.7-2.5 3.5M12 19v.1"/></svg></i><span class="setx"><b>How to use Maxi</b><small>A quick guide to every page</small></span><b class="go" aria-hidden="true">›</b></button>
+            <div id="fbRow" hidden><button type="button" class="setr" id="fbOpen"><i class="ic" style="--c:#7c4dff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></i><span class="setx"><b>Send feedback</b><small>Report a problem or share an idea</small></span><b class="go" aria-hidden="true">›</b></button></div>
+            <button type="button" class="setr" id="prefPriv"><i class="ic" style="--c:#7c4dff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></i><span class="setx"><b>Privacy &amp; terms</b><small>What Maxi keeps, and the rules</small></span><b class="go" aria-hidden="true">›</b></button>
+          </div></div></section>
+          <section class="sgrp"><h2>Start over</h2><div class="card scard"><div class="sin">
+            <button type="button" class="setr setact" id="prefSample" hidden>Clear sample data</button>
+            <button type="button" class="setr setact setred" id="prefErase"><span class="setx"><b>Erase everything</b><small>Empties your planner but keeps your account</small></span></button>
+            <div id="delRow" hidden><button type="button" class="setr setact setred" id="delAcct"><span class="setx"><b>Delete account</b><small>Removes your account and everything in it</small></span></button></div>
+          </div></div>
+          <p class="sabout" id="aboutTxt">Maxi</p></section>
+        </div>
         </div>
         </div>
       </section>
@@ -2637,7 +2673,7 @@ const GUIDE={
 const GMOCK={planner:'#hPlanner',study:'#hStudy',money:'#hMoney',import:'#hImport'};
 const gStepsH=s=>`<ol class="gsteps">${s.map(x=>`<li><div><b>${x[0]}</b> <span>${x[1]}</span></div></li>`).join('')}</ol>`;
 let helpFor=null,gTab='planner';
-function helpSeen(){try{localStorage.setItem('maxi.helpSeen','1')}catch(e){}$('#helpB').classList.remove('new');$$('.gban .gnew').forEach(n=>n.remove())}
+function helpSeen(){try{localStorage.setItem('maxi.helpSeen','1')}catch(e){}$('#helpB').classList.remove('new');$('#guideOpen').hidden=true}
 function helpDrop(open){const d=$('#helpDrop'),g=GUIDE[view];if(open&&g){d.style.setProperty('--k',g.k);$('#hdH').textContent=g.t;$('#hdBody').innerHTML=gStepsH(g.steps);d.hidden=false;d.scrollTop=0;helpFor=view;helpSeen()}else{d.hidden=true;helpFor=null}$('#helpB').setAttribute('aria-expanded',String(!d.hidden))}
 function helpTop(){$('#helpB').hidden=PH||!GUIDE[view];if(helpFor&&helpFor!==view)helpDrop(false)}
 $('#helpB').onclick=e=>{e.stopPropagation();helpDrop($('#helpDrop').hidden)};
@@ -2645,8 +2681,8 @@ $('#hdX').onclick=$('#hdOk').onclick=()=>helpDrop(false);
 $('#hdAll').onclick=()=>{const v=view;helpDrop(false);openGuide(v)};
 document.addEventListener('pointerdown',e=>{if(!$('#helpDrop').hidden&&!e.target.closest('#helpDrop,#helpB'))helpDrop(false)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#helpDrop').hidden)helpDrop(false)});
-try{if(!localStorage.getItem('maxi.helpSeen'))$('#helpB').classList.add('new')}catch(e){}
-$('#guideOpen').onclick=()=>openGuide();
+try{if(localStorage.getItem('maxi.helpSeen'))$('#guideOpen').hidden=true;else $('#helpB').classList.add('new')}catch(e){}
+$('#guideOpen').onclick=$('#guideRow').onclick=()=>openGuide();
 $('#guideX').onclick=()=>$('#guideScrim').classList.remove('on');
 $('#gTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gt]');if(b){gTab=b.dataset.gt;renderGuide()}});
 $('#gBody').addEventListener('click',e=>{if(e.target.closest('[data-gclose]')){$('#guideScrim').classList.remove('on');return}const b=e.target.closest('[data-gt]');if(b){gTab=b.dataset.gt;renderGuide()}});
@@ -4346,7 +4382,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.28i';
+const APP_V='2026.12.28k';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4400,11 +4436,11 @@ function skinId(){const k=S.settings.skin;return SKINS.some(x=>x[0]===k)?k:'coba
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>themeMeta())}catch(e){}
 function themeMeta(){requestAnimationFrame(()=>{const c=getComputedStyle(document.body).backgroundColor;document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c)})}
 function applyTheme(){document.documentElement.setAttribute('data-skin',skinId());applyFonts();themeMeta();const t=S.settings.theme||'system';if(t==='system')document.documentElement.removeAttribute('data-app-theme');else document.documentElement.setAttribute('data-app-theme',t);if(view==='planner'&&mode!=='month')drawInk();natTick()}
-function renderPrefs(){$('#title').textContent=view==='style'?'Personalize':'Settings';if(FOC.on){$('#focSel').value=S.settings.focPg||'auto';$('#focNote').textContent=`Which planning page you see. Automatic picks from what you told Maxi you use it for (right now: ${FOCN[focAuto()][0]}).`}const sg=$('#skinGrid');if(!sg.children.length)sg.innerHTML=SKINS.map(([id,n,cute,v])=>`<button type="button" class="skin" data-skin="${id}" aria-pressed="false" aria-label="${n} theme: ${esc(v)}" title="${esc(v)}"><span class="cv"><span>max<em>i</em></span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></span><span class="pg"><span><i></i><i></i></span><b>${n}</b></span></button>`).join('');const sk=skinId();$$('#skinGrid .skin').forEach(b=>{const on=b.dataset.skin===sk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$$('#wsSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.ws===wkStart()));const t=S.settings.theme||'system';$$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  const hl=h=>h===24||h===0?'12a (midnight)':(h%12||12)+(h<12?'a':'p');
+function renderPrefs(){$('#title').textContent=view==='style'?'Personalize':'Settings';if(FOC.on){$('#focSel').value=S.settings.focPg||'auto';$('#focNote').textContent=(S.settings.focPg||'auto')==='auto'?`Automatic shows ${FOCN[focAuto()][0]}, from what you use Maxi for`:'The planning page you see'}const sg=$('#skinGrid');if(!sg.children.length)sg.innerHTML=SKINS.map(([id,n,cute,v])=>`<button type="button" class="skin" data-skin="${id}" aria-pressed="false" aria-label="${n} theme: ${esc(v)}" title="${esc(v)}"><span class="cv"><span>max<em>i</em></span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></span><span class="pg"><span><i></i><i></i></span><b>${n}</b></span></button>`).join('');const sk=skinId();$$('#skinGrid .skin').forEach(b=>{const on=b.dataset.skin===sk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$$('#wsSeg button').forEach(b=>{const on=+b.dataset.ws===wkStart();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const t=S.settings.theme||'system';$$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  const hl=h=>h===24||h===0?'12a':(h%12||12)+(h<12?'a':'p');
   $('#dayFrom').innerHTML=[0,1,2,3,4,5,6,7,8,9,10].map(h=>`<option value="${h}" ${h===H0?'selected':''}>${hl(h)}</option>`).join('');
   $('#dayTo').innerHTML=[18,19,20,21,22,23,24].map(h=>`<option value="${h}" ${h===H1?'selected':''}>${hl(h)}</option>`).join('');
-  $('#prefSample').hidden=!S.sample;renderFonts();if(NATIVE)setTimeout(wlkRow,0)}
+  $('#prefSample').hidden=!S.sample;$('#skinVal').textContent=SKINS.find(x=>x[0]===sk)[1];$('#holVal').textContent=holOn()?'On':'Off';$('#labVal').textContent=LABS().length;renderFonts();if(NATIVE)setTimeout(wlkRow,0)}
 $('#skinGrid').onclick=e=>{const b=e.target.closest('.skin');if(!b)return;S.settings.skin=b.dataset.skin;trk('theme',{skin:b.dataset.skin});save();applyTheme();renderPrefs()};
 $('#themeSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.settings.theme=b.dataset.t;save();applyTheme();renderPrefs()};
 $('#wsSeg').onclick=e=>{const b=e.target.closest('[data-ws]');if(!b)return;S.settings.weekStart=+b.dataset.ws;save();render()};
@@ -5165,7 +5201,7 @@ async function startCloud(u){
   if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};inkR={};['rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();render()} // someone else used this device: never mix planners
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
   db=sbDb(u.id);dbUser=u.id;tosCheck(u);profLoad(u);ciBoot(u.id);rtStart(u.id);
-  $('#acctRow').hidden=false;cloudEmail=u.email||'';$('#fbRow').hidden=false;$('#bkRow').hidden=false;$('#pFb').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'. Sign in with the same email on any device to see this planner.';
+  $('#acctRow').hidden=$('#outRow').hidden=$('#delRow').hidden=false;cloudEmail=u.email||'';$('#fbRow').hidden=false;$('#bkRow').hidden=false;$('#pFb').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'';
   syncMsg='Saved to your Maxi account. Changes from your other devices show up right away.';$('#syncNote').textContent=syncMsg;
   await syncDown();
 }
@@ -5308,9 +5344,9 @@ function widExtra(t0){const k=dk(t0),rows=todoRows(k,S.days);
 // Settings row: which exam, assignment or event to count down to, and which streak to show
 function widRow(){const r=$('#widRow');if(!r||r.contains(document.activeElement))return;r.hidden=false;const p=widPick(),a=widAhead(),seen=new Set(),nx=a.find(isExam);
   const big=a.filter(o=>(o.ids.includes(p.cd)||(o.ev.due&&!o.ev.sub||isExam(o))&&!isStudy(o))&&!seen.has(o.ev.id)&&seen.add(o.ev.id)).slice(0,40);
-  $('#widCd').innerHTML=`<option value="">Countdown: next exam${nx?' ('+esc(String(nx.ev.title).slice(0,30))+')':''}</option>`+big.map(o=>`<option value="${esc(o.ev.id)}"${o.ids.includes(p.cd)?' selected':''}>${esc(String(o.ev.title||'').slice(0,40))} · ${MON[o.s.getMonth()].slice(0,3)} ${o.s.getDate()}</option>`).join('');
+  $('#widCd').innerHTML=`<option value="">Next exam${nx?' ('+esc(String(nx.ev.title).slice(0,30))+')':''}</option>`+big.map(o=>`<option value="${esc(o.ev.id)}"${o.ids.includes(p.cd)?' selected':''}>${esc(String(o.ev.title||'').slice(0,40))} · ${MON[o.s.getMonth()].slice(0,3)} ${o.s.getDate()}</option>`).join('');
   const hs=FOC.on?habs():[];
-  $('#widSt').innerHTML=`<option value="">Streak: ${focMode()==='focus'?'focus':'study'} days</option>`+hs.map(h=>`<option value="${esc(h.id)}"${h.id===p.st?' selected':''}>Streak: ${esc(h.name)}</option>`).join('')}
+  $('#widSt').innerHTML=`<option value="">${focMode()==='focus'?'Focus':'Study'} days</option>`+hs.map(h=>`<option value="${esc(h.id)}"${h.id===p.st?' selected':''}>${esc(h.name)}</option>`).join('')}
 // to-dos and habits checked off on a widget wait in the app group until Maxi is open; put them in the planner, then let the widget forget them
 var widTapOn=false;async function widTaps(){if(!NP.MaxiWidget||widTapOn)return;widTapOn=true;try{
   const l=JSON.parse((await NP.MaxiWidget.taps()).data||'[]');if(!Array.isArray(l)||!l.length)return;let n=0;

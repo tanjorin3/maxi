@@ -223,7 +223,7 @@ button{cursor:pointer}
 .dtip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--paper);font:700 13px/1 var(--fT);padding:7px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px));box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
 .rcust{display:grid;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
 .rcrow{display:flex;align-items:center;gap:8px;font-weight:650;font-size:14px}
-.rcrow .in{background:var(--paper)}#eCn{width:74px}#eCu{width:auto;flex:1}
+.rcrow .in{background:var(--paper)}#eCn,#eRn{width:74px}#eCu,#eRu{width:auto;flex:1}
 .rdays{display:flex;gap:6px;flex-wrap:wrap}
 .rdays button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink)}
 .rdays button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
@@ -1710,8 +1710,8 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
           <button type="button" class="btn" id="ntSys" hidden>Open iPhone settings</button>
         </div>
         <div class="card" id="ntCats" hidden>
-          <div class="prow"><div><b>Events</b><small>Before classes, shifts and everything else on your calendar, except labels you've hidden</small></div><div class="ntset"><select id="remEv" aria-label="When to remind you about events"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="ev" aria-label="Event notifications"><i></i></label></div></div>
-          <div class="prow"><div><b>Due dates</b><small>Assignments, bills and anything else with a due date</small></div><div class="ntset"><select id="remDue" aria-label="When to remind you about due dates"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="due" aria-label="Due date notifications"><i></i></label></div></div>
+          <div class="prow"><div><b>Events</b><small>Before classes, shifts and everything else on your calendar, except labels you've hidden. You can also pick a time on any one event.</small></div><div class="ntset"><select id="remEv" aria-label="When to remind you about events"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="ev" aria-label="Event notifications"><i></i></label></div></div>
+          <div class="prow"><div><b>Due dates</b><small>One quiet list of what's due. It waits in your notifications and never pops up.</small></div><div class="ntset"><select id="remDue" aria-label="When to remind you about due dates"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="due" aria-label="Due date notifications"><i></i></label></div></div>
           <div class="prow"><div><b>Focus timer</b><small>A live countdown on your Lock Screen, and an alert when time's up. It matches your widget look.</small></div><div class="ntset"><label class="tgl"><input type="checkbox" role="switch" data-nt="tm" aria-label="Focus timer notifications"><i></i></label></div></div>
           <div class="prow"><div><b id="ntRsN">Sunday Reset</b><small>A friendly nudge to set up your week, on the day your week starts</small></div><div class="ntset"><select id="ntRsH" aria-label="Weekly reset time"></select><label class="tgl"><input type="checkbox" role="switch" data-nt="rs" aria-label="Weekly reset notification"><i></i></label></div></div>
         </div>
@@ -2191,6 +2191,9 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
   <div class="grid2"><label class="fld" for="eRep">Repeat<select id="eRep"><option value="">No repeat</option><option value="day">Every day</option><option value="weekday">Every weekday (Mon–Fri)</option><option value="week">Every week</option><option value="2week">Every 2 weeks</option><option value="month">Every month</option><option value="year">Every year</option><option value="custom">Custom…</option></select></label>
   <label class="fld" for="eUntil" id="eUntilW"><span>Until <small style="font-weight:500">(empty = no end)</small></span><input id="eUntil" type="date"></label></div>
   <div class="rcust" id="eCust" hidden><div class="rcrow"><span>Every</span><input class="in" id="eCn" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="How often"><select class="in" id="eCu" aria-label="Unit"><option value="d">days</option><option value="w">weeks</option><option value="m">months</option></select></div><div class="rdays" id="eCd" role="group" aria-label="On these days"></div></div>
+  <div id="eRemW" hidden><label class="fld" for="eRem">Remind me<select id="eRem"></select></label>
+  <div class="rcust" id="eRemC" style="margin-top:10px" hidden><div class="rcrow"><input class="in" id="eRn" type="number" min="1" max="999" value="45" inputmode="numeric" aria-label="How long before"><select class="in" id="eRu" aria-label="Unit"><option value="1">minutes before</option><option value="60">hours before</option><option value="1440">days before</option></select></div></div>
+  <p class="note" id="eRemN" style="margin:6px 0 0" hidden>Notifications are off on this device. Turn them on in Settings.</p></div>
   <label class="fld" for="eLoc">Location<input id="eLoc" placeholder="Unit, room or store"></label>
   <label class="fld" for="eNotes">Notes<textarea id="eNotes"></textarea></label>
   <div class="etasks" id="eTasksW" hidden><div class="fld" style="margin:0">Tasks for this shift</div><div id="eTasks"></div><input class="in" id="eTaskNew" placeholder="Add a task, then press Enter" maxlength="120" enterkeyhint="done" aria-label="Add a task"></div>
@@ -3166,7 +3169,7 @@ function dApply(ev,os,ns,ne){
   if(!ev.repeat){all();save();render();toast(what,undo);return}
   render();
   askSeries('Change a repeating event',`“${ev.title}” repeats (${(REP[ev.repeat.every||'week']||'custom').toLowerCase()}). Change just ${rpDay(os)}, or every one?`,ev,os,{
-    one:()=>{ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];const{id,repeat,uid:_u,sm,...rest}=ev;S.events.push({...rest,id:uid(),start:iso(ns),end:iso(ev.due?ns:ne)});save();render();toast(what,undo)},
+    one:()=>{ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];const{id,repeat,uid:_u,sm,...rest}=ev;const id2=uid(),rv=(S.settings.evRem||{})[ev.id];S.events.push({...rest,id:id2,start:iso(ns),end:iso(ev.due?ns:ne)});if(rv!=null)remPut(id2,rv);save();render();toast(what,undo)},
     all:()=>{all();save();render();toast(what+' (all of them)',undo)},no:render});
 }
 function dayRec(){const k=dk(cur),D=DAYS();if(!D[k])D[k]={todo:[]};return D[k]}
@@ -3217,6 +3220,18 @@ function newAt(day){const d=new Date(day);d.setHours(Math.min(new Date().getHour
 // os: the day tapped of a repeating event (its start). The form then shows that day, and Save and Delete ask "just this one?" (askSeries).
 let edOs=null,evWas='';
 const evVals=()=>JSON.stringify([...$$('#evForm input,#evForm select,#evForm textarea')].map(x=>x.type==='checkbox'?x.checked:x.value).concat([cDays,eTk.map(t=>t.t)]));
+// Remind me (owner, Dec 28 2026): this event's own reminder, on top of Settings > Notifications. Shown in the app, and on the website once the app has been set up.
+const EREM=[[0,'When it starts'],[5,'5 minutes before'],[10,'10 minutes before'],[15,'15 minutes before'],[30,'30 minutes before'],[60,'1 hour before'],[120,'2 hours before'],[1440,'1 day before']];
+function eRemOpts(v){const st=S.settings,due=$('#eDue').checked,ev=st.remEv!=null&&st.remEv>=0,du=!!st.remDue&&st.remDue!=='off',us=(EREM.find(x=>x[0]===st.remEv)||[0,st.remEv+' minutes before'])[1].toLowerCase();
+  $('#eRem').innerHTML=`<option value="">${due?'Usual ('+(du?'in your due date list':'off')+')':'Usual ('+(ev?us:'off')+')'}</option><option value="-1">Don't remind me</option>`+EREM.map(([a,t])=>`<option value="${a}">${due&&!a?'When it\'s due':t}</option>`).join('')+'<option value="c">Custom…</option>';
+  $('#eRem').value=v}
+function eRemSet(e){const v=e&&(S.settings.evRem||{})[e.id];$('#eRemW').hidden=!(NATIVE||S.settings.remEv!=null||S.settings.remDue!=null||v!=null)||!!(e&&e.allday);
+  const own=v!=null&&v!==-1&&!EREM.some(x=>x[0]===v),u=own?(v%1440===0?1440:v%60===0?60:1):1;eRemOpts(v==null?'':own?'c':String(v));$('#eRn').value=own?v/u:45;$('#eRu').value=String(u);$('#eRemC').hidden=!own;
+  $('#eRemN').hidden=!NATIVE||ntOn()}
+function eRemVal(){const v=$('#eRem').value;if(v==='')return null;if(v!=='c')return+v;return Math.min(43200,Math.max(1,Math.round(+$('#eRn').value||0)||1)*+$('#eRu').value)}
+// null takes it back to the usual one; ids of events that are gone are dropped along the way
+function remPut(id,v){const r={};for(const[k,n]of Object.entries(S.settings.evRem||{}))if(k!==id&&S.events.some(e=>e.id===k))r[k]=n;if(v!=null)r[id]=v;if(Object.keys(r).length)S.settings.evRem=r;else delete S.settings.evRem}
+$('#eRem').onchange=()=>{$('#eRemC').hidden=$('#eRem').value!=='c'};$('#eDue').addEventListener('change',()=>eRemOpts($('#eRem').value));
 function openEv(id,at,os){
   const e=id?S.events.find(x=>x.id===id):null;if(e&&e.sub&&subOf(e.sub)){openSub(e.sub);return}editing=e;edOs=e&&e.repeat&&os?pd(os):null;
   const s=edOs||(e?pd(e.start):at||newAt(cur)),en=e?new Date(+s+(pd(e.end||e.start)-pd(e.start))):new Date(+s+36e5);
@@ -3224,7 +3239,7 @@ function openEv(id,at,os){
   $('#eDate').value=dk(s);$('#eStart').value=tk(s);$('#eEnd').value=tk(en);eS0=tk(s);eNextChk();$('#eDue').checked=!!e?.due;$('#eCdW').hidden=!NATIVE;$('#eCd1').checked=!!e&&(S.settings.wid||{}).cd===e.id;
   const r=e?.repeat;$('#eRep').value=r?r.every||'week':'';$('#eCn').value=r?.n||1;$('#eCu').value=r?.unit||'w';cDays=r?.days?.length?[...r.days]:[s.getDay()];
   $('#eUntil').value=r?.until||'';$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
-  $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eCopy').hidden=!e||!PLN.on||!SETS().length;$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();$('#evScrim').classList.add('on');evWas=evVals();
+  $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eCopy').hidden=!e||!PLN.on||!SETS().length;$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();eRemSet(e);$('#evScrim').classList.add('on');evWas=evVals();
   // Only a new event starts in the title box; opening one you already have never brings up the keyboard (owner, Dec 28 2026).
   if(!e)setTimeout(()=>$('#eTitle').focus(),50);
 }
@@ -3275,11 +3290,11 @@ function saveSeries(ev,os,o,s){const before=JSON.stringify(S.events),undo=()=>{S
   calMine(ev,o);
   const all=()=>{const n=addD(pd(ev.start),dd);n.setHours(s.getHours(),s.getMinutes(),0,0);const r=o.repeat;
     if(r){r.skip=skipBy(ev.repeat.skip,dd);if(ev.repeat.dom)r.dom=dd?s.getDate():ev.repeat.dom;if(dd%7&&r.days&&JSON.stringify(r.days)===JSON.stringify(ev.repeat.days))r.days=r.days.map(d=>((d+dd)%7+7)%7).sort();Object.assign(ev,o,{start:iso(n),end:iso(new Date(+n+len))})}
-    else if(dk(os)>dk(pd(ev.start))){const{id,repeat,uid:_u,sm,...x}=ev;S.events.push({...x,...o,repeat:undefined,id:uid()});ev.repeat.until=dk(addD(os,-1));calCut(ev)} // the ones before this stay
+    else if(dk(os)>dk(pd(ev.start))){const{id,repeat,uid:_u,sm,...x}=ev;const id2=uid();S.events.push({...x,...o,repeat:undefined,id:id2});remPut(id2,eRemVal());ev.repeat.until=dk(addD(os,-1));calCut(ev)} // the ones before this stay
     else Object.assign(ev,o);
-    delete ev.sm;done(r?'Every one updated':'Stopped repeating')};
+    if(r)remPut(ev.id,eRemVal());delete ev.sm;done(r?'Every one updated':'Stopped repeating')};
   if(R(o.repeat)!==R(ev.repeat)){all();return} // the repeat itself was changed, so it's about the whole series
-  const rest=()=>{const{id,repeat,uid:_u,sm,...x}=ev;return{...x,...o,id:uid()}};
+  const rest=()=>{const{id,repeat,uid:_u,sm,...x}=ev,id2=uid(),v=eRemVal();if(v!=null)setTimeout(()=>{remPut(id2,v);save()});return{...x,...o,id:id2}}; // the new part keeps the reminder picked in the form
   askSeries('Change a repeating event',`“${ev.title}” repeats. Change just ${rpDay(os)}, or more of them?`,ev,os,{all,
     one:()=>{const c=rest();delete c.repeat;ev.repeat.skip=[...(ev.repeat.skip||[]),dk(os)];S.events.push(c);done('Just this one updated')},
     after:()=>{const c=rest();c.repeat={...ev.repeat,skip:skipBy((ev.repeat.skip||[]).filter(k=>k>=dk(os)),dd)};if(dd%7&&c.repeat.days)c.repeat.days=c.repeat.days.map(d=>((d+dd)%7+7)%7).sort();
@@ -3295,6 +3310,7 @@ $('#evForm').onsubmit=e=>{e.preventDefault();
   if(NATIVE&&ser){const on=$('#eCd1').checked;if(on!==(widPick().cd===editing.id))widSet('cd',on?editing.id:'')}
   if(ser){saveSeries(editing,edOs,o,s);return}
   if(editing){calMine(editing,o);Object.assign(editing,o);delete editing.sm}else S.events.push({id:uid(),...o,...(PLV()?{pl:PLV()}:{})});
+  if(!$('#eRemW').hidden)remPut((editing||S.events[S.events.length-1]).id,eRemVal());
   if(NATIVE){const id=(editing||S.events[S.events.length-1]).id,on=$('#eCd1').checked;if(on!==(widPick().cd===id))widSet('cd',on?id:'')}
   $('#evScrim').classList.remove('on');save();render();toast(editing?'Event updated':'Event added');
 };
@@ -4773,7 +4789,7 @@ $('#tosNo').onclick=async()=>{trk('terms_no');trkFlush();try{await sb.auth.signO
 $('#signOut').onclick=()=>confirmBox('Sign out of Maxi on this device?',async()=>{
   const ok=await Promise.race([flushNow(),new Promise(r=>setTimeout(()=>r(!unsynced()),6000))]); // signing out clears this device, so everything has to be in the account first
   if(ok)doSignOut();else confirmBox('Some changes on this device haven\'t reached your account yet, and signing out now would lose them. Sign out anyway?',doSignOut)});
-async function doSignOut(){trk('sign_out');trkFlush();if(NATIVE)await psOff();try{await sb.auth.signOut({scope:'local'})}catch(e){}
+async function doSignOut(){trk('sign_out');trkFlush();if(NATIVE){icSync(1);await psOff()}try{await sb.auth.signOut({scope:'local'})}catch(e){}
   ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()}
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
@@ -4947,7 +4963,13 @@ $('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
 async function ciBoot(uid){let f=[];try{const r=await sb.rpc('my_features');if(!r.error&&Array.isArray(r.data))f=r.data}catch(e){}
   if(dbUser!==uid)return;PLN.on=f.includes('planners');FOC.on=f.includes('focus');ARR.on=f.includes('arrange');$('#focRow').hidden=!FOC.on;render();CIR.on=f.includes('circles');ciNav();if(!CIR.on)return;
   if(location.hash==='#circles')route();await ciLoad();spAll();busyPush(true);jnCheck();setInterval(()=>{if(dbUser)busyPush()},15*60000);setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(!RT_OK&&CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
-function ciNav(){$('#navCirc').hidden=$('#mnavCirc').hidden=$('#pCircL').hidden=!CIR.on;const ns=$('.navsoon');if(ns)ns.hidden=CIR.on;
+// The number on the app icon (owner, Dec 28 2026): the same new things as the Circles badge, for the kinds switched on in Settings > Notifications. push_badge() in
+// supabase/push.sql counts the same way when a notification arrives with Maxi closed. Looking also clears that person's notifications from the Lock Screen (icSeen).
+var icLast=-1;function icSync(off){if(!NATIVE||!NP.MaxiWidget||(!off&&!CIR.t))return;const c=off||!ntOn()?[]:psCats(),sh=c.includes('shared')||c.includes('planners');
+  const n=(c.includes('friends')?CIR.list.filter(x=>x.rel==='received').length:0)+Object.entries(CIR.un||{}).reduce((a,[k,v])=>a+(k===CIR.th&&view==='circles'||!(isG(k)?c.includes('groups'):sh)?0:v),0);
+  if(n!==icLast){icLast=n;NP.MaxiWidget.badge({n}).catch(()=>{icLast=-1})}}
+function icSeen(k){if(NATIVE&&NP.MaxiWidget)NP.MaxiWidget.seen({t:'circles-'+k}).catch(()=>{})}
+function ciNav(){icSync();$('#navCirc').hidden=$('#mnavCirc').hidden=$('#pCircL').hidden=!CIR.on;const ns=$('.navsoon');if(ns)ns.hidden=CIR.on;
   const n=CIR.list.filter(x=>x.rel==='received').length+Object.entries(CIR.un||{}).reduce((a,[k,v])=>a+(k===CIR.th?0:v),0);[$('#cBadge'),$('#pCBadge')].forEach(b=>{b.hidden=!n;b.textContent=n})}
 async function ciLoad(){if(!CIR.on||!sb)return;let r;try{r=await sb.rpc('circle_list2');if(r.error)r=await sb.rpc('circle_list')}catch(e){return}
   if(r.error)return;CIR.list=r.data||[];CIR.t=Date.now();
@@ -5028,7 +5050,7 @@ $('#v-circles').addEventListener('click',async e=>{const x=e.target.closest('[da
 const PLCOL=['#2443c9','#ff5a3c','#7c4dff','#10b981','#e0457b','#f59e0b','#0ea5e9','#8b5e3c','#5b6475'];
 let plEd=null,plCol=PLCOL[1],plPick=new Set();
 function plOf(id){return(S.sets||[]).find(x=>x.id===id)}
-function plSet(id){PL=id||'';try{localStorage.setItem('maxi.pl',PL)}catch(e){}inkLoaded.clear();if(view!=='planner')go(mode);else render();trk('planner_switch',{main:PL?0:1})}
+function plSet(id){PL=id||'';if(PL)icSeen(PL);try{localStorage.setItem('maxi.pl',PL)}catch(e){}inkLoaded.clear();if(view!=='planner')go(mode);else render();trk('planner_switch',{main:PL?0:1})}
 function plUI(){const v=PLV(),cur=plOf(v),c=cur?cur.color:'';
   $('#plBtn').hidden=$('#mPlBtn').hidden=!PLN.on;$('#mPlName').textContent=cur?cur.name:'Main planner';$('#mPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');$('#pPlBtn').hidden=!PLN.on||view!=='planner';
   $('#plName').hidden=!cur;if(cur)$('#plName').innerHTML=`<i style="--pc:${esc(c)}"></i>${esc(cur.name)}`;$('#pPlBtn .pldot').style.setProperty('--pc',c||'var(--cover)');
@@ -5121,7 +5143,7 @@ function busySoon(){if(!CIR.on)return;clearTimeout(busyT);busyT=setTimeout(()=>b
 function ciTabs(){const t=CIR.tabs||[];$('#cTabs').innerHTML=t.map(id=>{const G=isG(id)?gOf(id):null,f=G?null:CIR.list.find(x=>x.id===id);if(!G&&!f)return'';const u=CIR.un&&CIR.un[id]&&id!==CIR.th,nm=G?G.name:f.first_name||f.handle;
   return`<button type="button" role="tab" class="ctab${id===CIR.th?' on':''}" data-ctab="${esc(id)}" aria-selected="${id===CIR.th}">${G?gAv(G):`<span class="av">${avHTML(f)}</span>`}${u?'<i class="cdot" aria-label="New"></i>':''}<span class="nm">${esc(nm)}</span><span class="ctx" data-ctx="${esc(id)}" role="button" aria-label="Close ${esc(nm)}">×</span></button>`}).join('')}
 async function thOpen(id){if(CIR.th===id&&CIR.items.length)return;CIR.tabs=CIR.tabs||[];if(!CIR.tabs.includes(id)){CIR.tabs.push(id);if(CIR.tabs.length>6)CIR.tabs.splice(CIR.tabs.findIndex(x=>x!==id),1)}CIR.th=id;CIR.items=[];renderCircles();await thLoad();const m=$('#cMsgs');if(m)m.scrollTop=m.scrollHeight;trk('share_thread')}
-async function thLoad(){const id=CIR.th;if(!id||!sb)return;const G=isG(id);let r;try{r=G?await sb.rpc('group_thread',{g:id.slice(2)}):await sb.rpc('share_thread',{other:id})}catch(e){return}
+async function thLoad(){const id=CIR.th;if(!id||!sb)return;if(!document.hidden)icSeen(id);const G=isG(id);let r;try{r=G?await sb.rpc('group_thread',{g:id.slice(2)}):await sb.rpc('share_thread',{other:id})}catch(e){return}
   if(r.error||CIR.th!==id)return;CIR.items=(r.data||[]).map(it=>G?Object.assign(it,{g:1,my_react:(it.reacts||{})[dbUser]||null,rxAll:Object.entries(it.reacts||{}).filter(([u])=>u!==dbUser).map(([,x])=>x),added_at:it.added?1:null}):it);if(CIR.un)delete CIR.un[id];ciNav();if(view==='circles')renderCircles()}
 const shWhen=d=>{const t=new Date(d),n=new Date();return (dk(t)===dk(n)?'':DOW[t.getDay()]+' '+MON[t.getMonth()].slice(0,3)+' '+t.getDate()+' · ')+fT(t)};
 const evWhen=o=>{const s=pd(o.start),e=pd(o.end||o.start);return o.allday?'All day':o.due?'Due '+fT(s):fT(s)+(+e>+s?'–'+fT(e):'')};
@@ -5471,26 +5493,42 @@ const ntGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ntPut=
 const ntOn=()=>ntGet('maxi.notif')==='1';
 const evOn=()=>S.settings.remEv!=null&&S.settings.remEv>=0,dueOn=()=>!!S.settings.remDue&&S.settings.remDue!=='off',tmOn=()=>S.settings.ntTm!==0,rsH=()=>S.settings.ntRs??10,rsDay=()=>wkStart()?'Monday':'Sunday';
 var remLast='',remBusy=false,remAgain=false;
-// what a notification says: title in bold, "in 15 minutes — 5p-9:30p", then the place on its own line
-function remText(o,lead,dm){const e=o.ev,loc=String(e.loc||'').trim(),end=loc?'\n'+loc:'';
-  if(e.due){const w=dm==='e19'?'tomorrow':'today',day=e.allday&&!e.sub&&e.src!=='canvas'; // an all-day event from another calendar (a birthday, a trip) isn't "due"
-    return{title:e.title||(day?'Event':'Due'),body:(day?w[0].toUpperCase()+w.slice(1):'Due '+(w==='tomorrow'&&!e.allday&&o.s.getHours()<3?'tonight':w))+(e.allday?'':' — '+fT(o.s))+end}}
-  return{title:e.title||'Event',body:(lead?'in '+(lead>=60?'1 hour':lead+' minutes'):'now')+' — '+fT(o.s)+(+o.e>+o.s?'-'+fT(o.e):'')+end}}
+// A reminder picked on one event: S.settings.evRem {event id: minutes before, -1 = none}. Kept apart from the event, so it's yours alone in a shared planner.
+const evRem=e=>(S.settings.evRem||{})[e.id];
+// "now", "in 15 minutes", "in 1 hour 30 minutes", "tomorrow", "in 3 days"
+function remLead(n){const u=(v,w)=>v+' '+w+(v===1?'':'s');if(n<=0)return'now';if(n===1440)return'tomorrow';if(n%1440===0)return'in '+u(n/1440,'day');
+  const h=Math.floor(n/60),m=n%60;return'in '+[h&&u(h,'hour'),m&&u(m,'minute')].filter(Boolean).join(' ')}
+// what a notification says: title in bold, "in 15 minutes — 5p-9:30p", then the place on its own line. lead = minutes before.
+const remDay=e=>e.allday&&!e.sub&&e.src!=='canvas'; // an all-day event from another calendar (a birthday, a trip) isn't "due"
+function remText(o,lead){const e=o.ev,loc=String(e.loc||'').trim(),w=remLead(lead),far=lead>1440?DOW[o.s.getDay()].slice(0,3)+' ':'';
+  return{title:e.title||(e.due?'Due':'Event'),body:(e.due?'Due '+w:w)+' — '+far+fT(o.s)+(!e.due&&+o.e>+o.s?'-'+fT(o.e):'')+(loc?'\n'+loc:'')}}
+// Due dates come as one quiet note for the whole day (owner, Dec 28 2026: "too many popups would be annoying"): one item keeps its name in bold, more become a list.
+function remDues(l,eve){const day=remDay(l[0].ev),w=eve?(l.every(o=>!o.ev.allday&&o.s.getHours()<3)?'tonight':'tomorrow'):'today',W=w[0].toUpperCase()+w.slice(1),nm=o=>o.ev.title||(day?'Event':'Due'),at=o=>o.ev.allday?'':' — '+fT(o.s);
+  if(l.length===1){const loc=String(l[0].ev.loc||'').trim();return{title:nm(l[0]),body:(day?W:'Due '+w)+at(l[0])+(loc?'\n'+loc:'')}}
+  return{title:day?W+': '+l.length+' all-day events':l.length+' things due '+w,body:[...l.slice(0,l.length>5?4:5).map(o=>nm(o)+at(o)),...(l.length>5?['and '+(l.length-4)+' more']:[])].join('\n')}}
+/* Buttons (press and hold a notification). MaxiNotes in MaxiBridge.swift makes and answers them without opening Maxi: `act` picks the set, `x` is what Done crosses
+   off ("event id|day"), `sn` is what the snoozed copy says when the time in it would be wrong. A snoozed copy is always a quiet one, ids 1000000 and up. */
 async function remSync(){const LN=NP.LocalNotifications;if(!LN)return;if(remBusy){remAgain=true;return}remBusy=true;
   try{const st=S.settings,lead=st.remEv,dm=st.remDue,now=Date.now(),list=[];let rs=null;
-    if(ntOn()&&!S.sample){
-      for(const o of allOcc(new Date(now-864e5),new Date(now+15*864e5))){const e=o.ev;let at,dw=dm;
-        if(!e.due){if(!evOn())continue;at=+o.s-lead*6e4}
-        else{if(!dueOn()||(e.xo&&e.xo.includes(dk(o.s))))continue;const d0=sod(o.s);
-          if(!e.allday&&o.s.getHours()<9)dw='e19'; // due at midnight or first thing: 8 AM that day would be too late, so the evening before
-          at=dw==='e19'?+d0-5*36e5:+d0+8*36e5}
-        if(at>now+5e3)list.push({at,...remText(o,lead,dw),day:dk(o.s),pl:e.pl||''})}
+    if(ntOn()&&!S.sample){const dues=new Map(),far=Math.max(0,...Object.values(st.evRem||{}).map(Number).filter(n=>n<=43200)),end=now+15*864e5,x=o=>(o.ids||[o.ev.id]).map(i=>i+'|'+dk(o.s));
+      for(const o of allOcc(new Date(now-864e5),new Date(end+far*6e4))){const e=o.ev,own=(o.ids||[e.id]).map(i=>(st.evRem||{})[i]).find(v=>v!=null);
+        if(own===-1||isX(o))continue;
+        const n=own!=null&&!e.allday?own:!e.due&&evOn()?lead:null; // its own reminder works even with that category off
+        if(n!=null){const at=+o.s-n*6e4,sm=n>=60?30:n>=10?5:0;
+          if(at>now+5e3&&at<end)list.push({at,...remText(o,n),x:{day:dk(o.s),pl:e.pl||'',...(sm?{sn:remText(o,n<1440?n-sm:n).body}:{}),...(e.due?{x:x(o)}:{x0:x(o)})},act:e.due?'mxDone'+(sm||''):sm?'mxEv'+sm:''})}
+        if(e.due&&dueOn()){const d0=sod(o.s),eve=dm==='e19'||(!e.allday&&o.s.getHours()<9), // due at midnight or first thing: 8 AM that day would be too late, so the evening before
+            at=eve?+d0-5*36e5:+d0+8*36e5,k=at+(remDay(e)?'d':'');if(at>now+5e3&&at<end)dues.set(k,[...(dues.get(k)||[]),{...o,at,eve}])}}
+      for(const l of dues.values()){const pl=l[0].ev.pl||'',day=remDay(l[0].ev);
+        list.push({at:l[0].at,...remDues(l,l[0].eve),q:1,x:{day:dk(l[0].s),pl:l.every(o=>(o.ev.pl||'')===pl)?pl:'',...(day?{}:{x:l.flatMap(x)})},act:day?'':'mxDue'+(l[0].eve?'E':'')+(l.length>1?'M':'')})}
       list.sort((x,y)=>x.at-y.at);list.length=Math.min(list.length,58); // iOS keeps at most 64 waiting
       if(rsH()>=0)rs={title:rsDay()+' Reset! 🌞',body:'Take a few minutes to update your week, make plans with friends, or schedule a study sesh! 😎',on:{weekday:wkStart()?2:1,hour:rsH(),minute:0}}}
+    // a snoozed copy goes away once everything in it is crossed off or deleted, or notifications are off
+    let pend=[];try{pend=(await LN.getPending()).notifications||[];
+      const gone=pend.filter(n=>+n.id>=1e6&&(!ntOn()||((n.extra||{}).x||(n.extra||{}).x0||[]).every(r=>{const[i,d]=String(r).split('|'),e=S.events.find(e=>e.id===i);return!e||(e.xo||[]).includes(d)})));if(gone.length)await LN.cancel({notifications:gone.map(n=>({id:n.id}))})}catch(e){}
     const sig=JSON.stringify([list,rs]);if(sig===remLast)return;
-    try{const p=await LN.getPending(),old=(p&&p.notifications||[]).filter(n=>+n.id!==900);if(old.length)await LN.cancel({notifications:old.map(n=>({id:n.id}))})}catch(e){}
+    try{const old=pend.filter(n=>+n.id!==900&&+n.id<1e6);if(old.length)await LN.cancel({notifications:old.map(n=>({id:n.id}))})}catch(e){}
     if(list.length||rs){const pr=await LN.checkPermissions();if(pr.display!=='granted'){remLast='';return}
-      const out=list.map((n,i)=>({id:i+1,title:n.title,body:n.body,sound:'default',schedule:{at:new Date(n.at)},extra:{day:n.day,pl:n.pl}}));
+      const out=list.map((n,i)=>({id:i+1,title:n.title,body:n.body,...(n.q?{interruptionLevel:'passive'}:{sound:'default'}),...(n.act?{actionTypeId:n.act}:{}),schedule:{at:new Date(n.at)},extra:n.x}));
       if(rs)out.push({id:800,title:rs.title,body:rs.body,sound:'default',schedule:{on:rs.on},extra:{go:'week'}}); // repeats every week by itself, even if Maxi isn't opened
       await LN.schedule({notifications:out})}
     remLast=sig}catch(e){remLast=''}finally{remBusy=false;if(remAgain){remAgain=false;remSync()}}}
@@ -5561,6 +5599,7 @@ var widTapOn=false;async function widTaps(){if(!NP.MaxiWidget||widTapOn)return;w
   const l=JSON.parse((await NP.MaxiWidget.taps()).data||'[]');if(!Array.isArray(l)||!l.length)return;let n=0;
   for(const p of l){const on=!!p.on;
     if(p.k==='h'){const h=habs().find(h=>h.id===p.i);if(h&&/^\d{4}-\d\d-\d\d$/.test(p.d)&&habDone(h,p.d)!==on){h.done=on?[...(h.done||[]),p.d]:h.done.filter(x=>x!==p.d);n++;if(on)trk('habit_tick',{on:1,wid:1})}}
+    else if(p.k==='x'){const ev=S.events.find(e=>e.id===p.i);if(ev&&/^\d{4}-\d\d-\d\d$/.test(p.d)&&!(ev.xo||[]).includes(p.d)){ev.xo=[...(ev.xo||[]),p.d];n++;trk('due_done',{note:1})}} // Done on a notification
     else{const x=((S.days[p.d]||{}).todo||[]).find(x=>p.i?x.i===p.i:!x.i&&String(x.t||'').slice(0,80)===p.t);
       if(x&&!!x.d!==on){x.d=on;if(on&&x.p)x.dd=p.n;else delete x.dd;n++;trk(on?'todo_done':'todo_undone',{pin:x.p?1:0,wid:1})}}}
   if(n){save();if(!uiBusy())render();widSync()}
@@ -5590,7 +5629,7 @@ function ntRender(){$('#title').textContent='Notifications';if($('#v-notifs').co
   op('#remEv',REM_EV,evOn()?st.remEv:15,v.ev);op('#remDue',REM_DUE,dueOn()?st.remDue:'m8',v.due);
   op('#ntRsH',Array.from({length:16},(_,i)=>i+7).map(h=>[h,(h%12||12)+(h<12?' AM':' PM')]),rsH()>=0?rsH():10,v.rs);$('#ntRsN').textContent=rsDay()+' Reset'}
 async function remAllow(){const LN=NP.LocalNotifications;if(!LN)return false;try{let p=await LN.checkPermissions();if(p.display!=='granted'&&p.display!=='denied')p=await LN.requestPermissions();ntPerm=p.display;return p.display==='granted'}catch(e){return false}}
-function ntDone(){remLast='';remSync();tmSync();psSync();remRow();if(view==='notifs')ntRender()}
+function ntDone(){remLast='';remSync();tmSync();psSync();icSync();remRow();if(view==='notifs')ntRender()}
 // turning everything on: nothing picked yet (or it was all off) starts with the usual ones
 async function ntAll(on,ask){ntPut('maxi.remAsk','1');ntPut('maxi.notif',on?'1':'0');
   if(on){const st=S.settings;if(!evOn()&&!dueOn()){st.remEv=15;st.remDue='m8';save()}await remAllow()}
@@ -5615,6 +5654,7 @@ async function openPush(x){for(let i=0;i<48&&!CIR.on;i++)await new Promise(ok=>s
   if(!CIR.on||!$('#auth').hidden||!$('#home').hidden)return;$$('.scrim.on').forEach(s=>s.classList.remove('on'));const id=String(x.id||'');
   if(x.go==='planner'&&plOf(id)){if(/^\d{4}-\d{2}-\d{2}$/.test(x.day||'')){cur=pd(x.day);miniM=new Date(cur.getFullYear(),cur.getMonth(),1);plSet(id);go('day')}else plSet(id);return}
   await ciLoad();go('circles');if(x.go==='thread'&&(isG(id)?gOf(id):CIR.list.some(p=>p.id===id&&p.rel==='friends')))thOpen(id)}
+window.maxiTaps=()=>{if(NATIVE)widTaps()}; // a notification's Done was pressed while Maxi is open
 var natT=null;function natTick(){if(!NATIVE)return;clearTimeout(natT);natT=setTimeout(()=>{sbSync();remSync();widTaps().then(widSync);ntCheck();widRow();remAsk()},700)}
 // ask once on each device, after the planner is showing
 function remAsk(){if(ntGet('maxi.remAsk')||ntGet('maxi.notif')!=null||(S.settings.remEv===-1&&!dueOn())||$('#app').inert||!$('#home').hidden||!$('#auth').hidden||document.querySelector('.scrim.on')||document.getElementById('splash'))return;

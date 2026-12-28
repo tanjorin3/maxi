@@ -4,6 +4,7 @@ import Capacitor
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         NotificationCenter.default.addObserver(self, selector: #selector(finishSaving), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        MaxiNotes.shared.start()
         return true
     }
 

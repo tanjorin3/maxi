@@ -2,11 +2,13 @@ import UIKit
 import Capacitor
 import WidgetKit
 import ActivityKit
+import UserNotifications
 
 /// Registers Maxi's own small plugin with the web page (index.html calls it as Capacitor.Plugins.MaxiWidget).
 class MaxiBridgeViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(MaxiWidgetPlugin())
+        if let bridge { MaxiNotes.shared.attach(bridge) }
     }
 }
 
@@ -22,7 +24,9 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "tapsDone", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "timer", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "timerEnd", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "openSettings", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "openSettings", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "badge", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "seen", returnType: CAPPluginReturnPromise)
     ]
 
     static let appGroup = "group.com.maxicalendar.app"
@@ -115,6 +119,21 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    /// The number on the app icon (new things in Circles).
+    @objc func badge(_ call: CAPPluginCall) {
+        UNUserNotificationCenter.current().setBadgeCount(max(0, call.getInt("n") ?? 0)) { _ in call.resolve() }
+    }
+
+    /// Clears notifications about a conversation or planner that's now open.
+    @objc func seen(_ call: CAPPluginCall) {
+        let thread = call.getString("t") ?? "", center = UNUserNotificationCenter.current()
+        center.getDeliveredNotifications { all in
+            let ids = all.map(\.request).filter { !thread.isEmpty && $0.content.threadIdentifier == thread }.map(\.identifier)
+            if !ids.isEmpty { center.removeDeliveredNotifications(withIdentifiers: ids) }
+            call.resolve()
+        }
+    }
+
     /// Opens Maxi's notification settings in the iOS Settings app.
     @objc func openSettings(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
@@ -137,5 +156,95 @@ extension MaxiWidgetPlugin: UIPencilInteractionDelegate {
     @available(iOS 17.5, *)
     public func pencilInteraction(_ interaction: UIPencilInteraction, didReceiveSqueeze squeeze: UIPencilInteraction.Squeeze) {
         if squeeze.phase == .ended { pencil(UIPencilInteraction.preferredSqueezeAction) }
+    }
+}
+
+/// The Done and Snooze buttons on reminders. They work without opening Maxi: Done is kept with the widgets' check-offs until the page
+/// is open (widTaps in index.html), and Snooze brings back a quiet copy. Everything else goes to Capacitor as usual.
+class MaxiNotes: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = MaxiNotes()
+    private weak var bridge: CAPBridgeProtocol?
+    private var held: [UNNotificationResponse] = [] // a tap that started Maxi, until the page's side is ready
+
+    /// Before launch finishes, or iOS drops a button pressed while Maxi was closed.
+    func start() {
+        let center = UNUserNotificationCenter.current()
+        center.delegate = self
+        let done = UNNotificationAction(identifier: "done", title: "Done"), all = UNNotificationAction(identifier: "done", title: "All done")
+        func snooze(_ minutes: Int) -> UNNotificationAction {
+            UNNotificationAction(identifier: "snooze\(minutes)", title: minutes == 60 ? "Snooze 1 hour" : "Snooze \(minutes) minutes")
+        }
+        let tonight = UNNotificationAction(identifier: "tonight", title: "Remind me tonight")
+        let sets: [String: [UNNotificationAction]] = [
+            "mxEv5": [snooze(5)], "mxEv30": [snooze(30)],
+            "mxDone": [done], "mxDone5": [done, snooze(5)], "mxDone30": [done, snooze(30)],
+            "mxDue": [done, snooze(60), tonight], "mxDueM": [all, snooze(60), tonight],
+            "mxDueE": [done, snooze(60)], "mxDueEM": [all, snooze(60)]
+        ]
+        center.setNotificationCategories(Set(sets.map { UNNotificationCategory(identifier: $0.key, actions: $0.value, intentIdentifiers: []) }))
+    }
+
+    /// Capacitor makes itself the one who hears about notifications; Maxi goes first and passes them on.
+    func attach(_ bridge: CAPBridgeProtocol) {
+        self.bridge = bridge
+        let center = UNUserNotificationCenter.current()
+        center.delegate = self
+        let waiting = held
+        held = []
+        for response in waiting { bridge.notificationRouter.userNotificationCenter(center, didReceive: response) {} }
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        if notification.request.content.interruptionLevel == .passive { completionHandler([.list]) } // quiet ones never pop up, in Maxi either
+        else if let router = bridge?.notificationRouter { router.userNotificationCenter(center, willPresent: notification, withCompletionHandler: completionHandler) }
+        else { completionHandler([.banner, .list, .sound]) }
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let content = response.notification.request.content, action = response.actionIdentifier
+        if action == "done" {
+            let extra = content.userInfo["cap_extra"] as? [String: Any]
+            crossOff(extra?["x"] as? [String] ?? [])
+            completionHandler()
+        } else if action == "tonight" || action.hasPrefix("snooze") {
+            var wait = (Double(action.dropFirst(6)) ?? 60) * 60
+            if action == "tonight", let seven = Calendar.current.date(bySettingHour: 19, minute: 0, second: 0, of: Date()) {
+                wait = max(3600, seven.timeIntervalSinceNow)
+            }
+            center.add(later(content, wait, keepButtons: action == "snooze60" || action == "tonight")) { _ in completionHandler() }
+        } else if let router = bridge?.notificationRouter {
+            router.userNotificationCenter(center, didReceive: response, withCompletionHandler: completionHandler)
+        } else {
+            held.append(response)
+            completionHandler()
+        }
+    }
+
+    /// The same notification again after a while, without a sound or a pop-up. Its number (1000000 and up) keeps the page from replacing it.
+    private func later(_ content: UNNotificationContent, _ wait: TimeInterval, keepButtons: Bool) -> UNNotificationRequest {
+        let copy = (content.mutableCopy() as? UNMutableNotificationContent) ?? UNMutableNotificationContent()
+        if let text = (content.userInfo["cap_extra"] as? [String: Any])?["sn"] as? String { copy.body = text }
+        copy.interruptionLevel = .passive
+        copy.sound = nil
+        if !keepButtons { copy.categoryIdentifier = copy.categoryIdentifier.hasPrefix("mxDone") ? "mxDone" : "" }
+        let id = 1_000_000 + Int(Date().timeIntervalSince1970) % 100_000_000
+        return UNNotificationRequest(identifier: String(id), content: copy, trigger: UNTimeIntervalNotificationTrigger(timeInterval: max(1, wait), repeats: false))
+    }
+
+    /// Same shape as WidgetTap in MaxiWidget.swift; k "x" crosses a due item off.
+    private func crossOff(_ items: [String]) {
+        guard !items.isEmpty, let store = UserDefaults(suiteName: MaxiWidgetPlugin.appGroup) else { return }
+        let old = store.string(forKey: "widgetTaps")?.data(using: .utf8).flatMap { (try? JSONSerialization.jsonObject(with: $0)) as? [[String: Any]] } ?? []
+        let at = Date().timeIntervalSince1970 * 1000
+        let new: [[String: Any]] = items.compactMap { item in
+            let part = item.split(separator: "|").map(String.init)
+            return part.count == 2 ? ["k": "x", "i": part[0], "d": part[1], "t": "", "n": part[1], "on": true, "at": at] : nil
+        }
+        if let data = try? JSONSerialization.data(withJSONObject: Array((old + new).suffix(200))) { store.set(String(data: data, encoding: .utf8), forKey: "widgetTaps") }
+        DispatchQueue.main.async { [weak self] in
+            self?.bridge?.webView?.evaluateJavaScript("window.maxiTaps&&window.maxiTaps()", completionHandler: nil)
+        }
     }
 }

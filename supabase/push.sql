@@ -217,6 +217,13 @@ create or replace function public.push_flush() returns void language sql securit
   update public.push_queue set chg=null where chg is not null and created_at < now()-interval '5 minutes';
   delete from public.push_queue where created_at < now()-interval '2 days' $$;
 
+-- The number on the app icon: requests and unseen shares, for the kinds this person has on. icSync() in index.html counts the same way.
+create or replace function public.push_badge(uid uuid) returns int language sql stable security definer set search_path to '' as $$
+  with c as (select array(select distinct x from public.push_devices d, unnest(d.cats) x where d.user_id=uid) a)
+  select ((case when 'friends' = any(c.a) then (select count(*) from public.friendships f where uid in (f.lo,f.hi) and f.status='pending' and f.asker<>uid) else 0 end)
+    + (case when c.a && array['shared','planners'] then (select count(*) from public.shares s where s.receiver=uid and s.seen_at is null) else 0 end)
+    + (case when 'groups' = any(c.a) then (select count(*) from public.group_members m join public.group_shares s on s.gid=m.gid
+        where m.user_id=uid and s.sender<>uid and s.created_at>m.seen_at and not exists(select 1 from public.blocks b where b.blocker=uid and b.blocked=s.sender)) else 0 end))::int from c $$;
 -- Called by api/push.js. The id is random and only the database and that function ever see it; each one can be picked up once.
 create or replace function public.push_claim(qid uuid) returns jsonb language plpgsql security definer set search_path to '' as $$
 declare q public.push_queue; t jsonb;
@@ -226,7 +233,7 @@ begin
   select jsonb_agg(token) into t from public.push_devices where user_id=q.user_id and q.cat = any(cats);
   update public.push_queue set claimed_at=now(), title=null, body=null where id=qid;
   if t is null then return null; end if;
-  return jsonb_build_object('tokens',t,'title',q.title,'body',q.body,'data',q.data);
+  return jsonb_build_object('tokens',t,'title',q.title,'body',q.body,'data',q.data,'badge',public.push_badge(q.user_id));
 end $$;
 -- Apple says these devices are gone (app deleted, or notifications off for good).
 create or replace function public.push_gone(qid uuid, t text[]) returns void language sql security definer set search_path to '' as $$

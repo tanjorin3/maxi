@@ -64,13 +64,13 @@ module.exports = async (req, res) => {
   if (!job || !Array.isArray(job.tokens)) return res.status(404).json({ error: 'nothing to send' });
 
   const data = job.data || {};
-  const payload = JSON.stringify({
-    aps: { alert: { title: job.title || 'Maxi', body: job.body || '' }, ...(data.q ? {} : { sound: 'default' }), ...(Number.isInteger(job.badge) ? { badge: job.badge } : {}), 'thread-id': 'circles-' + (data.id || 'friends') },
+  const payload = (badge) => JSON.stringify({
+    aps: { alert: { title: job.title || 'Maxi', body: job.body || '' }, ...(data.q ? {} : { sound: 'default' }), ...(badge ? { badge: job.badge } : {}), 'thread-id': 'circles-' + (data.id || 'friends') },
     go: data.go, id: data.id, day: data.day || undefined,
   });
   const client = http2.connect(HOST);
   client.on('error', () => {});
-  const out = await Promise.all(job.tokens.map((t) => sendOne(client, t, payload, auth, data.c && String(data.c).slice(0, 64))));
+  const out = await Promise.all(job.tokens.map((t) => sendOne(client, t, payload(Number.isInteger(job.badge) && (job.btokens || []).includes(t)), auth, data.c && String(data.c).slice(0, 64))));
   client.close();
   const gone = out.filter((r) => r.status === 410 || r.reason === 'BadDeviceToken' || r.reason === 'DeviceTokenNotForTopic').map((r) => r.token);
   if (gone.length) { try { await rpc('push_gone', { qid: id, t: gone }); } catch (e) {} }

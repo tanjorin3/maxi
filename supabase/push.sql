@@ -29,7 +29,7 @@ begin
   if me is null then raise exception 'not signed in'; end if;
   t := lower(t);
   if t is null or t !~ '^[0-9a-f]{64,200}$' then raise exception 'bad token'; end if;
-  c := array(select distinct x from unnest(coalesce(c,'{}')) x where x in ('friends','shared','planners','groups','reactions'));
+  c := array(select distinct x from unnest(coalesce(c,'{}')) x where x in ('friends','shared','planners','groups','reactions','badge')); -- badge: this build clears the number on its icon, so it may be sent one
   if not exists(select 1 from public.push_devices where token=t) and (select count(*) from public.push_devices where user_id=me) >= 20 then
     delete from public.push_devices where token = (select token from public.push_devices where user_id=me order by updated_at limit 1);
   end if;
@@ -233,7 +233,8 @@ begin
   select jsonb_agg(token) into t from public.push_devices where user_id=q.user_id and q.cat = any(cats);
   update public.push_queue set claimed_at=now(), title=null, body=null where id=qid;
   if t is null then return null; end if;
-  return jsonb_build_object('tokens',t,'title',q.title,'body',q.body,'data',q.data,'badge',public.push_badge(q.user_id));
+  return jsonb_build_object('tokens',t,'title',q.title,'body',q.body,'data',q.data,'badge',public.push_badge(q.user_id),
+    'btokens',(select coalesce(jsonb_agg(token),'[]') from public.push_devices where user_id=q.user_id and 'badge' = any(cats)));
 end $$;
 -- Apple says these devices are gone (app deleted, or notifications off for good).
 create or replace function public.push_gone(qid uuid, t text[]) returns void language sql security definer set search_path to '' as $$

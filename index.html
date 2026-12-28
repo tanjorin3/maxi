@@ -5659,7 +5659,7 @@ async function psOff(){const t=ntGet('maxi.push');if(!t||!sb)return;try{const r=
 async function psSync(){const PN=NP.PushNotifications;if(!PN||!sb||!dbUser||!CIR.on||psBusy)return;psBusy=true;
   try{if(!ntOn()||ntPerm!=='granted'){if(ntPerm)await psOff()}
     else if(!psTok){if(!psReg){psReg=true;PN.register().catch(()=>{psReg=false})}}
-    else{const c=psCats(),sig=JSON.stringify([dbUser,psTok,c]);if(sig!==psLast){const r=await sb.rpc('push_set',{t:psTok,c});if(!r.error){psLast=sig;ntPut('maxi.push',psTok)}}}}catch(e){}
+    else{const c=[...psCats(),'badge'],sig=JSON.stringify([dbUser,psTok,c]);if(sig!==psLast){const r=await sb.rpc('push_set',{t:psTok,c});if(!r.error){psLast=sig;ntPut('maxi.push',psTok)}}}}catch(e){}
   psBusy=false}
 // A tap can be what starts Maxi, while the sign-in check still covers the planner: wait for it (up to 12s) instead of dropping the tap.
 async function natReady(){for(let i=0;i<48&&(!$('#auth').hidden||!$('#home').hidden);i++)await new Promise(ok=>setTimeout(ok,250));return $('#auth').hidden&&$('#home').hidden}

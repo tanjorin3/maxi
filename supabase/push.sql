@@ -169,7 +169,7 @@ end $$;
 -- same person within 5 minutes of each other share data.c, so on the phone the newest replaces the last ("Maya made 3 changes") instead of
 -- piling up; data.q = no sound, when the last one was under a minute ago.
 create or replace function public.push_t_splans() returns trigger language plpgsql security definer set search_path to '' as $$
-declare act uuid := new.updated_by; c jsonb; m record; q record; k text; v jsonb; cur jsonb; n int; o jsonb; nm text; b text; nid uuid;
+declare act uuid := new.updated_by; c jsonb; m record; q record; k text; v jsonb; cur jsonb; n int; o jsonb; nm text; b text; dy text; nid uuid;
 begin
   if act is null or new.doc is not distinct from old.doc then return null; end if;
   if not exists(select 1 from public.splan_members sm where sm.splan=new.id and sm.status='joined' and public.push_wants(sm.user_id,act,'planners')) then return null; end if;
@@ -201,10 +201,12 @@ begin
       select value into o from jsonb_each(case when n=0 then c else cur end) limit 1; -- n=0: added, then removed again
       b := nm || case o->>'o' when 'add' then ' added '||public.push_ev(o->'e') when 'edit' then ' changed '||public.push_ev(o->'e') when 'del' then ' removed '||coalesce(o->'e'->>'title','an event') else ' updated the to-dos' end;
     else b := nm||' made '||n||' changes'; end if;
+    -- a single change also carries its day, so a tap opens the planner right there
+    dy := case when n<2 and o->>'o' in ('add','edit') then substring(o->'e'->>'start' from '^\d{4}-\d{2}-\d{2}') end;
     nid := gen_random_uuid();
     insert into public.push_queue(id,user_id,actor,cat,ckey,title,body,chg,data)
       values(nid,m.user_id,act,'planners','sp:'||new.id||act,left(new.name,120),left(b,240),cur,
-        jsonb_build_object('go','planner','id',new.id,'c',coalesce(q.data->>'c',nid::text),'q',coalesce(q.created_at>now()-interval '1 minute',false)));
+        jsonb_build_object('go','planner','id',new.id,'day',dy,'c',coalesce(q.data->>'c',nid::text),'q',coalesce(q.created_at>now()-interval '1 minute',false)));
     perform public.push_post(nid);
   end loop;
   return null;

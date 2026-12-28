@@ -825,7 +825,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cper .cact{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-self:center}.cper .cact .btn{min-height:40px}.cper .cnote{font-size:13px;font-weight:700;color:var(--soft);align-self:center}
 .circ h3.chd{margin:4px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}.circ h3.chd~h3.chd{margin-top:16px}
 .cempty{margin:6px 0 0;color:var(--soft);font-size:14px}
-.csoon{background:color-mix(in srgb,var(--paper) 70%,var(--line))}.csoon ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}.csoon li b{display:block;font-size:15px}.csoon li span{color:var(--soft);font-size:14px}
+
 .btn.cdanger{color:#d9480f}
 .btn.cmore{min-width:40px;padding:0 8px;color:var(--soft)}.cthead .btn.cmore{margin-left:auto}
 .mdm .cper{padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:8px}.mdm h2{margin-top:4px}
@@ -1599,10 +1599,6 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
           </div>
           <div class="card" id="cReq" hidden></div>
           <div class="card" id="cFr"></div>
-          <div class="card csoon">
-            <h2>Coming to Circles</h2>
-            <ul><li><b>Focus together</b><span>Start a timer with friends and see who's studying.</span></li><li><b>Group streaks</b><span>Keep a streak going together with your study group.</span></li></ul>
-          </div>
         </div>
         <div class="circ cside" id="cSide" hidden><div class="ctabs" id="cTabs" role="tablist" aria-label="Open conversations"></div><div class="pgrid pone circ" id="cThread"></div></div>
         </div>
@@ -4275,7 +4271,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.28d';
+const APP_V='2026.12.28e';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

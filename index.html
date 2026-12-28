@@ -34,7 +34,7 @@
    COLOUR cobalt cover #2443c9 as the sidebar field, white paper, ink #1b1d29, coral #ff5a3c for actions; labels add their own colours
    TYPE Figtree for the interface, Figtree 800 for dates and day names, Caveat for handwritten page headings
    LAYOUT laptop and iPad: cover sidebar on the left, spread fills the rest; under 900px nav moves to a top strip, under 700px pages stack
-   PHONE (body.phone, set from phq in script): a lighter companion with bottom tabs Today, Calendar, Add, Timer, More; no spreads or handwriting */
+   PHONE (body.phone, set from phq in script): a lighter companion with bottom tabs Calendar, Circles, Add, Timer, More; no spreads or handwriting */
 :root{color-scheme:light dark}
 :root,[data-skin=cobalt]{
 --bg:light-dark(#e9ecf5,#0d0f17);--paper:light-dark(#ffffff,#171923);--ink:light-dark(#1b1d29,#e8e9f1);--soft:light-dark(#5d6275,#a2a6b8);
@@ -1160,6 +1160,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 .phone .tabs{grid-row:3;position:relative;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;background:var(--paper);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 .tabs a,.tabs button{display:grid;justify-items:center;gap:2px;padding:4px 0;min-height:48px;border:0;background:none;color:var(--soft);text-decoration:none;font-size:11px;font-weight:700}
 .tabs a.on{color:var(--tabon)}
+.tabs:has(#pCircL[hidden]){grid-template-columns:repeat(4,minmax(0,1fr))!important}.tabs a[hidden]{display:none}.tabs .cbadge{position:absolute;top:-3px;left:calc(50% + 8px);margin:0;min-width:18px;height:18px;padding:0 5px;font-size:11px;line-height:18px;box-shadow:0 0 0 2px var(--paper)}
 
 .tabs .addb span{width:50px;height:50px;border-radius:50%;background:var(--accent);color:var(--onacc);display:grid;place-items:center;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--accent) 80%,transparent);margin-top:-14px}
 .phone #v-planner.on{display:block;height:auto}
@@ -1214,7 +1215,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 .phone .todo .since{display:none}
 /* week and month */
 .pseg{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
-.pseg .seg{flex:1;display:grid;grid-template-columns:1fr 1fr}
+.pseg .seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr)}
 .pseg .seg button{height:34px}
 .pseg .ar{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:20px;color:var(--ink);flex:none}
 .pwk{margin-bottom:10px}
@@ -1371,7 +1372,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
 .gtd:last-child{border-bottom:0}
 .gtd i{width:.95em;height:.95em;border-radius:.25em;border:1px solid var(--soft);flex:none}
 .gdy{margin:.15em 0 0;font-weight:800;font-size:.95em}.gdy span{color:var(--soft);font-weight:700;margin-left:.3em}
-.gseg2{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:.6em;padding:.18em;font-size:.8em;font-weight:700;text-align:center;color:var(--soft)}
+.gseg2{display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border:1px solid var(--line);border-radius:.6em;padding:.18em;font-size:.8em;font-weight:700;text-align:center;color:var(--soft)}
 .gseg2 b{background:var(--ink);color:var(--paper);border-radius:.45em;padding:.25em 0}.gseg2 span{padding:.25em 0}
 .gtb{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center;height:2.6em;background:var(--paper);border-top:1px solid var(--line);padding:0 .3em}
 .gtb i{width:1.05em;height:1.05em;border-radius:.3em;border:2px solid var(--soft);opacity:.55}
@@ -1641,7 +1642,6 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
             <ol id="a2hsSteps"></ol>
           </div>
           <div class="plist" id="pProfL" hidden><button type="button" class="pprof" id="pProf"></button></div>
-          <div class="plist" id="pCircL" hidden><a href="#circles"><i class="ic" style="--c:#ff5a3c"><svg class="crl" width="20" height="20" viewBox="55 53 403 403" fill="none" stroke-width="46" aria-hidden="true"><circle cx="256" cy="200" r="116" stroke="currentColor" mask="url(#crm0)"/><circle cx="194" cy="308" r="116" stroke="currentColor" mask="url(#crm1)"/><circle cx="318" cy="308" r="116" stroke="currentColor" mask="url(#crm2)"/></svg></i><span>Circles <em class="newb">New</em><small>Your friends on Maxi</small></span><b class="cbadge" id="pCBadge" hidden></b><b class="go">›</b></a></div>
           <div class="plist">
             <a href="#study"><i class="ic" style="--c:#7c4dff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.5 3 3 6 3s6-1.5 6-3V9"/></svg></i><span><span class="stuN">Study plan</span><small id="stuSm">Pick times to study for exams</small></span><b class="go">›</b></a>
             <a href="#money"><i class="ic" style="--c:#10b981"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.8"/></svg></i><span>Money<small>Hours and pay from your shifts</small></span><b class="go">›</b></a>
@@ -1955,8 +1955,8 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
       </section>
     </div>
     <nav class="tabs" id="tabs" aria-label="Maxi">
-      <a href="#day" data-tab="today"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M12 13v4"/></svg>Today</a>
-      <a href="#week" data-tab="cal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>Calendar</a>
+      <a href="#day" data-tab="cal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>Calendar</a>
+      <a href="#circles" data-tab="circles" id="pCircL" hidden><svg class="crl" width="22" height="22" viewBox="55 53 403 403" fill="none" stroke-width="46" aria-hidden="true"><circle cx="256" cy="200" r="116" stroke="currentColor" mask="url(#crm0)"/><circle cx="194" cy="308" r="116" stroke="currentColor" mask="url(#crm1)"/><circle cx="318" cy="308" r="116" stroke="currentColor" mask="url(#crm2)"/></svg><b class="cbadge" id="pCBadge" hidden></b>Circles</a>
       <button class="addb" id="pAdd" aria-label="Add"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
       <a href="#timer" data-tab="timer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Timer</a>
       <a href="#more" data-tab="more"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><i class="ndot" id="moreDot" hidden></i>More</a>
@@ -2783,7 +2783,7 @@ const inPL=x=>(x.pl||'')===PLV(),LABS=()=>S.labels.filter(inPL),MLABS=()=>S.labe
 function DAYS(){const v=PLV();if(!v)return S.days;S.pdays=S.pdays||{};return S.pdays[v]=S.pdays[v]||{}}
 const CIR={on:false,list:[],t:0,busy:false,res:null,msg:'',sure:null};
 let view='planner',mode='day',cur=sod(new Date()),miniM=new Date(cur.getFullYear(),cur.getMonth(),1);
-function route(){const h=location.hash.slice(1);tmr=false;if(['day','week','month'].includes(h)){view='planner';mode=h;if(h!=='day')calMode=h}else if(['study','money','import','prefs','privacy','style'].includes(h))view=h;else if(h==='notifs')view=NATIVE?'notifs':'prefs';else if(h==='circles'){view=CIR.on?'circles':'planner'}else if(h==='timer'){view='study';tmr=PH}else if(h==='more'){view=PH?'more':'prefs'}else{view='planner'}render();if(PH)$('.content').scrollTop=0;trkView()}
+function route(){const h=location.hash.slice(1);tmr=false;if(['day','week','month'].includes(h)){view='planner';mode=h;calMode=h}else if(['study','money','import','prefs','privacy','style'].includes(h))view=h;else if(h==='notifs')view=NATIVE?'notifs':'prefs';else if(h==='circles'){view=CIR.on?'circles':'planner'}else if(h==='timer'){view='study';tmr=PH}else if(h==='more'){view=PH?'more':'prefs'}else{view='planner'}render();if(PH)$('.content').scrollTop=0;trkView()}
 window.addEventListener('hashchange',route);
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
@@ -2845,9 +2845,9 @@ function renderGuide(){
 // Little drawings for the iPhone guide. Colors match the sample labels.
 const GC={L:'#4a6cf7',C:'#e2557f',W:'#f39c12',V:'#14a38b',S:'#7c4dff'};
 const gRw=(c,t,tm)=>`<div class="grw" style="--c:${c}"><em>${tm}</em><i></i><b>${t}</b></div>`;
-const gTb=on=>`<div class="gtb">${['today','cal','add','timer','more'].map(k=>k==='add'?`<u class="${on==='add'?'on':''}">+</u>`:`<i class="${k===on?'on':''}"></i>`).join('')}</div>`;
+const gTb=on=>`<div class="gtb">${['cal','circ','add','timer','more'].map(k=>k==='add'?`<u class="${on==='add'?'on':''}">+</u>`:`<i class="${k===on?'on':''}"></i>`).join('')}</div>`;
 const gPh=(on,body,over='')=>`<div class="gph"><div class="gscr">${body}</div>${over}${gTb(on)}</div>`;
-const gTodayScr=`<p class="gtt">Today<s></s>Dec. 9</p><div class="gstrip">${'SMTWTFS'.split('').map((d,i)=>`<span class="${i===3?'on':''}">${d}<b>${6+i}</b></span>`).join('')}</div><p class="gh">Schedule</p><div class="gcard">${gRw(GC.L,'Patho','9a')}<div class="grw free"><em></em><i></i><b>Free · 6h</b></div>${gRw(GC.V,'Clinic intake','5:30p')}</div><p class="gh">To-do</p><div class="gcard"><div class="gtd"><i></i>Care plan</div><div class="gtd"><i></i>Drug cards</div></div>`;
+const gTodayScr=`<p class="gtt">Today<s></s>Dec. 9</p><div class="gseg2"><b>Day</b><span>Week</span><span>Month</span></div><div class="gstrip">${'SMTWTFS'.split('').map((d,i)=>`<span class="${i===3?'on':''}">${d}<b>${6+i}</b></span>`).join('')}</div><p class="gh">Schedule</p><div class="gcard">${gRw(GC.L,'Patho','9a')}<div class="grw free"><em></em><i></i><b>Free · 6h</b></div>${gRw(GC.V,'Clinic intake','5:30p')}</div><p class="gh">To-do</p><div class="gcard"><div class="gtd"><i></i>Care plan</div><div class="gtd"><i></i>Drug cards</div></div>`;
 const gSide=hl=>`<div class="gside${hl?' hl':''}"><span class="lg"></span><i class="on"></i><i></i><i></i><i></i><em></em>${Object.values(GC).map(c=>`<u style="--c:${c}"></u>`).join('')}</div>`;
 const gTop=(t,hl)=>`<div class="gtopg${hl?' hl':''}"><b>${t}</b><span>+ Event</span><span class="co">Snap</span></div>`;
 const gPad=(t,body,hl='')=>`<div class="gpad">${gSide(hl==='side')}<div class="gmain">${gTop(t,hl==='top')}${body}</div></div>`;
@@ -2856,12 +2856,13 @@ const GWK=[[],[[GC.C,4,7],[GC.L,22,15]],[[GC.L,48,9],[GC.W,66,30]],[[GC.L,22,15]
 const gWeek=(hl,ink)=>`<div class="gpaper gwk${hl?' hl':''}">${GWK.map((d,i)=>`<div class="${i===3?'t':''}"><b>${6+i}</b><div>${d.map(([c,t,h])=>`<i style="--c:${c};top:${t}%;height:${h}%"></i>`).join('')}</div></div>`).join('')}${ink?`<svg class="ginkw" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 50c6-5 10 3 16-2s8-4 14 0" fill="none" stroke="${GC.C}" stroke-width="1.2" stroke-linecap="round"/><path d="M60 20l4 4 8-10" fill="none" stroke="#ff5a3c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gfab hl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></span>`:''}</div>`;
 const gStudy=hl=>`<div class="gstudy"><div><span class="gmini">Study plan</span><div class="gchips"><i></i><i class="on"></i><i></i><i class="on"></i><i></i></div><span class="gln"></span><span class="gln" style="width:60%"></span></div><div class="${hl?'hl':''}"><span class="gmini">Pomodoro</span><div class="gdial"><b>25:00</b></div></div></div>`;
 const gPair=(ph,phc,pad,padc)=>`<div class="gpair"><figure>${ph}<figcaption><b>iPhone</b>${phc}</figcaption></figure><span class="gsw" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg></span><figure>${pad}<figcaption><b>iPad &amp; laptop</b>${padc}</figcaption></figure></div>`;
-const GTI={today:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M12 13v4"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/>',add:'<path d="M12 5v14M5 12h14"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>'};
+const GTI={circ:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.1c2.5.2 4.2 1.8 4.6 4.4"/>',today:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M12 13v4"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/>',add:'<path d="M12 5v14M5 12h14"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>'};
 function phoneGuide(two){
   const ic=(c,t)=>`<i class="ic" style="--c:${c}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${GTI[t]}</svg></i>`;
   const S=[
-    ['Today','#2443c9','today','Your iPad day page, as a list. Swipe to change days.',gPair(gPh('today',gTodayScr),'Today tab',gPad('Wed, Dec 9',gDay(true)),'Day page')],
-    ['Calendar','#2443c9','cal','Your iPad week and month pages.',gPair(gPh('cal',`<p class="gtt">Dec 6 – 12</p><div class="gseg2"><b>Week</b><span>Month</span></div><p class="gdy">7<span>Monday</span></p><div class="gcard">${gRw(GC.C,'Gym','7a')}${gRw(GC.L,'Patho','9a')}</div><p class="gdy">8<span>Tuesday</span></p><div class="gcard">${gRw(GC.L,'Pharm','1p')}${gRw(GC.W,'Barista shift','5p')}</div>`),'Calendar tab',gPad('Dec 6 – 12',gWeek(true)),'Week page')],
+    ['Calendar: Day','#2443c9','today','Your iPad day page, as a list. Swipe to change days, and tap Calendar again to jump to today.',gPair(gPh('cal',gTodayScr),'Calendar tab, Day',gPad('Wed, Dec 9',gDay(true)),'Day page')],
+    ['Calendar: Week and Month','#2443c9','cal','Switch at the top of the Calendar tab.',gPair(gPh('cal',`<p class="gtt">Dec 6 – 12</p><div class="gseg2"><span>Day</span><b>Week</b><span>Month</span></div><p class="gdy">7<span>Monday</span></p><div class="gcard">${gRw(GC.C,'Gym','7a')}${gRw(GC.L,'Patho','9a')}</div><p class="gdy">8<span>Tuesday</span></p><div class="gcard">${gRw(GC.L,'Pharm','1p')}${gRw(GC.W,'Barista shift','5p')}</div>`),'Calendar tab, Week',gPad('Dec 6 – 12',gWeek(true)),'Week page')],
+    ['Circles','#ff5a3c','circ','Friends and groups. Tap one to open it full screen, tap the name at the top for details, swipe right to go back.',`<div class="gonly">${gPh('circ',`<p class="gtt">Circles</p><p class="gh">Groups</p><div class="gcard glist"><span style="--c:#7c4dff">Study group</span></div><p class="gh">Friends</p><div class="gcard glist"><span style="--c:#2443c9">Maya</span><span style="--c:#12a08a">Devon</span></div>`)}</div>`],
     ['The + button','#ff5a3c','add','Add an event, shifts, a to-do or study time.',gPair(gPh('add',gTodayScr,`<div class="gdim"></div><div class="gsheet"><p>Add</p><span style="--c:#2443c9">Event</span><span style="--c:#ff5a3c">Snap shifts</span><span style="--c:#12a08a">To-do</span><span style="--c:#7c4dff">Study time</span></div>`),'+ button',gPad('Wed, Dec 9',gDay(false),'top'),'Top buttons')],
     ['Timer','#7c4dff','timer','The focus timer from Study.',gPair(gPh('timer',`<p class="gtt">Timer</p><div class="gdial"><b>25:00</b></div><div class="gpsel">Studying: Patho</div><span class="gbtnp">Start</span>`),'Timer tab',gPad('Study',gStudy(true)),'Study page')],
     ['More','#5b6475','more','The iPad sidebar: Study, Money, Import, labels, Personalize, Settings.',gPair(gPh('more',`<p class="gtt">More</p><div class="gcard glist"><span style="--c:#7c4dff">Study plan</span><span style="--c:#10b981">Money</span><span style="--c:#ff5a3c">Import</span></div><div class="gcard gpills">${Object.values(GC).map((c,i)=>`<i style="--c:${c}">${['Lectures','Clinicals','Work','Volunteer','Study'][i]}</i>`).join('')}</div><div class="gcard glist"><span style="--c:#2443c9">Settings</span></div>`),'More tab',gPad('Wed, Dec 9',gDay(false),'side'),'Sidebar')]
@@ -4419,9 +4420,9 @@ $('#calRmAll').onclick=()=>calRemove(true);$('#calRmKeep').onclick=()=>calRemove
 $('#calRmNo').onclick=()=>{calRm=null;$('#calScrim').classList.remove('on')};
 $('#calScrim').addEventListener('click',e=>{if(e.target.id==='calScrim')$('#calRmNo').click()});
 
-/* ---------- iPhone: lighter companion layout (Today, Calendar, Add, Timer, More) ---------- */
+/* ---------- iPhone: lighter companion layout (Calendar, Circles, Add, Timer, More) ---------- */
 const phq=matchMedia('(max-width:599px),(max-height:499px) and (max-width:999px)');
-let PH=false,calMode='week',tmr=false;
+let PH=false,calMode='day',tmr=false;
 function setPhone(){PH=phq.matches;document.body.classList.toggle('phone',PH)}
 setPhone();phq.addEventListener?.('change',()=>{setPhone();render()});
 /* After turning an iPhone Home Screen app landscape and back, iOS can leave the page scrolled: put it back at the top after each turn */
@@ -4451,7 +4452,7 @@ function pDay(pg){
     rows+=pRow(o,d,isT&&o.e<=now);end=end&&end>o.e?end:o.e}
   const dueSoon=dueList(de,addD(ds,8));
   const hr=habRow(k),sb=shiftBox(ds);
-  pg.innerHTML=`<div class="pstrip">${strip}</div>${card}${hr?`<div class="phd"><h3>Habits</h3></div>${hr}`:''}${sb?`<div class="phd"><h3>Shift tasks</h3></div><div class="shbox">${sb}</div>`:''}
+  pg.innerHTML=`${pSeg()}<div class="pstrip">${strip}</div>${card}${hr?`<div class="phd"><h3>Habits</h3></div>${hr}`:''}${sb?`<div class="phd"><h3>Shift tasks</h3></div><div class="shbox">${sb}</div>`:''}
   <div class="phd"><h3>Schedule</h3><small>${tm.length?fH(tm.reduce((n,o)=>n+(Math.min(o.e,de)-Math.max(o.s,ds))/36e5,0))+' booked':''}</small></div>
   <div class="plist">${hd.map(holRow).join('')}${dues.map(o=>pRow(o,d)).join('')}${rows||(dues.length||hd.length?'':'<p class="pempty">Nothing scheduled. Tap + to add a class, shift or anything else.</p>')}</div>
   <div class="phd"><h3>Due soon</h3><small>next 7 days</small></div>
@@ -4468,7 +4469,7 @@ function pInkDraw(){const b=$('#pInkB');if(!b)return;const l=(ink[inkKey()]||[])
   for(const s of l){const{sc,f}=at(s);for(let i=1;i<s.p.length;i+=3){const y=f(0,s.p[i])[1];y0=Math.min(y0,y-6*sc);y1=Math.max(y1,y+6*sc)}}
   const H=Math.max(40,Math.min(4000,y1-y0+16)),dpr=Math.min(3,(devicePixelRatio||1))*(H>1500?.6:1),c=$('#pInk'),x=c.getContext('2d');c.width=W*dpr;c.height=H*dpr;c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,(8-y0)*dpr);
   for(const s of l)drawStroke(s,l,x,at(s))}
-function pSeg(lbl){return `<div class="pseg"><button class="ar" data-pshift="-1" aria-label="Previous">‹</button><div class="seg"><button data-pm="week" class="${mode==='week'?'on':''}">Week</button><button data-pm="month" class="${mode==='month'?'on':''}">Month</button></div><button class="ar" data-pshift="1" aria-label="Next">›</button></div>`}
+function pSeg(lbl){const D=mode==='day';return `<div class="pseg">${D?'':'<button class="ar" data-pshift="-1" aria-label="Previous">‹</button>'}<div class="seg"><button data-pm="day" class="${D?'on':''}">Day</button><button data-pm="week" class="${mode==='week'?'on':''}">Week</button><button data-pm="month" class="${mode==='month'?'on':''}">Month</button></div>${D?'':'<button class="ar" data-pshift="1" aria-label="Next">›</button>'}</div>`}
 function pWeek(pg){
   const M=mon(cur),E=addD(M,7),t=dk(new Date()),L=addD(M,6);
   $('#pTitle').textContent=MON[M.getMonth()].slice(0,3)+' '+M.getDate()+' – '+(M.getMonth()!==L.getMonth()?MON[L.getMonth()].slice(0,3)+' ':'')+L.getDate();
@@ -4488,12 +4489,12 @@ function pMonth(pg){
   pg.innerHTML=pSeg()+`<div class="pmon">${g}</div><div class="phd"><h3>${sel===t?'Today':DOWL[cur.getDay()]}, ${MON[cur.getMonth()].slice(0,3)}. ${ord(cur.getDate())}</h3><small><button class="pill" data-day="${sel}" data-go="day" style="border:0;background:none;color:var(--h3);font-weight:700;font-size:14px;padding:6px 0">Open day ›</button></small></div><div class="plist">${(n=>n?`<button class="ptdrow" data-day="${sel}" data-go="day">${tdMark(sel)} To-do<span>Open ›</span></button>`:'')(tdOpen(sel))}${hd.map(holRow).join('')}${list.length?list.map(o=>pRow(o,cur)).join(''):(tdOpen(sel)||hd.length?'':'<p class="pempty">Nothing on this day.</p>')}</div>`;
 }
 function renderPhone(){
-  const sub=['study','money','import','prefs','privacy','style','circles','notifs'].includes(view)&&!tmr;
+  const sub=['study','money','import','prefs','privacy','style','notifs'].includes(view)&&!tmr;
   $('#pBack').hidden=!sub;
   if(view!=='planner')$('#pTitle').textContent=tmr?'Timer':view==='more'?'More':$('#title').textContent;
   const onToday=view==='planner'&&(mode==='day'?dk(cur)===dk(new Date()):mode==='week'?dk(mon(cur))===dk(mon(new Date())):cur.getMonth()===new Date().getMonth()&&cur.getFullYear()===new Date().getFullYear());
   $('#pToday').hidden=view!=='planner'||onToday;
-  const tab=tmr?'timer':view==='planner'?(mode==='day'?'today':'cal'):'more';
+  const tab=tmr?'timer':view==='planner'?'cal':view==='circles'?'circles':'more';
   $$('#tabs [data-tab]').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
   $('#tabs [data-tab=cal]').setAttribute('href','#'+calMode);
   $('#v-study').classList.toggle('tmr',tmr);
@@ -4505,7 +4506,8 @@ $('#holBtn').onclick=()=>holOpen();$('#holOk').onclick=()=>$('#holScrim').classL
 $('#holOn').onchange=e=>{S.settings.hol=e.target.checked?1:0;if(e.target.checked)S.hidden=S.hidden.filter(x=>x!==HOLL);save();render();holDraw();trk('holidays_on',{on:e.target.checked?1:0})};
 $('#holList').onchange=e=>{const id=e.target.dataset.holx;if(!id)return;S.settings.holX=(S.settings.holX||[]).filter(x=>x!==id);if(!e.target.checked)S.settings.holX.push(id);save();render();trk('holiday_pick',{on:e.target.checked?1:0})};
 $('#prefPriv').onclick=()=>go('privacy');$('#prefStyle').onclick=()=>go('style');$('#privBack').onclick=()=>go('prefs');$('#ntOpen').onclick=()=>go('notifs');$('#ntBack').onclick=()=>go('prefs');
-$('#tabs [data-tab=today]').addEventListener('click',e=>{e.preventDefault();cur=sod(new Date());go('day')});
+// Calendar opens on the view you left (Day at first); tapped again while you're on it, it goes back to today
+$('#tabs [data-tab=cal]').addEventListener('click',e=>{if(view!=='planner')return;e.preventDefault();cur=sod(new Date());go('day')});
 $('#pToday').onclick=()=>{cur=sod(new Date());render()};
 $('#pSnap').onclick=()=>$('#snap').click();
 $('#pPomo').onclick=()=>go('timer');
@@ -4707,7 +4709,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.28v';
+const APP_V='2026.12.28w';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5069,7 +5071,8 @@ var icLast=-1;function icSync(off){if(!NATIVE||!NP.MaxiWidget||(!off&&!CIR.t))re
   const n=(c.includes('friends')?CIR.list.filter(x=>x.rel==='received').length:0)+(c.includes('groups')?(CIR.ginv||[]).length:0)+Object.entries(CIR.un||{}).reduce((a,[k,v])=>a+(k===CIR.th&&view==='circles'||!(isG(k)?c.includes('groups'):sh)?0:v),0);
   if(n!==icLast){icLast=n;NP.MaxiWidget.badge({n}).catch(()=>{icLast=-1})}}
 function icSeen(k){if(NATIVE&&NP.MaxiWidget)NP.MaxiWidget.seen({t:'circles-'+k}).catch(()=>{})}
-function ciNav(){icSync();$('#navCirc').hidden=$('#mnavCirc').hidden=$('#pCircL').hidden=!CIR.on;const ns=$('.navsoon');if(ns)ns.hidden=CIR.on;
+const hasProf=()=>{try{return!!localStorage.getItem('maxi.prof')}catch(e){return false}}; // signed in before on this phone: keep the Circles tab's place while it loads
+function ciNav(){icSync();$('#navCirc').hidden=$('#mnavCirc').hidden=$('#pCircL').hidden=!CIR.on&&!hasProf();const ns=$('.navsoon');if(ns)ns.hidden=CIR.on;
   const n=CIR.list.filter(x=>x.rel==='received').length+(CIR.ginv||[]).length+Object.entries(CIR.un||{}).reduce((a,[k,v])=>a+(k===CIR.th?0:v),0);[$('#cBadge'),$('#pCBadge')].forEach(b=>{b.hidden=!n;b.textContent=n})}
 async function ciLoad(){if(!CIR.on||!sb)return;let r;try{r=await sb.rpc('circle_list2');if(r.error)r=await sb.rpc('circle_list')}catch(e){return}
   if(r.error)return;CIR.list=r.data||[];CIR.t=Date.now();

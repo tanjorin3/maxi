@@ -7,7 +7,7 @@ Everything a future session needs to keep building maxi.
 maxi ("maximizing") is a planner for students who also work, do clinicals or volunteer. The owner is a nursing student. It brings lectures, studying, clinicals, shifts, volunteering and life into one calendar, and aims to beat Apple Calendar, Google Calendar and Notion for this kind of student.
 
 - **iPad version (current build):** the full digital planner, with Apple Pencil handwriting on day and week spreads, plus Study, Money and Import.
-- **iPhone version (built Dec 7 2026, same `index.html`):** a lighter companion, not a copy. It turns on by screen size, so the same link and account work on both. Bottom tabs: Today, Calendar (Week/Month), a coral + (event, Snap shifts, to-do, study time), Timer, More (Study, Money, Import, labels, Settings). No spreads or handwriting on the phone.
+- **iPhone version (built Dec 7 2026, same `index.html`):** a lighter companion, not a copy. It turns on by screen size, so the same link and account work on both. Bottom tabs (Dec 28 2026, owner: Today and Calendar combined, Circles its own tab): Calendar (Day/Week/Month switch at the top, `pSeg`; opens the view you left, and tapping it again goes to today), Circles (`#pCircL`, with the badge; hidden without Circles), a coral + (event, Snap shifts, to-do, study time), Timer, More (Study, Money, Import, labels, Settings). No spreads or handwriting on the phone.
 
 ## Where it lives
 

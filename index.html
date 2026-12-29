@@ -3080,7 +3080,7 @@ function evHTML(o,day,narrow){
   const ds=sod(day),de=addD(ds,1);const s=o.s<ds?ds:o.s,e=o.e>de?de:o.e;
   const top=yPct(s),bot=e>=de?100:yPct(e),h=Math.max(bot-top,2.6);
   const w=100/o.n;
-  return `<button class="ev" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)};top:${top}%;height:${h}%;left:calc(${o.col*w}% + 2px);width:calc(${w}% - 4px)"><span class="evi"><b>${esc(o.ev.title)}</b>${spBy(o.ev)}${narrow?'':`<small>${fT(o.s)}–${fT(o.e)}${o.ev.loc?' · '+esc(o.ev.loc):''}</small>`}${o.ev.notes?`<span class="evn">${esc(o.ev.notes)}</span>`:''}</span>${e<de?GRIP:''}</button>`;
+  return `<button class="ev" data-ev="${o.ev.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)};top:${top}%;height:${h}%;left:calc(${o.col*w}% + 2px);width:calc(${w}% - 4px)"><span class="evi"><b>${esc(o.ev.title)}</b>${spBy(o.ev)||gBy(o.ev)}${narrow?'':`<small>${fT(o.s)}–${fT(o.e)}${o.ev.loc?' · '+esc(o.ev.loc):''}</small>`}${o.ev.notes?`<span class="evn">${esc(o.ev.notes)}</span>`:''}</span>${e<de?GRIP:''}</button>`;
 }
 function renderPlanner(){tdKeep();
   const sp=$('#spread'),pg=$('#pages');
@@ -4613,9 +4613,9 @@ function fitWin(){if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scr
 fitWin();['resize','orientationchange','pageshow'].forEach(t=>addEventListener(t,()=>{fitWin();[60,250,600].forEach(d=>setTimeout(fitWin,d))}));
 const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?' '+r+'m':''):r+'m'};
 function pRow(o,day,past){const e=o.ev,l=lab(e.label),ds=sod(day),de=addD(ds,1);
-  if(e.due)return `<button class="prow2 due" data-ev="${e.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc([dayOf(o,ds).replace('d','D'),adv(e)&&e.loc,l.name].filter(Boolean).join(' · '))}${subAmt(e)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
+  if(e.due)return `<button class="prow2 due" data-ev="${e.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc([dayOf(o,ds).replace('d','D'),adv(e)&&e.loc,l.name,gName(e)].filter(Boolean).join(' · '))}${subAmt(e)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
   const s=o.s<ds?null:o.s,en=o.e>de?null:o.e;
-  return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc([e.loc,l.name].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
+  return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc([e.loc,l.name,gName(e)].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
 function pDots(list,k,hs){const c=[...new Set([...(hs||[]).some(h=>h.k===k)?[HOLC]:[],...list.map(o=>o.c)])].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}${k&&tdOpen(k)?'<b title="Has to-dos"></b>':''}</span>`}
 function pDay(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1),now=new Date(),isT=k===dk(now),W=mon(d),t=dk(now);
@@ -4939,7 +4939,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.29h';
+const APP_V='2026.12.29i';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5310,7 +5310,7 @@ async function ciLoad(){if(!CIR.on||!sb)return;let r;try{r=await sb.rpc('circle_
   try{const b=await sb.rpc('circle_blocks');if(!b.error)CIR.blocks=b.data||[]}catch(e){}
   try{const v=await sb.rpc('group_invites_mine');CIR.ginv=v.error?[]:v.data||[]}catch(e){CIR.ginv=[]}
   try{let g=await sb.rpc('group_list2');if(g.error)g=await sb.rpc('group_list');if(!g.error){CIR.groups=g.data||[];CIR.un=CIR.un||{};CIR.groups.forEach(x=>{if(+x.unread)CIR.un['g:'+x.id]=+x.unread})}}catch(e){}
-  ciNav();if(view==='circles')renderCircles()}
+  ciNav();if(view==='circles')renderCircles();gnSync()}
 function ciPer(p,act){const nm=profName(p)||p.handle;return `<div class="cper"><span class="av">${avHTML(p)}</span><div class="pci"><b>${esc(nm)}${p.busy&&p.rel==='friends'?BUSY:''}</b><span class="ph">@${esc(p.handle)}</span>${p.bio?`<p>${esc(p.bio)}</p>`:''}</div><div class="cact">${act}</div></div>`}
 function ciActs(p,where){if(p.rel==='self')return '<span class="cnote">That\'s you</span>';return ciActs0(p,where)+moreB(p.id)}
 function ciActs0(p,where){const id=esc(p.id),r=p.rel;
@@ -5477,7 +5477,7 @@ $('#gpForm').onsubmit=async e=>{e.preventDefault();if(!sb)return;const n=$('#gpN
   $('#gpScrim').classList.remove('on');trk(g?'group_edit':'group_make',{n:ids.length});await ciLoad();if(!g&&r.data)thOpen('g:'+r.data);else renderCircles();if(ids.length)toast(ids.length===1?'Invite sent. They join once they accept.':ids.length+' invites sent. Friends join once they accept.')};
 $('#gpLeave').onclick=()=>{const g=gpEd;if(!g)return;confirmBox('Leave “'+g.name+'”? You won\'t see what\'s shared in it anymore. Anything you already added stays in your planner.',async()=>{
   let r;try{r=await sb.rpc('group_leave',{g:g.id})}catch(er){r={error:er}}if(r.error){toast('Couldn\'t leave just now. Try again.');return}
-  $('#gpScrim').classList.remove('on');trk('group_leave');{let n=0;S.events.forEach(x=>{if(x.gd&&x.gg===g.id){delete x.gd;delete x.gg;n++}});if(n)save()}const k='g:'+g.id;CIR.tabs=(CIR.tabs||[]).filter(x=>x!==k);if(CIR.th===k){CIR.th=null;CIR.items=[]}CIR.groups=CIR.groups.filter(x=>x.id!==g.id);renderCircles();ciLoad();toast('You left “'+g.name+'”')})};
+  $('#gpScrim').classList.remove('on');trk('group_leave');{let n=0;S.events.forEach(x=>{if(x.gd&&x.gg===g.id){delete x.gd;delete x.gg;delete x.gn;n++}});if(n)save()}const k='g:'+g.id;CIR.tabs=(CIR.tabs||[]).filter(x=>x!==k);if(CIR.th===k){CIR.th=null;CIR.items=[]}CIR.groups=CIR.groups.filter(x=>x.id!==g.id);renderCircles();ciLoad();toast('You left “'+g.name+'”')})};
 /* ---------- Busy dot (Dec 16 2026, owner's request) ----------
    Friends see a small yellow dot by your name while you're in a planned (timed) event. No word, no title: the device
    only sends start/end times for about the next day and a half (busy_set); circle_list2 turns them into a yes/no for friends. */
@@ -5640,9 +5640,9 @@ async function dtSync(){if(!sb||!dbUser||!CIR.on||!CIR.syn)return;if(dtSyncing){
         if(!e){if((S.gdx||[]).includes(x.id))continue;S.events.push(JSON.parse(JSON.stringify({id:'gd_'+x.id,gd:x.id,gg:x.g,label:'gd:'+okCol(x.color),...w})));ch++}
         else for(const k in w)if(e[k]!==w[k]){if(w[k]===undefined)delete e[k];else e[k]=w[k];ch++}}
       else if(!e)continue;
-      else if(x.st==='left'||x.st==='gone'&&+evE(e)<now){delete e.gd;delete e.gg;ch++}
+      else if(x.st==='left'||x.st==='gone'&&+evE(e)<now){delete e.gd;delete e.gg;delete e.gn;ch++}
       else{if(x.st==='gone'&&!dtBusy)say.push('“'+e.title+'” was cancelled, so it\'s off your calendar.');else if(x.st==='wait')say.push('“'+e.title+'” has a new date. Does it still work for you?');drop()}}
-    if(ch){save();render();if(say.length&&!$('#toast').classList.contains('on'))toast(say[0])}}
+    if(ch){save();render();if(say.length&&!$('#toast').classList.contains('on'))toast(say[0])}gnSync()}
   if(dtAgain){dtAgain=false;dtSync()}}
 /* sending */
 let sfJob=null;
@@ -5812,6 +5812,10 @@ const SPI='<svg class="spi" width="13" height="13" viewBox="0 0 24 24" fill="non
 function spBase(id){try{return JSON.parse(localStorage.getItem('maxi.spb.'+id))}catch(e){return null}}
 function spSetBase(id,rev,doc,n,c){try{localStorage.setItem('maxi.spb.'+id,JSON.stringify({rev,doc,n,c}))}catch(e){}}
 function spWho(u){const m=SP[Object.keys(SP).find(k=>SP[k].members.some(x=>x.id===u))];const x=m&&m.members.find(y=>y.id===u);return x&&x.handle?'@'+x.handle:u===dbUser&&typeof prof!=='undefined'&&prof&&prof.handle?'@'+prof.handle:''}
+// the group an accepted date came from (owner, Dec 29 2026): its name now, or the last one known (gn, kept by gnSync) before Circles has loaded
+function gName(e){if(!e||!e.gd)return'';const g=gOf('g:'+e.gg);return g&&g.name||e.gn||''}
+function gBy(e){const n=gName(e);return n?`<small class="evby">${esc(n)}</small>`:''}
+function gnSync(){if(stroke||document.activeElement?.matches('#pages input,#pages textarea'))return;let n=0;S.events.forEach(e=>{const g=e.gd&&gOf('g:'+e.gg);if(g&&g.name&&e.gn!==g.name){e.gn=g.name;n++}});if(n){save();render()}}
 function spBy(e){if(!e||!e.by||!e.pl)return'';const x=plOf(e.pl);if(!x||!x.sp)return'';const h=spWho(e.by);return h?`<small class="evby">${esc(h)}</small>`:''}
 // who added it, and the time zone they added it in. Only the person who added an event can tell its zone, so others' older ones wait for their own device.
 function spStamp(id){if(!dbUser)return;for(const e of S.events)if(e.pl===id){if(!e.by)e.by=dbUser;if(e.by===dbUser&&!e.tz&&!e.allday&&ME())e.tz=ME()}}
@@ -5906,7 +5910,7 @@ setInterval(()=>{if(!RT_OK&&dbUser&&!document.hidden)spAll()},20000);document.ad
 function evCopyTo(e,T){const from=e.pl||'';if(T===from)return;const old=JSON.stringify({events:S.events,labels:S.labels});
   const l=S.labels.find(x=>x.id===e.label);let lid='';
   if(l){let x=S.labels.find(y=>(y.pl||'')===T&&y.name.toLowerCase()===l.name.toLowerCase());if(!x){x={id:uid(),name:l.name,color:l.color,rate:T?0:l.rate||0,track:T?false:!!l.track,...(T?{pl:T}:{})};S.labels.push(x)}lid=x.id}
-  const c=JSON.parse(JSON.stringify(e));['cal','uid','goal','proj','xo','tdone','pl','by','gd','gg'].forEach(k=>delete c[k]);if(c.src==='ics'||c.src==='canvas')delete c.src;
+  const c=JSON.parse(JSON.stringify(e));['cal','uid','goal','proj','xo','tdone','pl','by','gd','gg','gn'].forEach(k=>delete c[k]);if(c.src==='ics'||c.src==='canvas')delete c.src;
   Object.assign(c,{id:uid(),label:lid,of:e.of||e.id},T?{pl:T}:{});S.events.push(c);save();render();trk('event_copy',{to:T?'set':'main'});
   const nm=T?(plOf(T)||{}).name||'that planner':'your main planner';
   toast('Copied to '+nm,()=>{const o=JSON.parse(old);S.events=o.events;S.labels=o.labels;save();render()})}

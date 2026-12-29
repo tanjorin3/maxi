@@ -124,6 +124,7 @@ Not now: the store page and privacy text say Maxi is free with no ads right now.
 - **Invite a friend link:** a personal link (like the shared planner invite links) that opens Create account and sends a friend request once they sign up.
 - **Sign in with Apple and Google:** buttons are already built and hidden. Needs setup in Supabase, Apple and Google, and in the app (if Google is offered, Sign in with Apple must be too, and deleting an account must revoke the Apple token). No phone-number login (owner).
 - **Unlock by referring friends:** once there's a paid part, inviting friends who join unlocks some of it. Decide what's paid first.
+- **Maxi in iMessage** (owner, Dec 29 2026: "peak"): an iMessage app so people can send a Maxi day, week or event, or suggest a time, right inside a chat. Tapping it opens Maxi to add it. Would show up in App Store Connect's iMessage App section.
 - **Making money without being horrendous:** ideas to weigh later, such as an optional paid tier, referral unlocks, or very light, clearly marked sponsorships. When it happens, update the store text, the privacy page ("right now / this version" wording) and App Privacy answers first.
 
 ## Smaller things to keep in mind

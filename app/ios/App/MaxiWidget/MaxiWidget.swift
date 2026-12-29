@@ -2,7 +2,7 @@ import WidgetKit
 import SwiftUI
 import AppIntents
 
-// Maxi's Home Screen and Lock Screen widgets: Today, Next 7 days, To-dos left, Countdown.
+// Maxi's Home Screen and Lock Screen widgets: Today, Next 7 days, To-dos left, Countdown (the focus timer is in MaxiTimerLive.swift).
 // The app (index.html, widSync()) saves the next days of events and open to-dos, plus the streak, today's
 // habits, upcoming exams and the theme colors, as JSON in the shared app group; this only reads it.
 // Tapping opens that day in Maxi (maxi://day/YYYY-MM-DD).
@@ -69,7 +69,7 @@ struct WPayload: Decodable {
     var th: WTheme? = nil
 }
 
-private func loadPayload() -> WPayload? {
+func loadPayload() -> WPayload? {
     guard let raw = UserDefaults(suiteName: appGroup)?.string(forKey: "widget"),
           let data = raw.data(using: .utf8) else { return nil }
     return try? JSONDecoder().decode(WPayload.self, from: data)
@@ -1110,6 +1110,7 @@ struct MaxiWidgets: WidgetBundle {
         WeekWidget()
         TodosWidget()
         ExamWidget()
+        TimerWidget()
         MaxiTimerLive()
     }
 }

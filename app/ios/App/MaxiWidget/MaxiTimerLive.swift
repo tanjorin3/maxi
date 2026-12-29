@@ -27,7 +27,7 @@ extension TimerState {
     func clock(_ s: Double) -> String { String(format: "%d:%02d", Int(s) / 60, Int(s) % 60) }
 }
 
-/// The ring empties as the round goes on.
+/// The ring starts full and empties clockwise from the top, as in Maxi (mirrored, because iOS's own goes the other way).
 struct TimerRing: View {
     let state: TimerState
     let done: Bool
@@ -40,11 +40,12 @@ struct TimerRing: View {
             if let end = state.end, !done, !drawing {
                 ProgressView(timerInterval: end.addingTimeInterval(-state.total)...end, countsDown: true,
                              label: { EmptyView() }, currentValueLabel: { EmptyView() })
-                    .progressViewStyle(.circular).tint(tint)
+                    .progressViewStyle(.circular).tint(tint).scaleEffect(x: -1, y: 1)
             } else {
                 Circle().stroke(track, lineWidth: line).padding(line / 2)
                 Circle().trim(from: 0, to: done ? 1 : max(0, min(1, state.left / max(1, state.total))))
                     .stroke(tint, style: StrokeStyle(lineWidth: line, lineCap: .round)).rotationEffect(.degrees(-90)).padding(line / 2)
+                    .scaleEffect(x: -1, y: 1)
             }
             if icon > 0 {
                 Image(systemName: done ? "checkmark" : state.end == nil && !drawing ? "pause.fill" : state.icon)
@@ -151,3 +152,142 @@ struct MaxiTimerLive: Widget {
     }
 }
 #endif
+
+// MARK: - The timer widget (Home Screen, small and medium)
+
+struct PomoEntry: TimelineEntry {
+    let date: Date
+    let pomo: MaxiPomo
+}
+
+struct PomoProvider: TimelineProvider {
+    func placeholder(in context: Context) -> PomoEntry { PomoEntry(date: Date(), pomo: MaxiPomo()) }
+    func getSnapshot(in context: Context, completion: @escaping (PomoEntry) -> Void) { completion(PomoEntry(date: Date(), pomo: .load())) }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<PomoEntry>) -> Void) {
+        let now = Date(), p = MaxiPomo.load(), cal = Calendar.current
+        let midnight = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: now)) ?? now.addingTimeInterval(86400)
+        completion(Timeline(entries: Self.times(p, now, midnight).map { PomoEntry(date: $0, pomo: p) }, policy: .after(max(midnight, now.addingTimeInterval(60)))))
+    }
+
+    /// The digits count by themselves; the ring moves with each entry, about 60 times a round.
+    static func times(_ p: MaxiPomo, _ now: Date, _ midnight: Date) -> [Date] {
+        var out: Set<Date> = [now, midnight]
+        if p.run {
+            let step = max(15, p.tot / 60)
+            var t = p.endDate.addingTimeInterval(-step)
+            while t > now { out.insert(t); t = t.addingTimeInterval(-step) }
+            for t in [p.endDate, p.endDate.addingTimeInterval(3600)] where t > now { out.insert(t) }
+        }
+        return out.sorted()
+    }
+}
+
+struct PomoView: View {
+    @Environment(\.widgetRenderingMode) private var mode
+    let entry: PomoEntry
+    let family: WidgetFamily
+    let pal: Palette
+
+    var body: some View {
+        let (phase, p) = entry.pomo.phase(entry.date)
+        let focus = p.m == "focus"
+        let tint = Color(hex: focus ? "#7c4dff" : "#12a08a")!
+        let mins = Int(p.tot / 60), rest = focus ? "\(mins) min focus" : "\(mins) min break"
+        let title = phase == .done ? (focus ? "Break's over!" : "Time's up!") : phase == .paused ? "Paused" : focus ? "Focus" : p.m == "long" ? "Long break" : "Short break"
+        let what = phase == .done ? rest : focus ? (p.s.isEmpty ? "Focus time" : p.s) : "Rest up"
+        if family == .systemMedium {
+            HStack(spacing: 18) {
+                ring(phase, p, tint, line: 11, digits: 29).aspectRatio(1, contentMode: .fit).frame(maxWidth: 122, maxHeight: 122)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(title).font(.system(size: 12, weight: .bold)).foregroundStyle(tint).frame(height: 16)
+                    Text(what).font(.system(size: 17, weight: .bold)).foregroundStyle(pal.ink).lineLimit(1).frame(height: 21)
+                    Text(phase == .running ? "Until " + p.endDate.formatted(date: .omitted, time: .shortened)
+                         : phase == .paused ? (focus ? "Pick up where you left off" : "Break on hold") : phase == .done ? "Ready when you are" : "\(mins) minute\(mins == 1 ? "" : "s")")
+                        .font(.system(size: 12)).foregroundStyle(pal.soft).lineLimit(1).frame(height: 17)
+                    Spacer(minLength: 2)
+                    Text(today(p)).font(.system(size: 11.5)).foregroundStyle(pal.soft).lineLimit(1).minimumScaleFactor(0.8).frame(height: 15)
+                    Button(intent: TimerTapIntent(start: phase != .running)) {
+                        HStack(spacing: 6) {
+                            Image(systemName: phase == .running ? "pause.fill" : "play.fill").font(.system(size: 12, weight: .bold))
+                            Text(phase == .running ? "Pause" : phase == .paused ? "Resume" : focus ? "Start focus" : "Start break").font(.system(size: 14, weight: .bold))
+                        }
+                        .foregroundStyle(face(tint)).frame(maxWidth: .infinity, minHeight: 34, maxHeight: 34)
+                        .background { Capsule().fill(back(tint)) }.contentShape(Capsule())
+                    }
+                    .buttonStyle(.plain).padding(.top, 7)
+                }
+            }
+        } else {
+            VStack(spacing: 0) {
+                ring(phase, p, tint, line: 8, digits: 22).aspectRatio(1, contentMode: .fit).frame(maxWidth: 88, maxHeight: 88)
+                Spacer(minLength: 2)
+                HStack(spacing: 6) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(title).font(.system(size: 11, weight: .bold)).foregroundStyle(tint).lineLimit(1).minimumScaleFactor(0.8).frame(height: 14)
+                        Text(what).font(.system(size: 12, weight: .semibold)).foregroundStyle(pal.ink).lineLimit(1).frame(height: 15)
+                    }
+                    Spacer(minLength: 0)
+                    Button(intent: TimerTapIntent(start: phase != .running)) {
+                        Image(systemName: phase == .running ? "pause.fill" : "play.fill").font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(face(tint)).frame(width: 32, height: 32)
+                            .background { Circle().fill(back(tint)) }.contentShape(Circle())
+                    }
+                    .buttonStyle(.plain).accessibilityLabel(phase == .running ? "Pause" : "Start")
+                }
+            }
+        }
+    }
+
+    // On a tinted Home Screen everything is one color, so a solid button would hide its own icon.
+    private func face(_ tint: Color) -> Color { mode == .fullColor ? .white : pal.ink }
+    private func back(_ tint: Color) -> Color { mode == .fullColor ? tint : tint.opacity(0.25) }
+
+    private func today(_ p: MaxiPomo) -> String {
+        guard p.n > 0, p.day == MaxiPomo.dayKey(entry.date) else { return "No sessions yet today" }
+        return "\(p.n) session\(p.n == 1 ? "" : "s") today · \(Int(p.min.rounded())) min"
+    }
+
+    @ViewBuilder private func ring(_ phase: MaxiPomo.Phase, _ p: MaxiPomo, _ tint: Color, line: CGFloat, digits: CGFloat) -> some View {
+        let left = phase == .running ? max(0, p.endDate.timeIntervalSince(entry.date)) : p.left
+        ZStack {
+            Circle().stroke(pal.soft.opacity(0.22), lineWidth: line).padding(line / 2)
+            Circle().trim(from: 0, to: phase == .done ? 1 : max(0, min(1, left / max(1, p.tot))))
+                .stroke(tint, style: StrokeStyle(lineWidth: line, lineCap: .round)).rotationEffect(.degrees(-90)).padding(line / 2)
+                .scaleEffect(x: -1, y: 1).widgetAccentable()
+            Group {
+                if phase == .done { Image(systemName: "checkmark").foregroundStyle(tint) }
+                else if phase == .running && !still { Text(timerInterval: p.endDate.addingTimeInterval(-p.tot)...p.endDate, countsDown: true, showsHours: false) }
+                else { Text(String(format: "%d:%02d", Int(left) / 60, Int(left) % 60)) }
+            }
+            .font(.system(size: digits, weight: .heavy)).monospacedDigit().foregroundStyle(pal.ink)
+            .multilineTextAlignment(.center).lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, line + 5)
+        }
+    }
+    /// app/widget-shots can't draw running digits.
+    private var still: Bool {
+        #if WIDGET_RENDER
+        return true
+        #else
+        return false
+        #endif
+    }
+}
+
+struct PomoWidgetView: View {
+    @Environment(\.widgetFamily) var family
+    let entry: PomoEntry
+    var body: some View {
+        let pal = Palette(loadPayload()?.th)
+        PomoView(entry: entry, family: family, pal: pal)
+            .widgetURL(URL(string: "maxi://timer"))
+            .containerBackground(for: .widget) { pal.paper }
+    }
+}
+
+struct TimerWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: MaxiPomo.kind, provider: PomoProvider()) { PomoWidgetView(entry: $0) }
+            .configurationDisplayName("Focus timer").description("Start and pause a round without opening Maxi.")
+            .supportedFamilies([.systemSmall, .systemMedium])
+    }
+}

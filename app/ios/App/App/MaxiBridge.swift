@@ -24,6 +24,8 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "tapsDone", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "timer", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "timerEnd", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "pomo", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "pomoGet", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openSettings", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "badge", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "seen", returnType: CAPPluginReturnPromise)
@@ -33,6 +35,10 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// Listens for the Apple Pencil's double tap and squeeze, which web pages can't hear.
     override public func load() {
+        // Start or Pause was tapped on the timer widget while Maxi is running
+        NotificationCenter.default.addObserver(forName: .maxiTimerTapped, object: nil, queue: .main) { [weak self] _ in
+            self?.bridge?.webView?.evaluateJavaScript("window.maxiTimer&&window.maxiTimer()", completionHandler: nil)
+        }
         DispatchQueue.main.async { [weak self] in
             guard let self, let web = self.bridge?.webView else { return }
             let pencil = UIPencilInteraction()
@@ -81,7 +87,7 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// Starts the focus timer on the Lock Screen, or updates the one that's there (pause, resume, new colors).
     @objc func timer(_ call: CAPPluginCall) {
-        guard #available(iOS 16.2, *), ActivityAuthorizationInfo().areActivitiesEnabled else {
+        guard #available(iOS 16.2, *) else {
             call.resolve()
             return
         }
@@ -94,15 +100,8 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             left: max(0, call.getDouble("left") ?? 0),
             total: max(1, call.getDouble("total") ?? 1500),
             theme: theme)
-        let content = ActivityContent(state: state, staleDate: state.end)
         Task { @MainActor in
-            let live = Activity<MaxiTimerAttributes>.activities.filter { $0.activityState == .active || $0.activityState == .stale }
-            if let first = live.first {
-                await first.update(content)
-                for extra in live.dropFirst() { await extra.end(nil, dismissalPolicy: .immediate) }
-            } else {
-                _ = try? Activity.request(attributes: MaxiTimerAttributes(), content: content, pushType: nil)
-            }
+            await MaxiTimerLock.show(state)
             call.resolve()
         }
     }
@@ -114,9 +113,29 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
         Task { @MainActor in
-            for a in Activity<MaxiTimerAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) }
+            await MaxiTimerLock.hide()
             call.resolve()
         }
+    }
+
+    /// Keeps the timer widget's copy in step with the page. Refused (stale) while a tap on the widget is waiting that the page hasn't taken over yet.
+    @objc func pomo(_ call: CAPPluginCall) {
+        guard let data = call.getString("data"), data.count < 20_000, let store = UserDefaults(suiteName: Self.appGroup) else {
+            call.reject("No data")
+            return
+        }
+        let old = MaxiPomo.load()
+        if old.by == "wid", old.at > call.getDouble("seen") ?? 0 {
+            call.resolve(["stale": true])
+            return
+        }
+        store.set(data, forKey: MaxiPomo.key)
+        WidgetCenter.shared.reloadTimelines(ofKind: MaxiPomo.kind)
+        call.resolve(["stale": false])
+    }
+
+    @objc func pomoGet(_ call: CAPPluginCall) {
+        call.resolve(["data": UserDefaults(suiteName: Self.appGroup)?.string(forKey: MaxiPomo.key) ?? "null"])
     }
 
     /// The number on the app icon (new things in Circles).

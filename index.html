@@ -4046,10 +4046,12 @@ $('#ptime').onclick=()=>{const i=$('#pTyp');$('#ptime').hidden=true;$('#pTypW').
 i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();i.blur()}else if(e.key==='Escape'){e.stopPropagation();i.value='';i.blur()}};
 i.onblur=()=>{if($('#pTypW').hidden)return;const v=+i.value;pTypEnd();if(v>0&&v!==pL(P.m))plenSet({[P.m]:v});else renderPomo()}}
 function setMode(m){const len=pL(m)*60;P={...P,m,len,left:len,run:false};renderPomo()}
+// one focus session into the log (and the calendar, if that's on). sub: the picked option's value, for a round that ended without the page (widget)
+function pomoLog(end,min,sub){const v=sub==null?psubVal():sub.startsWith('p:')?{s:(projs().find(p=>p.id===sub.slice(2))||{}).title||'Focus',p:sub.slice(2)}:{s:sub||'General focus'},pj=v.p,lg={d:dk(end),min:+min.toFixed(1),s:v.s,t:+end};if(pj)lg.p=pj;S.pomo.log.push(lg);
+  if(pcalOn()){const e=end,s=new Date(+e-lg.min*6e4),ev={id:'pm'+(+end).toString(36),title:(pj?'Focus: ':'Pomodoro: ')+v.s,label:pj?focusLabel():studyLabel(),start:iso(s),end:iso(e)};if(pj)ev.proj=pj;lg.c=1;S.events.push(ev)}}
 // mins: time actually focused when a round is skipped partway; at: when the round ended (a timer can end while Maxi is closed)
 function finish(mins,at){const end=new Date(at||Date.now());
-  if(P.m==='focus'){P.count++;trk('pomo_done',{full:focusOn?1:0});const{s:sub,p:pj}=psubVal(),lg={d:dk(end),min:+(mins||pTot()/60).toFixed(1),s:sub,t:+end};if(pj)lg.p=pj;S.pomo.log.push(lg);
-    if(pcalOn()){const e=end,s=new Date(+e-lg.min*6e4),ev={id:'pm'+(+end).toString(36),title:(pj?'Focus: ':'Pomodoro: ')+sub,label:pj?focusLabel():studyLabel(),start:iso(s),end:iso(e)};if(pj)ev.proj=pj;lg.c=1;S.events.push(ev)}save();setMode(P.count%4?'short':'long')}
+  if(P.m==='focus'){P.count++;trk('pomo_done',{full:focusOn?1:0});pomoLog(end,mins||pTot()/60);save();setMode(P.count%4?'short':'long')}
   else setMode('focus');chime();toast(P.m==='focus'?'Break over. Ready to focus?':mins?`Logged ${hm(Math.round(mins))} of focus. Take a break.`:'Nice work. Take a break.');if(view==='planner'||view==='study')render();
 }
 setInterval(()=>{if(!P.run)return;P.left=(P.end-Date.now())/1000;if(P.left<=0){P.run=false;finish(0,P.end)}renderPomo()},250);
@@ -4937,7 +4939,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.29g';
+const APP_V='2026.12.29h';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -6034,11 +6036,25 @@ function tmState(){const tot=P.len||pL(P.m)*60,left=Math.max(0,P.left);if(!P.run
   return{run:!!P.run,m:P.m,tot,end:P.run?Math.round(P.end/1000)*1000:0,left:P.run?0:Math.round(left),s:psubVal().s}}
 function tmText(t){const min=pn(+(t.tot/60).toFixed(1)),mins=min+' minute'+(min==='1'?'':'s'),gen=/^General (focus|review)$/.test(t.s);
   if(t.m!=='focus')return{title:"Break's over! 💪",body:gen?'Ready for another round?':'Ready to get back to '+t.s+'?'};
-  return{title:"Time's up! 🎉",body:mins+' of '+(gen?'focus':t.s)+' done — take a '+((P.count+1)%4?5:15)+' minute break'}}
+  return{title:"Time's up! 🎉",body:mins+' of '+(gen?'focus':t.s)+' done — take a '+pL((P.count+1)%4?'short':'long')+' minute break'}}
+/* The timer widget (MaxiPomo in MaxiTimer.swift) has its own copy of the timer in the app group, so its button works while Maxi is closed. Every change here goes there;
+   what the button did (by:'wid') is taken over by tmPull(), and until then the app refuses our copy (stale), so neither side undoes the other. */
+var tmSeen=0,tmPulling=false;
+function tmData(on){const t=tmState(),tot=P.len||pL(P.m)*60,sub=$('#psub').value||'',s=psubVal().s,k=dk(new Date()),lg=S.pomo.log.filter(x=>x.d===k);
+  return{m:P.m,tot,left:t?t.left:tot,end:t?t.end:0,run:!!(t&&t.run),count:P.count||0,sub,s:/^General (focus|review)$/.test(s)?'':String(s).slice(0,60),lens:{focus:pL('focus'),short:pL('short'),long:pL('long')},
+    day:k,n:lg.length,min:lg.reduce((n,x)=>n+x.min,0),on,by:'app',at:0,log:[]}}
+async function tmPull(){const W=NP.MaxiWidget;if(!NATIVE||!W||!tmReady||tmPulling)return;tmPulling=true;try{
+  const o=JSON.parse((await W.pomoGet()).data||'null');if(!o||o.by!=='wid'||!(o.at>tmSeen)||!PM[o.m])return;tmSeen=o.at;let n=0;
+  for(const r of o.log||[])if(r.end>0&&!S.pomo.log.some(x=>Math.abs((x.t||0)-r.end)<2e3)){pomoLog(new Date(r.end),+r.min||0,String(r.sub||''));n++;trk('pomo_done',{wid:1})}
+  P={m:o.m,len:+o.tot||pL(o.m)*60,left:o.run?(o.end-Date.now())/1000:+o.left||0,run:!!o.run,end:+o.end||0,count:+o.count||0};
+  const sel=$('#psub');if([...sel.options].some(x=>x.value===o.sub))sel.value=o.sub;
+  trk('timer_widget',{run:o.run?1:0});if(n)save();tmLast='';renderPomo();if(n&&!uiBusy()&&(view==='planner'||view==='study'))render()}catch(e){}finally{tmPulling=false}}
+window.maxiTimer=()=>{tmPull()};
 async function tmSync(){if(!tmReady||tmBusy)return;
-  const t=tmState(),on=ntOn()&&tmOn(),sig=JSON.stringify([t,on,S.settings.widLook,S.settings.skin,S.settings.theme]);if(sig===tmLast)return;tmLast=sig;tmBusy=true;
+  const t=tmState(),on=ntOn()&&tmOn(),d=tmData(on),sig=JSON.stringify([t,d,S.settings.widLook,S.settings.skin,S.settings.theme]);if(sig===tmLast)return;tmLast=sig;tmBusy=true;
   try{if(t)ntPut('maxi.pomo',JSON.stringify({m:P.m,len:P.len,left:P.left,run:P.run,end:P.end,count:P.count,sub:$('#psub').value}));else localStorage.removeItem('maxi.pomo')}catch(e){}
   const W=NP.MaxiWidget,LN=NP.LocalNotifications;
+  try{if(W){const r=await W.pomo({data:JSON.stringify(d),seen:tmSeen});if(r&&r.stale){tmBusy=false;await tmPull();return}}}catch(e){}
   try{if(W){if(t&&on)await W.timer({run:t.run,end:t.end,left:t.left,total:t.tot,mode:t.m,subject:/^General /.test(t.s)?'':String(t.s).slice(0,60),theme:JSON.stringify(widTheme(widLook()))});else await W.timerEnd()}}catch(e){}
   try{if(LN){await LN.cancel({notifications:[{id:900}]});
     if(t&&t.run&&on&&t.end>Date.now()+1e3&&(await LN.checkPermissions()).display==='granted')await LN.schedule({notifications:[{id:900,...tmText(t),sound:'default',foreground:false,schedule:{at:new Date(t.end)},extra:{go:'timer'}}]})}}catch(e){}
@@ -6173,7 +6189,7 @@ if(NATIVE){
   if(NP.PushNotifications){NP.PushNotifications.addListener('registration',t=>{psTok=String(t&&t.value||'').toLowerCase();psSync();if(view==='notifs')ntRender()});NP.PushNotifications.addListener('registrationError',()=>{});
     NP.PushNotifications.addListener('pushNotificationActionPerformed',a=>openPush(a.notification&&a.notification.data||{}))}
   if(NP.App)NP.App.addListener('appUrlOpen',d=>{const m=String(d&&d.url||'').match(/^maxi:\/\/day\/?(\d{4}-\d{2}-\d{2})?/);if(m)openDay(m[1]);else if(/^maxi:\/\/timer/.test(d&&d.url||''))openGo('timer')}); // from the widget or the Lock Screen timer
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){remLast='';widLast='';natTick()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){remLast='';widLast='';tmPull();natTick()}});
   setInterval(()=>{if(!document.hidden)natTick()},15*6e4);setTimeout(natTick,4000);tmRestore();
 }
 const C=window.claude;

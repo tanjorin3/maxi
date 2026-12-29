@@ -63,6 +63,22 @@ import WidgetKit
             if let png = r.uiImage?.pngData() { try! png.write(to: URL(fileURLWithPath: "\(out)/timer-\(id)-\(scheme == .dark ? "dark" : "light").png")) }
         }
     }
+    // the timer widget
+    var ready = MaxiPomo(); ready.s = "Bio exam"; ready.day = MaxiPomo.dayKey(end); ready.n = 2; ready.min = 50
+    var running = ready; running.run = true; running.end = (end.timeIntervalSince1970 + 1112) * 1000
+    var paused = ready; paused.left = 1112
+    var over = ready; over.run = true; over.end = end.timeIntervalSince1970 * 1000
+    for (id, p) in [("ready", ready), ("running", running), ("paused", paused), ("done", over)] {
+        for (size, family, w) in [("small", WidgetFamily.systemSmall, 158.0), ("medium", .systemMedium, 338.0)] {
+            for scheme in [ColorScheme.light, .dark] {
+                let r = ImageRenderer(content: PomoView(entry: PomoEntry(date: end, pomo: p), family: family, pal: Palette(th))
+                    .padding(16).frame(width: w, height: 158).background(Palette(th).paper)
+                    .clipShape(RoundedRectangle(cornerRadius: 23, style: .continuous)).environment(\.colorScheme, scheme))
+                r.scale = 3
+                if let png = r.uiImage?.pngData() { try! png.write(to: URL(fileURLWithPath: "\(out)/pomo-\(size)-\(id)-\(scheme == .dark ? "dark" : "light").png")) }
+            }
+        }
+    }
     print("done")
 }
 MainActor.assumeIsolated { renderAll() }

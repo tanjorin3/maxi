@@ -402,14 +402,17 @@ label[for=eEnd]{position:relative}.enxt{position:absolute;right:2px;top:0;font-s
 .ftbg{position:absolute;inset:0;overflow:hidden;background:var(--ftb,var(--side));pointer-events:none}
 .ftbg>i{position:absolute;width:150%;height:150%;background:radial-gradient(closest-side,var(--c),transparent)}
 .ftbg>i:nth-child(1){left:-70%;top:-75%}.ftbg>i:nth-child(2){left:20%;top:-60%}.ftbg>i:nth-child(3){left:15%;top:25%}.ftbg>i:nth-child(4){left:-75%;top:20%}
-.ftbg>svg{position:absolute;inset:0;width:100%;height:100%}.ftbt .ftbg circle{r:.6px}
+.ftbg>svg{position:absolute;left:0;top:0;width:200%;height:100%}.ftbt .ftbg circle{r:.6px}
 .focus.on .ftbg>i{will-change:transform;animation:ftb1 90s ease-in-out infinite alternate}
 .focus.on .ftbg>i:nth-child(2){animation:ftb2 110s ease-in-out infinite alternate}.focus.on .ftbg>i:nth-child(3){animation:ftb3 100s ease-in-out infinite alternate}.focus.on .ftbg>i:nth-child(4){animation:ftb4 125s ease-in-out infinite alternate}
 @keyframes ftb1{50%{transform:translate(22%,14%)}to{transform:translate(38%,40%) scale(1.1)}}
 @keyframes ftb2{50%{transform:translate(-10%,24%)}to{transform:translate(-36%,34%) scale(.95)}}
 @keyframes ftb3{50%{transform:translate(-26%,-8%)}to{transform:translate(-40%,-34%) scale(1.1)}}
 @keyframes ftb4{50%{transform:translate(12%,-26%)}to{transform:translate(40%,-30%)}}
-.focus.on .ftbg>svg{animation:ftbs 11s ease-in-out infinite alternate}.focus.on .ftbg>svg:nth-of-type(2){animation-duration:15s;animation-delay:-6s}.focus.on .ftbg>svg:nth-of-type(3){animation-duration:19s;animation-delay:-11s}
+.focus.on .ftbg>svg{will-change:transform,opacity;animation:ftbs 11s ease-in-out infinite alternate,ftbd 420s linear infinite}.focus.on .ftbg>svg:nth-of-type(2){animation-duration:15s,300s;animation-delay:-6s,0s}.focus.on .ftbg>svg:nth-of-type(3){animation-duration:19s,220s;animation-delay:-11s,0s}
+@keyframes ftbd{to{transform:translateX(-50%)}}
+.ftbr{position:absolute;left:0;width:64px;height:30px}.ftbr>svg{display:block;width:100%;height:100%;overflow:visible}
+.ftbr .fl{transform-origin:16px 20px;animation:ftbf .5s ease-in-out infinite alternate}@keyframes ftbf{from{transform:scaleX(.75)}to{transform:scaleX(1.1)}}
 @keyframes ftbs{from{opacity:1}to{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.focus.on .ftbg>*{animation:none!important}#arc,#farc{transition:none}}
 .ftbts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px}
@@ -4068,7 +4071,16 @@ const ftbg=()=>FTBG.some(x=>x[0]===S.settings.ftbg)?S.settings.ftbg:'flow',ftbgC
 // hex -> [lightness, chroma, hue in radians] (OKLCH) and back
 function toLch(x){const [r,g,b]=[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b),A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;return[.2104542553*l+.793617785*m-.0040720468*s,Math.hypot(A,B),Math.atan2(B,A)]}
 function ofLch(L,c,h){const A=c*Math.cos(h),B=c*Math.sin(h),l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,s=(L-.0894841775*A-1.291485548*B)**3;return'#'+[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(v=>{v=v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055;return Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')}).join('')}
-const FTBST=(()=>{let n=7;const f=()=>(n=n*16807%2147483647)/2147483647;f();return[0,1,2].map(()=>'<svg fill="#fff">'+Array.from({length:30},()=>`<circle cx="${(f()*100).toFixed(1)}%" cy="${(f()*100).toFixed(1)}%" r="${(.8+f()*f()*1.8).toFixed(2)}" opacity="${(.4+f()*.6).toFixed(2)}"/>`).join('')+'</svg>').join('')})();
+// three layers of stars; each is drawn twice side by side, so it can drift to the left forever without a seam (each layer at its own speed)
+const FTBST=(()=>{let n=7;const f=()=>(n=n*16807%2147483647)/2147483647;f();return[0,1,2].map(()=>'<svg fill="#fff">'+Array.from({length:30},()=>{const x=f()*50,a=`cy="${(f()*100).toFixed(1)}%" r="${(.8+f()*f()*1.8).toFixed(2)}" opacity="${(.4+f()*.6).toFixed(2)}"/>`;return`<circle cx="${x.toFixed(2)}%" ${a}<circle cx="${(x+50).toFixed(2)}%" ${a}`}).join('')+'</svg>').join('')})();
+// Easter egg (owner): on Night sky a tiny Maxi rocket flies across, first after 20 seconds, then every 4 to 8 minutes. It carries the official logo exactly as it is in the corner (copied, never redrawn).
+let ftbT=0;
+function ftbFly(){const bg=$('#ftbg'),W=bg.clientWidth,H=bg.clientHeight,r=document.createElement('span'),up=Math.random()<.5,y=H*(up?.12+Math.random()*.1:.74+Math.random()*.1);r.className='ftbr';
+  const lg=$('#focus .fb svg').cloneNode(true);for(const[k,v]of[['x',27],['y',8.5],['width',23],['height',23]])lg.setAttribute(k,v);
+  r.innerHTML=`<svg viewBox="0 0 84 40"><path class="fl" d="M17 14Q6 15 0 20Q6 25 17 26z" fill="#ffb347"/><path d="M34 9L20 0H13L19 13zM34 31L20 40H13L19 27z" fill="#7d95ff"/><path d="M18 8H54Q73 10 82 20Q73 30 54 32H18Q14 20 18 8z" fill="#fff"/><path d="M61 9.2Q75 12 82 20Q75 28 61 30.8Q65 20 61 9.2z" fill="#ff5a3c"/></svg>`;r.firstChild.append(lg);bg.append(r);
+  const at=(x,dy)=>`translate(${x}px,${y+dy}px) rotate(-5deg)`,a=r.animate([{transform:at(-90,H*.05)},{transform:at(W+30,-H*.05)}],{duration:Math.max(14000,W*16),easing:'linear'});a.onfinish=a.oncancel=()=>r.remove()}
+function ftbSky(first){clearTimeout(ftbT);ftbT=0;if(!focusOn||ftbg()!=='sky'||noMove()){$$('.ftbr').forEach(x=>x.remove());return}
+  ftbT=setTimeout(()=>{if(!document.hidden)ftbFly();ftbSky()},first?2e4:(4+Math.random()*4)*6e4)}
 // {css: variables for the layer and what sits on it, html: what's in the layer}
 function ftbLook(k,col){const st=(getComputedStyle(document.documentElement).getPropertyValue('--side').match(/#[0-9a-f]{6}/gi)||['#2443c9']),a=toLch(st[0]),b=toLch(st[st.length-1]);
   if(k==='sky'){const d=Math.atan2(Math.sin(a[2]-4.9),Math.cos(a[2]-4.9)),H=4.9+d*.35;return{css:{'--ftb':`linear-gradient(180deg,${ofLch(.15,.035,H)},${ofLch(.22,.055,H)} 60%,${ofLch(.33,.08,H+.3)})`,'--onc':'#f3f2fb','--brandi':'#ff8f78'},html:FTBST}}
@@ -4077,7 +4089,7 @@ function ftbLook(k,col){const st=(getComputedStyle(document.documentElement).get
   return{css:{'--ftb':`linear-gradient(165deg,${ofLch(cap(a[0]),a[1],a[2])},${ofLch(cap(b[0]),b[1],b[2])})`},html:[h(a,-.6,.02),h(b,.5,.03),h(a,.85,.05),h(b,-.3,.06)].map(c=>`<i style="--c:${c}"></i>`).join('')}}
 function ftbSet(el,o){['--ftb','--onc','--brandi'].forEach(v=>o.css[v]?el.style.setProperty(v,o.css[v]):el.style.removeProperty(v))}
 let ftbSig='';
-function ftbApply(){if(!focusOn)return;const o=ftbLook(ftbg(),ftbgC()),sig=JSON.stringify(o);if(sig===ftbSig)return;ftbSig=sig;ftbSet($('#focus'),o);$('#ftbg').innerHTML=o.html;if(NATIVE)sbSync()}
+function ftbApply(){if(!focusOn)return;const o=ftbLook(ftbg(),ftbgC()),sig=JSON.stringify(o);if(sig===ftbSig)return;ftbSig=sig;ftbSet($('#focus'),o);$('#ftbg').innerHTML=o.html;ftbSky(1);if(NATIVE)sbSync()}
 function ftbRow(){const on=ftbg(),c=ftbgC();
   $('#ftbts').innerHTML=FTBG.map(([k,n])=>`<button type="button" class="ftbt${k===on?' on':''}" data-ftb="${k}" aria-pressed="${k===on}"><span class="tm" aria-hidden="true"><span class="ftbg"></span><svg class="tr" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7"><circle cx="50" cy="50" r="44" stroke-opacity=".2"/><circle cx="50" cy="50" r="44" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="80"/></svg></span>${n}</button>`).join('');
   $$('#ftbts .ftbt').forEach(b=>{const o=ftbLook(b.dataset.ftb,c);ftbSet(b.querySelector('.tm'),o);b.querySelector('.ftbg').innerHTML=o.html});
@@ -4086,7 +4098,7 @@ $('#ftbRow').onclick=e=>{const b=e.target.closest('[data-ftb]'),c=e.target.close
   if(b)S.settings.ftbg=b.dataset.ftb;else if(c.dataset.ftbc)S.settings.ftbgC=c.dataset.ftbc;else delete S.settings.ftbgC;
   save();ftbRow();const f=$(b?`[data-ftb=${ftbg()}]`:`[data-ftbc="${ftbgC()}"]`);if(f)f.focus({preventScroll:true});trk('timer_bg',{k:ftbg()})};
 function wake(on){try{if(on&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(w=>{wl=w;w.addEventListener('release',()=>{wl=null})}).catch(()=>{});else if(!on&&wl){wl.release();wl=null}}catch(e){}}
-function focusMode(on){focusOn=on;const f=$('#focus');ftbApply();f.classList.toggle('on',on);f.setAttribute('aria-hidden',on?'false':'true');wake(on);
+function focusMode(on){focusOn=on;const f=$('#focus');ftbApply();ftbSky(1);f.classList.toggle('on',on);f.setAttribute('aria-hidden',on?'false':'true');wake(on);
   const d=document,fe=d.fullscreenElement||d.webkitFullscreenElement;
   // never in the app: the web view is the app's root view, so iOS closes Maxi when WebKit moves it to a full-screen window (and #focus already fills the screen)
   if(NATIVE)sbSync();
@@ -4925,7 +4937,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.29f';
+const APP_V='2026.12.29g';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';

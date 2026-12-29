@@ -12,7 +12,7 @@ const rich={...base,events:[gd,ev({id:'a',tz:'America/Chicago',by:'u1',pl:'s1'})
  pomo:{log:[{d:k,min:25,s:'x',t:Date.now()}],len:{focus:30}},settings:{skin:'clay',theme:'dark',fonts:{hand:'kalam',date:'fraunces',text:'lora'},ftbg:'sky',tabs:'study,money,timer',lay:{study:[['pomoCard'],['studyCard']]},penC:{p0:'#ff0000'},wid:{cd:'b'},goalOn:true,goal:100}};
 const states={empty:base,groupDate:{...base,events:[gd]},rich};
 (async()=>{const b=await chromium.launch();let bad=0,ran=0;const jobs=[];
-for(const [dn,dv] of Object.entries({iphone:devices['iPhone 15 Pro'],se:devices['iPhone SE'],land:devices['iPhone 15 Pro landscape'],ipadL:{viewport:{width:1366,height:1024}},ipadL2:{viewport:{width:1180,height:820}},ipadP:{viewport:{width:820,height:1180}}}))
+for(const [dn,dv] of Object.entries({iphone:devices['iPhone 15 Pro'],se:devices['iPhone SE'],land:devices['iPhone 15 Pro landscape'],duo:{viewport:{width:466,height:678},hasTouch:true,isMobile:true},duoOpen:{viewport:{width:951,height:669},hasTouch:true,isMobile:true},duoUp:{viewport:{width:669,height:951},hasTouch:true,isMobile:true},ipadL:{viewport:{width:1366,height:1024}},ipadL2:{viewport:{width:1180,height:820}},ipadP:{viewport:{width:820,height:1180}}}))
 for(const native of [false,true])for(const [sn,st] of Object.entries(states))for(const hash of ['','#week','#month','#study','#money','#import','#prefs','#style','#notifs','#circles','#timer','#more']){
  if(hash&&sn!=='rich')continue;
  jobs.push(async()=>{ran++;

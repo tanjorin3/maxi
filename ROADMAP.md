@@ -116,6 +116,16 @@ Things a website can't do well, saved for the iPhone and iPad app:
 - **Full-screen spacing** without the browser's bars.
 - Sign in with Apple and Google are already built on the website, ready for the App Store.
 
+## Growth and money (after launch, owner Dec 29 2026)
+
+Not now: the store page and privacy text say Maxi is free with no ads right now. Build these as updates after the App Store launch.
+
+- **Friend suggestions from contacts** (a beta tester asked): with permission, match the emails (and later phone numbers) saved in a person's contacts against Maxi accounts and suggest them in Circles. Never keep the contacts, only use them to match. Needs: an iOS permission prompt explaining why, App Privacy "Contacts" (App Functionality, linked), a privacy page line, and a look at the age rating (suggesting people can count as "discovering people", so maybe 13+, which matches the terms).
+- **Invite a friend link:** a personal link (like the shared planner invite links) that opens Create account and sends a friend request once they sign up.
+- **Sign in with Apple and Google:** buttons are already built and hidden. Needs setup in Supabase, Apple and Google, and in the app (if Google is offered, Sign in with Apple must be too, and deleting an account must revoke the Apple token). No phone-number login (owner).
+- **Unlock by referring friends:** once there's a paid part, inviting friends who join unlocks some of it. Decide what's paid first.
+- **Making money without being horrendous:** ideas to weigh later, such as an optional paid tier, referral unlocks, or very light, clearly marked sponsorships. When it happens, update the store text, the privacy page ("right now / this version" wording) and App Privacy answers first.
+
 ## Smaller things to keep in mind
 
 - **Simpler first look for new users:** start with an empty planner instead of sample data (there's now a notice to clear it), show fewer things at once and reveal more as people use it.

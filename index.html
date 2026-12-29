@@ -1283,6 +1283,16 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 .phone .todo .x,.phone .todo .tpri{width:40px;height:40px;margin-top:-2px}
 .phone .todo .tpri{margin-right:-10px}
 .phone .todo .since{display:none}
+/* Reordering to-dos (Dec 29 2026, owner): drag the dots. The row under the finger floats and the others slide out of its way */
+.todo .tdg{flex:none;align-self:stretch;width:34px;margin:0 -14px 0 -16px;padding:0;border:0;background:none;color:var(--soft);display:flex;align-items:flex-start;justify-content:center;opacity:.5;cursor:grab;touch-action:none;border-radius:8px}
+.todo .tdg svg{margin-top:9px}.todo .tdg.solo{visibility:hidden}.todo .tdg:hover{opacity:.9}
+.todo label:has(#tdNew){padding-left:14px}
+.phone .todo .tdg{width:40px;margin:0 -18px 0 -14px}.phone .todo label:has(#tdNew){padding-left:18px}
+.todo.tdsort label{transition:transform .18s cubic-bezier(.22,.8,.3,1)}
+.todo.tdsort label.tdlift{transition:none;position:relative;z-index:5;background:var(--paper);border-radius:10px;border-bottom-color:transparent;box-shadow:0 10px 26px -10px rgba(10,14,40,.45)}
+.todo.tdsort label.tdlift.tdset{transition:transform .16s ease-out}
+.todo.tdsort .tdg{cursor:grabbing}
+@media(prefers-reduced-motion:reduce){.todo.tdsort label,.todo.tdsort label.tdlift.tdset{transition:none}}
 /* week and month */
 .pseg{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
 .pseg .seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -2882,6 +2892,7 @@ const GUIDE={
     ['Write','tap the pen button, then use Apple Pencil. Hold a color or thickness to change it.'],
     ['Notes','tap to type, or just write with Apple Pencil. The arrows open a page that keeps going.'],
     ['Pin','a to-do to carry it to the next day.'],
+    ['Reorder','to-dos by dragging the dots beside them.'],
     ['Spot','to-dos in Week and Month: a small check with a number. Tap the day to see them.'],
     ['Holidays','are already there. Tap one to choose which you see.']]},
   study:{t:'Study',k:'#7c4dff',steps:[
@@ -2947,7 +2958,7 @@ const GTI={bar:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 14.
 function phoneGuide(two){
   const ic=(c,t)=>`<i class="ic" style="--c:${c}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${GTI[t]}</svg></i>`;
   const S=[
-    ['Calendar: Day','#2443c9','today','Your iPad day page, as a list. Swipe to change days, and tap Calendar again to jump to today.',gPair(gPh('cal',gTodayScr),'Calendar tab, Day',gPad('Wed, Dec 9',gDay(true)),'Day page')],
+    ['Calendar: Day','#2443c9','today','Your iPad day page, as a list. Swipe to change days, and tap Calendar again to jump to today. Drag the dots beside a to-do to reorder.',gPair(gPh('cal',gTodayScr),'Calendar tab, Day',gPad('Wed, Dec 9',gDay(true)),'Day page')],
     ['Calendar: Week and Month','#2443c9','cal','Switch at the top of the Calendar tab.',gPair(gPh('cal',`<p class="gtt">Dec 6 – 12</p><div class="gseg2"><span>Day</span><b>Week</b><span>Month</span></div><p class="gdy">7<span>Monday</span></p><div class="gcard">${gRw(GC.C,'Gym','7a')}${gRw(GC.L,'Patho','9a')}</div><p class="gdy">8<span>Tuesday</span></p><div class="gcard">${gRw(GC.L,'Pharm','1p')}${gRw(GC.W,'Barista shift','5p')}</div>`),'Calendar tab, Week',gPad('Dec 6 – 12',gWeek(true)),'Week page')],
     ['Circles','#ff5a3c','circ','Friends and groups. Tap one to open it full screen, tap the name at the top for details, swipe right to go back.',`<div class="gonly">${gPh('circ',`<p class="gtt">Circles</p><p class="gh">Groups</p><div class="gcard glist"><span style="--c:#7c4dff">Study group</span></div><p class="gh">Friends</p><div class="gcard glist"><span style="--c:#2443c9">Maya</span><span style="--c:#12a08a">Devon</span></div>`)}</div>`],
     ['The + button','#ff5a3c','add','Add an event, shifts, a to-do or study time.',gPair(gPh('add',gTodayScr,`<div class="gdim"></div><div class="gsheet"><p>Add</p><span style="--c:#2443c9">Event</span><span style="--c:#ff5a3c">Snap shifts</span><span style="--c:#12a08a">To-do</span><span style="--c:#7c4dff">Study time</span></div>`),'+ button',gPad('Wed, Dec 9',gDay(false),'top'),'Top buttons')],
@@ -3403,10 +3414,20 @@ function dayRec(){const k=dk(cur),D=DAYS();if(!D[k])D[k]={todo:[]};return D[k]}
    Checking a flagged one stores the day it was done (dd), so earlier days still show it open and later days drop it. */
 function todoRows(k,D){const rows=[];D=D||DAYS();
   for(const kk of Object.keys(D).filter(x=>x<k).sort())(D[kk].todo||[]).forEach((x,i)=>{if(x.p&&(!x.d||(x.dd||kk)>=k))rows.push({k:kk,i,x,c:1,done:x.d&&(x.dd||kk)<=k})});
-  ((D[k]||{}).todo||[]).forEach((x,i)=>rows.push({k,i,x,done:x.d&&(!x.p||(x.dd||k)<=k)}));return rows}
+  ((D[k]||{}).todo||[]).forEach((x,i)=>rows.push({k,i,x,done:x.d&&(!x.p||(x.dd||k)<=k)}));return rows.sort((a,b)=>tdRank(a)-tdRank(b))}
+/* The order people drag to-dos into (Dec 29 2026, owner). Each to-do keeps its own place as a number, instead of the list being reshuffled, so two devices merge cleanly:
+   o = its place on its own day, co = its place on later days when it's pinned and carried there. None yet = the usual order: carried ones first, then as added. */
+function tdRank(r){const f=Number.isFinite,x=r.x;return r.c?f(x.co)?x.co:f(x.o)?x.o:1e9:f(x.o)?x.o:1e9+1}
+// rows = the day's to-dos in their new order, at = the one that moved. Only numbers that have to change are written.
+function tdPlace(rows,at){let last=null;rows.forEach((r,j)=>{const v=tdRank(r);if(j!==at&&v<1e9&&(last===null||v>last)){last=v;return}
+    const nx=rows.slice(j+1).map(tdRank).find(q=>q<1e9&&(last===null||q>last));
+    let n=nx===undefined?(last===null?1:last+1):last===null?nx-1:(last+nx)/2;if(last!==null&&n<=last)n=last+1;
+    r.x[r.c?'co':'o']=n;last=n})}
+function tdMoveTo(k,from,to){const rows=todoRows(k);if(from===to||!rows[from]||!rows[to])return false;rows.splice(to,0,rows.splice(from,1)[0]);tdPlace(rows,to);trk('todo_move');save();return true}
 const PIN='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
-function todoHTML(k){return todoRows(k).map(r=>{const id=r.k+'|'+r.i,x=r.x;
-  return `<label class="${r.done?'done':''}${x.p?' pri':''}"><input type="checkbox" data-td="${id}" ${r.done?'checked':''}><textarea class="line-in tdt" data-tt="${id}" rows="1" enterkeyhint="done" aria-label="To-do">${esc(x.t)}</textarea>${!r.done&&!x.p&&k===dk(new Date())?`<button type="button" class="tpin" data-tp="${id}" data-nudge title="Not done today? Pin it and it comes back tomorrow">Pin it?</button>`:''}${r.c?`<small class="since">since ${MON[pd(r.k).getMonth()].slice(0,3)} ${pd(r.k).getDate()}</small>`:''}<button type="button" class="tpri${x.p?' on':''}" data-tp="${id}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Pinned: stays on your list until done':'Pin to keep on my list'}" title="${x.p?'Pinned: stays on your list each day until checked off':'Pin to keep this on my list until it’s done'}">${PIN}</button><button type="button" class="x" data-tx="${id}" aria-label="Remove">×</button></label>`}).join('')}
+const GRIPD='<svg width="10" height="18" viewBox="0 0 10 18" fill="currentColor" aria-hidden="true"><circle cx="2" cy="3" r="1.6"/><circle cx="8" cy="3" r="1.6"/><circle cx="2" cy="9" r="1.6"/><circle cx="8" cy="9" r="1.6"/><circle cx="2" cy="15" r="1.6"/><circle cx="8" cy="15" r="1.6"/></svg>';
+function todoHTML(k){return todoRows(k).map((r,_,all)=>{const id=r.k+'|'+r.i,x=r.x;
+  return `<label class="${r.done?'done':''}${x.p?' pri':''}"><button type="button" class="tdg${all.length<2?' solo':''}" data-tdg="${id}" aria-label="Move: drag, or use the up and down arrow keys" title="Drag to reorder">${GRIPD}</button><input type="checkbox" data-td="${id}" ${r.done?'checked':''}><textarea class="line-in tdt" data-tt="${id}" rows="1" enterkeyhint="done" aria-label="To-do">${esc(x.t)}</textarea>${!r.done&&!x.p&&k===dk(new Date())?`<button type="button" class="tpin" data-tp="${id}" data-nudge title="Not done today? Pin it and it comes back tomorrow">Pin it?</button>`:''}${r.c?`<small class="since">since ${MON[pd(r.k).getMonth()].slice(0,3)} ${pd(r.k).getDate()}</small>`:''}<button type="button" class="tpri${x.p?' on':''}" data-tp="${id}" aria-pressed="${x.p?'true':'false'}" aria-label="${x.p?'Pinned: stays on your list until done':'Pin to keep on my list'}" title="${x.p?'Pinned: stays on your list each day until checked off':'Pin to keep this on my list until it’s done'}">${PIN}</button><button type="button" class="x" data-tx="${id}" aria-label="Remove">×</button></label>`}).join('')}
 /* open to-dos for a day, for the Week/Month marker. Pinned ones carried from earlier days count only up to today, so future days aren't all marked. */
 // From 6 PM, today's unfinished to-dos that aren't pinned ask "Pin it?" beside the pin (owner, Dec 28 2026); body.late shows the words
 function lateChk(){document.body.classList.toggle('late',new Date().getHours()>=18)}
@@ -3417,13 +3438,37 @@ const tdMark=k=>{const n=tdOpen(k);return n?`<span class="tdm" title="${n} to-do
 function tdRef(s){const [k,i]=String(s).split('|'),D=DAYS(),list=D[k]&&D[k].todo;return list&&list[+i]?{k,i:+i,list,x:list[+i]}:null}
 function togPri(s){const r=tdRef(s);if(!r)return;const here=dk(cur);
   if(!r.x.p){r.x.p=true;delete r.x.dd;if(r.x.d)r.x.dd=r.k}
-  else if(r.k!==here){r.list.splice(r.i,1);const x={t:r.x.t,d:!!r.x.d&&(r.x.dd||r.k)<=here};if(r.x.i)x.i=r.x.i;const D=DAYS();(D[here]=D[here]||{todo:[]}).todo=(D[here].todo||[]);D[here].todo.push(x)} /* unflagging a carried one keeps it on this day only */
+  else if(r.k!==here){r.list.splice(r.i,1);const x={t:r.x.t,d:!!r.x.d&&(r.x.dd||r.k)<=here};if(r.x.i)x.i=r.x.i;if((r.x.co??r.x.o)!=null)x.o=r.x.co??r.x.o;const D=DAYS();(D[here]=D[here]||{todo:[]}).todo=(D[here].todo||[]);D[here].todo.push(x)} /* unflagging a carried one keeps it on this day only */
   else{r.x.p=false;delete r.x.dd}
   save();render()}
 $('#pages').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.tt){delete t.dataset.dirty;const r=tdRef(t.dataset.tt);if(r){r.x.t=t.value;save()}}
   else if(t.dataset.td){const r=tdRef(t.dataset.td);if(!r)return;r.x.d=t.checked;if(t.checked)hap();trk(t.checked?'todo_done':'todo_undone',{pin:r.x.p?1:0});if(t.checked&&r.x.p)r.x.dd=dk(cur);else delete r.x.dd;const tdId=t.dataset.td;save();t.closest('label').classList.toggle('done',t.checked);if(PH)render();if(t.checked)tickPop(`[data-td="${tdId}"]`)}
 });
+/* Drag a to-do by its dots (or arrow keys on them). Nothing is saved until it's dropped; if the list is redrawn meanwhile (a sync), the drag just stops. */
+let TG=null;
+function tgStep(){if(!TG)return;if(!TG.el.isConnected){tgStop();return}
+  const sc=TG.sc,b=sc.getBoundingClientRect(),y=TG.y,sp=y<b.top+70?-Math.ceil((b.top+70-y)/7):y>b.bottom-70?Math.ceil((y-b.bottom+70)/7):0;if(sp)sc.scrollTop+=Math.max(-14,Math.min(14,sp));tgMove();TG.raf=requestAnimationFrame(tgStep)}
+function tgMove(){const g=TG,h=g.h[g.from],lo=-g.t[g.from],hi=g.end-g.t[g.from]-h,d=Math.max(lo,Math.min(hi,g.y-g.y0+g.sc.scrollTop-g.s0)),top=g.t[g.from]+d;
+  g.el.style.transform=`translateY(${d}px)`;let to=g.from;
+  g.rows.forEach((r,j)=>{if(j===g.from)return;const mid=g.t[j]+g.h[j]/2,up=j<g.from&&top<mid,dn=j>g.from&&top+h>mid;if(up)to=Math.min(to,j);if(dn)to=Math.max(to,j);r.style.transform=up?`translateY(${h}px)`:dn?`translateY(${-h}px)`:''});
+  if(to!==g.to){g.to=to;hap()}}
+function tgStop(){if(!TG)return;const g=TG;TG=null;cancelAnimationFrame(g.raf);g.box.classList.remove('tdsort');g.el.classList.remove('tdlift','tdset');g.rows.forEach(r=>r.style.transform='')}
+$('#pages').addEventListener('pointerdown',e=>{const b=e.target.closest('.tdg');if(!b||TG||e.button>0)return;e.preventDefault();
+  const el=b.closest('label'),box=el.parentNode,rows=[...box.querySelectorAll('label:has(.tdg)')],y0=rows[0].offsetTop,sc=box.closest('.content');
+  TG={id:e.pointerId,el,box,rows,sc,s0:sc.scrollTop,y0:e.clientY,y:e.clientY,from:rows.indexOf(el),k:box.querySelector('#tdNew').dataset.k,t:rows.map(r=>r.offsetTop-y0),h:rows.map(r=>r.offsetHeight)};
+  TG.to=TG.from;TG.end=TG.t.at(-1)+TG.h.at(-1);try{b.setPointerCapture(e.pointerId)}catch(_){}
+  box.classList.add('tdsort');el.classList.add('tdlift');hap();TG.raf=requestAnimationFrame(tgStep)});
+document.addEventListener('pointermove',e=>{if(TG&&e.pointerId===TG.id)TG.y=e.clientY});
+document.addEventListener('pointerup',e=>{if(!TG||e.pointerId!==TG.id)return;TG.y=e.clientY;if(!TG.el.isConnected){tgStop();return}tgMove();
+  const g=TG,{from,to,k}=g;cancelAnimationFrame(g.raf);if(from===to){g.el.classList.add('tdset');g.el.style.transform='';setTimeout(()=>{if(TG===g)tgStop()},still()?0:160);return}
+  // glide into the gap, then save the new order
+  g.el.classList.add('tdset');g.el.style.transform=`translateY(${to>from?g.t[to]+g.h[to]-g.h[from]-g.t[from]:g.t[to]-g.t[from]}px)`;
+  setTimeout(()=>{if(TG!==g)return;const ok=g.el.isConnected;tgStop();if(ok&&tdMoveTo(k,from,to))render()},still()?0:160)});
+document.addEventListener('pointercancel',e=>{if(TG&&e.pointerId===TG.id)tgStop()});
+$('#pages').addEventListener('contextmenu',e=>{if(e.target.closest('.tdg'))e.preventDefault()});
+$('#pages').addEventListener('keydown',e=>{const b=e.target.closest('.tdg'),n=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!b||!n)return;e.preventDefault();
+  const all=$$('#pages .tdg'),i=all.indexOf(b);if(tdMoveTo($('#tdNew').dataset.k,i,i+n)){render();$$('#pages .tdg')[i+n]?.focus()}});
 /* to-dos wrap onto more lines (owner, Dec 12 2026): each one is a one-row textarea that grows to fit; Enter finishes editing instead of adding a line break */
 function tdFit(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 function tdFitAll(){for(const t of $$('#pages .tdt'))tdFit(t)}
@@ -4905,7 +4950,7 @@ $('#pages').addEventListener('click',e=>{if(!PH)return;
   const fr=e.target.closest('[data-pnew]');if(fr){openEv(null,pd(fr.dataset.pnew))}});
 // Swiping changes the day, week or month, and the page follows the finger (Dec 29 2026). Let go early and it springs back.
 {let sx=null,sy=0,dx=0,on=false,lx=0,lt=0,v=0;const pg=$('#pages'),parts=()=>mvParts(pg,mode!=='day');
-  pg.addEventListener('touchstart',e=>{sx=null;if(!PH||e.touches.length>1||e.target.closest('input,textarea,select'))return;sx=lx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=v=0;on=false;lt=e.timeStamp},{passive:true});
+  pg.addEventListener('touchstart',e=>{sx=null;if(!PH||e.touches.length>1||e.target.closest('input,textarea,select,.tdg'))return;sx=lx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=v=0;on=false;lt=e.timeStamp},{passive:true});
   pg.addEventListener('touchmove',e=>{if(sx==null)return;const t=e.touches[0],x=t.clientX-sx,y=Math.abs(t.clientY-sy);
     if(!on){if(y>10&&y>Math.abs(x)){sx=null;return}if(Math.abs(x)<10||Math.abs(x)<y*1.4)return;if(!e.cancelable){sx=null;return}on=true}
     if(e.cancelable)e.preventDefault();if(e.timeStamp>lt){v=.6*(t.clientX-lx)/(e.timeStamp-lt)+.4*v;lx=t.clientX;lt=e.timeStamp}
@@ -5698,7 +5743,7 @@ async function shSendDays(m,to){const P0=PL,c=to?new Date():cur,pl=to?'':PLV();i
   sendShare('days',t,await mk(to?true:$('#shNames').checked),to);sfJob.mk=mk}
 async function plSnap(id){const now=sod(new Date()),ev=S.events.filter(e=>e.pl===id).map(evS).sort((a,b)=>a-b);const d=ev.find(t=>t>=now)||ev[ev.length-1]||now;return shSnap('week',d,id)}
 function plPay(id){const x=plOf(id);const ev=S.events.filter(e=>e.pl===id).slice(0,1000).map(e=>{const o=evPay(e);if(e.repeat)o.repeat=JSON.parse(JSON.stringify(e.repeat));return o});
-  const td={};Object.entries((S.pdays||{})[id]||{}).forEach(([k,d])=>{const l=(d.todo||[]).filter(t=>!t.d).map(t=>({t:String(t.t).slice(0,300)}));if(l.length)td[k]=l});
+  const td={};Object.entries((S.pdays||{})[id]||{}).forEach(([k,d])=>{const l=(d.todo||[]).filter(t=>!t.d).sort((a,b)=>(a.o??1e9)-(b.o??1e9)).map(t=>({t:String(t.t).slice(0,300)}));if(l.length)td[k]=l});
   return{name:x.name,color:x.color,labels:S.labels.filter(l=>l.pl===id).map(l=>({name:l.name,color:l.color})),events:ev,todos:td}}
 function spPick(){const to=CIR.th;$('#sfH').textContent='Share a planner';$('#sfSub').textContent='You edit it together: when either of you changes it, the other sees it right away.';
   $('#sfList').innerHTML=(S.sets||[]).map(x=>`<button type="button" data-spp="${esc(x.id)}"><i class="pldot" style="--pc:${esc(x.color)};box-shadow:none"></i><span>${esc(x.name)}<small>${plCount(x.id)} events</small></span></button>`).join('');
@@ -5804,7 +5849,7 @@ function rtLater(k,fn,ms){clearTimeout(rtT[k]);rtT[k]=setTimeout(fn,ms==null?250
 async function rtStart(u){if(!sb||RT||!sb.channel)return;try{await sb.realtime.setAuth()}catch(e){}
   RT=sb.channel('u:'+u,{config:{private:true}}).on('broadcast',{event:'*'},m=>rtGot(m.event,m.payload||{})).subscribe(st=>{const was=RT_OK;RT_OK=st==='SUBSCRIBED';if(RT_OK&&!was&&dbUser){ciLoad();spAll()}})}
 function rtStop(){if(RT&&sb){try{sb.removeChannel(RT)}catch(e){}}RT=null;RT_OK=false}
-function uiBusy(){return!!(stroke||document.querySelector('.scrim.on')||document.activeElement?.matches('input,textarea,select'))}
+function uiBusy(){return!!(stroke||TG||document.querySelector('.scrim.on')||document.activeElement?.matches('input,textarea,select'))}
 function rtGot(ev,p){if(!dbUser)return;
   if(ev==='share')rtLater('sh',()=>{if(CIR.th&&view==='circles'&&(!p.from||p.from===CIR.th))thLoad();ciLoad()});
   else if(ev==='friend'||ev==='group'||ev==='ginvite')rtLater('fr',ciLoad);
@@ -5971,7 +6016,7 @@ function cloudBoot(){
 }
 // Pick up changes made on other devices: when Maxi comes back to the front, and every 30 seconds while it's open.
 let pulling=false;
-async function pullCloud(){if(pulling||!db||!dbUser||document.hidden||stroke||document.querySelector('.scrim.on')||!$('#auth').hidden||document.activeElement?.matches('input,textarea,select'))return;
+async function pullCloud(){if(pulling||!db||!dbUser||document.hidden||stroke||TG||document.querySelector('.scrim.on')||!$('#auth').hidden||document.activeElement?.matches('input,textarea,select'))return;
   pulling=true;try{await syncDown()}finally{pulling=false}}
 document.addEventListener('visibilitychange',pullCloud);window.addEventListener('focus',pullCloud);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&spT)spNow();if(document.hidden&&dbUser&&unsynced())flushNow()});window.addEventListener('pagehide',()=>{if(spT)spNow();if(dbUser&&unsynced())flushNow()});

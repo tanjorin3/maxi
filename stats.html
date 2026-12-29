@@ -100,7 +100,7 @@ function render(r,pf){
   h+=card('Home page tour','How many visitors scrolled to each section',rows((r.home||[]).sort((a,b)=>Object.keys(HOME).indexOf(a.s)-Object.keys(HOME).indexOf(b.s)),x=>HOME[x.s]||x.s,x=>x.c,x=>x.c+' '+P));
   h+=card('Where visitors came from','The site that linked them, or ?ref= / utm_source in the link',rows(r.sources,x=>x.s,x=>x.c,x=>x.c+' '+P));
   h+=card('Buttons tapped','Each button by its code name, and the page it was on',rows(r.clicks,x=>x.t+(x.v?'  ·  '+x.v:''),x=>x.c,x=>`${x.c} taps by ${x.devices} ${P}`),1);
-  h+=card('Errors','Problems Maxi hit in people\'s browsers',(r.errors&&r.errors.length)?'<table>'+r.errors.map(x=>`<tr><td class="l" style="width:auto">${esc(x.m)}</td><td class="n">${x.c}</td></tr>`).join('')+'</table>':'<p class="empty">No errors. Nice.</p>',1);
+  h+=card('Errors','Problems Maxi hit in people\'s browsers',(r.errors&&r.errors.length)?'<table>'+r.errors.map(x=>`<tr><td class="l" style="width:auto">${esc(x.m)}<small style="display:block;color:var(--soft)">Last ${new Date(x.last).toLocaleDateString('en-US',{month:'short',day:'numeric'})}${x.v?' · version '+esc(x.v):''}</small></td><td class="n">${x.c}</td></tr>`).join('')+'</table>':'<p class="empty">No errors. Nice.</p>',1);
   $('#main').innerHTML=h+'</div>'}
 async function load(){$('#main').innerHTML='<div class="msg">Loading…</div>';
   const{data:{session}}=await sb.auth.getSession();

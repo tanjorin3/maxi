@@ -188,6 +188,7 @@ In Supabase, `planner_docs` has one row per user and key: `state` holds the JSON
 - Long dates look like "Monday | Dec. 7th", and today looks like "Today | Dec. 6th".
 - Touch targets are at least 40px, and inputs use a 16px font so iPad doesn't zoom in.
 - No zooming (Dec 23 2026, owner got stuck zoomed in while adding shifts): the viewport tag has `maximum-scale=1,user-scalable=no`, `html` has `touch-action:pan-x pan-y`, and `gesturestart` is prevented. Every text field, date box and dropdown must be 16px or larger; the shift review boxes at 15px were what made iOS zoom.
+- No selecting text (Dec 29 2026, owner): `html` has `user-select:none` and `-webkit-touch-callout:none`, so holding on any text does nothing. Only `input` and `textarea` can be selected and copied from (the invite link box too), and the Share picture `#shImg` can still be held to save. A new typing surface that isn't an input or textarea needs `user-select:text`, or Safari won't let people type in it.
 
 ## Owner's preferences
 

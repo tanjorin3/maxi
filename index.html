@@ -65,6 +65,10 @@
 html,body{height:100%;margin:0}
 /* No zooming in by pinch or double tap (owner): a zoomed page hides the tabs and is hard to get back. Fields must also stay 16px or larger, or iOS zooms in when you tap one */
 html{touch-action:pan-x pan-y}
+/* Like a real app (owner): pressing and holding text never selects it or offers Copy / Look Up. Only boxes you type in can be selected */
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+a,img{-webkit-user-drag:none}
 /* Home Screen app: size the page to the large viewport (100vh), which nudges iOS to give the app its full height again after turning the phone (WebKit bug) */
 @media (display-mode: standalone),(display-mode: fullscreen){html,body{height:100vh}}
 /* iPhone/iPad app: the page runs under the status bar, so the iPad layout leaves a planner-cover strip for it */

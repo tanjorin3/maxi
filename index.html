@@ -692,6 +692,26 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scrim.on{display:grid}
 .modal{background:var(--paper);border-radius:18px;width:min(520px,100%);max-height:calc(100% - 24px);overflow:auto;padding:20px;display:grid;gap:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
 .modal h2{margin:0;font-size:20px}
+/* Motion (Dec 29 2026, owner: "not enough fluidity"). Every sheet slides up over a page that dims, and slides back down however it's closed
+   (.out is put on by the observer next to shut()). On touch screens a notch at the top says it can be pulled down. */
+.scrim{--off:calc(50vh + 50% + 20px)}.phone .scrim{--off:calc(100% + 12px)}.phone #sampScrim{--off:calc(50vh + 50% + 20px)}
+.scrim.on{animation:scIn .3s ease-out}.scrim.on>.modal{animation:shUp .42s cubic-bezier(.32,.72,0,1)}
+.scrim.out{display:grid;pointer-events:none;animation:scOut .26s ease-in both}.scrim.out>.modal{animation:shDn .26s cubic-bezier(.4,.1,.8,.7) both}
+@keyframes scIn{from{background-color:rgba(10,14,30,0)}}@keyframes scOut{to{background-color:rgba(10,14,30,0)}}
+@keyframes shUp{from{transform:translateY(var(--off))}}@keyframes shDn{from{transform:translateY(var(--dy,0px))}to{transform:translateY(var(--off))}}
+@media(any-pointer:coarse){.modal,.modal .ghd{--nt:color-mix(in srgb,var(--ink) 26%,var(--paper));overscroll-behavior:contain;background:linear-gradient(var(--nt),var(--nt)) 50% 8px/33px 5px no-repeat,radial-gradient(circle closest-side,var(--nt) 92%,transparent) calc(50% - 16.5px) 8px/5px 5px no-repeat,radial-gradient(circle closest-side,var(--nt) 92%,transparent) calc(50% + 16.5px) 8px/5px 5px no-repeat,var(--paper)}}
+/* menus and pop-ups grow out of what was tapped; buttons give a little under the finger */
+@keyframes popIn{from{opacity:0;transform:translateY(-8px) scale(.96)}}@keyframes popUp{from{opacity:0;transform:translateY(8px) scale(.94)}}@keyframes fadeIn{from{opacity:0}}@keyframes ivZ{from{transform:scale(.9)}}
+.pldrop,.fdlist{animation:popIn .2s cubic-bezier(.2,.9,.3,1);transform-origin:50% 0}.penpop,.rxbar{animation:popUp .2s cubic-bezier(.2,.9,.3,1);transform-origin:100% 100%}
+#imgView{animation:fadeIn .2s ease-out}#imgView img{animation:ivZ .28s cubic-bezier(.22,.8,.3,1)}
+.btn,.ib,.fab,.pill,.tabs a,.tabs button,.psheet button,.pstrip button{transition:transform .18s cubic-bezier(.2,.9,.3,1.2)}
+.btn:active:not(:disabled),.pill:active,.psheet button:active{transform:scale(.96)}.ib:active,.fab:active,.tabs a:active,.tabs button:active,.pstrip button:active{transform:scale(.9)}
+.prow2:active,.pmore .plist>a:active,.pmore .plist>button:active{background:color-mix(in srgb,var(--line) 45%,transparent)}
+/* Day/Week/Month and the like: the dark pill slides over to what was picked (.sgt) */
+.seg{position:relative}.seg button{position:relative;z-index:1;transition:color .2s}.seg button.sgw{background:none!important}
+.sgt{position:absolute;z-index:0;border-radius:7px;pointer-events:none}
+.pgold{position:absolute;pointer-events:none}.pgold>.st{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.scrim.on,.scrim.on>.modal,.pldrop,.fdlist,.penpop,.rxbar,#imgView,#imgView img{animation:none}.btn,.ib,.fab,.pill,.tabs a,.tabs button,.psheet button,.pstrip button,.seg button{transition:none}}
 .mrow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .fbseg{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.fbseg button{min-height:40px;padding:6px 8px;line-height:1.2}
 #fbStatus.err{color:#d9480f}
@@ -717,7 +737,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cwbtns{display:flex;gap:8px}.cwbtns .btn{flex:1}
 .lrow{display:grid;grid-template-columns:auto minmax(0,1fr) 92px auto auto;gap:8px;align-items:center}
 .lrow .dotc{width:26px;height:26px;border-radius:7px;border:0}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,200%);visibility:hidden;background:var(--ink);color:var(--paper);padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:60;transition:transform .25s;font-weight:600;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,200%);visibility:hidden;background:var(--ink);color:var(--paper);padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:60;transition:transform .32s cubic-bezier(.22,.8,.3,1),visibility .32s;font-weight:600;max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 .savedpop{position:fixed;width:max-content;max-width:calc(100vw - 32px);left:50%;top:50%;transform:translate(-50%,-50%);z-index:98;pointer-events:none;display:grid;justify-items:center;gap:10px;padding:22px 26px;border-radius:20px;background:rgba(20,22,34,.88);color:#fff;font:700 16px/1.25 var(--fT);text-align:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 .savedpop.on{opacity:1;visibility:visible;transition-duration:.18s}
@@ -1304,6 +1324,7 @@ button.gpm1{border:0;background:none;font:inherit;color:inherit;cursor:pointer;p
 .phone .toast{bottom:calc(76px + env(safe-area-inset-bottom))}.phone .toast{width:max-content;max-width:calc(100vw - 32px)}
 .phone .card{padding:16px;border-radius:16px}
 .phone .cols{gap:12px}
+.phone .content{overflow-x:hidden}
 .phone #v-study.tmr .scol:not(:has(.pomo)),.phone #v-study.tmr .scol>.card:not(.pomo){display:none}
 .phone #v-study.tmr .pomo{border:0;background:none;padding-top:8px}
 .phone .rv thead{display:none}
@@ -2952,7 +2973,42 @@ function fitTop(){const t=$('#top'),h=$('#title');t.classList.remove('t1','t2','
   for(const c of ['t1','t1 t2','t1 t3','t1 t2 t3']){if(h.scrollWidth<=h.clientWidth)break;t.className='top '+c}
   h.textContent=was}
 {const ro=new ResizeObserver(()=>fitTop());for(const q of ['#top','#pchip','#mode'])ro.observe($(q))}
-function render(){tdKeep();natTick();if(view!=='money')mOff=0;
+/* ---------- motion (Dec 29 2026, owner: "not enough fluidity") ----------
+   render() asks mvPre() before it redraws and mvGo() after. Only a real change of place moves: another page, another day/week/month, another view or planner.
+   Redrawing the same place (ticking, syncing, dragging) never does. On iPhone the old day slides off while the new one comes in, starting from where the finger left it (mvDx).
+   Only #spread, #pages' parts or a page itself may be moved: #v-planner and .content hold fixed buttons that would jump. */
+let mvK=null,mvDx=0;const mvE='cubic-bezier(.22,.8,.3,1)';
+function still(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
+function mvAt(){return{v:view+(tmr?':t':''),m:mode,pl:PLV(),p:+(mode==='day'?sod(cur):mode==='week'?mon(cur):new Date(cur.getFullYear(),cur.getMonth(),1)),wk:+mon(cur)}}
+// the parts of the iPhone planner that move: not the Day/Week/Month switch, and the week strip only when the week changes
+const mvParts=(box,wk)=>[...box.children].filter(x=>!x.matches(wk?'.pseg':'.pseg,.pstrip'));
+function mvPre(){$$('.pgold').forEach(x=>x.remove());const w=mvK;if(!w||still()||document.hidden)return null;const n=mvAt();let old=null;
+  if(PH&&n.v==='planner'&&w.v===n.v&&w.m===n.m&&w.pl===n.pl&&w.p!==n.p){const pg=$('#pages');old=pg.cloneNode(true);old.className='pgold';old.setAttribute('aria-hidden','true');old.inert=true;
+    old.removeAttribute('id');old.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));old.style.cssText=`left:${pg.offsetLeft}px;top:${pg.offsetTop}px;width:${pg.offsetWidth}px`;for(const x of old.children)x.style.transform=''}
+  return{w,old}}
+function mvGo(o){const n=mvAt(),tabs=$$('#tabs [data-tab]').filter(a=>!a.hidden);n.sub=PH&&!$('#pBack').hidden;n.i=tabs.findIndex(a=>a.classList.contains('on'));mvK=n;const dx=mvDx;mvDx=0;if(!o)return;const w=o.w;
+  if(n.v!==w.v){const d=!PH?0:n.sub!==w.sub?(n.sub?1:-1):Math.sign(n.i-w.i),el=n.v==='planner'?$('#spread'):n.v==='circles'?$('#cWrap'):$('#v-'+view);
+    // Circles only fades: a moving parent would drag the full-screen conversation along
+    el.animate(n.v==='circles'?[{opacity:0},{opacity:1}]:[{opacity:0,transform:PH?`translateX(${d*(n.sub!==w.sub?30:12)}%)`:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:PH?300:260,easing:mvE});
+    if(PH)$('#pTitle').animate([{opacity:0,transform:`translateX(${d*24}px)`},{opacity:1,transform:'none'}],{duration:300,easing:mvE});return}
+  if(n.v!=='planner')return;
+  if(n.m!==w.m||n.pl!==w.pl){const k=[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}];(PH?mvParts($('#pages'),1):[$('#spread')]).forEach(x=>x.animate(k,{duration:260,easing:mvE}));return}
+  if(n.p===w.p)return;const d=n.p>w.p?1:-1;
+  if(!PH){$('#spread').animate([{opacity:0,transform:`translateX(${d*56}px)`},{opacity:1,transform:'none'}],{duration:300,easing:mvE});return}
+  const old=o.old;if(!old)return;const pg=$('#pages'),W=pg.offsetWidth+28,wk=n.m!=='day'||n.wk!==w.wk,t={duration:320,easing:mvE,fill:'backwards'};
+  const mv=mvParts(old,wk);for(const x of old.children)if(!mv.includes(x))x.classList.add('st');$('#v-planner').append(old);
+  mv.forEach(x=>x.animate([{transform:`translateX(${dx}px)`},{transform:`translateX(${-d*W}px)`}],{...t,fill:'both'}));mvParts(pg,wk).forEach(x=>x.animate([{transform:`translateX(${d*W+dx}px)`},{transform:'none'}],t));
+  setTimeout(()=>old.remove(),330)}
+// The pill of a Day/Week/Month style switch slides from the old choice to the new one. The switch may be redrawn, or change a moment later, so it looks for a few frames.
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b||still()||b.classList.contains('on'))return;const sg=b.parentNode,o=sg.querySelector('button.on'),ph=!!sg.closest('.pseg');if(!o)return;const i=[...sg.children].indexOf(b),r=o.getBoundingClientRect();let n=0;
+  const look=()=>{const s=ph?$('.pseg .seg'):sg,t=s&&s.children[i];if(!t||!t.classList.contains('on')){if(++n<6)requestAnimationFrame(look);return}
+    const q=t.getBoundingClientRect(),S=s.getBoundingClientRect(),th=document.createElement('i');th.className='sgt';th.style.cssText=`left:${q.left-S.left-s.clientLeft+s.scrollLeft}px;top:${q.top-S.top-s.clientTop}px;width:${q.width}px;height:${q.height}px;background:${getComputedStyle(t).backgroundColor}`;
+    s.append(th);t.classList.add('sgw');th.animate([{transform:`translateX(${r.left-q.left}px)`,width:r.width+'px'},{transform:'none',width:q.width+'px'}],{duration:260,easing:mvE});setTimeout(()=>{th.remove();t.classList.remove('sgw')},260)};
+  requestAnimationFrame(look)},true);
+// A tick (to-do or habit) pops
+function tickPop(sel){if(still())return;requestAnimationFrame(()=>$$(sel).forEach(x=>x.animate([{transform:'scale(.6)'},{transform:'scale(1.22)',offset:.55},{transform:'none'}],{duration:300,easing:'ease-out'})))}
+
+function render(){tdKeep();const mvO=mvPre();natTick();if(view!=='money')mOff=0;
   H0=S.settings.dayFrom??6;H1=S.settings.dayTo??23;wdC.clear();focNav();
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   $$('.nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(view==='privacy'||view==='notifs'?'prefs':view)));
@@ -2973,6 +3029,7 @@ function render(){tdKeep();natTick();if(view!=='money')mOff=0;
   if(view==='circles')renderCircles();
   helpTop();fitTop();
   if(PH)renderPhone();else renderA2hs();
+  mvGo(mvO);
 }
 
 // Signed-in people still looking at the sample planner: a centered card once per visit says it's made up and offers to clear it;
@@ -3363,7 +3420,7 @@ function togPri(s){const r=tdRef(s);if(!r)return;const here=dk(cur);
   save();render()}
 $('#pages').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.tt){delete t.dataset.dirty;const r=tdRef(t.dataset.tt);if(r){r.x.t=t.value;save()}}
-  else if(t.dataset.td){const r=tdRef(t.dataset.td);if(!r)return;r.x.d=t.checked;if(t.checked)hap();trk(t.checked?'todo_done':'todo_undone',{pin:r.x.p?1:0});if(t.checked&&r.x.p)r.x.dd=dk(cur);else delete r.x.dd;save();t.closest('label').classList.toggle('done',t.checked);if(PH)render()}
+  else if(t.dataset.td){const r=tdRef(t.dataset.td);if(!r)return;r.x.d=t.checked;if(t.checked)hap();trk(t.checked?'todo_done':'todo_undone',{pin:r.x.p?1:0});if(t.checked&&r.x.p)r.x.dd=dk(cur);else delete r.x.dd;const tdId=t.dataset.td;save();t.closest('label').classList.toggle('done',t.checked);if(PH)render();if(t.checked)tickPop(`[data-td="${tdId}"]`)}
 });
 /* to-dos wrap onto more lines (owner, Dec 12 2026): each one is a one-row textarea that grows to fit; Enter finishes editing instead of adding a line break */
 function tdFit(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
@@ -3416,7 +3473,7 @@ function openEv(id,at,os,raw){
   $('#eUntil').value=r?.until||'';$('#eLoc').value=e?.loc||'';$('#eNotes').value=e?.notes||'';
   $('#eDel').hidden=!e;$('#eSend').hidden=!e||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#eCopy').hidden=!e||!PLN.on||!SETS().length;{const g=!!e?.gd;$('#eGd').hidden=!g;['eTitle','eDate','eLast','eStart','eEnd','eAll','eDue','eRep','eLoc'].forEach(x=>$('#'+x).disabled=g);if(g)$('#eDel').hidden=true}$('#eSeries').hidden=!e?.repeat;eTk=(e?.tasks||[]).map(t=>({...t}));eTkDraw();$('#eTaskNew').value='';eTkShow();syncEvForm();eRemSet(e);$('#evScrim').classList.add('on');evWas=evVals();
   // Only a new event starts in the title box; opening one you already have never brings up the keyboard (owner, Dec 28 2026).
-  if(!e)setTimeout(()=>$('#eTitle').focus(),50);
+  if(!e)setTimeout(()=>$('#eTitle').focus(),shFoc());
 }
 // Label dropdown on the event form ends with "+ New label…", which opens a small row to name it right there.
 let evLabPrev=null,nlCol=null;
@@ -3510,6 +3567,30 @@ function shut(s){const on=s.classList.contains('on');s.classList.remove('on');if
   if(s.id==='labScrim')labShut();
   if(s.id==='evScrim'&&evVals()!==evWas)toast(editing?'Closed without saving your changes':'Closed without adding it',()=>s.classList.add('on'),'Go back')}
 $$('.scrim').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)shut(s)}));
+/* Sheets slide down when they close, whoever closes them: code just takes .on away as always, and this keeps the sheet on screen as .out until it's gone.
+   .on is still the only sign that a sheet is open. */
+const shEnd=s=>{clearTimeout(s.outT);s.classList.remove('out');s.style.backgroundColor='';s.style.removeProperty('--dy');const m=s.querySelector('.modal');if(m)m.style.transform=m.style.transition=''};
+const shObs=new MutationObserver(l=>{for(const s of new Set(l.map(r=>r.target))){const was=/(^| )on( |$)/.test(l.find(r=>r.target===s).oldValue||''),on=s.classList.contains('on');if(was===on)continue;
+  if(on){shEnd(s);continue}
+  if(s.contains(document.activeElement))document.activeElement.blur();
+  if(still()||document.hidden){shEnd(s);continue}
+  s.classList.add('out');clearTimeout(s.outT);s.outT=setTimeout(()=>shEnd(s),260)}});
+$$('.scrim').forEach(s=>shObs.observe(s,{attributes:true,attributeFilter:['class'],attributeOldValue:true}));
+// Pull a sheet down to close it: from its top edge anytime, from anywhere else when it's scrolled to the top. Same as tapping outside.
+{let s=null,m,x0,y0,dy,on,top,H,ly,lt,v;
+  document.addEventListener('touchstart',e=>{if(s&&on)return;s=null;if(e.touches.length>1)return;const el=e.target,md=el.closest?.('.scrim.on>.modal');if(!md||el.closest('canvas,.cwc,input[type=range]')||el===document.activeElement&&el.matches('input,textarea'))return;
+    const t=e.touches[0],r=md.getBoundingClientRect();top=t.clientY-r.top<44;if(!top)for(let p=el;p;p=p.parentElement){if(p.scrollTop>0)return;if(p===md)break}
+    s=md.parentNode;m=md;x0=t.clientX;y0=ly=t.clientY;lt=e.timeStamp;H=r.height;dy=v=0;on=false},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0],d=t.clientY-y0;
+    if(!on){if(Math.abs(t.clientX-x0)>6&&Math.abs(t.clientX-x0)>Math.abs(d)||d<-6&&!top){s=null;return}if(d<5)return;if(!e.cancelable||!s.classList.contains('on')){s=null;return}on=true;document.activeElement?.matches('input,textarea,select')&&document.activeElement.blur()}
+    if(e.cancelable)e.preventDefault();if(e.timeStamp>lt){v=.6*(t.clientY-ly)/(e.timeStamp-lt)+.4*v;ly=t.clientY;lt=e.timeStamp}
+    dy=Math.max(0,d-5);m.style.transition='none';m.style.transform=`translateY(${dy}px)`;s.style.backgroundColor=`rgba(10,14,30,${(.45*Math.max(0,1-dy/H)).toFixed(3)})`},{passive:false});
+  const up=e=>{const S=s,M=m;s=null;if(!S||!on)return;on=false;
+    if(e.type==='touchend'&&S.classList.contains('on')&&(dy>Math.min(180,H*.35)||v>.5&&dy>16&&e.timeStamp-lt<100)){S.style.setProperty('--dy',dy+'px');S.click();if(!S.classList.contains('on'))return}
+    S.style.removeProperty('--dy');M.style.transition='transform .3s '+mvE;M.style.transform='';S.style.backgroundColor='';setTimeout(()=>{if(!on)M.style.transition=''},310)};
+  document.addEventListener('touchend',up);document.addEventListener('touchcancel',up)}
+// Typing boxes get the cursor once the sheet is up: focusing one that's still off screen makes iOS scroll the page to it
+function shFoc(){return matchMedia('(any-pointer:coarse)').matches&&!still()?430:50}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const l=$$('.scrim.on'),rp=l.find(s=>s.id==='rpScrim'||s.id==='scScrim');(rp?[rp]:l).forEach(shut)});
 
 /* ---------- labels ---------- */
@@ -3818,7 +3899,7 @@ function shiftBox(ds){if(!focShow())return '';const l=shiftOcc(ds,addD(ds,1)).fi
 document.addEventListener('change',e=>{const t=e.target.closest('[data-stk]');if(!t)return;const[id,k,i]=t.dataset.stk.split('|'),ev=S.events.find(x=>x.id===id);if(!ev)return;
   ev.tdone=ev.tdone||{};let l=ev.tdone[k]||[];l=t.checked?[...new Set([...l,i])]:l.filter(x=>x!==i);if(l.length)ev.tdone[k]=l;else delete ev.tdone[k];
   trk('shift_task',{done:t.checked?1:0});save();render()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-htg]');if(!b)return;e.preventDefault();e.stopPropagation();const[id,k]=b.dataset.htg.split('|');habTog(id,k)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-htg]');if(!b)return;e.preventDefault();e.stopPropagation();const[id,k]=b.dataset.htg.split('|');habTog(id,k);tickPop(`[data-htg="${b.dataset.htg}"]`)},true);
 // a toast when a shift with tasks starts while Maxi is open
 const shToasted=new Set();
 setInterval(()=>{if(!focShow()||document.hidden)return;const now=new Date();for(const o of shiftOcc(new Date(+now-3*6e4),new Date(+now+6e4))){const key=o.ev.id+dk(o.s);if(o.s>now||now-o.s>3*6e4||shToasted.has(key))continue;shToasted.add(key);const n=o.ev.tasks.length-taskDone(o).length;if(n)toast(`${o.ev.title} started · ${n} task${n>1?'s':''} on your list`)}},30000);
@@ -3884,7 +3965,7 @@ function renderFocus(){
 // project editor
 let prEd=null,prCol=null;
 function openProj(id){const p=id?projOf(id):null;prEd=p;$('#projH').textContent=p?'Edit project':'New project';$('#prTitle').value=p?p.title:'';$('#prGoal').value=p&&p.goal?p.goal:'';$('#prDue').value=p&&p.due||'';
-  const used=new Set(projs().map(x=>x.color));prCol=p&&p.color||SW.find(c=>!used.has(c))||SW[0];prColsDraw();$('#prDel').hidden=!p;$('#projScrim').classList.add('on');setTimeout(()=>$('#prTitle').focus(),50)}
+  const used=new Set(projs().map(x=>x.color));prCol=p&&p.color||SW.find(c=>!used.has(c))||SW[0];prColsDraw();$('#prDel').hidden=!p;$('#projScrim').classList.add('on');setTimeout(()=>$('#prTitle').focus(),shFoc())}
 function prColsDraw(){$('#prCols').innerHTML=SW.map(c=>`<button type="button" data-pc="${c}" class="${c===prCol?'on':''}" style="--c:${c}" aria-label="Color" aria-pressed="${c===prCol}"></button>`).join('')}
 $('#prCols').onclick=e=>{const b=e.target.closest('[data-pc]');if(b){prCol=b.dataset.pc;prColsDraw()}};
 $('#prNo').onclick=()=>$('#projScrim').classList.remove('on');
@@ -3900,7 +3981,7 @@ $('#prDel').onclick=()=>{const p=prEd;if(!p)return;const old=S.events.slice(),ol
 $('#projNew').onclick=()=>openProj(null);
 // habit editor
 let hbEd=null,hbW='all',hbR=[];
-function openHab(id){const h=id?habs().find(x=>x.id===id):null;hbEd=h;hbW=h?h.when||'all':'all';hbR=h?(h.rest||[]).slice():[];$('#habH').textContent=h?'Edit habit':'New habit';$('#hbName').value=h?h.name:'';$('#hbDel').hidden=!h;$('#hbSug').innerHTML=h?'':hSug(6).map(([x,i])=>`<button type="button" data-hbs="${i}">${x[0]}</button>`).join('');hbSeg();$('#habScrim').classList.add('on');setTimeout(()=>$('#hbName').focus(),50)}
+function openHab(id){const h=id?habs().find(x=>x.id===id):null;hbEd=h;hbW=h?h.when||'all':'all';hbR=h?(h.rest||[]).slice():[];$('#habH').textContent=h?'Edit habit':'New habit';$('#hbName').value=h?h.name:'';$('#hbDel').hidden=!h;$('#hbSug').innerHTML=h?'':hSug(6).map(([x,i])=>`<button type="button" data-hbs="${i}">${x[0]}</button>`).join('');hbSeg();$('#habScrim').classList.add('on');setTimeout(()=>$('#hbName').focus(),shFoc())}
 function hbSeg(){$$('#hbWhen button').forEach(b=>b.classList.toggle('on',b.dataset.hw===hbW));$('#hbRest').innerHTML=[0,1,2,3,4,5,6].map(i=>`<button type="button" data-hr="${i}" class="${hbR.includes(i)?'on':''}" aria-pressed="${hbR.includes(i)}" aria-label="${DOWL[i]}">${'SMTWTFS'[i]}</button>`).join('')}
 $('#hbRest').onclick=e=>{const b=e.target.closest('[data-hr]');if(!b)return;const i=+b.dataset.hr;hbR=hbR.includes(i)?hbR.filter(x=>x!==i):[...hbR,i];if(hbR.length>6)hbR=hbR.filter(x=>x!==i);hbSeg()};
 $('#hbWhen').onclick=e=>{const b=e.target.closest('[data-hw]');if(b){hbW=b.dataset.hw;hbSeg()}};
@@ -4142,7 +4223,7 @@ function sbFill(o){$('#sbName').value=o.name||'';$('#sbPrice').value=o.price!=nu
   $('#sbDel').hidden=!sbEd;$('#sbBack').hidden=!!sbEd;$('#sbSave').textContent=sbEd?'Save':'Add';$('#sbH').textContent=sbEd?'Edit payment':'Check the details';sbWhenUI();sbStep(2)}
 function openSub(id){const x=id?subOf(id):null;sbEd=x;
   if(x){const w=subWhen(x);sbFill({name:x.name,price:x.price,every:x.every,dom:w.r.dom||w.s.getDate(),date:dk(subNext(x)||w.s),end:w.r.until||x.end||'',cal:!!subEv(x)})}
-  else{$('#sbH').textContent='Add a subscription or bill';$('#sbQ').value='';sbDraw();sbStep(1);if(!PH)setTimeout(()=>$('#sbQ').focus(),50)}
+  else{$('#sbH').textContent='Add a subscription or bill';$('#sbQ').value='';sbDraw();sbStep(1);if(!PH)setTimeout(()=>$('#sbQ').focus(),shFoc())}
   $('#sbScrim').classList.add('on')}
 $('#sbNew').onclick=()=>openSub();$('#sbEv').onchange=sbWhenUI;$('#sbQ').oninput=sbDraw;
 $('#sbList').onclick=e=>{const b=e.target.closest('[data-sub]');if(b)openSub(b.dataset.sub)};
@@ -4778,7 +4859,7 @@ async function shSnap(m,c,pl,nm=true){const F=shFont();try{await Promise.all([`8
     const h=document.createElement('canvas');for(const k of [.75,.5]){h.width=SHW*k;h.height=SHH*k;const hx=h.getContext('2d');hx.imageSmoothingQuality='high';hx.drawImage(cv,0,0,h.width,h.height);url=h.toDataURL('image/jpeg',.82);if(url.length<300000)break}}
   catch(e){url=''}finally{[shMode,cur,PL,view]=s0;shNmF=null}return url}
 function ivOpen(src){const v=$('#imgView');v.classList.remove('zoom');v.querySelector('img').src=src;v.hidden=false;v.scrollTo(0,0);trk('share_zoom')}
-function ivClose(){$('#imgView').hidden=true;$('#imgView').classList.remove('zoom')}
+function ivClose(){const v=$('#imgView'),end=()=>{v.hidden=true;v.classList.remove('zoom')};if(v.hidden||still()){end();return}if(v.ivA)return;v.ivA=v.animate([{opacity:1},{opacity:0}],{duration:160});setTimeout(()=>{v.ivA=null;end()},150)}
 $('#srImg').addEventListener('click',e=>{e.preventDefault();const s=$('#srImg img').src;if(s)ivOpen(s)});
 $('#imgView').addEventListener('click',e=>{const v=$('#imgView');if(e.target.closest('.ivx')){ivClose();return}
   if(e.target.tagName==='IMG'){const z=!v.classList.contains('zoom'),r=e.target.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;v.classList.toggle('zoom',z);
@@ -4809,9 +4890,17 @@ $('#pages').addEventListener('click',e=>{if(!PH)return;
   const pm=e.target.closest('[data-pm]');if(pm){calMode=pm.dataset.pm;go(calMode);return}
   const ms=e.target.closest('[data-msel]');if(ms){cur=pd(ms.dataset.msel);render();return}
   const fr=e.target.closest('[data-pnew]');if(fr){openEv(null,pd(fr.dataset.pnew))}});
-{let sx=null,sy=0;const pg=$('#pages');
-  pg.addEventListener('touchstart',e=>{if(!PH||e.target.closest('input,textarea,select')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-  pg.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*.6)return;shift(dx<0?1:-1)},{passive:true})}
+// Swiping changes the day, week or month, and the page follows the finger (Dec 29 2026). Let go early and it springs back.
+{let sx=null,sy=0,dx=0,on=false,lx=0,lt=0,v=0;const pg=$('#pages'),parts=()=>mvParts(pg,mode!=='day');
+  pg.addEventListener('touchstart',e=>{sx=null;if(!PH||e.touches.length>1||e.target.closest('input,textarea,select'))return;sx=lx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=v=0;on=false;lt=e.timeStamp},{passive:true});
+  pg.addEventListener('touchmove',e=>{if(sx==null)return;const t=e.touches[0],x=t.clientX-sx,y=Math.abs(t.clientY-sy);
+    if(!on){if(y>10&&y>Math.abs(x)){sx=null;return}if(Math.abs(x)<10||Math.abs(x)<y*1.4)return;if(!e.cancelable){sx=null;return}on=true}
+    if(e.cancelable)e.preventDefault();if(e.timeStamp>lt){v=.6*(t.clientX-lx)/(e.timeStamp-lt)+.4*v;lx=t.clientX;lt=e.timeStamp}
+    dx=x-Math.sign(x)*Math.min(10,Math.abs(x));if(!still())parts().forEach(p=>p.style.transform=`translateX(${dx}px)`)},{passive:false});
+  const up=e=>{if(sx==null)return;sx=null;if(!on)return;on=false;const go=e.type==='touchend'&&(Math.abs(dx)>70||Math.abs(v)>.35&&Math.abs(dx)>20&&v*dx>0)&&e.timeStamp-lt<400||e.type==='touchend'&&Math.abs(dx)>110;
+    if(go){mvDx=still()?0:dx;shift(dx<0?1:-1);return}
+    parts().forEach(p=>{const f=p.style.transform;p.style.transform='';if(f)p.animate([{transform:f},{transform:'none'}],{duration:260,easing:mvE})})};
+  pg.addEventListener('touchend',up);pg.addEventListener('touchcancel',up)}
 
 
 /* splash: hide once Maxi knows what to show (planner, sign-in or home page), after the animation has played */
@@ -4837,7 +4926,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.29d';
+const APP_V='2026.12.29e';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4847,7 +4936,7 @@ let fbK='problem',fbBusy=false,cloudEmail='';
 function fbKind(k){fbK=k;$$('#fbKind button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});$('#fbLab').textContent=FBK[k][0];$('#fbMsg').placeholder=FBK[k][1]}
 function fbWhat(){$('#fbWhat').textContent=$('#fbShare').checked?'Sends '+(cloudEmail||'your account email')+', your device ('+deviceInfo().split(' · ').slice(0,2).join(', ')+') and Maxi version '+APP_V+'.':'Sent without your email, so we can\'t write back.'}
 function fbSt(t,err){$('#fbStatus').textContent=t;$('#fbStatus').classList.toggle('err',!!err)}
-function openFb(k){fbKind(k||'problem');$('#fbMsg').value='';$('#fbShare').checked=true;fbWhat();fbSt('');$('#fbGo').disabled=false;$('#fbScrim').classList.add('on');setTimeout(()=>{try{$('#fbMsg').focus({preventScroll:true})}catch(e){}},60)}
+function openFb(k){fbKind(k||'problem');$('#fbMsg').value='';$('#fbShare').checked=true;fbWhat();fbSt('');$('#fbGo').disabled=false;$('#fbScrim').classList.add('on');setTimeout(()=>{try{$('#fbMsg').focus({preventScroll:true})}catch(e){}},shFoc())}
 $('#fbOpen').onclick=()=>openFb();$('#pFb').onclick=()=>openFb();
 $('#fbKind').onclick=e=>{const b=e.target.closest('[data-k]');if(b)fbKind(b.dataset.k)};
 $('#fbShare').onchange=fbWhat;
@@ -5021,7 +5110,7 @@ $('#signOut').onclick=()=>confirmBox('Sign out of Maxi on this device?',async()=
   if(ok)doSignOut();else confirmBox('Some changes on this device haven\'t reached your account yet, and signing out now would lose them. Sign out anyway?',doSignOut)});
 async function doSignOut(){trk('sign_out');trkFlush();if(NATIVE){icSync(1);await psOff()}try{await sb.auth.signOut({scope:'local'})}catch(e){}
   ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()}
-$('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},60)};
+$('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},shFoc())};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
 $('#delTxt').oninput=()=>{$('#delGo').disabled=$('#delTxt').value.trim().toLowerCase()!=='delete'};
 $('#delForm').onsubmit=async e=>{e.preventDefault();if($('#delTxt').value.trim().toLowerCase()!=='delete'||!sb)return;
@@ -5108,7 +5197,7 @@ function openProf(m){pfMode=m;const p=m==='edit'&&prof?prof:null;
   $('#pfNo').textContent=p?'Cancel':'Not now';$('#pfGo').textContent=p?'Save':'Next';$('#pfGo').disabled=false;$('#pfMsg').textContent='';
   pfBioN();pfAv();if(!p)pfSuggest();
   $('#sampScrim').classList.remove('on');$('#profScrim').classList.add('on');trk('profile_open',{m});
-  if(!PH)setTimeout(()=>{try{$(p||$('#pfFirst').value?'#pfBio':'#pfFirst').focus({preventScroll:true})}catch(e){}},80)}
+  if(!PH)setTimeout(()=>{try{$(p||$('#pfFirst').value?'#pfBio':'#pfFirst').focus({preventScroll:true})}catch(e){}},shFoc())}
 function closeProf(){$('#profScrim').classList.remove('on');if(pfMode==='new'&&!prof){try{sessionStorage.setItem('maxi.profLater','1')}catch(e){}trk('profile_later')}sampNote()}
 function pfAv(){$('#pfAv').innerHTML=avHTML({first_name:$('#pfFirst').value,avatar:pfAvData},1);$('#pfPick').textContent=pfAvData?'Change photo':'Add a photo';$('#pfRm').hidden=!pfAvData;$('#pfAdj').hidden=!pfAvData}
 function pfBioN(){$('#pfBioN').textContent=[...$('#pfBio').value].length+'/160'}
@@ -5301,7 +5390,7 @@ function plOpen(e){const btn=e&&e.currentTarget,dd=$('#plDrop');if(!dd.hidden){p
   dd.hidden=false;plAnchor=btn;if(btn)btn.setAttribute('aria-expanded','true');plPlace()}
 function plEdit(id){plEd=id?plOf(id):null;plCol=plEd?plEd.color:PLCOL[(SETS().length+1)%PLCOL.length];plPick=new Set();
   $('#plEdH').textContent=plEd?'Edit planner':'New planner';$('#plEdSub').hidden=!!plEd;$('#plNm').value=plEd?plEd.name:'';$('#plGo').textContent=plEd?'Save':'Create';$('#plDel').hidden=!plEd;$('#plSend').hidden=!plEd||!CIR.on||!CIR.list.some(x=>x.rel==='friends');$('#plMsg').textContent='';
-  $('#plLabW').hidden=!!plEd||!MLABS().length;plCols();plLabs();spEdUI();$('#plEdScrim').classList.add('on');setTimeout(()=>{if(!PH)$('#plNm').focus()},60)}
+  $('#plLabW').hidden=!!plEd||!MLABS().length;plCols();plLabs();spEdUI();$('#plEdScrim').classList.add('on');setTimeout(()=>{if(!PH)$('#plNm').focus()},shFoc())}
 function plCols(){$('#plCols').innerHTML=PLCOL.map(c=>`<button type="button" data-plc="${c}" style="background:${c}" aria-label="Color" aria-pressed="${c===plCol}"></button>`).join('')}
 function plLabs(){$('#plLabs').innerHTML=MLABS().map(l=>`<button type="button" data-pll="${esc(l.id)}" aria-pressed="${plPick.has(l.id)}"><i class="pldot" style="--pc:${esc(l.color)}"></i>${esc(l.name)}</button>`).join('')}
 $('#plBtn').onclick=$('#pPlBtn').onclick=$('#mPlBtn').onclick=e=>{e.preventDefault();e.stopPropagation();plOpen(e)};
@@ -5361,7 +5450,7 @@ function gpOpen(g){const fr=CIR.list.filter(x=>x.rel==='friends').sort((a,b)=>pr
   $('#gpInv').innerHTML=inv.map(m=>`<button type="button" class="gpm1 gpinv" data-gpu="${esc(m.id)}" aria-label="Take back the invite to ${esc(m.first_name||'@'+m.handle)}"><span class="av">${avHTML(m)}</span>${esc(m.first_name||'@'+m.handle)}<i aria-hidden="true">×</i></button>`).join('');
   const add=fr.filter(p=>!inG.has(p.id));$('#gpAddH').textContent=g?'Invite friends':'Who to invite';
   $('#gpFr').innerHTML=add.map(p=>`<button type="button" data-gpf="${esc(p.id)}" aria-pressed="false"><span class="av">${avHTML(p)}</span>${esc(p.first_name||'@'+p.handle)}</button>`).join('')||'<small class="plhint">All your friends are already in it.</small>';
-  $('#gpLeave').hidden=!g;$('#gpGo').textContent=g?'Save':'Create group';$('#gpMsg').textContent='';$('#gpScrim').classList.add('on');if(!g&&!PH)setTimeout(()=>$('#gpNm').focus(),60)}
+  $('#gpLeave').hidden=!g;$('#gpGo').textContent=g?'Save':'Create group';$('#gpMsg').textContent='';$('#gpScrim').classList.add('on');if(!g&&!PH)setTimeout(()=>$('#gpNm').focus(),shFoc())}
 $('#gpFr').addEventListener('click',e=>{const b=e.target.closest('[data-gpf]');if(!b)return;const id=b.dataset.gpf;gpSel.has(id)?gpSel.delete(id):gpSel.add(id);b.setAttribute('aria-pressed',gpSel.has(id))});
 $('#gpNo').onclick=()=>$('#gpScrim').classList.remove('on');
 $('#gpInv').addEventListener('click',e=>{const b=e.target.closest('[data-gpu]'),g=gpEd;if(!b||!g)return;const m=(g.invited||[]).find(x=>x.id===b.dataset.gpu);if(!m)return;
@@ -5491,7 +5580,7 @@ function dtFormOpen(kind,it){const G=gOf(it?'g:'+it.gid:CIR.th);if(!G)return;con
   const a=o?new Date(+evS(o)+(kind==='alt'?864e5:0)):newAt(addD(sod(new Date()),1));if(!o)a.setHours(18,0,0,0);const b=o?new Date(+a+(evE(o)-evS(o))):new Date(+a+72e5);
   $('#dfD').value=dk(a);$('#dfS').value=tk(a);$('#dfE').value=tk(b);
   $('#dfW').innerHTML=oth.map(m=>`<button type="button" data-dfw="${esc(m.id)}" aria-pressed="true"><span class="av">${avHTML(m)}</span>${esc(m.first_name||'@'+m.handle)}</button>`).join('');
-  $('#dfGo').textContent=nw?'Send to the group':kind==='chg'?'Change the date':'Send';$('#dfMsg').textContent='';dtFitDraw();$('#dwScrim').classList.remove('on');$('#dfScrim').classList.add('on');if(nw&&!PH)setTimeout(()=>$('#dfT').focus(),60)}
+  $('#dfGo').textContent=nw?'Send to the group':kind==='chg'?'Change the date':'Send';$('#dfMsg').textContent='';dtFitDraw();$('#dwScrim').classList.remove('on');$('#dfScrim').classList.add('on');if(nw&&!PH)setTimeout(()=>$('#dfT').focus(),shFoc())}
 function dtRead(){const d=$('#dfD').value,s=$('#dfS').value,e=$('#dfE').value;if(!d||!s||!e||s===e)return null;const a=pd(d+'T'+s);let b=pd(d+'T'+e);if(b<a)b=addD(b,1);return isNaN(+a)||isNaN(+b)?null:[a,b]}
 function dtFitDraw(){const r=dtRead(),f=$('#dfFit');if(!r){f.textContent=$('#dfS').value&&$('#dfS').value===$('#dfE').value?'The end has to be after the start.':'Pick a date and time.';f.className='dfit bad';return}
   if(+r[1]<Date.now()){f.textContent='That time has already passed.';f.className='dfit bad';return}

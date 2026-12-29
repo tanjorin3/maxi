@@ -385,7 +385,7 @@ label[for=eEnd]{position:relative}.enxt{position:absolute;right:2px;top:0;font-s
 .focus .fx svg{width:22px;height:22px}
 .focus .fmid{display:grid;place-content:center;justify-items:center;gap:clamp(14px,3vh,28px);text-align:center;min-height:0}
 .focus .fdial{width:min(68vmin,560px);aspect-ratio:1;position:relative}
-.focus .fdial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.focus .fdial svg{width:100%;height:100%;transform:rotate(-90deg) scaleY(-1)}
 .focus .fdial .tt{position:absolute;inset:0;display:grid;place-content:center;gap:6px}
 .focus .fdial b{font:800 clamp(56px,15vmin,132px)/1 Figtree,system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .focus .fdial span{font-weight:700;font-size:clamp(15px,2.4vmin,20px);opacity:.75}
@@ -393,9 +393,35 @@ label[for=eEnd]{position:relative}.enxt{position:absolute;right:2px;top:0;font-s
 .focus .fsub strong{display:block;margin-top:4px;font-size:clamp(22px,4vmin,34px);font-weight:800;letter-spacing:-.02em;color:var(--onc);max-width:min(86vw,720px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .focus .fgo{min-width:132px;height:52px;border-radius:26px;border:2px solid var(--onc);background:color-mix(in srgb,var(--onc) 10%,transparent);font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;padding:0 26px;color:var(--onc)}
 .focus .fgo:hover{background:color-mix(in srgb,var(--onc) 20%,transparent)}
+/* what's behind the full-screen timer (S.settings.tbg, Personalize > Timer background). Sizes are in %, so the little previews (.tbt) are the same thing */
+.focus>.ftop,.focus>.fmid{position:relative}
+.tbg{position:absolute;inset:0;overflow:hidden;background:var(--tb,var(--side));pointer-events:none}
+.tbg>i{position:absolute;width:150%;height:150%;background:radial-gradient(closest-side,var(--c),transparent)}
+.tbg>i:nth-child(1){left:-70%;top:-75%}.tbg>i:nth-child(2){left:20%;top:-60%}.tbg>i:nth-child(3){left:15%;top:25%}.tbg>i:nth-child(4){left:-75%;top:20%}
+.tbg>svg{position:absolute;inset:0;width:100%;height:100%}.tbt .tbg circle{r:.6px}
+.focus.on .tbg>i{will-change:transform;animation:tb1 90s ease-in-out infinite alternate}
+.focus.on .tbg>i:nth-child(2){animation:tb2 110s ease-in-out infinite alternate}.focus.on .tbg>i:nth-child(3){animation:tb3 100s ease-in-out infinite alternate}.focus.on .tbg>i:nth-child(4){animation:tb4 125s ease-in-out infinite alternate}
+@keyframes tb1{50%{transform:translate(22%,14%)}to{transform:translate(38%,40%) scale(1.1)}}
+@keyframes tb2{50%{transform:translate(-10%,24%)}to{transform:translate(-36%,34%) scale(.95)}}
+@keyframes tb3{50%{transform:translate(-26%,-8%)}to{transform:translate(-40%,-34%) scale(1.1)}}
+@keyframes tb4{50%{transform:translate(12%,-26%)}to{transform:translate(40%,-30%)}}
+.focus.on .tbg>svg{animation:tbs 11s ease-in-out infinite alternate}.focus.on .tbg>svg:nth-of-type(2){animation-duration:15s;animation-delay:-6s}.focus.on .tbg>svg:nth-of-type(3){animation-duration:19s;animation-delay:-11s}
+@keyframes tbs{from{opacity:1}to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.focus.on .tbg>*{animation:none!important}#arc,#farc{transition:none}}
+.tbts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px}
+.tbt{border:0;background:none;padding:0;display:grid;gap:8px;justify-items:center;color:var(--ink);font-weight:650;font-size:13.5px;cursor:pointer}
+.tbt .tm{position:relative;width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;color:var(--onc)}
+.tbt.on .tm{box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--ink)}
+.tbt .tr{position:relative;width:46%;transform:rotate(-90deg) scaleY(-1)}
+.tbcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tbcs[hidden]{display:none}
+.tbcs button{width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer}.tbcs i{display:block;width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+.tbcs .on i{box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--ink)}
+.tbtry{margin-top:12px}
 @media (orientation:landscape) and (max-height:499px){.focus .fmid{grid-template-columns:auto auto;column-gap:48px;row-gap:16px;align-content:center}.focus .fdial{width:min(64vh,300px);grid-row:span 2}.focus .fsub{align-self:end;text-align:left}.focus .fgo{align-self:start;justify-self:start}.focus .fsub strong{font-size:24px;max-width:40vw}}
 .dial{width:min(300px,70vw);aspect-ratio:1;position:relative}
-.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg) scaleY(-1)}
+/* the ring is the time left: full at the start, then it goes away clockwise from the top like a clock hand wiping it (scaleY flips the drawing direction) */
+#arc,#farc{transition:stroke-dashoffset .5s linear}#arc.out,#farc.out{opacity:0}
 .dial .tt{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
 .dial .tt button,.dial .tt input{border:0;background:none;padding:0;color:inherit;font-family:inherit;border-radius:12px;min-height:52px}
 .dial .tt button:disabled{color:inherit;opacity:1;cursor:default}
@@ -1458,7 +1484,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div class="sb"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="0" y="0" width="34" height="34" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="11.35" r="1.65" fill="#ff5a3c"/><path d="M25.7 15.1a.5 .5 0 0 1 1 0C26.75 19 27.85 22 27.85 25a1.65 1.65 0 0 1-3.3 0C24.55 22 25.65 19 25.7 15.1z" fill="#ff5a3c"/></svg><span class="wm"><span>max<i>i</i></span></span></div></div>
-<div class="focus" id="focus" role="dialog" aria-modal="true" aria-label="Full-screen timer" aria-hidden="true"><div class="ftop"><div class="fb"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="0" y="0" width="34" height="34" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="11.35" r="1.65" fill="#ff5a3c"/><path d="M25.7 15.1a.5 .5 0 0 1 1 0C26.75 19 27.85 22 27.85 25a1.65 1.65 0 0 1-3.3 0C24.55 22 25.65 19 25.7 15.1z" fill="#ff5a3c"/></svg><span>max<i>i</i></span></div><button class="fx" id="fx" aria-label="Exit full screen" title="Exit full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="fmid"><div class="fdial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="9"/><circle id="farc" cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg><div class="tt"><b id="ftime">25:00</b><span id="flabel">Focus</span></div></div><div class="fsub" id="fsub">Studying<strong id="fsubj">General review</strong></div><button class="fgo" id="fgo">Start</button></div></div>
+<div class="focus" id="focus" role="dialog" aria-modal="true" aria-label="Full-screen timer" aria-hidden="true"><div class="tbg" id="tbg" aria-hidden="true"></div><div class="ftop"><div class="fb"><svg aria-hidden="true" viewBox="0 0 34 34"><rect x="0" y="0" width="34" height="34" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="11.35" r="1.65" fill="#ff5a3c"/><path d="M25.7 15.1a.5 .5 0 0 1 1 0C26.75 19 27.85 22 27.85 25a1.65 1.65 0 0 1-3.3 0C24.55 22 25.65 19 25.7 15.1z" fill="#ff5a3c"/></svg><span>max<i>i</i></span></div><button class="fx" id="fx" aria-label="Exit full screen" title="Exit full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="fmid"><div class="fdial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="9"/><circle id="farc" cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg><div class="tt"><b id="ftime">25:00</b><span id="flabel">Focus</span></div></div><div class="fsub" id="fsub">Studying<strong id="fsubj">General review</strong></div><button class="fgo" id="fgo">Start</button></div></div>
 <div class="app" id="app">
   <aside class="side">
     <div class="brand"><button class="logo" id="sideTog" aria-label="Collapse sidebar" title="Collapse sidebar"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#fff"/><path d="M6.5 25V15.6a3.6 3.6 0 0 1 7.2 0V25M13.7 15.6a3.6 3.6 0 0 1 7.2 0V25" fill="none" stroke="#2443c9" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.2" cy="11.35" r="1.65" fill="#ff5a3c"/><path d="M25.7 15.1a.5 .5 0 0 1 1 0C26.75 19 27.85 22 27.85 25a1.65 1.65 0 0 1-3.3 0C24.55 22 25.65 19 25.7 15.1z" fill="#ff5a3c"/></svg></button><span>max<span class="i">i</span></span></div>
@@ -1725,6 +1751,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
           <p>Make Maxi look the way you like. Changes show right away, on every device you sign in on.</p>
           <div class="prow skrow"><div><b>Theme</b><small>Changes the cover, the paper and the accent color. Works in light and dark.</small></div><div class="skins" id="skinGrid"></div></div>
           <div class="prow"><div><b>Appearance</b><small>Light, dark, or follow your device</small></div><div class="seg" id="themeSeg"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="system">Match system</button></div></div>
+          <div class="prow skrow" id="tbRow"><div><b>Timer background</b><small>What's behind the full-screen timer.</small></div><div><div class="tbts" id="tbts" role="group" aria-label="Timer background"></div><div class="tbcs" id="tbcs" role="group" aria-label="Solid color" hidden></div><button type="button" class="btn tbtry" id="tbTry">See it full screen</button></div></div>
           <div class="prow skrow" id="wlkRow" hidden><div><b>Widgets</b><small>How they look on your Home Screen. Light, Dark and Match phone are plain, and Match theme uses your Maxi colors.</small></div><div class="wlks" id="wlks" role="group" aria-label="Widget look"></div></div>
           <div class="prow frow"><div><b>Fonts</b><small>Pick a font for each part of your pages.</small></div>
             <div class="fprev" aria-hidden="true"><div class="d">Today <em>|</em> Dec. 8th</div><div class="h">Due soon</div><div class="t">Pharmacology quiz<small>2:00 PM · Chapter 12</small></div></div>
@@ -2804,7 +2831,7 @@ const GUIDE={
   study:{t:'Study',k:'#7c4dff',steps:[
     ['Pick','an exam under Coming up, or type your own.'],
     ['Choose','open times, then tap <span class="gk">Add</span>.'],
-    ['Focus','with the timer when you sit down. Tap the time to type your own.']]},
+    ['Focus','with the timer when you sit down. Tap the time to type your own, and pick its full-screen background in Personalize.']]},
   money:{t:'Money',k:'#10b981',steps:[
     ['Hours','fill in from the shifts on your calendar.'],
     ['Pay','is set per label in <span class="gk">Edit labels</span>.'],
@@ -3879,9 +3906,9 @@ function renderPomo(){if(P.len==null&&!P.run&&P.left===1500)P.len=P.left=pL(P.m)
   $$('#pmode button').forEach(b=>{b.classList.toggle('on',b.dataset.p===P.m);b.textContent={focus:'Focus ',short:'Break ',long:'Long '}[b.dataset.p]+pL(b.dataset.p)});
   if(P.m==='focus'&&!P.run&&P.left>=pTot()-.5){const fl=pL('focus')*60;if(fl!==pTot()){P.len=fl;P.left=fl}}
   const tot=P.len||pL(P.m)*60,l=Math.max(0,P.left),t=`${pad(Math.floor(l/60))}:${pad(Math.floor(l%60))}`;
-  $('#ptime').textContent=t;{const idle=!P.run&&l>=tot-.5;$('#ptime').disabled=!idle;$('#ptHint').classList.toggle('off',!idle||!$('#pTypW').hidden);if(P.run&&!$('#pTypW').hidden)pTypEnd()}$('#plabel').textContent=PM[P.m][1];$('#arc').style.strokeDashoffset=553*(1-l/tot);$('#arc').style.stroke=P.m==='focus'?'#7c4dff':'#12a08a';
+  $('#ptime').textContent=t;{const idle=!P.run&&l>=tot-.5;$('#ptime').disabled=!idle;$('#ptHint').classList.toggle('off',!idle||!$('#pTypW').hidden);if(P.run&&!$('#pTypW').hidden)pTypEnd()}$('#plabel').textContent=PM[P.m][1];$('#arc').style.strokeDashoffset=553*(1-l/tot);$('#arc').classList.toggle('out',l<=0);$('#arc').style.stroke=P.m==='focus'?'#7c4dff':'#12a08a';
   $('#pgo').textContent=P.run?'Pause':(l<tot?'Resume':'Start');
-  if(focusOn){$('#ftime').textContent=t;$('#flabel').textContent=PM[P.m][1];$('#farc').style.strokeDashoffset=565.5*(1-l/tot);$('#fgo').textContent=$('#pgo').textContent;const br=P.m!=='focus';$('#fsub').firstChild.textContent=br?'Up next':focMode()==='study'?'Studying':'Working on';$('#fsubj').textContent=psubVal().s}
+  if(focusOn){$('#ftime').textContent=t;$('#flabel').textContent=PM[P.m][1];$('#farc').style.strokeDashoffset=565.5*(1-l/tot);$('#farc').classList.toggle('out',l<=0);$('#fgo').textContent=$('#pgo').textContent;const br=P.m!=='focus';$('#fsub').firstChild.textContent=br?'Up next':focMode()==='study'?'Studying':'Working on';$('#fsubj').textContent=psubVal().s}
   const sel=$('#psub'),fm=focMode(),pr=fm==='study'?[]:projs(),subs=fm==='focus'?[]:[...new Set((S.goals||[]).filter(g=>pd(g.due)>addD(new Date(),-1)).map(g=>g.title))];
   const opts=[...(fm==='focus'?[['General focus','General focus']]:[['General review','General review']]),...subs.map(x=>[x,x]),...pr.map(p=>['p:'+p.id,p.title])],key=fm+JSON.stringify(opts);
   if(sel.dataset.k!==key){const v=sel.value;sel.innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');sel.dataset.k=key;if(v&&opts.some(o=>o[0]===v))sel.value=v;$('#psubL').textContent=fm==='study'?'Studying':'Working on'}
@@ -3920,13 +3947,37 @@ $('#pmode').onclick=e=>{const b=e.target.closest('[data-p]');if(b)pDrop(b.datase
 $('#pchip').onclick=()=>go('study');
 // full-screen timer: just the dial, the logo and what you're studying; × or Escape exits
 let focusOn=false,wl=null,fsUs=false;
+/* Timer background (Dec 29 2026, owner): S.settings.tbg 'flow' (missing = this; the theme's colors and their neighbors, drifting very slowly), 'solid' (S.settings.tbgC, missing = the theme's color) or 'sky' (quiet stars on a night blue that leans toward the theme).
+   Colors are worked out from the theme's --side, at the same lightness, so the text stays readable in every theme, light and dark. */
+const TBG=[['flow','Slow gradient'],['solid','Solid color'],['sky','Night sky']],TBC=['#1b1d29','#3d4f7c','#2f5d62','#4a735d','#6b4a86','#7a3b4e','#f3e3d3','#dfe6f5'];
+const tbg=()=>TBG.some(x=>x[0]===S.settings.tbg)?S.settings.tbg:'flow',tbgC=()=>TBC.includes(S.settings.tbgC)?S.settings.tbgC:'';
+// hex -> [lightness, chroma, hue in radians] (OKLCH) and back
+function toLch(x){const [r,g,b]=[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b),A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;return[.2104542553*l+.793617785*m-.0040720468*s,Math.hypot(A,B),Math.atan2(B,A)]}
+function ofLch(L,c,h){const A=c*Math.cos(h),B=c*Math.sin(h),l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,s=(L-.0894841775*A-1.291485548*B)**3;return'#'+[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(v=>{v=v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055;return Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')}).join('')}
+const TBST=(()=>{let n=7;const f=()=>(n=n*16807%2147483647)/2147483647;f();return[0,1,2].map(()=>'<svg fill="#fff">'+Array.from({length:30},()=>`<circle cx="${(f()*100).toFixed(1)}%" cy="${(f()*100).toFixed(1)}%" r="${(.8+f()*f()*1.8).toFixed(2)}" opacity="${(.4+f()*.6).toFixed(2)}"/>`).join('')+'</svg>').join('')})();
+// {css: variables for the layer and what sits on it, html: what's in the layer}
+function tbLook(k,col){const st=(getComputedStyle(document.documentElement).getPropertyValue('--side').match(/#[0-9a-f]{6}/gi)||['#2443c9']),a=toLch(st[0]),b=toLch(st[st.length-1]);
+  if(k==='sky'){const d=Math.atan2(Math.sin(a[2]-4.9),Math.cos(a[2]-4.9)),H=4.9+d*.35;return{css:{'--tb':`linear-gradient(180deg,${ofLch(.15,.035,H)},${ofLch(.22,.055,H)} 60%,${ofLch(.33,.08,H+.3)})`,'--onc':'#f3f2fb','--brandi':'#ff8f78'},html:TBST}}
+  if(k==='solid')return col?{css:{'--tb':col,'--onc':toLch(col)[0]>.65?'#1b1d29':'#ffffff','--brandi':toLch(col)[0]>.65?'#ff5a3c':'#ff8f78'},html:''}:{css:{'--tb':ofLch(a[0]>.78?a[0]:Math.min(.58,a[0]),a[1],a[2])},html:''};
+  const up=a[0]>.78?1:-1,cap=l=>up<0?Math.min(.58,l):l,h=(x,d,dl)=>ofLch(cap(x[0]+dl*up),Math.min(.17,Math.max(.045,x[1])),x[2]+d);
+  return{css:{'--tb':`linear-gradient(165deg,${ofLch(cap(a[0]),a[1],a[2])},${ofLch(cap(b[0]),b[1],b[2])})`},html:[h(a,-.6,.02),h(b,.5,.03),h(a,.85,.05),h(b,-.3,.06)].map(c=>`<i style="--c:${c}"></i>`).join('')}}
+function tbSet(el,o){['--tb','--onc','--brandi'].forEach(v=>o.css[v]?el.style.setProperty(v,o.css[v]):el.style.removeProperty(v))}
+let tbSig='';
+function tbApply(){if(!focusOn)return;const o=tbLook(tbg(),tbgC()),sig=JSON.stringify(o);if(sig===tbSig)return;tbSig=sig;tbSet($('#focus'),o);$('#tbg').innerHTML=o.html;if(NATIVE)sbSync()}
+function tbRow(){const on=tbg(),c=tbgC();
+  $('#tbts').innerHTML=TBG.map(([k,n])=>`<button type="button" class="tbt${k===on?' on':''}" data-tb="${k}" aria-pressed="${k===on}"><span class="tm" aria-hidden="true"><span class="tbg"></span><svg class="tr" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7"><circle cx="50" cy="50" r="44" stroke-opacity=".2"/><circle cx="50" cy="50" r="44" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="80"/></svg></span>${n}</button>`).join('');
+  $$('#tbts .tbt').forEach(b=>{const o=tbLook(b.dataset.tb,c);tbSet(b.querySelector('.tm'),o);b.querySelector('.tbg').innerHTML=o.html});
+  $('#tbcs').hidden=on!=='solid';$('#tbcs').innerHTML=['',...TBC].map((x,i)=>`<button type="button" data-tbc="${x}" class="${x===c?'on':''}" aria-pressed="${x===c}" aria-label="${x?['Ink','Slate blue','Teal','Sage','Plum','Wine','Cream','Mist'][i-1]:'Your theme\'s color'}" title="${x?['Ink','Slate blue','Teal','Sage','Plum','Wine','Cream','Mist'][i-1]:'Your theme\'s color'}"><i style="--c:${x||tbLook('solid','').css['--tb']}"></i></button>`).join('')}
+$('#tbRow').onclick=e=>{const b=e.target.closest('[data-tb]'),c=e.target.closest('[data-tbc]');if(e.target.closest('#tbTry')){focusMode(true);return}if(!b&&!c)return;
+  if(b)S.settings.tbg=b.dataset.tb;else if(c.dataset.tbc)S.settings.tbgC=c.dataset.tbc;else delete S.settings.tbgC;
+  save();tbRow();const f=$(b?`[data-tb=${tbg()}]`:`[data-tbc="${tbgC()}"]`);if(f)f.focus({preventScroll:true});trk('timer_bg',{k:tbg()})};
 function wake(on){try{if(on&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(w=>{wl=w;w.addEventListener('release',()=>{wl=null})}).catch(()=>{});else if(!on&&wl){wl.release();wl=null}}catch(e){}}
-function focusMode(on){focusOn=on;const f=$('#focus');f.classList.toggle('on',on);f.setAttribute('aria-hidden',on?'false':'true');wake(on);
+function focusMode(on){focusOn=on;const f=$('#focus');tbApply();f.classList.toggle('on',on);f.setAttribute('aria-hidden',on?'false':'true');wake(on);
   const d=document,fe=d.fullscreenElement||d.webkitFullscreenElement;
   // never in the app: the web view is the app's root view, so iOS closes Maxi when WebKit moves it to a full-screen window (and #focus already fills the screen)
   if(NATIVE)sbSync();
   else try{if(on&&!fe){const r=d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen;if(r)Promise.resolve(r.call(d.documentElement)).then(()=>{fsUs=true}).catch(()=>{})}else if(!on&&fe){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}catch(e){}
-  if(on){renderPomo();$('#fx').focus()}else $('#pexp').focus({preventScroll:true})}
+  if(on){renderPomo();$('#fx').focus()}else $(view==='style'?'#tbTry':'#pexp').focus({preventScroll:true})}
 $('#pexp').onclick=()=>focusMode(true);$('#fx').onclick=()=>focusMode(false);$('#fgo').onclick=()=>$('#pgo').click();
 document.addEventListener('keydown',e=>{if(!focusOn)return;if(e.key==='Escape'){e.preventDefault();focusMode(false)}else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('#pgo').click()}},true);
 ['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&fsUs){fsUs=false;if(focusOn)focusMode(false)}}));
@@ -4713,7 +4764,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.28x';
+const APP_V='2026.12.29a';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -4764,14 +4815,14 @@ $('#persCard').addEventListener('click',e=>{const t=e.target.closest('.fdbtn');i
 document.addEventListener('click',e=>{if(!e.target.closest('.fdd'))closeFonts()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.fdd.open')){closeFonts()}});
 const SKINS=[["cobalt", "Cobalt", 0, "The classic Maxi: cobalt cover, coral pen."], ["night", "Night", 0, "Deep indigo with a soft moon-gold glow."], ["sage", "Sage", 0, "Calm sage green with warm honey."], ["clay", "Clay", 0, "Terracotta and deep teal, earthy and warm."], ["ocean", "Ocean", 0, "Sea blue fading to teal, sunset orange."], ["sunset", "Sunset", 0, "Coral to rose to plum, golden button."], ["pine", "Pine", 0, "Deep spruce, warm cream paper, cranberry and gold."], ["blush", "Blush", 1, "Rosy pink with a berry pop."], ["lilac", "Lilac", 1, "Lavender cover, violet ink, dreamy."], ["peach", "Peach", 1, "Peaches and cream with a coral kiss."], ["sorbet", "Sorbet", 1, "Pink melting into lilac and sky blue."], ["latte", "Latte", 1, "Mocha brown, cream and dusty rose."], ["cherry", "Cherry", 1, "Cherry red cover with sweet pink."], ["frost", "Frost", 1, "Icy blue fading to soft lavender, like fresh snow."], ["champagne", "Champagne", 1, "Warm gold and cream with a deep wine accent."]];
 function skinId(){const k=S.settings.skin;return SKINS.some(x=>x[0]===k)?k:'cobalt'}
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>themeMeta())}catch(e){}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{themeMeta();tbApply();if(view==='style')tbRow()})}catch(e){}
 function themeMeta(){requestAnimationFrame(()=>{const c=getComputedStyle(document.body).backgroundColor;document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c)})}
-function applyTheme(){document.documentElement.setAttribute('data-skin',skinId());applyFonts();themeMeta();const t=S.settings.theme||'system';if(t==='system')document.documentElement.removeAttribute('data-app-theme');else document.documentElement.setAttribute('data-app-theme',t);if(view==='planner'&&mode!=='month')drawInk();natTick()}
+function applyTheme(){document.documentElement.setAttribute('data-skin',skinId());applyFonts();themeMeta();const t=S.settings.theme||'system';if(t==='system')document.documentElement.removeAttribute('data-app-theme');else document.documentElement.setAttribute('data-app-theme',t);tbApply();if(view==='planner'&&mode!=='month')drawInk();natTick()}
 function renderPrefs(){$('#title').textContent=view==='style'?'Personalize':'Settings';if(FOC.on){$('#focSel').value=S.settings.focPg||'auto';$('#focNote').textContent=(S.settings.focPg||'auto')==='auto'?`Automatic shows ${FOCN[focAuto()][0]}, from what you use Maxi for`:'The planning page you see'}const sg=$('#skinGrid');if(!sg.children.length)sg.innerHTML=SKINS.map(([id,n,cute,v])=>`<button type="button" class="skin" data-skin="${id}" aria-pressed="false" aria-label="${n} theme: ${esc(v)}" title="${esc(v)}"><span class="cv"><span>max<em>i</em></span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></span><span class="pg"><span><i></i><i></i></span><b>${n}</b></span></button>`).join('');const sk=skinId();$$('#skinGrid .skin').forEach(b=>{const on=b.dataset.skin===sk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$$('#wsSeg button').forEach(b=>{const on=+b.dataset.ws===wkStart();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const t=S.settings.theme||'system';$$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   const hl=h=>h===24||h===0?'12a':(h%12||12)+(h<12?'a':'p');
   $('#dayFrom').innerHTML=[0,1,2,3,4,5,6,7,8,9,10].map(h=>`<option value="${h}" ${h===H0?'selected':''}>${hl(h)}</option>`).join('');
   $('#dayTo').innerHTML=[18,19,20,21,22,23,24].map(h=>`<option value="${h}" ${h===H1?'selected':''}>${hl(h)}</option>`).join('');
-  $('#prefSample').hidden=!S.sample;$('#skinVal').textContent=SKINS.find(x=>x[0]===sk)[1];$('#holVal').textContent=holOn()?'On':'Off';$('#labVal').textContent=LABS().length;renderFonts();if(NATIVE)setTimeout(wlkRow,0)}
+  $('#prefSample').hidden=!S.sample;$('#skinVal').textContent=SKINS.find(x=>x[0]===sk)[1];$('#holVal').textContent=holOn()?'On':'Off';$('#labVal').textContent=LABS().length;renderFonts();tbRow();if(NATIVE)setTimeout(wlkRow,0)}
 $('#skinGrid').onclick=e=>{const b=e.target.closest('.skin');if(!b)return;S.settings.skin=b.dataset.skin;trk('theme',{skin:b.dataset.skin});save();applyTheme();renderPrefs()};
 $('#themeSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.settings.theme=b.dataset.t;save();applyTheme();renderPrefs()};
 $('#wsSeg').onclick=e=>{const b=e.target.closest('[data-ws]');if(!b)return;S.settings.weekStart=+b.dataset.ws;save();render()};
@@ -4779,7 +4830,7 @@ $('#dayFrom').onchange=e=>{S.settings.dayFrom=+e.target.value;save();render()};
 $('#dayTo').onchange=e=>{S.settings.dayTo=+e.target.value;save();render()};
 $('#prefLabels').onclick=()=>$('#editLabels').click();
 $('#prefSample').onclick=()=>$('#clearSample').click();
-$('#prefErase').onclick=()=>confirmBox('Erase every event, to-do, page of handwriting, setting and backup? This cannot be undone.',()=>{const f=seed(),gdx=[...(S.gdx||[]),...S.events.filter(e=>e.gd).map(e=>e.gd)].slice(-300);S={...f,...(gdx.length?{gdx}:{}),labels:[],events:[],days:{},goals:[],projects:[],habits:[],subs:[],dismissed:[],hidden:[],pomo:{log:[]},sample:false,settings:{...f.settings,theme:S.settings.theme,skin:S.settings.skin,fonts:S.settings.fonts}};const ks=Object.keys(ink);ink={};if(sb&&dbUser){inkT={};inkDirty={};inkR={};keepInk()}else ks.forEach(saveInk);const w=eraseCloudInk();save();render();toast('Everything erased');
+$('#prefErase').onclick=()=>confirmBox('Erase every event, to-do, page of handwriting, setting and backup? This cannot be undone.',()=>{const f=seed(),gdx=[...(S.gdx||[]),...S.events.filter(e=>e.gd).map(e=>e.gd)].slice(-300);S={...f,...(gdx.length?{gdx}:{}),labels:[],events:[],days:{},goals:[],projects:[],habits:[],subs:[],dismissed:[],hidden:[],pomo:{log:[]},sample:false,settings:{...f.settings,theme:S.settings.theme,skin:S.settings.skin,fonts:S.settings.fonts,tbg:S.settings.tbg,tbgC:S.settings.tbgC}};const ks=Object.keys(ink);ink={};if(sb&&dbUser){inkT={};inkDirty={};inkR={};keepInk()}else ks.forEach(saveInk);const w=eraseCloudInk();save();render();toast('Everything erased');
   if(sb&&dbUser)Promise.all([w,flushNow()]).then(()=>sb.rpc('backup_clear')).catch(()=>{})});
 applyTheme();
 // Planner tab: stay put if already there; otherwise return to the last day/week/month view
@@ -5879,7 +5930,7 @@ function widSync(){if(!NP.MaxiWidget)return;try{const t0=sod(new Date()),days=[]
 // status bar text: light on dark backgrounds. iPad shows the planner-cover color behind it, iPhone the page color.
 function lum(el,prop){const c=getComputedStyle(el)[prop].match(/[\d.]+/g);if(!c)return 1;const[r,g,b]=c.map(Number);return(.299*r+.587*g+.114*b)/255}
 var sbLast='';function sbSync(){if(!NP.StatusBar)return;let dark;const over=!$('#home').hidden||!$('#auth').hidden;
-  if((PH||over)&&!focusOn){const el=!$('#home').hidden?$('#home'):document.body;dark=lum(el,'backgroundColor')<.5}else{const p=document.createElement('i');p.style.color='var(--onc)';document.body.appendChild(p);dark=lum(p,'color')>.5;p.remove()}
+  if((PH||over)&&!focusOn){const el=!$('#home').hidden?$('#home'):document.body;dark=lum(el,'backgroundColor')<.5}else{const p=document.createElement('i');p.style.color='var(--onc)';(focusOn?$('#focus'):document.body).appendChild(p);dark=lum(p,'color')>.5;p.remove()}
   const st=dark?'DARK':'LIGHT';if(st!==sbLast){sbLast=st;NP.StatusBar.setStyle({style:st}).catch(()=>{})}}
 var ntPerm='';
 function remRow(){$('#remRow').hidden=false;const l=[evOn()&&'events',dueOn()&&'due dates',tmOn()&&'focus timer',rsH()>=0&&rsDay()+' Reset'].filter(Boolean);

@@ -4984,7 +4984,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2026.12.29k';
+const APP_V='2026.12.29l';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5052,12 +5052,9 @@ $('#prefLabels').onclick=()=>$('#editLabels').click();
 $('#prefSample').onclick=()=>$('#clearSample').click();
 $('#prefErase').onclick=()=>confirmBox('Erase every event, to-do, page of handwriting, setting and backup? This cannot be undone.',()=>{const f=seed(),gdx=[...(S.gdx||[]),...S.events.filter(e=>e.gd).map(e=>e.gd)].slice(-300);S={...f,...(gdx.length?{gdx}:{}),labels:[],events:[],days:{},goals:[],projects:[],habits:[],subs:[],dismissed:[],hidden:[],pomo:{log:[]},sample:false,settings:{...f.settings,theme:S.settings.theme,skin:S.settings.skin,fonts:S.settings.fonts,ftbg:S.settings.ftbg,ftbgC:S.settings.ftbgC}};const ks=Object.keys(ink);ink={};if(sb&&dbUser){inkT={};inkDirty={};inkR={};keepInk()}else ks.forEach(saveInk);const w=eraseCloudInk();save();render();toast('Everything erased');
   if(sb&&dbUser)Promise.all([w,flushNow()]).then(()=>sb.rpc('backup_clear')).catch(()=>{})});
-applyTheme();
 // Planner tab: stay put if already there; otherwise return to the last day/week/month view
 $$('a[data-v=planner]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(view!=='planner')go(mode)}));
-swatches();route();
-$('#icsPer').checked=S.settings.icsPer!==false;
-syncAll();setInterval(()=>{if(!document.hidden)syncAll()},6e5);
+setInterval(()=>{if(!document.hidden)syncAll()},6e5);
 window.addEventListener('resize',()=>{if(view==='planner'&&mode==='week')render()});
 setInterval(()=>{if(view==='planner'&&mode!=='month'&&!stroke&&!document.activeElement?.closest('#pages'))renderPlanner()},60000);
 // Pull the saved planner down and merge it with this device's changes (see syncState).
@@ -6253,6 +6250,10 @@ if(NATIVE){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){remLast='';widLast='';tmPull();natTick()}});
   setInterval(()=>{if(!document.hidden)natTick()},15*6e4);setTimeout(natTick,4000);tmRestore();
 }
+/* First drawing. It has to stay down here, after everything above exists: drawing halfway through the script crashed on whatever a
+   saved planner needed from further down (an accepted Circles date did, Dec 29 2026), and Maxi then opened empty every time.
+   Each step is on its own, so if one thing can't be drawn, sign-in, syncing and the other pages still work. */
+[applyTheme,swatches,route,()=>{$('#icsPer').checked=S.settings.icsPer!==false},syncAll].forEach(f=>{try{f()}catch(e){console.error(e);trk('error',{m:('start: '+String(e&&e.message||e)).slice(0,140)})}});
 const C=window.claude;
 if(C&&C.use){splashDone();
   C.use('sample').then(async s=>{if(!s)return;sampleFn=s;try{const l=s.limits?await s.limits():{images:true};imgOK=!!(l&&l.images)}catch(e){imgOK=true}}).catch(()=>{});

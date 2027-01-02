@@ -51,7 +51,7 @@ Profiles (name, @username, bio, picture) are built and live. Circles is the one 
 
 **Next up (Dec 28 2026, owner):** these two were promised in the "Coming to Circles" box on the Circles page, which the owner asked to take out of the app until they're built:
 - **Focus together:** start a timer with friends and see who's studying.
-- **Group streaks:** keep a streak going together with your study group.
+- **Group streaks:** built Jan 1 2027. A day counts when two or more people in the group focus. Ideas left: a free miss or two a month, a reminder before it ends.
 
 Order (Dec 15 2026, owner): friends, then one-on-one sharing with separate planners (built Dec 15: send an event, a day/week/month or a planner as bubbles; no texting anywhere, ever), then live shared planners you both edit (built Dec 15, plus instant updates everywhere), then groups (their "chat" is the same bubbles, no free text) with streaks.
 

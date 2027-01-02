@@ -55,7 +55,7 @@ Profiles (name, @username, bio, picture) are built and live. Circles is the one 
 
 Order (Dec 15 2026, owner): friends, then one-on-one sharing with separate planners (built Dec 15: send an event, a day/week/month or a planner as bubbles; no texting anywhere, ever), then live shared planners you both edit (built Dec 15, plus instant updates everywhere), then groups (their "chat" is the same bubbles, no free text) with streaks.
 
-- **Friends:** add by exact @username is built (Dec 15 2026, owner-only for now). Still to do: QR code or invite link. Requests must be accepted.
+- **Friends:** add by exact @username is built (Dec 15 2026, owner-only for now). Requests must be accepted. Personal invite links connect right away (Jan 2 2027). Still to do: QR code.
 - **Groups:** study groups, coworkers, roommates, a family, a club. Anyone can start one and invite people.
 - **"When are we all free?"**: the group's shared free time, shown as overlapping free blocks, without showing what anyone's events are (just Busy, like the Share picture's Busy mode). Pick a slot and send everyone an invite that drops into their maxi.
 - **Shared plans:** a group event or study session appears on everyone's calendar; a group to-do list (who's bringing what, project tasks with a person assigned).
@@ -68,7 +68,7 @@ Order (Dec 15 2026, owner): friends, then one-on-one sharing with separate plann
 
 maxi already tracks hours and pay per label, with an optional income goal.
 
-- **Paycheck preview:** "This week you'll make about $412 after tax," with pay dates per job (weekly, every 2 weeks, twice a month) shown on the calendar.
+- **Paycheck preview:** built Jan 2 2027 (Money > Paychecks: a pay schedule per job, each paycheck after tax, paydays on the calendar).
 - **Overtime and hour limits:** warn before going over 40 hours, or over a limit you set (for example a student work-hours cap or a visa limit).
 - **Tips** logged on each shift, and shift differentials (nights, weekends, holidays pay more).
 - **Several jobs side by side**, with which one pays best per hour after travel time.
@@ -121,7 +121,7 @@ Things a website can't do well, saved for the iPhone and iPad app:
 Not now: the store page and privacy text say Maxi is free with no ads right now. Build these as updates after the App Store launch.
 
 - **Friend suggestions from contacts** (a beta tester asked): with permission, match the emails (and later phone numbers) saved in a person's contacts against Maxi accounts and suggest them in Circles. Never keep the contacts, only use them to match. Needs: an iOS permission prompt explaining why, App Privacy "Contacts" (App Functionality, linked), a privacy page line, and a look at the age rating (suggesting people can count as "discovering people", so maybe 13+, which matches the terms).
-- **Invite a friend link:** a personal link (like the shared planner invite links) that opens Create account and sends a friend request once they sign up.
+- **Invite a friend link:** built Jan 2 2027, and it connects people right away instead of sending a request (owner). Still possible later: opening links inside the installed app (universal links), a QR code.
 - **Sign in with Apple and Google:** buttons are already built and hidden. Needs setup in Supabase, Apple and Google, and in the app (if Google is offered, Sign in with Apple must be too, and deleting an account must revoke the Apple token). No phone-number login (owner).
 - **Unlock by referring friends:** once there's a paid part, inviting friends who join unlocks some of it. Decide what's paid first.
 - **Maxi in iMessage** (owner, Dec 29 2026: "peak"): an iMessage app so people can send a Maxi day, week or event, or suggest a time, right inside a chat. Tapping it opens Maxi to add it. Would show up in App Store Connect's iMessage App section.

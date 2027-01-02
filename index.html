@@ -599,6 +599,11 @@ label[for=eEnd]{position:relative}.enxt{position:absolute;right:2px;top:0;font-s
 .sbrow b{display:block;font-size:15.5px;overflow-wrap:anywhere}.sbrow small{display:block;color:var(--soft);font-size:13px;font-weight:600}
 .sbrow em{font-style:normal;font-weight:750;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .sbrow.end{opacity:.5}
+#pyList .sbrow:last-child,#pyPast .sbrow:last-of-type{border-bottom:0}
+.sbrow>i.pyd{align-content:center;line-height:1.05;font-size:16px}.pyd small{color:inherit;font-size:10px;font-weight:750;text-transform:uppercase}
+.sbrow em small{display:block;color:var(--soft);font-size:13px;font-weight:600}.sbrow em.set{color:var(--acctext);font-size:14.5px}
+#pyForm .chk input{flex:none}.pyf{margin-top:6px}.pyf summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:650;font-size:14px;color:var(--soft)}.pyf summary::before{content:"›";margin-right:8px;font-size:17px;transition:transform .15s}.pyf[open] summary::before{transform:rotate(90deg)}
+.pybox{border-radius:14px;padding:14px;background:color-mix(in srgb,var(--c) 11%,var(--paper));font-size:14.5px;line-height:1.5}.pybox b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
 #sbRes{max-height:380px;overflow:auto;margin:0 -4px;padding:0 4px;overscroll-behavior:contain}
 .sbq{display:flex;gap:8px;flex-wrap:wrap}.sbq button{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-weight:650;font-size:14.5px}
 .sbh{font-size:13px;font-weight:700;color:var(--soft);margin:0}
@@ -925,6 +930,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cbadge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#ff5a3c;color:#fff;font:800 12px/20px Figtree,system-ui,sans-serif;text-align:center}.cbadge[hidden]{display:none}.slim .nav .cbadge{position:absolute;margin:0;transform:translate(12px,-10px)}.slim .nav a{position:relative}
 .circ .card h2{font-size:20px}.circ .csub{margin:2px 0 12px;color:var(--soft);font-size:14px}.ctest{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
 .cme{display:flex;align-items:center;gap:16px;padding:16px 18px}.cme .av{width:56px;height:56px;font-size:28px}.cme .pci{flex:1;min-width:0}.cme b{display:block;font-size:17px}.cme .ph{color:var(--soft);font-weight:600;font-size:14px}
+.cinv{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.cinv[hidden],.cinvb[hidden]{display:none}.cinv>div{flex:1;min-width:0}.cinv b{display:block;font-size:15.5px}.cinv small{display:block;color:var(--soft);font-size:13.5px;line-height:1.4}.cinv .btn{flex:none;height:44px}.cinvb{margin-top:10px}.cinvb input{width:100%;font-size:16px}.cinvn{border:0;background:none;padding:10px 0 0;min-height:40px;font:inherit;font-size:13.5px;font-weight:650;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.frc{text-align:center}.frc h2{margin:12px 0 4px}.frc .sub{margin:0 auto;max-width:320px}.fravs{display:flex;justify-content:center}.fravs .av{width:76px;height:76px;font-size:38px;box-shadow:0 0 0 4px var(--paper)}.fravs .av+.av{margin-left:-14px}.frc .mrow{justify-content:center}
 .cform{display:flex;gap:10px}.cform .pfat{flex:1;min-width:0}.cform .pfat input{font-size:16px}.cform .btn{height:44px;flex:none}
 #ciRes:not(:empty){margin-top:14px}.cmsg{margin:0;color:var(--soft);font-weight:600;font-size:14px}.cmsg.bad{color:#d9480f}
 .cper{display:flex;align-items:flex-start;gap:14px;padding:12px 0}.cper+.cper{border-top:1px solid var(--line)}#ciRes .cper{padding:12px 14px;border:1px solid var(--line);border-radius:14px}
@@ -1724,6 +1731,13 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
           </div>
           </div>
           <div class="scol">
+          <div class="card arrc" id="payCard" data-arrn="Paychecks">
+            <h2 style="margin:0">Paychecks</h2>
+            <div id="pySum"></div>
+            <div id="pyList"></div>
+            <details class="pyf" id="pyPastW" hidden><summary>Past paychecks</summary><div id="pyPast"></div></details>
+            <p class="note" id="pyNote" style="margin:10px 0 0">Estimates, from the shifts on your calendar. Overtime, tips and unpaid breaks aren't counted.</p>
+          </div>
           <div class="card arrc" id="mLabCard" data-arrn="By label, this month">
             <h2 id="mLabH">By label, this month</h2>
             <p class="sub">Paid hours use each label's hourly rate. Clinical and volunteer hours are tracked so you can see your full load.</p>
@@ -1830,6 +1844,9 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
             <p class="csub">Type their @ exactly as it is in their profile.</p>
             <form class="cform" id="ciForm" autocomplete="off"><div class="pfat"><span>@</span><input id="ciQ" placeholder="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="21" aria-label="Their @"></div><button class="btn pri" id="ciGo">Find</button></form>
             <div id="ciRes" aria-live="polite"></div>
+            <div class="cinv" id="ciInvW" hidden><div><b>Invite a friend by link</b><small>They sign up with your link and you're already friends.</small></div><button type="button" class="btn" id="ciInv">Share link</button></div>
+            <div class="cinvb" id="ciInvB" hidden><input id="ciInvBox" readonly aria-label="Your invite link"></div>
+            <button type="button" class="cinvn" id="ciInvNew" hidden>Turn off my link and get a new one</button>
           </div>
           <div class="card" id="cReq" hidden></div>
           <div class="card" id="cFr"></div>
@@ -1883,7 +1900,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
         <div class="card legal" style="max-width:760px">
           <button type="button" class="lgback" id="privBack">‹ Settings</button>
 <!-- legal:start (same text as privacy.html; keep both in sync) -->
-<p class="lgdate">Last updated January 1, 2027</p>
+<p class="lgdate">Last updated January 2, 2027</p>
 <p>Maxi is a planner made by a student, for students. This page explains, in plain language, what Maxi keeps about you, where it goes, what you can do about it, and the rules for using Maxi. In it, “Maxi”, “we” and “us” mean Maxi and the people who run it, and “you” means you, the person using it.</p>
 <div class="lgshort"><b>The short version</b><ul><li>Your planner is yours. Only you can see it, unless you choose to share something with a friend in Circles.</li><li>Right now Maxi is free: no ads, and your data isn't sold or shared for advertising.</li><li>Maxi counts how its pages and buttons get used, just for statistics, to get better. It never sees what you write, and you can turn that off.</li><li><b>Never put patient information in Maxi.</b> Write “Clinical, 7a–7p”, not a patient's name, room or health details.</li><li>You can see, get a copy of, change or delete your data, or your whole account, at any time.</li></ul></div>
 
@@ -1892,8 +1909,8 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
 <ul>
 <li><b>Your account:</b> your email address and password. Passwords are stored scrambled (hashed) by our sign-in provider, so nobody, including us, can read them. If you sign in with Apple or Google instead, Maxi gets your email address (with Apple you can hide it, and Apple then gives us a private relay address) and, from Google, your name and profile picture. Maxi never sees your Apple or Google password. We also keep the date you agreed to these terms.</li>
 <li><b>Your profile:</b> your first name, last name if you add one, your @username, bio, profile picture, and what you said you use Maxi for. Your picture, name, @username and bio can be seen by anyone on Maxi who searches for your exact @username, so they can add you as a friend. Nobody can browse a list of users. What you use Maxi for always stays private. Pictures are shrunk on your device before upload. Deleting your account deletes your profile.</li>
-<li><b>Circles (friends and sharing):</b> who you're friends with and who you've sent requests to, the days, events and planners you share with a friend (including any picture of your schedule), reactions on them, dates you suggest in a group with who was invited and how each of them answered (only the people invited can see it), and shared planners with who's in each one and who added each event. A friend only sees what you share with them. When you share a planner, everyone in it can see and change its events, labels and to-dos, and each event shows the @ of the person who added it. Your handwriting and your main planner are never shared. Removing a friend deletes what you shared with each other; stopping a shared planner leaves each person with their own copy. Groups work the same way: everyone in a group, and anyone invited to it, sees its name and picture, and everyone in it sees what's shared in it, who's in it and who's been invited. Any member can change the group's picture or remove it. Nobody is put in a group without saying yes: an invite waits until you join or ignore it, and ignoring it doesn't tell anyone. Groups also keep a focus streak: while you're in a group, Maxi keeps your time zone and which of the last few days you used the focus timer for 10 minutes or more, and the group sees its streak and how many people focused today, without naming anyone. A shared planner can also have an invite link, and anyone who has the link can join it, so only send it to people you want in. While you're in a timed event on your calendar, your friends see a small yellow dot by your name. For that, Maxi only sends the start and end times of your next day and a half, never what the events are. There's no messaging in Maxi, only shared plans. Once you share something, the people you shared it with may already have added a copy to their own planner, and deleting yours won't remove theirs. If you block someone, Maxi keeps a note of who you blocked so they can't find you, add you or send you anything. If you report someone, Maxi keeps your report, your note if you wrote one, and a copy of what was reported (their name, @, picture and bio, and the shared item without its picture), so it can be reviewed. The person you report isn't told who reported them.</li>
-<li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, the subscriptions and bills you add (name, amount and dates), to-dos, study goals, focus projects, habits, shift task lists, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
+<li><b>Circles (friends and sharing):</b> who you're friends with and who you've sent requests to, the days, events and planners you share with a friend (including any picture of your schedule), reactions on them, dates you suggest in a group with who was invited and how each of them answered (only the people invited can see it), and shared planners with who's in each one and who added each event. A friend only sees what you share with them. When you share a planner, everyone in it can see and change its events, labels and to-dos, and each event shows the @ of the person who added it. Your handwriting and your main planner are never shared. Removing a friend deletes what you shared with each other; stopping a shared planner leaves each person with their own copy. Groups work the same way: everyone in a group, and anyone invited to it, sees its name and picture, and everyone in it sees what's shared in it, who's in it and who's been invited. Any member can change the group's picture or remove it. Nobody is put in a group without saying yes: an invite waits until you join or ignore it, and ignoring it doesn't tell anyone. Groups also keep a focus streak: while you're in a group, Maxi keeps your time zone and which of the last few days you used the focus timer for 10 minutes or more, and the group sees its streak and how many people focused today, without naming anyone. A shared planner can also have an invite link, and anyone who has the link can join it, so only send it to people you want in. You also have a personal invite link for friends. Anyone with an account who opens it can see your name, @, picture and bio and become your friend right away, without a request, so only send it to people you want as friends. You can turn it off and get a new one in Circles at any time, and someone you removed can't use it to get back in without you accepting. While you're in a timed event on your calendar, your friends see a small yellow dot by your name. For that, Maxi only sends the start and end times of your next day and a half, never what the events are. There's no messaging in Maxi, only shared plans. Once you share something, the people you shared it with may already have added a copy to their own planner, and deleting yours won't remove theirs. If you block someone, Maxi keeps a note of who you blocked so they can't find you, add you or send you anything. If you report someone, Maxi keeps your report, your note if you wrote one, and a copy of what was reported (their name, @, picture and bio, and the shared item without its picture), so it can be reviewed. The person you report isn't told who reported them.</li>
+<li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, pay schedules, the subscriptions and bills you add (name, amount and dates), to-dos, study goals, focus projects, habits, shift task lists, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
 <li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and Maxi version, so we can write back.</li>
 <li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
 <li><b>Usage counts (website and app):</b> which pages you open, which buttons you tap, how long Maxi is open, whether you're signed in, your device type and screen size, the site that sent you, and error messages. They're tied to a random code made on your device. When you're signed in, they also carry a scrambled code made from your account (never your email or name), so we can count how many people use Maxi instead of counting each of your devices separately. This is only for statistics: we look at totals, not at what any one person does. They never include your events, to-dos, labels or anything you type. Deleting your account deletes the counts tied to it. We keep them for up to a year. Turn them off in Settings under <b>Share usage stats</b>. They're off automatically if your browser sends Do Not Track or Global Privacy Control.</li>
@@ -2417,6 +2434,23 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
     <div class="mrow"><button type="button" class="btn" id="sbDel" style="margin-right:auto;color:#d9480f">Delete</button><button type="button" class="btn" id="sbBack" style="margin-right:auto">Back</button><button type="button" class="btn" data-sbx>Cancel</button><button class="btn pri" type="submit" id="sbSave">Add</button></div>
   </div>
 </form></div>
+<div class="scrim" id="pyScrim"><form class="modal" id="pyForm" style="width:min(480px,100%)" autocomplete="off" role="dialog" aria-labelledby="pyH" novalidate>
+  <h2 id="pyH">When do you get paid?</h2>
+  <div class="pybox" id="pyBox" hidden></div>
+  <label class="fld" for="pyEv">How often<select id="pyEv"><option value="week">Every week</option><option value="2week">Every 2 weeks</option><option value="semi">Twice a month</option><option value="month">Once a month</option></select></label>
+  <div class="grid2" id="pyW"><label class="fld" for="pyEnd">A pay period ends on<input id="pyEnd" type="date"></label>
+  <label class="fld" for="pyDay">Payday for that period<input id="pyDay" type="date"></label></div>
+  <div class="grid2" id="pyM1"><label class="fld" for="pyE1"><span id="pyE1L">First period ends on the</span><select id="pyE1"></select></label>
+  <label class="fld" for="pyP1">Paid on the<select id="pyP1"></select></label></div>
+  <div class="grid2" id="pyM2"><label class="fld" for="pyE2">Second period ends on the<select id="pyE2"></select></label>
+  <label class="fld" for="pyP2">Paid on the<select id="pyP2"></select></label></div>
+  <label class="fld" for="pyTax">Taken out for taxes (%)<input id="pyTax" type="number" min="0" max="60" step="0.1" inputmode="decimal"></label>
+  <p class="note" style="margin:-6px 0 0">For a closer number, divide the total deductions on a pay stub by the pay before tax, then multiply by 100.</p>
+  <label class="chk"><input type="checkbox" id="pyEarly"><span id="pyEarlyL"></span></label>
+  <label class="chk"><input type="checkbox" id="pyCal">Put paydays on my calendar</label>
+  <p class="note" id="pyPrev" role="status" style="margin:0"></p>
+  <div class="mrow"><button type="button" class="btn" id="pyDel" style="margin-right:auto;color:#d9480f">Remove</button><button type="button" class="btn" id="pyNo">Cancel</button><button class="btn pri" type="submit" id="pySave">Save</button></div>
+</form></div>
 <div class="scrim" id="haScrim"><div class="modal sampcard" role="dialog" aria-modal="true" aria-labelledby="haH"><h2 id="haH">Start a habit?</h2><p class="sub">Pick one or two small things to do each day. They'll sit at the top of your day to tick off, and your streak grows as you go.</p><div class="hsug" id="haList"></div><div class="sampbtns"><button type="button" class="btn pri" id="haGo">Start this habit</button><button type="button" class="btn" id="haOwn">Write my own</button><button type="button" class="btn" id="haNo">Not now</button></div></div></div>
 <div class="scrim" id="habScrim"><form class="modal" id="habForm" style="width:min(420px,100%)" autocomplete="off" role="dialog" aria-labelledby="habH">
   <h2 id="habH">New habit</h2>
@@ -2527,6 +2561,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
 <p class="status" id="dfMsg"></p>
 <div class="mrow"><button type="button" class="btn" id="dfNo">Cancel</button><button class="btn pri" id="dfGo"></button></div></form></div>
 <div class="scrim" id="dwScrim"><div class="modal dwm" id="dwBox" role="dialog" aria-labelledby="dwH" style="width:min(440px,100%)"></div></div>
+<div class="scrim" id="frScrim"><div class="modal frc" role="dialog" aria-labelledby="frH" style="width:min(400px,100%)"><div class="fravs" id="frAv" aria-hidden="true"></div><h2 id="frH"></h2><p class="sub" id="frSub"></p><p class="status" id="frMsg"></p><div class="mrow"><button type="button" class="btn" id="frNo">Not now</button><button type="button" class="btn pri" id="frGo">Be friends</button></div></div></div>
 <div class="scrim" id="jnScrim"><div class="modal" role="dialog" aria-labelledby="jnH" style="width:min(400px,100%)"><p class="srfrom" id="jnFrom"></p><h2 id="jnH"></h2><p class="sub" id="jnSub"></p><p class="status" id="jnMsg"></p><div class="mrow"><span style="flex:1"></span><button type="button" class="btn" id="jnNo">Not now</button><button type="button" class="btn pri" id="jnGo">Join planner</button></div></div></div>
 <div id="imgView" hidden role="dialog" aria-label="Picture"><button type="button" class="ivx" aria-label="Close picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt=""></div>
 <div class="scrim" id="srScrim"><form class="modal srm" id="srForm" role="dialog" aria-labelledby="srH" style="width:min(480px,100%)"><p class="srfrom" id="srFrom"></p><h2 id="srH"></h2><p class="sub" id="srSub"></p><button type="button" class="srimg" id="srImg" hidden aria-label="See the picture bigger"><img alt=""><span class="zh" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="note" id="srTz" hidden></p><div class="srlist" id="srList"></div>
@@ -2853,10 +2888,12 @@ function holsIn(a,b,os){if(!holOn()||S.hidden.includes(HOLL))return[];const no=S
   for(const o of os||[]){const h=holOf(o.ev.title);if(h&&(!h.x||o.ev.allday)&&(o.ev.allday||!o.ev.due))mine.add(h.id+dk(o.s))}
   const out=[];for(let y=a.getFullYear();y<=b.getFullYear()+1;y++)for(const h of holYear(y))if(h.d>=sod(a)&&h.d<b&&!no.includes(h.id)&&!mine.has(h.id+h.k))out.push(h);
   return out.sort((x,y)=>x.d-y.d)}
-const holChip=h=>`<button class="chip hol" data-hol="${h.id}|${h.k}" style="--c:${HOLC}">${esc(h.name)}</button>`,
-  holRow=h=>`<button class="prow2 due hol" data-hol="${h.id}|${h.k}" style="--c:${HOLC}"><time>All<small>day</small></time><i></i><span><b>${esc(h.name)}</b><span>Holiday</span></span></button>`;
+const holChip=h=>h.pay?`<button class="chip hol" data-pay="${esc(h.lid)}|${h.k}" style="--c:${esc(h.c)}">${esc(h.name)}</button>`:`<button class="chip hol" data-hol="${h.id}|${h.k}" style="--c:${HOLC}">${esc(h.name)}</button>`,
+  holRow=h=>h.pay?`<button class="prow2 due hol" data-pay="${esc(h.lid)}|${h.k}" style="--c:${esc(h.c)}"><time>Pay<small>day</small></time><i></i><span><b>${esc(h.job)}</b><span>${h.amt?`About ${money(h.amt)} after tax`:'Payday'}</span></span></button>`:`<button class="prow2 due hol" data-hol="${h.id}|${h.k}" style="--c:${HOLC}"><time>All<small>day</small></time><i></i><span><b>${esc(h.name)}</b><span>Holiday</span></span></button>`;
 // The holidays sheet: opened from Settings, or by tapping a holiday (which then sits first, marked)
 let holSel='';
+// What the calendar views draw on top of saved events: paydays (pyIn, Money page) and holidays. Neither is ever saved as an event.
+const marksIn=(a,b,os)=>[...pyIn(a,b),...holsIn(a,b,os)];
 function holDraw(){const now=sod(new Date()),no=S.settings.holX||[],on=holOn();$('#holOn').checked=on;$('#holList').hidden=!on;
   const nx=id=>[now.getFullYear(),now.getFullYear()+1].flatMap(holYear).find(h=>h.id===id&&!h.obs&&h.d>=now);
   $('#holList').innerHTML=HOLS.map(h=>({id:h[0],n:h[1],d:nx(h[0]).d})).sort((a,b)=>a.id===holSel?-1:b.id===holSel?1:a.d-b.d).map(h=>`<label class="holr${h.id===holSel?' sel':''}"><input type="checkbox" data-holx="${h.id}" ${no.includes(h.id)?'':'checked'}><span>${esc(h.n)}</span><small>${DOW[h.d.getDay()]}, ${MON[h.d.getMonth()].slice(0,3)} ${h.d.getDate()}${h.d.getFullYear()!==now.getFullYear()?', '+h.d.getFullYear():''}</small></label>`).join('');
@@ -2949,6 +2986,7 @@ const GUIDE={
   money:{t:'Money',k:'#10b981',steps:[
     ['Hours','fill in from the shifts on your calendar.'],
     ['Pay','is set per label in <span class="gk">Edit labels</span>.'],
+    ['Paychecks','tap <span class="gk">Set up</span> beside a job and say when its pay periods end. Paydays go on your calendar.'],
     ['Goal','is optional. Turn it on if you want one.'],
     ['Look back','with the arrows, or tap a month under Past months.'],
     ['Bills','tap <span class="gk">+ Add</span>, search a subscription or type your own, and it goes on your calendar.']]},
@@ -3168,7 +3206,7 @@ $('#pages').addEventListener('click',e=>{const b=e.target.closest('[data-tip]');
 function dayView(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1);
   $('#title').textContent=DOWL[d.getDay()].slice(0,3)+', '+MON[d.getMonth()].slice(0,3)+' '+d.getDate();
-  const os=occ(ds,de),hs=holsIn(ds,de,os),ads=os.filter(o=>adv(o.ev)),tm=layout(os.filter(timed)),hb={};tm.forEach(o=>{hb[o.ev.label]=(hb[o.ev.label]||0)+(Math.min(o.e,de)-Math.max(o.s,ds))/36e5});
+  const os=occ(ds,de),hs=marksIn(ds,de,os),ads=os.filter(o=>adv(o.ev)),tm=layout(os.filter(timed)),hb={};tm.forEach(o=>{hb[o.ev.label]=(hb[o.ev.label]||0)+(Math.min(o.e,de)-Math.max(o.s,ds))/36e5});
   const sum=Object.entries(hb).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([l,h])=>`${fH(h)} ${esc(lab(l).name.split(' ·')[0].toLowerCase())}`).join('<br>');
   let hrs='';for(let h=H0;h<H1;h++)hrs+=`<div class="hr"><span>${h%12||12}${h<12?'a':'p'}</span></div>`;
   const now=new Date(),nl=dk(now)===k&&now.getHours()>=H0&&now.getHours()<H1?`<div class="nowl" style="top:${yPct(now)}%"></div>`:'';
@@ -3188,7 +3226,7 @@ let dueOpen=false;
 function weekView(pg){
   const M=mon(cur),E=addD(M,7),t=dk(new Date());
   $('#title').textContent=MON[M.getMonth()].slice(0,3)+' '+M.getDate()+' – '+(M.getMonth()!==addD(M,6).getMonth()?MON[addD(M,6).getMonth()].slice(0,3)+' ':'')+addD(M,6).getDate();
-  const os=occ(M,E),hs=holsIn(M,E,os),narrow=innerWidth<=640;
+  const os=occ(M,E),hs=marksIn(M,E,os),narrow=innerWidth<=640;
   let head='<div></div>',ad=dueOpen?'<div><button class="wmore" data-wmore="0" aria-label="Show fewer due items" title="Show fewer" style="width:100%;text-align:center;font-size:16px">⌃</button></div>':'<div></div>',cols='';
   let hl='';for(let h=H0;h<H1;h++)hl+=`<span style="top:${(h-H0)/(H1-H0)*100}%">${h%12||12}${h<12?'a':'p'}</span>`;
   const bs=bars(os,M,7),br=bs.length?`<div></div><div class="wbars">${bs.map(x=>barHTML(x,`grid-column:${x.a+1}/${x.b+2};grid-row:${x.lane+1}`)).join('')}</div>`:'';
@@ -3209,7 +3247,7 @@ function weekView(pg){
 function monthView(pg){
   const y=cur.getFullYear(),m=cur.getMonth(),st=mon(new Date(y,m,1)),t=dk(new Date());
   $('#title').textContent=MON[m]+' '+y;
-  const os=occ(st,addD(st,42)),hs=holsIn(st,addD(st,42),os);
+  const os=occ(st,addD(st,42)),hs=marksIn(st,addD(st,42),os);
   let h=wkDays().map(i=>`<div class="dh">${DOW[i]}</div>`).join('');
   let bs=[]; // the week's multi-day bars: up to 2 lines, drawn from the first cell they cover; the other cells keep the space free
   for(let i=0;i<42;i++){const d=addD(st,i),k=dk(d),c=i%7;if(!c)bs=bars(os,d,7);
@@ -3391,6 +3429,7 @@ document.addEventListener('click',e=>{
   const nb=e.target.closest('[data-nbig]');if(nb){notesBig(!NB);return}
   const wm=e.target.closest('[data-wmore]');if(wm){dueOpen=wm.dataset.wmore==='1';render();return}
   const dx=e.target.closest('[data-dx]');if(dx){e.stopPropagation();togX(dx.dataset.dx);return}
+  const pb=e.target.closest('[data-pay]');if(pb){e.stopPropagation();const[l,k]=pb.dataset.pay.split('|');pyOpen(l,k);return}
   const hb=e.target.closest('[data-hol]');if(hb){e.stopPropagation();holOpen(hb.dataset.hol);return}
   const evb=e.target.closest('[data-ev]');if(evb){e.stopPropagation();openEv(evb.dataset.ev,null,evb.dataset.os);return}
   const lb=e.target.closest('[data-lab]');if(lb){const id=lb.dataset.lab;S.hidden=S.hidden.includes(id)?S.hidden.filter(x=>x!==id):[...S.hidden,id];save();render();return}
@@ -4227,7 +4266,7 @@ function renderMoney(){
   const st=S.settings,now=new Date(),old=mOff<0,ms=new Date(now.getFullYear(),now.getMonth()+mOff,1),me=new Date(now.getFullYear(),now.getMonth()+mOff+1,1),mn=MON[ms.getMonth()]+(ms.getFullYear()!==now.getFullYear()?' '+ms.getFullYear():'');
   const hm=hoursBy(ms,me),past=old?hm:hoursBy(ms,now),M=mon(now),hw=hoursBy(M,addD(M,7));
   const paid=MLABS().filter(l=>l.rate>0),trk=MLABS().filter(l=>l.track||l.rate>0);
-  const gross=paid.reduce((n,l)=>n+(hm[l.id]||0)*l.rate,0),earned=paid.reduce((n,l)=>n+(past[l.id]||0)*l.rate,0),net=gross*(1-st.tax/100);
+  const gross=paid.reduce((n,l)=>n+(hm[l.id]||0)*l.rate,0),earned=paid.reduce((n,l)=>n+(past[l.id]||0)*l.rate,0),net=paid.reduce((n,l)=>n+(hm[l.id]||0)*pyNet(l),0),txt=paid.some(l=>pyTax(l)!==(+st.tax||0))?'after tax, about':`after ${st.tax}% set aside`;
   const ph=paid.reduce((n,l)=>n+(hm[l.id]||0),0),wk=paid.reduce((n,l)=>n+(hw[l.id]||0),0),wkPay=paid.reduce((n,l)=>n+(hw[l.id]||0)*l.rate,0);
   $('#mHead').textContent=`${mn} income`;
   $('#mFwd').disabled=!old;$('#mSub').textContent=old?`From ${fH(ph)} of paid shifts on your calendar, before tax, at the hourly rates you have now.`:`Projected from ${fH(ph)} of paid shifts on your calendar this month, before tax.`;
@@ -4238,15 +4277,15 @@ function renderMoney(){
   let avg4=0;for(let i=1;i<=4;i++){const a=addD(M,-7*i),h=hoursBy(a,addD(a,7));avg4+=paid.reduce((n,l)=>n+(h[l.id]||0),0)/4}
   const gap=Math.max(0,st.goal-gross),avgRate=paid.length?paid.reduce((n,l)=>n+l.rate,0)/paid.length:0;
   const load=trk.reduce((n,l)=>n+(hm[l.id]||0),0),wks=(me-ms)/6048e5;
-  if(old)$('#kpis').innerHTML=`<div class="kpi"><b>${fH(ph)}</b><span>paid hours</span></div><div class="kpi"><b>${money(net)}</b><span>after ${st.tax}% set aside</span></div><div class="kpi"><b>${fH(ph/wks)}</b><span>paid hours a week on average</span></div><div class="kpi"><b>${fH(load)}</b><span>work + clinical + volunteer</span></div>`;
-  else $('#kpis').innerHTML=`<div class="kpi"><b>${fH(wk)}</b><span>paid this week · ${money(wkPay)}</span></div><div class="kpi"><b>${money(net)}</b><span>after ${st.tax}% set aside</span></div>${gOn?`<div class="kpi"><b>${gap&&avgRate?fH(gap/avgRate):'On track'}</b><span>${gap&&avgRate?'more hours to reach goal':'for this month’s goal'}</span></div>`:`<div class="kpi"><b>${fH(avg4)}</b><span>paid hours a week, last 4 weeks</span></div>`}<div class="kpi"><b>${fH(trk.reduce((n,l)=>n+(hw[l.id]||0),0))}</b><span>work + clinical + volunteer this week</span></div>`;
+  if(old)$('#kpis').innerHTML=`<div class="kpi"><b>${fH(ph)}</b><span>paid hours</span></div><div class="kpi"><b>${money(net)}</b><span>${txt}</span></div><div class="kpi"><b>${fH(ph/wks)}</b><span>paid hours a week on average</span></div><div class="kpi"><b>${fH(load)}</b><span>work + clinical + volunteer</span></div>`;
+  else $('#kpis').innerHTML=`<div class="kpi"><b>${fH(wk)}</b><span>paid this week · ${money(wkPay)}</span></div><div class="kpi"><b>${money(net)}</b><span>${txt}</span></div>${gOn?`<div class="kpi"><b>${gap&&avgRate?fH(gap/avgRate):'On track'}</b><span>${gap&&avgRate?'more hours to reach goal':'for this month’s goal'}</span></div>`:`<div class="kpi"><b>${fH(avg4)}</b><span>paid hours a week, last 4 weeks</span></div>`}<div class="kpi"><b>${fH(trk.reduce((n,l)=>n+(hw[l.id]||0),0))}</b><span>work + clinical + volunteer this week</span></div>`;
   const weeks=[];if(old)for(let a=mon(ms);a<me;a=addD(a,7))weeks.push([a,hoursBy(new Date(Math.max(a,ms)),new Date(Math.min(addD(a,7),me)))]);else for(let i=-4;i<4;i++){const a=addD(M,i*7);weeks.push([a,hoursBy(a,addD(a,7))])}
   $('#wHead').textContent=old?`Hours per week in ${MON[ms.getMonth()]}`:'Hours per week';$('#mLabH').textContent=old?`By label, ${mn}`:'By label, this month';$('#mLabCard').classList.toggle('mold',old);
   const mx=Math.max(20,...weeks.map(([,h])=>trk.reduce((n,l)=>n+(h[l.id]||0),0)));
   $('#wLeg').innerHTML=trk.map(l=>`<span><i style="background:${esc(l.color)}"></i>${esc(l.name)}</span>`).join('');
   $('#wBars').innerHTML=weeks.map(([a,h],i)=>{const tot=trk.reduce((n,l)=>n+(h[l.id]||0),0),pay=paid.reduce((n,l)=>n+(h[l.id]||0)*l.rate,0);return `<div class="bar ${i===4&&!old?'cur':''}"><span class="lbl">${i===4&&!old?'This week':(d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate())(old&&a<ms?ms:a)}</span><div class="meter" style="background:var(--line2)">${trk.map(l=>`<i style="width:${(h[l.id]||0)/mx*100}%;background:${esc(l.color)}" title="${esc(l.name)} ${fH(h[l.id]||0)}"></i>`).join('')}</div><span class="v">${fH(tot)}${pay?'<br><small style="color:var(--soft);font-weight:600">'+money(pay)+'</small>':''}</span></div>`}).join('');
   $('#mTable').innerHTML=trk.map(l=>`<tr><td><span style="display:flex;align-items:center;gap:8px"><i style="flex:none;width:10px;height:10px;border-radius:3px;background:${esc(l.color)}"></i><span>${esc(l.name)}${l.rate?`<span class="lrate">$${l.rate.toFixed(2)}/hr</span>`:''}</span></span></td><td class="n mwk">${fH(hw[l.id]||0)}</td><td class="n">${fH(hm[l.id]||0)}</td><td class="n rt">${l.rate?'$'+l.rate.toFixed(2):'–'}</td><td class="n">${l.rate?money((hm[l.id]||0)*l.rate):'–'}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td class="n mwk"><b>${fH(trk.reduce((n,l)=>n+(hw[l.id]||0),0))}</b></td><td class="n"><b>${fH(trk.reduce((n,l)=>n+(hm[l.id]||0),0))}</b></td><td class="rt"></td><td class="n"><b>${money(gross)}</b></td></tr>`;
-  $('#goal').value=st.goal;$('#tax').value=st.tax;renderHis(paid,trk);renderSubs();
+  $('#goal').value=st.goal;$('#tax').value=st.tax;renderHis(paid,trk);renderPay(paid,hw);renderSubs();
 }
 // Past months: the last 12 with any tracked or paid hours; tap one to see it above
 function renderHis(paid,trk){const now=new Date(),l=[];for(let i=-1;i>=-12;i--){const a=new Date(now.getFullYear(),now.getMonth()+i,1),b=new Date(now.getFullYear(),now.getMonth()+i+1,1),h=hoursBy(a,b),t=trk.reduce((n,x)=>n+(h[x.id]||0),0);if(t>0)l.push({i,a,t,pay:paid.reduce((n,x)=>n+(h[x.id]||0)*x.rate,0)})}
@@ -4258,6 +4297,62 @@ $('#mBack').onclick=()=>mGo(mOff-1);$('#mFwd').onclick=()=>mGo(mOff+1);
 $('#hisList').onclick=e=>{const b=e.target.closest('[data-his]');if(b){mGo(+b.dataset.his);$('#mSumCard').scrollIntoView({behavior:'smooth',block:'start'})}};
 $('#goalOn').onchange=e=>{S.settings.goalOn=e.target.checked;save();renderMoney()};
 $('#goal').onchange=e=>{S.settings.goal=+e.target.value||0;save();renderMoney()};$('#tax').onchange=e=>{S.settings.tax=+e.target.value||0;save();renderMoney()};
+
+/* ---------- paychecks (Money page, Jan 2 2027, owner) ----------
+   Each paid label can have a pay schedule, l.pay={every, tax, early:1|0, cal:1|0} plus
+   week, 2week: end (last day of one pay period) and day (its payday), both YYYY-MM-DD; every other period is counted from those.
+   semi, month: e1,p1 (and e2,p2): days of the month a period ends and is paid (31 = last day). Payday is the first p on or after the end.
+   early = a payday on a weekend or bank holiday comes the business day before. tax missing = the % on the Money page.
+   Paydays are worked out on the spot and never saved as events (like holidays), so the amount always follows the shifts. Main planner only,
+   never in shared pictures, shared days, widgets or reminders. */
+const BANKH=['ny','mlk','pres','mem','jun','jul','lbr','col','vet','tha','xma'],pyUS=()=>{const m=/-([A-Z]{2})\b/.exec(navigator.language||'');return!m||m[1]==='US'};
+const pyBank=d=>holYear(d.getFullYear()).some(h=>h.k===dk(d)&&BANKH.includes(h.id)&&(!h.obs||d.getDay()===1));
+function pyEarly(d,wkd){const we=x=>x.getDay()%6===0;if(!(wkd&&we(d)||pyBank(d)))return d;do d=addD(d,-1);while(we(d)||pyBank(d));return d}
+const pyWk=p=>p.every==='week'||p.every==='2week',pyK=k=>/^\d{4}-\d\d-\d\d$/.test(k||'')&&+k.slice(0,4)>1999&&+k.slice(0,4)<2200&&!isNaN(+pd(k)),pyN=(a,b)=>Math.round((sod(b)-sod(a))/864e5),pyDom=n=>n>=1&&n<=31;
+const pyOk=p=>isO(p)&&(pyWk(p)?pyK(p.end)&&pyK(p.day)&&pyN(pd(p.end),pd(p.day))>=0&&pyN(pd(p.end),pd(p.day))<=62:p.every==='month'?pyDom(p.e1)&&pyDom(p.p1):p.every==='semi'&&[p.e1,p.p1,p.e2,p.p2].every(pyDom)&&p.e1!==p.e2);
+// pay periods whose payday falls in [a,b): [{s: first day, e: the day after the last one, d: payday}]
+function pyPers(p,a,b){const out=[];if(!pyOk(p))return out;const add=(s,e,d)=>{if(p.early)d=pyEarly(d,!pyWk(p));if(d>=a&&d<b)out.push({s,e,d})};
+  if(pyWk(p)){const n=p.every==='week'?7:14,E=pd(p.end),lag=pyN(E,pd(p.day));for(let i=Math.floor((pyN(E,a)-lag)/n)-1;;i++){const e=addD(E,i*n),d=addD(e,lag);if(pyN(b,d)>10)break;add(addD(e,1-n),addD(e,1),d)}return out}
+  const at=(y,m,D)=>new Date(y,m,Math.min(D,new Date(y,m+1,0).getDate())),ps=(p.every==='semi'?[[p.e1,p.p1],[p.e2,p.p2]]:[[p.e1,p.p1]]).sort((x,y)=>x[0]-y[0]);let last=null;
+  for(let m=new Date(a.getFullYear(),a.getMonth()-3,1);m<=addD(b,10);m=new Date(m.getFullYear(),m.getMonth()+1,1))for(const[E,P]of ps){const y=m.getFullYear(),mo=m.getMonth(),e=at(y,mo,E);if(last&&+last===+e)continue;let d=at(y,mo,P);if(d<e)d=at(y,mo+1,P);if(last)add(addD(last,1),addD(e,1),d);last=e}
+  return out}
+const pyTax=l=>{const t=l.pay&&l.pay.tax;return Math.min(100,Math.max(0,+(t!=null?t:S.settings.tax)||0))},pyNet=l=>(+l.rate||0)*(1-pyTax(l)/100),pyHrs=(l,x)=>hoursBy(x.s,x.e)[l.id]||0;
+function pyIn(a,b){const out=[];if(PLV())return out;const now=new Date();
+  for(const l of MLABS()){if(!l.pay||l.pay.cal===0||S.hidden.includes(l.id))continue;
+    for(const x of pyPers(l.pay,sod(a),b)){const h=pyHrs(l,x);if(!h&&x.e<=now)continue;const amt=h*pyNet(l);out.push({pay:1,lid:l.id,job:l.name,c:l.color,k:dk(x.d),d:x.d,amt,name:`Payday${amt?' ~'+money(amt):''} · ${l.name}`})}}
+  return out.sort((x,y)=>x.d-y.d)}
+const pyD=d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate(),pySpan=x=>pyD(x.s)+' – '+pyD(addD(x.e,-1));
+function pyRow(l,x){const h=pyHrs(l,x),k=dk(x.d),n=pyN(new Date(),x.d),on=x.e>new Date();
+  return `<button type="button" class="sbrow" data-pay="${esc(l.id)}|${k}"><i class="pyd" style="--c:${esc(l.color)}" aria-hidden="true"><small>${MON[x.d.getMonth()].slice(0,3)}</small>${x.d.getDate()}</i><span><b>${esc(l.name)}</b><small>${n===0?'Today · ':n===1?'Tomorrow · ':''}Work from ${pySpan(x)}</small></span><em>${h?'~'+money(h*pyNet(l)):'–'}<small>${fH(h)}${on&&n>=0?' planned':''}</small></em></button>`}
+function renderPay(paid,hw){const t=sod(new Date()),now=new Date(),wk=paid.reduce((n,l)=>n+(hw[l.id]||0),0),g=paid.reduce((n,l)=>n+(hw[l.id]||0)*l.rate,0),w=paid.reduce((n,l)=>n+(hw[l.id]||0)*pyNet(l),0);
+  $('#pySum').innerHTML=!paid.length?`<p class="sub" style="margin:6px 0 12px">Give a label an hourly rate, and Maxi works out each paycheck after tax and puts your paydays on the calendar.</p><button type="button" class="btn pri" data-payrate>Add an hourly rate</button>`
+    :`<div class="sbbig">~${money(w)} <small>this week, after tax</small></div><p class="sub" style="margin:2px 0 8px">${fH(wk)} of paid shifts · ${money(g)} before tax</p>`;
+  const up=[],was=[];for(const l of paid){if(!pyOk(l.pay))continue;
+    const f=pyPers(l.pay,t,addD(t,130)),n=f.filter(x=>x.s<=now&&(x.e>now||pyHrs(l,x)));(n.length?n:f.slice(0,1)).forEach(x=>up.push([l,x]));
+    pyPers(l.pay,addD(t,-120),t).forEach(x=>{if(pyHrs(l,x))was.push([l,x])})}
+  up.sort((a,b)=>a[1].d-b[1].d);was.sort((a,b)=>b[1].d-a[1].d);
+  $('#pyList').innerHTML=(up.length?'<p class="sbh" style="margin:14px 0 2px">Next paydays</p>':'')+up.map(([l,x])=>pyRow(l,x)).join('')+paid.filter(l=>!pyOk(l.pay)).map(l=>`<button type="button" class="sbrow" data-pay="${esc(l.id)}|"><i style="--c:${esc(l.color)}" aria-hidden="true">${esc((l.name.trim()[0]||'$').toUpperCase())}</i><span><b>${esc(l.name)}</b><small>When do you get paid?</small></span><em class="set">Set up ›</em></button>`).join('');
+  $('#pyPastW').hidden=!was.length;$('#pyPast').innerHTML=was.slice(0,8).map(([l,x])=>pyRow(l,x)).join('');$('#pyNote').hidden=!paid.length}
+let pyL=null;
+const pyMin=()=>{const v=$('#pyEv').value,num=s=>+$(s).value,tx=$('#pyTax').value.trim(),p={every:v,early:$('#pyEarly').checked?1:0,cal:$('#pyCal').checked?1:0};if(tx!==''&&+tx!==(+S.settings.tax||0))p.tax=Math.min(60,Math.max(0,+tx||0));
+  if(pyWk(p)){p.end=$('#pyEnd').value;p.day=$('#pyDay').value}else{p.e1=num('#pyE1');p.p1=num('#pyP1');if(v==='semi'){p.e2=num('#pyE2');p.p2=num('#pyP2')}}return p};
+function pyErr(p){if(pyOk(p))return'';if(!pyWk(p))return'The two periods need to end on different days.';if(!pyK(p.end)||!pyK(p.day))return'Pick both dates.';return p.day<p.end?'Payday can\'t be before the pay period ends.':'That payday is more than two months after the period ends.'}
+// the line under the form says the next two paychecks in words, so a wrong date is easy to spot
+function pyUI(){const p=pyMin(),w=pyWk(p),er=pyErr(p),q=$('#pyPrev');$('#pyW').hidden=!w;$('#pyM1').hidden=w;$('#pyM2').hidden=p.every!=='semi';$('#pyE1L').textContent=p.every==='semi'?'First period ends on the':'Pay period ends on the';
+  $('#pyEarlyL').textContent=w?'If payday is a bank holiday, I get paid the business day before':'If payday is a weekend or bank holiday, I get paid the business day before';
+  const t=sod(new Date()),l=er?[]:pyPers(p,t,addD(t,130)).slice(0,2);q.style.color=er?'#d9480f':'';q.innerHTML=er||l.map((x,i)=>`${i?'Then':'Next payday:'} <b>${DOW[x.d.getDay()]}, ${pyD(x.d)}</b>, for ${pySpan(x)}.`).join('<br>');return er}
+function pyOpen(id,k){const l=MLABS().find(x=>x.id===id);if(!l)return;pyL=l;const p=pyOk(l.pay)?l.pay:null,x=p&&k?pyPers(p,pd(k),addD(pd(k),1))[0]:null,E=addD(mon(new Date()),-1);
+  $('#pyH').textContent=l.name;$('#pyBox').hidden=!x;$('#pyBox').style.setProperty('--c',l.color);
+  if(x){const h=pyHrs(l,x),g=h*(+l.rate||0);$('#pyBox').innerHTML=`<b>~${money(h*pyNet(l))}</b>Payday ${DOWL[x.d.getDay()]}, ${longDate(x.d)}, for ${pySpan(x)}<br>${fH(h)} × ${cash(l.rate)} = ${money(g)}, minus ${+pyTax(l).toFixed(1)}% for taxes`}
+  const o=p||{};$('#pyEv').value=o.every||'2week';$('#pyEnd').value=o.end||dk(E);$('#pyDay').value=o.day||dk(addD(E,6));$('#pyE1').value=o.e1||(o.every==='month'?31:15);$('#pyP1').value=o.p1||20;$('#pyE2').value=o.e2||31;$('#pyP2').value=o.p2||5;
+  $('#pyTax').value=pyTax(l);$('#pyEarly').checked=p?!!p.early:pyUS();$('#pyCal').checked=!p||p.cal!==0;$('#pyDel').hidden=!p;pyUI();
+  $('#pyScrim').classList.add('on');$('#pyForm').scrollTop=0;trk('payday_open',{set:p?1:0})}
+['#pyE1','#pyP1','#pyE2','#pyP2'].forEach(s=>$(s).innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i===30?'Last day':ord(i+1)}</option>`).join(''));
+$('#pyForm').oninput=e=>{if(e.target.id==='pyEv'&&!(pyL&&pyL.pay)){const m=e.target.value==='month';$('#pyE1').value=m?31:15;$('#pyP1').value=m?5:20}pyUI()};
+function pySet(l,v,msg){const was=l.pay,put=x=>{const y=S.labels.find(z=>z.id===l.id);if(!y)return;if(x)y.pay=x;else delete y.pay;save();render()};$('#pyScrim').classList.remove('on');put(v);toast(msg,()=>put(was))}
+$('#pyForm').onsubmit=e=>{e.preventDefault();if(!pyL||pyUI())return;const p=pyMin();trk('payday_save',{every:p.every,cal:p.cal});pySet(pyL,p,'Pay schedule saved')};
+$('#pyDel').onclick=()=>{trk('payday_remove');pySet(pyL,null,'Pay schedule removed')};$('#pyNo').onclick=()=>$('#pyScrim').classList.remove('on');
+$('#payCard').onclick=e=>{if(e.target.closest('[data-payrate]'))$('#editLabels').click()};
 
 /* ---------- subscriptions and bills (Money page) ----------
    S.subs=[{id,name,price,every,start:'YYYY-MM-DD',dom?,end?,made}]. On the calendar each one is a single repeating all-day due item with sub:<id>
@@ -4745,11 +4840,11 @@ function pRow(o,day,past){const e=o.ev,l=lab(e.label),ds=sod(day),de=addD(ds,1);
   if(e.due)return `<button class="prow2 due" data-ev="${e.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}"><time>${e.allday?'All<small>day</small>':`Due<small>${fT(o.s)}</small>`}</time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc([dayOf(o,ds).replace('d','D'),adv(e)&&e.loc,l.name,gName(e)].filter(Boolean).join(' · '))}${subAmt(e)}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`;
   const s=o.s<ds?null:o.s,en=o.e>de?null:o.e;
   return `<button class="prow2 ${past?'past':''}" data-ev="${e.id}" data-os="${iso(o.s)}" style="--c:${esc(o.c)}"><time>${s?fT(s):'…'}<small>${en?fT(en):'…'}</small></time><i></i><span><b>${esc(e.title)}</b>${spBy(e)}<span>${esc([e.loc,l.name,gName(e)].filter(Boolean).join(' · '))}</span>${e.notes?`<span class="pnote">${esc(e.notes)}</span>`:''}</span></button>`}
-function pDots(list,k,hs){const c=[...new Set([...(hs||[]).some(h=>h.k===k)?[HOLC]:[],...list.map(o=>o.c)])].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}${k&&tdOpen(k)?'<b title="Has to-dos"></b>':''}</span>`}
+function pDots(list,k,hs){const c=[...new Set([...(hs||[]).filter(h=>h.k===k).map(h=>h.c||HOLC),...list.map(o=>o.c)])].slice(0,3);return `<span class="pdots">${c.map(x=>`<i style="--c:${esc(x)}"></i>`).join('')}${k&&tdOpen(k)?'<b title="Has to-dos"></b>':''}</span>`}
 function pDay(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1),now=new Date(),isT=k===dk(now),W=mon(d),t=dk(now);
   $('#pTitle').innerHTML=(dk(d)===dk(new Date())?'Today':DOWL[d.getDay()])+' <em>|</em> '+longDate(d);
-  const wk=occ(W,addD(W,7)),wh=holsIn(W,addD(W,7),wk);
+  const wk=occ(W,addD(W,7)),wh=marksIn(W,addD(W,7),wk);
   let strip='<button class="ar" data-pshift="-7" aria-label="Previous week">‹</button>';
   for(let i=0;i<7;i++){const x=addD(W,i),xk=dk(x),xe=addD(x,1);strip+=`<button class="${xk===t?'t ':''}${xk===k?'s':''}" data-day="${xk}" aria-label="${DOWL[x.getDay()]} ${x.getDate()}"><span class="w">${'SMTWTFS'[x.getDay()]}</span><span class="n">${x.getDate()}</span>${pDots(wk.filter(o=>onDay(o,x)),xk,wh)}</button>`}
   strip+='<button class="ar" data-pshift="7" aria-label="Next week">›</button>';
@@ -4785,7 +4880,7 @@ function pSeg(lbl){const D=mode==='day';return `<div class="pseg">${D?'':'<butto
 function pWeek(pg){
   const M=mon(cur),E=addD(M,7),t=dk(new Date()),L=addD(M,6);
   $('#pTitle').textContent=MON[M.getMonth()].slice(0,3)+' '+M.getDate()+' – '+(M.getMonth()!==L.getMonth()?MON[L.getMonth()].slice(0,3)+' ':'')+L.getDate();
-  const os=occ(M,E),hs=holsIn(M,E,os);let h=pSeg();
+  const os=occ(M,E),hs=marksIn(M,E,os);let h=pSeg();
   for(let i=0;i<7;i++){const d=addD(M,i),k=dk(d),de=addD(d,1);const list=os.filter(o=>onDay(o,d)),hd=hs.filter(h=>h.k===k);
     const hrs=list.filter(timed).reduce((n,o)=>n+(Math.min(o.e,de)-Math.max(o.s,d))/36e5,0);
     h+=`<div class="pwk ${k===t?'t':''}"><button class="dh" data-day="${k}" data-go="day"><b>${d.getDate()}</b><span>${k===t?'Today':DOWL[d.getDay()]}</span>${tdMark(k)}<em>${hrs?fH(hrs)+' booked':list.some(o=>adv(o.ev))?'':'Free'}</em></button>${list.length||hd.length?`<div class="plist">${hd.map(holRow).join('')}${list.map(o=>pRow(o,d)).join('')}</div>`:''}</div>`}
@@ -4794,7 +4889,7 @@ function pWeek(pg){
 function pMonth(pg){
   const y=cur.getFullYear(),m=cur.getMonth(),st=mon(new Date(y,m,1)),t=dk(new Date()),sel=dk(cur);
   $('#pTitle').textContent=MON[m]+' '+y;
-  const os=occ(st,addD(st,42)),hs=holsIn(st,addD(st,42),os);let g=wkDays().map(i=>`<div class="dh">${'SMTWTFS'[i]}</div>`).join('');
+  const os=occ(st,addD(st,42)),hs=marksIn(st,addD(st,42),os);let g=wkDays().map(i=>`<div class="dh">${'SMTWTFS'[i]}</div>`).join('');
   for(let i=0;i<42;i++){const d=addD(st,i),k=dk(d),de=addD(d,1);if(i===35&&d.getMonth()!==m)break;const list=os.filter(o=>onDay(o,d));
     g+=`<button class="${d.getMonth()!==m?'o ':''}${k===t?'t ':''}${k===sel?'s':''}" data-msel="${k}" aria-label="${DOWL[d.getDay()]} ${d.getDate()}"><span class="n">${d.getDate()}</span>${pDots(list,k,hs)}</button>`}
   const ds=sod(cur),de=addD(ds,1),list=os.filter(o=>onDay(o,ds)),hd=hs.filter(h=>h.k===sel);
@@ -5071,7 +5166,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2027.01.02b';
+const APP_V='2027.01.02d';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=DUO?'iPhone Duo':/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -5218,7 +5313,7 @@ $('#authForm').onsubmit=async e=>{e.preventDefault();if(aBusy||!sb)return;
   aBusy=true;$('#aGo').disabled=true;aMsg('One moment…');
   try{
     if(aMode==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;trk('sign_in')}
-    else if(aMode==='up'){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here,data:{terms_ok:new Date().toISOString()}}});if(error)throw error;
+    else if(aMode==='up'){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here,data:{terms_ok:new Date().toISOString(),...(frTok()?{friend:frTok()}:{})}}});if(error)throw error;
       if(data.user&&data.user.identities&&!data.user.identities.length)throw{message:'already registered'};trk('sign_up');
       if(!data.session)showAuth('in','Almost done. We sent a link to '+em+'. Tap it to confirm your account, then sign in here.')}
     else if(aMode==='forgot'){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:here});if(error)throw error;showAuth('in','If there\'s an account for '+em+', a reset link is on its way.')}
@@ -5246,12 +5341,12 @@ $('#tosForm').onsubmit=async e=>{e.preventDefault();if(!$('#tosAgree').checked)r
   if(error){$('#tosGo').disabled=false;$('#tosMsg').textContent='Couldn\'t save that. Check your connection and try again.';return}
   trk('terms_ok');$('#tosScrim').classList.remove('on')};
 $('#tosNo').onclick=async()=>{trk('terms_no');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.replace('/')};
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.friend','maxi.friendNew','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.replace('/')};
 $('#signOut').onclick=()=>confirmBox('Sign out of Maxi on this device?',async()=>{
   const ok=await Promise.race([flushNow(),new Promise(r=>setTimeout(()=>r(!unsynced()),6000))]); // signing out clears this device, so everything has to be in the account first
   if(ok)doSignOut();else confirmBox('Some changes on this device haven\'t reached your account yet, and signing out now would lose them. Sign out anyway?',doSignOut)});
 async function doSignOut(){trk('sign_out');trkFlush();if(NATIVE){icSync(1);await psOff()}try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()}
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.friend','maxi.friendNew','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()}
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},shFoc())};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
 $('#delTxt').oninput=()=>{$('#delGo').disabled=$('#delTxt').value.trim().toLowerCase()!=='delete'};
@@ -5260,7 +5355,7 @@ $('#delForm').onsubmit=async e=>{e.preventDefault();if($('#delTxt').value.trim()
   const {error}=await sb.rpc('delete_my_account');
   if(error){db=keep;$('#delGo').disabled=false;$('#delMsg').textContent='Couldn\'t delete your account. Check your connection and try again.';return}
   try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.friend','maxi.friendNew','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();
   $('#delMsg').textContent='Your account has been deleted.';setTimeout(()=>location.replace('/'),1500)};
 /* ---------- Backups (Dec 25 2026) ----------
    The database keeps earlier copies of the planner for 30 days by itself (supabase/backups.sql). This list shows them and brings back only what's
@@ -5416,14 +5511,14 @@ $('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
     if(taken&&pfMode==='new'){$('#pf2').hidden=true;$('#pf1').hidden=false;$('#pfNo').textContent='Not now';$('#pfGo').textContent='Next';pfHOk=false;pfHMsg('@'+row.handle+' is taken. Try another.','bad')}return}
   const first=!prof;prof=r.data;try{localStorage.setItem('maxi.prof',JSON.stringify(prof))}catch(er){}
   trk(first?'profile_make':'profile_edit',{uses:uses.join('.'),pic:!!row.avatar,bio:!!row.bio,last:!!row.last_name});
-  $('#profScrim').classList.remove('on');renderProf();toast(first?'Welcome to Maxi, '+row.first_name+'!':'Profile saved');sampNote()};
+  $('#profScrim').classList.remove('on');renderProf();toast(first?'Welcome to Maxi, '+row.first_name+'!':'Profile saved');sampNote();if(first)frCheck()};
 /* ---------- Circles: friends (Dec 15 2026, owner's request; on for accounts in feature_access only) ----------
    Everything social lives on this one page. Find someone by their exact @ (circle_find), send a request (circle_add, which
    accepts instead when they already asked you), accept/decline/cancel/remove (circle_drop). Anyone who finds your @ sees your
    picture, name, @ and bio (owner's choice); "what you use Maxi for" is never shown. All reads go through security-definer RPCs. */
 async function ciBoot(uid){let f=[];try{const r=await sb.rpc('my_features');if(!r.error&&Array.isArray(r.data))f=r.data}catch(e){}
   if(dbUser!==uid)return;PLN.on=f.includes('planners');FOC.on=f.includes('focus');ARR.on=f.includes('arrange');$('#focRow').hidden=!FOC.on;render();CIR.on=f.includes('circles');ciNav();if(!CIR.on)return;
-  if(location.hash==='#circles')route();await ciLoad();dtSync();spAll();busyPush(true);jnCheck();setInterval(()=>{if(dbUser)busyPush()},15*60000);setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(!RT_OK&&CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
+  if(location.hash==='#circles')route();await ciLoad();dtSync();spAll();busyPush(true);jnCheck();frCheck();setInterval(()=>{if(dbUser)busyPush()},15*60000);setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(!RT_OK&&CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
 // The number on the app icon (owner, Dec 28 2026): the same new things as the Circles badge, for the kinds switched on in Settings > Notifications. push_badge() in
 // supabase/push.sql counts the same way when a notification arrives with Maxi closed. Looking also clears that person's notifications from the Lock Screen (icSeen).
 var icLast=-1;function icSync(off){if(!NATIVE||!NP.MaxiWidget||(!off&&!CIR.t))return;const c=off||!ntOn()?[]:psCats(),sh=c.includes('shared')||c.includes('planners');
@@ -5461,6 +5556,7 @@ function renderCircles(){$('#title').textContent='Circles';const isF=id=>CIR.lis
   $('#cMe').innerHTML=me?`<span class="av">${avHTML(me)}</span><div class="pci"><b>${esc(profName(me))}</b><span class="ph">Friends add you with @${esc(me.handle)}</span></div><button class="btn" type="button" data-ci="copy">Copy my @</button>`
     :`<span class="av">${PF_CAM}</span><div class="pci"><b>Make your profile first</b><span class="ph">Friends find you by your @.</span></div><button class="btn pri" type="button" data-ci="prof">Make profile</button>`;
   $('#ciForm').querySelectorAll('input,button').forEach(x=>x.disabled=!me||CIR.busy);
+  $('#ciInvW').hidden=$('#ciInvNew').hidden=!me;$('#ciInv').textContent=frShr()?'Share link':'Copy link';if(me)frLink();
   // keep the search result's status in step with the list
   if(CIR.res){const l=CIR.list.find(x=>x.id===CIR.res.id);if(CIR.res.rel!=='self')CIR.res.rel=l?l.rel:'none'}
   $('#ciRes').innerHTML=CIR.res?ciPer(CIR.res,ciActs(CIR.res,'res')):CIR.msg?`<p class="cmsg${CIR.msgBad?' bad':''}">${esc(CIR.msg)}</p>`:'';
@@ -5468,7 +5564,7 @@ function renderCircles(){$('#title').textContent='Circles';const isF=id=>CIR.lis
   const gi=CIR.ginv||[];$('#cReq').hidden=!inc.length&&!out.length&&!gi.length;
   $('#cReq').innerHTML=(gi.length?`<h3 class="chd">Group invites · ${gi.length}</h3>`+gi.map(giRow).join(''):'')+(inc.length?`<h3 class="chd">Friend requests · ${inc.length}</h3>`+inc.map(p=>ciPer(p,ciActs(p))).join(''):'')+(out.length?`<h3 class="chd">Requests · ${out.length}</h3>`+out.map(p=>ciPer(p,ciActs(p))).join(''):'');
   const gs=(CIR.groups||[]).slice().sort((a,b)=>new Date(b.last_at)-new Date(a.last_at));
-  $('#cFr').innerHTML=`<div class="chrow"><h2>Friends & groups</h2><button type="button" class="btn" data-ci="gnew">${GICON}New group</button></div>`+(gs.length?`<h3 class="chd">Groups · ${gs.length}</h3>`+gs.map(gRow).join('')+`<h3 class="chd">Friends${fr.length?' · '+fr.length:''}</h3>`:'')+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo${CIR.th===p.id?' on':''}" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them yours.</p>')
+  $('#cFr').innerHTML=`<div class="chrow"><h2>Friends & groups</h2><button type="button" class="btn" data-ci="gnew">${GICON}New group</button></div>`+(gs.length?`<h3 class="chd">Groups · ${gs.length}</h3>`+gs.map(gRow).join('')+`<h3 class="chd">Friends${fr.length?' · '+fr.length:''}</h3>`:'')+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo${CIR.th===p.id?' on':''}" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them your invite link.</p>')
     +((CIR.blocks||[]).length?`<details class="cblk"${CIR.blkOpen?' open':''}><summary>Blocked · ${CIR.blocks.length}</summary>${CIR.blocks.map(p=>ciPer({...p,handle:p.handle||'account',bio:''},`<button class="btn" data-ci="unblock" data-id="${esc(p.id)}">Unblock</button>`)).join('')}</details>`:'');
   if(Date.now()-CIR.t>20000)ciLoad()}
 $('#ciQ').oninput=()=>{const v=$('#ciQ').value,c=v.replace(/^@+/,'').toLowerCase().replace(/[^a-z0-9_.]/g,'');if(c!==v)$('#ciQ').value=c};
@@ -5477,7 +5573,7 @@ $('#ciForm').onsubmit=async e=>{e.preventDefault();const h=$('#ciQ').value.trim(
   CIR.busy=true;CIR.res=null;CIR.msg='Looking…';CIR.msgBad=0;renderCircles();let r;try{r=await sb.rpc('circle_find',{h})}catch(er){r={error:er}}
   CIR.busy=false;trk('circle_find',{hit:!!(r.data&&r.data.length)});
   if(r.error){CIR.msg='Couldn\'t search right now. Check your connection and try again.';CIR.msgBad=1}
-  else if(!r.data||!r.data.length){CIR.msg='No one on Circles has @'+h+' yet. Check the spelling, or send them yours.';CIR.msgBad=0}
+  else if(!r.data||!r.data.length){CIR.msg='No one on Circles has @'+h+' yet. Check the spelling, or send them your invite link below.';CIR.msgBad=0}
   else{CIR.res=r.data[0];CIR.msg=''}
   renderCircles()};
 $('#v-circles').addEventListener('click',async e=>{const x=e.target.closest('[data-ctx]');if(x){const id=x.dataset.ctx,i=CIR.tabs.indexOf(id);CIR.tabs=CIR.tabs.filter(y=>y!==id);if(CIR.th===id){const n=CIR.tabs[Math.min(i,CIR.tabs.length-1)];CIR.th=null;CIR.items=[];if(n)thOpen(n);else{renderCircles();ciNav()}}else ciTabs();return}
@@ -5555,7 +5651,7 @@ $('#plForm').onsubmit=e=>{e.preventDefault();const nm=$('#plNm').value.trim();if
   if(plEd&&plEd.sp&&badText(nm)){$('#plMsg').textContent=BADMSG('That name')+' Shared planners can\'t use it.';return}
   if(plEd){plEd.name=nm;plEd.color=plCol;save();$('#plEdScrim').classList.remove('on');render();toast('Planner saved');return}
   const id=uid(),x={id,name:nm,color:plCol,made:Date.now()};SETS().push(x);
-  MLABS().filter(l=>plPick.has(l.id)).forEach(l=>S.labels.push({...l,id:uid(),pl:id,from:l.id}));
+  MLABS().filter(l=>plPick.has(l.id)).forEach(l=>{const c={...l,id:uid(),pl:id,from:l.id};delete c.pay;S.labels.push(c)});
   save();$('#plEdScrim').classList.remove('on');trk('planner_make',{labs:plPick.size});plSet(id);toast('Made '+nm+'. You\'re in it now.')};
 $('#plDel').onclick=()=>{const x=plEd;if(!x||x.sp&&!spOwn(x.id))return;const n=plCount(x.id),own=x.sp&&spOwn(x.id);
   confirmBox(`Delete “${x.name}”${n?` and its ${n} event${n===1?'':'s'}`:''}?${x.sp?(own?' It stops being shared, and everyone else keeps their own copy.':' You leave the shared planner. Everyone else keeps it.'):''} Your main planner stays the same.`,async()=>{
@@ -6069,6 +6165,57 @@ $('#jnNo').onclick=()=>{jnDrop();$('#jnScrim').classList.remove('on')};
 $('#jnGo').onclick=async()=>{const t=jnTok(),i=jnInfo;if(!t||!i)return;$('#jnGo').disabled=true;let r;try{r=await sb.rpc('splan_link_join',{t})}catch(e){r={error:e}}
   if(r.error||!r.data){$('#jnGo').disabled=false;$('#jnMsg').textContent=/too many/.test(r.error&&r.error.message||'')?'This planner is full (20 people).':/bad link/.test(r.error&&r.error.message||'')?'That invite link doesn\'t work anymore.':'Couldn\'t join right now. Check your connection and try again.';return}
   jnDrop();const x=spAdopt(i.id,r.data);$('#jnScrim').classList.remove('on');trk('splan_join',{via:'link'});plSet(i.id);if(view!=='planner')go('#week');else render();toast(`You're in “${x.name}”. Changes show up for everyone right away.`)};
+/* Friend invite links (Jan 2 2027, owner): one personal link per person (/?friend=<token>, table friend_links, supabase/friend_links.sql).
+   Opened signed out: Create account says a friend invited you, and once there's a profile you're friends without another tap (maxi.friendNew; the
+   token also rides along in the sign-up, in case they confirm their email and sign in somewhere else). Already signed in: #frScrim asks first.
+   Someone who was removed before only sends a normal request. */
+function frLoc(k){try{return localStorage.getItem(k)||''}catch(e){return''}}
+function frMeta(){const t=dbUser&&pfUser&&pfUser.id===dbUser&&(pfUser.user_metadata||{}).friend;return typeof t==='string'&&JOIN_RE.test(t)?t:''}
+function frTok(){return frLoc('maxi.friend')||frMeta()}
+function frAuto(){return frLoc('maxi.friend')?frLoc('maxi.friendNew')==='1':!!frMeta()}
+function frDrop(){['maxi.friend','maxi.friendNew'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  if(frMeta()){pfUser.user_metadata.friend=null;sb.auth.updateUser({data:{friend:null}}).catch(()=>{})}}
+const frShr=()=>NATIVE||!!(navigator.share&&matchMedia('(pointer:coarse)').matches);
+let frP=null,frSt='',frT=0,frBusy=false,frSkip=false,frLk='',frLkU='',frLkB=null;
+const frFree=()=>!document.querySelector('.scrim.on')&&$('#auth').hidden&&$('#home').hidden&&!$('#app').inert;
+function frWait(f){clearTimeout(frT);frT=setTimeout(f,1000)}
+async function frCheck(){const t=frTok();if(!t||!sb||!dbUser||!CIR.on||frBusy||frSkip||frSt)return;const me=prof&&prof.id===dbUser;
+  let later=false;try{later=sessionStorage.getItem('maxi.profLater')==='1'}catch(e){} // the profile question comes first
+  if(!(me&&frAuto())&&(jnTok()||!frFree()||!me&&!later)){frWait(frCheck);return}
+  frBusy=true;let r;try{r=await sb.rpc('friend_link_peek',{t})}catch(e){r={error:e}}frBusy=false;if(r.error)return;const p=(r.data||[])[0]; // offline: the link is kept for next time
+  if(!p){frDrop();toast('That invite link doesn\'t work anymore. Ask your friend for a new one.');return}
+  if(p.rel==='self'){frDrop();toast('That\'s your own invite link. Send it to a friend.');return}
+  if(p.rel==='friends'){frDrop();toast('You and '+(p.first_name||'@'+p.handle)+' are already friends');return}
+  frP=p;trk('friend_link_open',{auto:frAuto(),prof:!!me});
+  if(me&&frAuto())frUse();else frShow(me?'ask':'prof')}
+async function frUse(){const t=frTok();if(!t||frBusy)return;frBusy=true;$('#frGo').disabled=true;let r;try{r=await sb.rpc('friend_link_use',{t})}catch(e){r={error:e}}frBusy=false;$('#frGo').disabled=false;
+  const m=r.error&&r.error.message||'';
+  if(r.error){const off=/bad link/.test(m),txt=off?'That invite link doesn\'t work anymore.':/too many/.test(m)?'That link has been used a lot today. Try again tomorrow.':'That didn\'t go through. Check your connection and try again.';
+    if(off)frDrop();if($('#frScrim').classList.contains('on'))$('#frMsg').textContent=txt;else toast(txt);return}
+  frDrop();trk('friend_link_join',{r:r.data});await ciLoad();if(r.data==='friends')frShow('done');else{$('#frScrim').classList.remove('on');frSt='';toast('Request sent to '+(frP.first_name||'@'+frP.handle))}}
+// ask = already had Maxi · prof = needs a profile first · done = you're friends
+function frShow(st){if(!$('#frScrim').classList.contains('on')&&!frFree()){frSt=st;frWait(()=>frShow(st));return}
+  if(st==='prof'&&prof&&prof.id===dbUser){frSt='';frCheck();return}
+  frSt=st;const p=frP,nm=p.first_name||'@'+p.handle,me=prof&&prof.id===dbUser?prof:null;
+  $('#frAv').innerHTML=(me?`<span class="av">${avHTML(me)}</span>`:'')+`<span class="av">${avHTML(p)}</span>`;
+  $('#frH').textContent=st==='done'?`You and ${nm} are friends!`:`${nm} wants to be friends`;
+  $('#frSub').textContent=st==='done'?'Send each other events, weeks and whole planners in Circles.':st==='prof'?`Make your profile first, so ${nm} knows it's you. It takes a minute.`:`@${p.handle} sent you their invite link. Friends can send each other events, weeks and planners, and see a yellow dot while the other is busy.`;
+  $('#frMsg').textContent='';$('#frNo').textContent=st==='done'?'Done':'Not now';$('#frGo').textContent=st==='done'?'Open Circles':st==='prof'?'Make profile':'Be friends';$('#frGo').disabled=false;$('#toast').classList.remove('on');$('#frScrim').classList.add('on');if(st==='done')hap()}
+function frClose(){$('#frScrim').classList.remove('on');const st=frSt;frSt='';if(st==='ask')frDrop();else if(st==='prof')frSkip=true}
+$('#frNo').onclick=frClose;
+$('#frScrim').addEventListener('click',e=>{if(e.target.id==='frScrim')frClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#frScrim').classList.contains('on'))frClose()});
+$('#frGo').onclick=()=>{if(frSt==='ask'){frUse();return}const st=frSt,id=frP.id;$('#frScrim').classList.remove('on');frSt='';if(st==='prof')openProf('new');else{go('#circles');thOpen(id)}};
+// Your own link: fetched when Circles opens, so the share sheet can open on the tap itself
+function frLink(fresh){if(frLkU!==dbUser){frLk='';frLkU=dbUser;frLkB=null}if(frLk&&!fresh)return Promise.resolve(frLk);if(frLkB&&!fresh)return frLkB;
+  const u=dbUser,q=(async()=>{let r;try{r=await sb.rpc('friend_link_make',{fresh:!!fresh})}catch(e){r={error:e}}if(frLkB===q)frLkB=null;if(r.error||!r.data||dbUser!==u)return'';frLk=(NATIVE?SITE_URL:location.origin)+'/?friend='+r.data;return frLk})();return frLkB=q}
+$('#ciInv').onclick=async()=>{const url=frLk||await frLink();if(!url){toast('Couldn\'t get your link. Check your connection and try again.');return}
+  const text='Join me on Maxi! Sign up with my link and we\'re friends right away.';
+  if(frShr())try{if(NATIVE)await NP.Share.share({text,url});else await navigator.share({text,url});trk('friend_link',{how:'share'});return}catch(e){if(e&&e.name==='AbortError'||/cancel/i.test(String(e&&e.message||e)))return}
+  let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}trk('friend_link',{how:'copy'});
+  if(ok){toast('Invite link copied. Send it to a friend.');return}$('#ciInvB').hidden=false;$('#ciInvBox').value=url;$('#ciInvBox').focus();$('#ciInvBox').select();toast('Here\'s your invite link. Copy it from the box.')};
+$('#ciInvBox').onclick=e=>e.target.select();
+$('#ciInvNew').onclick=()=>confirmBox('Get a new invite link? The one you have now stops working. Friends you already have stay.',async()=>{const u=await frLink(true);$('#ciInvB').hidden=true;if(u)trk('friend_link_new');toast(u?'You have a new link. The old one is off.':'Couldn\'t change your link. Check your connection and try again.')});
 setInterval(()=>{if(!RT_OK&&dbUser&&!document.hidden)spAll()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dbUser)spAll()});
 /* Copy an event to another planner (Dec 15 2026, owner). The copy keeps its times, repeat, place and notes. Its label is
    matched by name in the other planner, or copied there with the same name and color. */
@@ -6107,7 +6254,8 @@ async function startCloud(u){
 }
 function cloudBoot(){
   const jq=new URLSearchParams(location.search).get('join');if(jq&&JOIN_RE.test(jq)){try{localStorage.setItem('maxi.join',jq)}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
-  showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession()){if(jnTok()&&!HOME_URL&&!hadSession()){splashDone();showAuth('up','Make a free account (or sign in) to join the shared planner you were invited to.')}else{showHome();splashDone()}}
+  const fq=new URLSearchParams(location.search).get('friend');if(fq&&JOIN_RE.test(fq)){try{localStorage.setItem('maxi.friend',fq);localStorage.removeItem('maxi.friendNew')}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
+  showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession()){if(jnTok()&&!HOME_URL&&!hadSession()){splashDone();showAuth('up','Make a free account (or sign in) to join the shared planner you were invited to.')}else if(frTok()&&!HOME_URL&&!hadSession()){try{localStorage.setItem('maxi.friendNew','1')}catch(e){}splashDone();showAuth('up','A friend invited you to Maxi! Make a free account (or sign in) and you\'ll be friends in Circles right away.')}else{showHome();splashDone()}}
   const sc=document.createElement('script');sc.src=SB_JS;
   sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:(u,o)=>fetch(u,document.hidden&&o&&typeof o.body==='string'&&o.body.length<5e4?{...o,keepalive:true}:o)}}); // keepalive: a save started while leaving Maxi still arrives
     $('#aGo').disabled=false;oaCheck();

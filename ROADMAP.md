@@ -68,7 +68,7 @@ Order (Dec 15 2026, owner): friends, then one-on-one sharing with separate plann
 
 maxi already tracks hours and pay per label, with an optional income goal.
 
-- **Paycheck preview:** "This week you'll make about $412 after tax," with pay dates per job (weekly, every 2 weeks, twice a month) shown on the calendar.
+- **Paycheck preview:** built Jan 2 2027 (Money > Paychecks: a pay schedule per job, each paycheck after tax, paydays on the calendar).
 - **Overtime and hour limits:** warn before going over 40 hours, or over a limit you set (for example a student work-hours cap or a visa limit).
 - **Tips** logged on each shift, and shift differentials (nights, weekends, holidays pay more).
 - **Several jobs side by side**, with which one pays best per hour after travel time.
@@ -129,7 +129,7 @@ Not now: the store page and privacy text say Maxi is free with no ads right now.
 
 ## Smaller things to keep in mind
 
-- **Simpler first look for new users:** start with an empty planner instead of sample data (there's now a notice to clear it), show fewer things at once and reveal more as people use it.
+- **Simpler first look for new users:** the empty planner with a few tips is done (Jan 2 2027). Still an idea: show fewer things at once and reveal more as people use it.
 - **Tutorial / onboarding** once the app is in its full form. Keep it to a few one-line tips with pictures.
 - **Public contact address:** consider support@maxicalendar.com so people can reach maxi without signing in (the privacy page only points to Send feedback).
 - **Privacy text:** every new feature that stores or shares something (Circles, notifications, shared planners) needs the privacy page updated before launch.

@@ -68,7 +68,7 @@ Order (Dec 15 2026, owner): friends, then one-on-one sharing with separate plann
 
 maxi already tracks hours and pay per label, with an optional income goal.
 
-- **Paycheck preview:** "This week you'll make about $412 after tax," with pay dates per job (weekly, every 2 weeks, twice a month) shown on the calendar.
+- **Paycheck preview:** built Jan 2 2027 (Money > Paychecks: a pay schedule per job, each paycheck after tax, paydays on the calendar).
 - **Overtime and hour limits:** warn before going over 40 hours, or over a limit you set (for example a student work-hours cap or a visa limit).
 - **Tips** logged on each shift, and shift differentials (nights, weekends, holidays pay more).
 - **Several jobs side by side**, with which one pays best per hour after travel time.

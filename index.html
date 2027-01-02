@@ -932,6 +932,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cbadge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#ff5a3c;color:#fff;font:800 12px/20px Figtree,system-ui,sans-serif;text-align:center}.cbadge[hidden]{display:none}.slim .nav .cbadge{position:absolute;margin:0;transform:translate(12px,-10px)}.slim .nav a{position:relative}
 .circ .card h2{font-size:20px}.circ .csub{margin:2px 0 12px;color:var(--soft);font-size:14px}.ctest{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
 .cme{display:flex;align-items:center;gap:16px;padding:16px 18px}.cme .av{width:56px;height:56px;font-size:28px}.cme .pci{flex:1;min-width:0}.cme b{display:block;font-size:17px}.cme .ph{color:var(--soft);font-weight:600;font-size:14px}
+.cinv{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.cinv[hidden],.cinvb[hidden]{display:none}.cinv>div{flex:1;min-width:0}.cinv b{display:block;font-size:15.5px}.cinv small{display:block;color:var(--soft);font-size:13.5px;line-height:1.4}.cinv .btn{flex:none;height:44px}.cinvb{margin-top:10px}.cinvb input{width:100%;font-size:16px}.cinvn{border:0;background:none;padding:10px 0 0;min-height:40px;font:inherit;font-size:13.5px;font-weight:650;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.frc{text-align:center}.frc h2{margin:12px 0 4px}.frc .sub{margin:0 auto;max-width:320px}.fravs{display:flex;justify-content:center}.fravs .av{width:76px;height:76px;font-size:38px;box-shadow:0 0 0 4px var(--paper)}.fravs .av+.av{margin-left:-14px}.frc .mrow{justify-content:center}
 .cform{display:flex;gap:10px}.cform .pfat{flex:1;min-width:0}.cform .pfat input{font-size:16px}.cform .btn{height:44px;flex:none}
 #ciRes:not(:empty){margin-top:14px}.cmsg{margin:0;color:var(--soft);font-weight:600;font-size:14px}.cmsg.bad{color:#d9480f}
 .cper{display:flex;align-items:flex-start;gap:14px;padding:12px 0}.cper+.cper{border-top:1px solid var(--line)}#ciRes .cper{padding:12px 14px;border:1px solid var(--line);border-radius:14px}
@@ -1846,6 +1848,9 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
             <p class="csub">Type their @ exactly as it is in their profile.</p>
             <form class="cform" id="ciForm" autocomplete="off"><div class="pfat"><span>@</span><input id="ciQ" placeholder="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="21" aria-label="Their @"></div><button class="btn pri" id="ciGo">Find</button></form>
             <div id="ciRes" aria-live="polite"></div>
+            <div class="cinv" id="ciInvW" hidden><div><b>Invite a friend by link</b><small>They sign up with your link and you're already friends.</small></div><button type="button" class="btn" id="ciInv">Share link</button></div>
+            <div class="cinvb" id="ciInvB" hidden><input id="ciInvBox" readonly aria-label="Your invite link"></div>
+            <button type="button" class="cinvn" id="ciInvNew" hidden>Turn off my link and get a new one</button>
           </div>
           <div class="card" id="cReq" hidden></div>
           <div class="card" id="cFr"></div>
@@ -1908,7 +1913,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
 <ul>
 <li><b>Your account:</b> your email address and password. Passwords are stored scrambled (hashed) by our sign-in provider, so nobody, including us, can read them. If you sign in with Apple or Google instead, Maxi gets your email address (with Apple you can hide it, and Apple then gives us a private relay address) and, from Google, your name and profile picture. Maxi never sees your Apple or Google password. We also keep the date you agreed to these terms.</li>
 <li><b>Your profile:</b> your first name, last name if you add one, your @username, bio, profile picture, and what you said you use Maxi for. Your picture, name, @username and bio can be seen by anyone on Maxi who searches for your exact @username, so they can add you as a friend. Nobody can browse a list of users. What you use Maxi for always stays private. Pictures are shrunk on your device before upload. Deleting your account deletes your profile.</li>
-<li><b>Circles (friends and sharing):</b> who you're friends with and who you've sent requests to, the days, events and planners you share with a friend (including any picture of your schedule), reactions on them, dates you suggest in a group with who was invited and how each of them answered (only the people invited can see it), and shared planners with who's in each one and who added each event. A friend only sees what you share with them. When you share a planner, everyone in it can see and change its events, labels and to-dos, and each event shows the @ of the person who added it. Your handwriting and your main planner are never shared. Removing a friend deletes what you shared with each other; stopping a shared planner leaves each person with their own copy. Groups work the same way: everyone in a group, and anyone invited to it, sees its name and picture, and everyone in it sees what's shared in it, who's in it and who's been invited. Any member can change the group's picture or remove it. Nobody is put in a group without saying yes: an invite waits until you join or ignore it, and ignoring it doesn't tell anyone. A shared planner can also have an invite link, and anyone who has the link can join it, so only send it to people you want in. While you're in a timed event on your calendar, your friends see a small yellow dot by your name. For that, Maxi only sends the start and end times of your next day and a half, never what the events are. There's no messaging in Maxi, only shared plans. Once you share something, the people you shared it with may already have added a copy to their own planner, and deleting yours won't remove theirs. If you block someone, Maxi keeps a note of who you blocked so they can't find you, add you or send you anything. If you report someone, Maxi keeps your report, your note if you wrote one, and a copy of what was reported (their name, @, picture and bio, and the shared item without its picture), so it can be reviewed. The person you report isn't told who reported them.</li>
+<li><b>Circles (friends and sharing):</b> who you're friends with and who you've sent requests to, the days, events and planners you share with a friend (including any picture of your schedule), reactions on them, dates you suggest in a group with who was invited and how each of them answered (only the people invited can see it), and shared planners with who's in each one and who added each event. A friend only sees what you share with them. When you share a planner, everyone in it can see and change its events, labels and to-dos, and each event shows the @ of the person who added it. Your handwriting and your main planner are never shared. Removing a friend deletes what you shared with each other; stopping a shared planner leaves each person with their own copy. Groups work the same way: everyone in a group, and anyone invited to it, sees its name and picture, and everyone in it sees what's shared in it, who's in it and who's been invited. Any member can change the group's picture or remove it. Nobody is put in a group without saying yes: an invite waits until you join or ignore it, and ignoring it doesn't tell anyone. A shared planner can also have an invite link, and anyone who has the link can join it, so only send it to people you want in. You also have a personal invite link for friends. Anyone with an account who opens it can see your name, @, picture and bio and become your friend right away, without a request, so only send it to people you want as friends. You can turn it off and get a new one in Circles at any time, and someone you removed can't use it to get back in without you accepting. While you're in a timed event on your calendar, your friends see a small yellow dot by your name. For that, Maxi only sends the start and end times of your next day and a half, never what the events are. There's no messaging in Maxi, only shared plans. Once you share something, the people you shared it with may already have added a copy to their own planner, and deleting yours won't remove theirs. If you block someone, Maxi keeps a note of who you blocked so they can't find you, add you or send you anything. If you report someone, Maxi keeps your report, your note if you wrote one, and a copy of what was reported (their name, @, picture and bio, and the shared item without its picture), so it can be reviewed. The person you report isn't told who reported them.</li>
 <li><b>Your planner:</b> events, classes, shifts, labels, hourly rates, pay schedules, the subscriptions and bills you add (name, amount and dates), to-dos, study goals, focus projects, habits, shift task lists, timer history, Apple Pencil handwriting, settings, and the calendar links (Canvas, Google, Apple or others) you add. It's saved on your device and in your account, so it syncs between your iPad, phone and computer.</li>
 <li><b>Feedback you send:</b> your message, and only if you leave the box ticked, your email, device type and Maxi version, so we can write back.</li>
 <li><b>Screenshot reads:</b> the time of each read, to enforce the weekly limit. We don't keep the screenshot.</li>
@@ -2560,6 +2565,7 @@ button.setr:hover{background:var(--line2)}button.setr:active{background:var(--fi
 <p class="status" id="dfMsg"></p>
 <div class="mrow"><button type="button" class="btn" id="dfNo">Cancel</button><button class="btn pri" id="dfGo"></button></div></form></div>
 <div class="scrim" id="dwScrim"><div class="modal dwm" id="dwBox" role="dialog" aria-labelledby="dwH" style="width:min(440px,100%)"></div></div>
+<div class="scrim" id="frScrim"><div class="modal frc" role="dialog" aria-labelledby="frH" style="width:min(400px,100%)"><div class="fravs" id="frAv" aria-hidden="true"></div><h2 id="frH"></h2><p class="sub" id="frSub"></p><p class="status" id="frMsg"></p><div class="mrow"><button type="button" class="btn" id="frNo">Not now</button><button type="button" class="btn pri" id="frGo">Be friends</button></div></div></div>
 <div class="scrim" id="jnScrim"><div class="modal" role="dialog" aria-labelledby="jnH" style="width:min(400px,100%)"><p class="srfrom" id="jnFrom"></p><h2 id="jnH"></h2><p class="sub" id="jnSub"></p><p class="status" id="jnMsg"></p><div class="mrow"><span style="flex:1"></span><button type="button" class="btn" id="jnNo">Not now</button><button type="button" class="btn pri" id="jnGo">Join planner</button></div></div></div>
 <div id="imgView" hidden role="dialog" aria-label="Picture"><button type="button" class="ivx" aria-label="Close picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt=""></div>
 <div class="scrim" id="srScrim"><form class="modal srm" id="srForm" role="dialog" aria-labelledby="srH" style="width:min(480px,100%)"><p class="srfrom" id="srFrom"></p><h2 id="srH"></h2><p class="sub" id="srSub"></p><button type="button" class="srimg" id="srImg" hidden aria-label="See the picture bigger"><img alt=""><span class="zh" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="note" id="srTz" hidden></p><div class="srlist" id="srList"></div>
@@ -5356,7 +5362,7 @@ $('#authForm').onsubmit=async e=>{e.preventDefault();if(aBusy||!sb)return;
   aBusy=true;$('#aGo').disabled=true;aMsg('One moment…');
   try{
     if(aMode==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;trk('sign_in')}
-    else if(aMode==='up'){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here,data:{terms_ok:new Date().toISOString()}}});if(error)throw error;
+    else if(aMode==='up'){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here,data:{terms_ok:new Date().toISOString(),...(frTok()?{friend:frTok()}:{})}}});if(error)throw error;
       if(data.user&&data.user.identities&&!data.user.identities.length)throw{message:'already registered'};trk('sign_up');
       if(!data.session)showAuth('in','Almost done. We sent a link to '+em+'. Tap it to confirm your account, then sign in here.')}
     else if(aMode==='forgot'){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:here});if(error)throw error;showAuth('in','If there\'s an account for '+em+', a reset link is on its way.')}
@@ -5384,12 +5390,12 @@ $('#tosForm').onsubmit=async e=>{e.preventDefault();if(!$('#tosAgree').checked)r
   if(error){$('#tosGo').disabled=false;$('#tosMsg').textContent='Couldn\'t save that. Check your connection and try again.';return}
   trk('terms_ok');$('#tosScrim').classList.remove('on')};
 $('#tosNo').onclick=async()=>{trk('terms_no');trkFlush();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.replace('/')};
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.friend','maxi.friendNew','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.replace('/')};
 $('#signOut').onclick=()=>confirmBox('Sign out of Maxi on this device?',async()=>{
   const ok=await Promise.race([flushNow(),new Promise(r=>setTimeout(()=>r(!unsynced()),6000))]); // signing out clears this device, so everything has to be in the account first
   if(ok)doSignOut();else confirmBox('Some changes on this device haven\'t reached your account yet, and signing out now would lose them. Sign out anyway?',doSignOut)});
 async function doSignOut(){trk('sign_out');trkFlush();if(NATIVE){icSync(1);await psOff()}try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()}
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.friend','maxi.friendNew','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();location.reload()}
 $('#delAcct').onclick=()=>{$('#delTxt').value='';$('#delMsg').textContent='';$('#delGo').disabled=true;$('#delScrim').classList.add('on');setTimeout(()=>{try{$('#delTxt').focus({preventScroll:true})}catch(e){}},shFoc())};
 $('#delNo').onclick=()=>$('#delScrim').classList.remove('on');
 $('#delTxt').oninput=()=>{$('#delGo').disabled=$('#delTxt').value.trim().toLowerCase()!=='delete'};
@@ -5398,7 +5404,7 @@ $('#delForm').onsubmit=async e=>{e.preventDefault();if($('#delTxt').value.trim()
   const {error}=await sb.rpc('delete_my_account');
   if(error){db=keep;$('#delGo').disabled=false;$('#delMsg').textContent='Couldn\'t delete your account. Check your connection and try again.';return}
   try{await sb.auth.signOut({scope:'local'})}catch(e){}
-  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();
+  ['rounds.v1','rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev','maxi.owner','maxi.prof','maxi.friend','maxi.friendNew','maxi.pomo'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();
   $('#delMsg').textContent='Your account has been deleted.';setTimeout(()=>location.replace('/'),1500)};
 /* ---------- Backups (Dec 25 2026) ----------
    The database keeps earlier copies of the planner for 30 days by itself (supabase/backups.sql). This list shows them and brings back only what's
@@ -5554,14 +5560,14 @@ $('#profForm').onsubmit=async e=>{e.preventDefault();if(!sb||!dbUser)return;
     if(taken&&pfMode==='new'){$('#pf2').hidden=true;$('#pf1').hidden=false;$('#pfNo').textContent='Not now';$('#pfGo').textContent='Next';pfHOk=false;pfHMsg('@'+row.handle+' is taken. Try another.','bad')}return}
   const first=!prof;prof=r.data;try{localStorage.setItem('maxi.prof',JSON.stringify(prof))}catch(er){}
   trk(first?'profile_make':'profile_edit',{uses:uses.join('.'),pic:!!row.avatar,bio:!!row.bio,last:!!row.last_name});
-  $('#profScrim').classList.remove('on');renderProf();toast(first?'Welcome to Maxi, '+row.first_name+'!':'Profile saved');sampNote()};
+  $('#profScrim').classList.remove('on');renderProf();toast(first?'Welcome to Maxi, '+row.first_name+'!':'Profile saved');sampNote();if(first)frCheck()};
 /* ---------- Circles: friends (Dec 15 2026, owner's request; on for accounts in feature_access only) ----------
    Everything social lives on this one page. Find someone by their exact @ (circle_find), send a request (circle_add, which
    accepts instead when they already asked you), accept/decline/cancel/remove (circle_drop). Anyone who finds your @ sees your
    picture, name, @ and bio (owner's choice); "what you use Maxi for" is never shown. All reads go through security-definer RPCs. */
 async function ciBoot(uid){let f=[];try{const r=await sb.rpc('my_features');if(!r.error&&Array.isArray(r.data))f=r.data}catch(e){}
   if(dbUser!==uid)return;PLN.on=f.includes('planners');FOC.on=f.includes('focus');ARR.on=f.includes('arrange');$('#focRow').hidden=!FOC.on;render();CIR.on=f.includes('circles');ciNav();if(!CIR.on)return;
-  if(location.hash==='#circles')route();await ciLoad();dtSync();spAll();busyPush(true);jnCheck();setInterval(()=>{if(dbUser)busyPush()},15*60000);setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(!RT_OK&&CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
+  if(location.hash==='#circles')route();await ciLoad();dtSync();spAll();busyPush(true);jnCheck();frCheck();setInterval(()=>{if(dbUser)busyPush()},15*60000);setInterval(()=>{if(dbUser&&!document.hidden)ciLoad()},60000);setInterval(()=>{if(!RT_OK&&CIR.th&&view==='circles'&&!document.hidden&&!document.querySelector('.scrim.on'))thLoad()},15000)}
 // The number on the app icon (owner, Dec 28 2026): the same new things as the Circles badge, for the kinds switched on in Settings > Notifications. push_badge() in
 // supabase/push.sql counts the same way when a notification arrives with Maxi closed. Looking also clears that person's notifications from the Lock Screen (icSeen).
 var icLast=-1;function icSync(off){if(!NATIVE||!NP.MaxiWidget||(!off&&!CIR.t))return;const c=off||!ntOn()?[]:psCats(),sh=c.includes('shared')||c.includes('planners');
@@ -5598,6 +5604,7 @@ function renderCircles(){$('#title').textContent='Circles';const isF=id=>CIR.lis
   $('#cMe').innerHTML=me?`<span class="av">${avHTML(me)}</span><div class="pci"><b>${esc(profName(me))}</b><span class="ph">Friends add you with @${esc(me.handle)}</span></div><button class="btn" type="button" data-ci="copy">Copy my @</button>`
     :`<span class="av">${PF_CAM}</span><div class="pci"><b>Make your profile first</b><span class="ph">Friends find you by your @.</span></div><button class="btn pri" type="button" data-ci="prof">Make profile</button>`;
   $('#ciForm').querySelectorAll('input,button').forEach(x=>x.disabled=!me||CIR.busy);
+  $('#ciInvW').hidden=$('#ciInvNew').hidden=!me;$('#ciInv').textContent=frShr()?'Share link':'Copy link';if(me)frLink();
   // keep the search result's status in step with the list
   if(CIR.res){const l=CIR.list.find(x=>x.id===CIR.res.id);if(CIR.res.rel!=='self')CIR.res.rel=l?l.rel:'none'}
   $('#ciRes').innerHTML=CIR.res?ciPer(CIR.res,ciActs(CIR.res,'res')):CIR.msg?`<p class="cmsg${CIR.msgBad?' bad':''}">${esc(CIR.msg)}</p>`:'';
@@ -5605,7 +5612,7 @@ function renderCircles(){$('#title').textContent='Circles';const isF=id=>CIR.lis
   const gi=CIR.ginv||[];$('#cReq').hidden=!inc.length&&!out.length&&!gi.length;
   $('#cReq').innerHTML=(gi.length?`<h3 class="chd">Group invites · ${gi.length}</h3>`+gi.map(giRow).join(''):'')+(inc.length?`<h3 class="chd">Friend requests · ${inc.length}</h3>`+inc.map(p=>ciPer(p,ciActs(p))).join(''):'')+(out.length?`<h3 class="chd">Requests · ${out.length}</h3>`+out.map(p=>ciPer(p,ciActs(p))).join(''):'');
   const gs=(CIR.groups||[]).slice().sort((a,b)=>new Date(b.last_at)-new Date(a.last_at));
-  $('#cFr').innerHTML=`<div class="chrow"><h2>Friends & groups</h2><button type="button" class="btn" data-ci="gnew">${GICON}New group</button></div>`+(gs.length?`<h3 class="chd">Groups · ${gs.length}</h3>`+gs.map(gRow).join('')+`<h3 class="chd">Friends${fr.length?' · '+fr.length:''}</h3>`:'')+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo${CIR.th===p.id?' on':''}" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them yours.</p>')
+  $('#cFr').innerHTML=`<div class="chrow"><h2>Friends & groups</h2><button type="button" class="btn" data-ci="gnew">${GICON}New group</button></div>`+(gs.length?`<h3 class="chd">Groups · ${gs.length}</h3>`+gs.map(gRow).join('')+`<h3 class="chd">Friends${fr.length?' · '+fr.length:''}</h3>`:'')+(fr.length?fr.map(p=>ciPer(p,(CIR.un&&CIR.un[p.id]?`<span class="cun" aria-label="${CIR.un[p.id]} new">${CIR.un[p.id]}</span>`:'')+ciActs(p)).replace('<div class="cper">',`<div class="cper cgo${CIR.th===p.id?' on':''}" data-cth="${esc(p.id)}" role="button" tabindex="0" aria-label="Open what you've shared with ${esc(p.first_name||p.handle)}">`)).join(''):'<p class="cempty">No friends yet. Add someone by their @ above, or send them your invite link.</p>')
     +((CIR.blocks||[]).length?`<details class="cblk"${CIR.blkOpen?' open':''}><summary>Blocked · ${CIR.blocks.length}</summary>${CIR.blocks.map(p=>ciPer({...p,handle:p.handle||'account',bio:''},`<button class="btn" data-ci="unblock" data-id="${esc(p.id)}">Unblock</button>`)).join('')}</details>`:'');
   if(Date.now()-CIR.t>20000)ciLoad()}
 $('#ciQ').oninput=()=>{const v=$('#ciQ').value,c=v.replace(/^@+/,'').toLowerCase().replace(/[^a-z0-9_.]/g,'');if(c!==v)$('#ciQ').value=c};
@@ -5614,7 +5621,7 @@ $('#ciForm').onsubmit=async e=>{e.preventDefault();const h=$('#ciQ').value.trim(
   CIR.busy=true;CIR.res=null;CIR.msg='Looking…';CIR.msgBad=0;renderCircles();let r;try{r=await sb.rpc('circle_find',{h})}catch(er){r={error:er}}
   CIR.busy=false;trk('circle_find',{hit:!!(r.data&&r.data.length)});
   if(r.error){CIR.msg='Couldn\'t search right now. Check your connection and try again.';CIR.msgBad=1}
-  else if(!r.data||!r.data.length){CIR.msg='No one on Circles has @'+h+' yet. Check the spelling, or send them yours.';CIR.msgBad=0}
+  else if(!r.data||!r.data.length){CIR.msg='No one on Circles has @'+h+' yet. Check the spelling, or send them your invite link below.';CIR.msgBad=0}
   else{CIR.res=r.data[0];CIR.msg=''}
   renderCircles()};
 $('#v-circles').addEventListener('click',async e=>{const x=e.target.closest('[data-ctx]');if(x){const id=x.dataset.ctx,i=CIR.tabs.indexOf(id);CIR.tabs=CIR.tabs.filter(y=>y!==id);if(CIR.th===id){const n=CIR.tabs[Math.min(i,CIR.tabs.length-1)];CIR.th=null;CIR.items=[];if(n)thOpen(n);else{renderCircles();ciNav()}}else ciTabs();return}
@@ -6196,6 +6203,57 @@ $('#jnNo').onclick=()=>{jnDrop();$('#jnScrim').classList.remove('on')};
 $('#jnGo').onclick=async()=>{const t=jnTok(),i=jnInfo;if(!t||!i)return;$('#jnGo').disabled=true;let r;try{r=await sb.rpc('splan_link_join',{t})}catch(e){r={error:e}}
   if(r.error||!r.data){$('#jnGo').disabled=false;$('#jnMsg').textContent=/too many/.test(r.error&&r.error.message||'')?'This planner is full (20 people).':/bad link/.test(r.error&&r.error.message||'')?'That invite link doesn\'t work anymore.':'Couldn\'t join right now. Check your connection and try again.';return}
   jnDrop();const x=spAdopt(i.id,r.data);$('#jnScrim').classList.remove('on');trk('splan_join',{via:'link'});plSet(i.id);if(view!=='planner')go('#week');else render();toast(`You're in “${x.name}”. Changes show up for everyone right away.`)};
+/* Friend invite links (Jan 2 2027, owner): one personal link per person (/?friend=<token>, table friend_links, supabase/friend_links.sql).
+   Opened signed out: Create account says a friend invited you, and once there's a profile you're friends without another tap (maxi.friendNew; the
+   token also rides along in the sign-up, in case they confirm their email and sign in somewhere else). Already signed in: #frScrim asks first.
+   Someone who was removed before only sends a normal request. */
+function frLoc(k){try{return localStorage.getItem(k)||''}catch(e){return''}}
+function frMeta(){const t=dbUser&&pfUser&&pfUser.id===dbUser&&(pfUser.user_metadata||{}).friend;return typeof t==='string'&&JOIN_RE.test(t)?t:''}
+function frTok(){return frLoc('maxi.friend')||frMeta()}
+function frAuto(){return frLoc('maxi.friend')?frLoc('maxi.friendNew')==='1':!!frMeta()}
+function frDrop(){['maxi.friend','maxi.friendNew'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  if(frMeta()){pfUser.user_metadata.friend=null;sb.auth.updateUser({data:{friend:null}}).catch(()=>{})}}
+const frShr=()=>NATIVE||!!(navigator.share&&matchMedia('(pointer:coarse)').matches);
+let frP=null,frSt='',frT=0,frBusy=false,frSkip=false,frLk='',frLkU='',frLkB=null;
+const frFree=()=>!document.querySelector('.scrim.on')&&$('#auth').hidden&&$('#home').hidden&&!$('#app').inert;
+function frWait(f){clearTimeout(frT);frT=setTimeout(f,1000)}
+async function frCheck(){const t=frTok();if(!t||!sb||!dbUser||!CIR.on||frBusy||frSkip||frSt)return;const me=prof&&prof.id===dbUser;
+  let later=false;try{later=sessionStorage.getItem('maxi.profLater')==='1'}catch(e){} // the profile question comes first
+  if(!(me&&frAuto())&&(jnTok()||!frFree()||!me&&!later)){frWait(frCheck);return}
+  frBusy=true;let r;try{r=await sb.rpc('friend_link_peek',{t})}catch(e){r={error:e}}frBusy=false;if(r.error)return;const p=(r.data||[])[0]; // offline: the link is kept for next time
+  if(!p){frDrop();toast('That invite link doesn\'t work anymore. Ask your friend for a new one.');return}
+  if(p.rel==='self'){frDrop();toast('That\'s your own invite link. Send it to a friend.');return}
+  if(p.rel==='friends'){frDrop();toast('You and '+(p.first_name||'@'+p.handle)+' are already friends');return}
+  frP=p;trk('friend_link_open',{auto:frAuto(),prof:!!me});
+  if(me&&frAuto())frUse();else frShow(me?'ask':'prof')}
+async function frUse(){const t=frTok();if(!t||frBusy)return;frBusy=true;$('#frGo').disabled=true;let r;try{r=await sb.rpc('friend_link_use',{t})}catch(e){r={error:e}}frBusy=false;$('#frGo').disabled=false;
+  const m=r.error&&r.error.message||'';
+  if(r.error){const off=/bad link/.test(m),txt=off?'That invite link doesn\'t work anymore.':/too many/.test(m)?'That link has been used a lot today. Try again tomorrow.':'That didn\'t go through. Check your connection and try again.';
+    if(off)frDrop();if($('#frScrim').classList.contains('on'))$('#frMsg').textContent=txt;else toast(txt);return}
+  frDrop();trk('friend_link_join',{r:r.data});await ciLoad();if(r.data==='friends')frShow('done');else{$('#frScrim').classList.remove('on');frSt='';toast('Request sent to '+(frP.first_name||'@'+frP.handle))}}
+// ask = already had Maxi · prof = needs a profile first · done = you're friends
+function frShow(st){if(!$('#frScrim').classList.contains('on')&&!frFree()){frSt=st;frWait(()=>frShow(st));return}
+  if(st==='prof'&&prof&&prof.id===dbUser){frSt='';frCheck();return}
+  frSt=st;const p=frP,nm=p.first_name||'@'+p.handle,me=prof&&prof.id===dbUser?prof:null;
+  $('#frAv').innerHTML=(me?`<span class="av">${avHTML(me)}</span>`:'')+`<span class="av">${avHTML(p)}</span>`;
+  $('#frH').textContent=st==='done'?`You and ${nm} are friends!`:`${nm} wants to be friends`;
+  $('#frSub').textContent=st==='done'?'Send each other events, weeks and whole planners in Circles.':st==='prof'?`Make your profile first, so ${nm} knows it's you. It takes a minute.`:`@${p.handle} sent you their invite link. Friends can send each other events, weeks and planners, and see a yellow dot while the other is busy.`;
+  $('#frMsg').textContent='';$('#frNo').textContent=st==='done'?'Done':'Not now';$('#frGo').textContent=st==='done'?'Open Circles':st==='prof'?'Make profile':'Be friends';$('#frGo').disabled=false;$('#toast').classList.remove('on');$('#frScrim').classList.add('on');if(st==='done')hap()}
+function frClose(){$('#frScrim').classList.remove('on');const st=frSt;frSt='';if(st==='ask')frDrop();else if(st==='prof')frSkip=true}
+$('#frNo').onclick=frClose;
+$('#frScrim').addEventListener('click',e=>{if(e.target.id==='frScrim')frClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#frScrim').classList.contains('on'))frClose()});
+$('#frGo').onclick=()=>{if(frSt==='ask'){frUse();return}const st=frSt,id=frP.id;$('#frScrim').classList.remove('on');frSt='';if(st==='prof')openProf('new');else{go('#circles');thOpen(id)}};
+// Your own link: fetched when Circles opens, so the share sheet can open on the tap itself
+function frLink(fresh){if(frLkU!==dbUser){frLk='';frLkU=dbUser;frLkB=null}if(frLk&&!fresh)return Promise.resolve(frLk);if(frLkB&&!fresh)return frLkB;
+  const u=dbUser,q=(async()=>{let r;try{r=await sb.rpc('friend_link_make',{fresh:!!fresh})}catch(e){r={error:e}}if(frLkB===q)frLkB=null;if(r.error||!r.data||dbUser!==u)return'';frLk=(NATIVE?SITE_URL:location.origin)+'/?friend='+r.data;return frLk})();return frLkB=q}
+$('#ciInv').onclick=async()=>{const url=frLk||await frLink();if(!url){toast('Couldn\'t get your link. Check your connection and try again.');return}
+  const text='Join me on Maxi! Sign up with my link and we\'re friends right away.';
+  if(frShr())try{if(NATIVE)await NP.Share.share({text,url});else await navigator.share({text,url});trk('friend_link',{how:'share'});return}catch(e){if(e&&e.name==='AbortError'||/cancel/i.test(String(e&&e.message||e)))return}
+  let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}trk('friend_link',{how:'copy'});
+  if(ok){toast('Invite link copied. Send it to a friend.');return}$('#ciInvB').hidden=false;$('#ciInvBox').value=url;$('#ciInvBox').focus();$('#ciInvBox').select();toast('Here\'s your invite link. Copy it from the box.')};
+$('#ciInvBox').onclick=e=>e.target.select();
+$('#ciInvNew').onclick=()=>confirmBox('Get a new invite link? The one you have now stops working. Friends you already have stay.',async()=>{const u=await frLink(true);$('#ciInvB').hidden=true;if(u)trk('friend_link_new');toast(u?'You have a new link. The old one is off.':'Couldn\'t change your link. Check your connection and try again.')});
 setInterval(()=>{if(!RT_OK&&dbUser&&!document.hidden)spAll()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dbUser)spAll()});
 /* Copy an event to another planner (Dec 15 2026, owner). The copy keeps its times, repeat, place and notes. Its label is
    matched by name in the other planner, or copied there with the same name and color. */
@@ -6234,7 +6292,8 @@ async function startCloud(u){
 }
 function cloudBoot(){
   const jq=new URLSearchParams(location.search).get('join');if(jq&&JOIN_RE.test(jq)){try{localStorage.setItem('maxi.join',jq)}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
-  showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession()){if(jnTok()&&!HOME_URL&&!hadSession()){splashDone();showAuth('up','Make a free account (or sign in) to join the shared planner you were invited to.')}else{showHome();splashDone()}}
+  const fq=new URLSearchParams(location.search).get('friend');if(fq&&JOIN_RE.test(fq)){try{localStorage.setItem('maxi.friend',fq);localStorage.removeItem('maxi.friendNew')}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
+  showAuth('in','Loading…');$('#aGo').disabled=true;if(HOME_URL||!hadSession()){if(jnTok()&&!HOME_URL&&!hadSession()){splashDone();showAuth('up','Make a free account (or sign in) to join the shared planner you were invited to.')}else if(frTok()&&!HOME_URL&&!hadSession()){try{localStorage.setItem('maxi.friendNew','1')}catch(e){}splashDone();showAuth('up','A friend invited you to Maxi! Make a free account (or sign in) and you\'ll be friends in Circles right away.')}else{showHome();splashDone()}}
   const sc=document.createElement('script');sc.src=SB_JS;
   sc.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:(u,o)=>fetch(u,document.hidden&&o&&typeof o.body==='string'&&o.body.length<5e4?{...o,keepalive:true}:o)}}); // keepalive: a save started while leaving Maxi still arrives
     $('#aGo').disabled=false;oaCheck();

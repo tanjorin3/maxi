@@ -261,6 +261,16 @@ button{cursor:pointer}
 .line-in:focus{background:var(--line2)}
 .due{display:grid;gap:4px;margin-bottom:14px}
 .drow{display:flex;align-items:center;gap:4px}
+/* tips on today's page for new people */
+.tiph{display:flex;align-items:center;justify-content:space-between}.tiph h3{margin:0}
+.tipx{width:40px;height:40px;margin:-6px -8px -6px 0;border:0;background:none;color:var(--soft);font-size:22px;border-radius:10px;flex:none}
+.tips{display:grid;border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden;margin:4px 0 14px}
+.stip{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}
+.stip i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#fff}
+.stip b{display:block;font-size:15px;font-weight:700;line-height:1.3}.stip small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.stip.done i{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}.stip.done b{color:var(--soft);font-weight:600}
+.tiph2{min-height:42px;border:0;background:none;color:var(--acctext,var(--accent));font:inherit;font-size:14px;font-weight:700}
+.phone .tips{margin:0}
 .due .dgo{display:flex;gap:10px;align-items:baseline;border:0;background:none;text-align:left;padding:3px 0;flex:1;min-width:0;color:var(--ink)}
 .due time{font-weight:700;font-size:12.5px;color:var(--c);white-space:nowrap;width:68px;flex:none}
 .due span{font-size:14px}
@@ -2690,6 +2700,13 @@ function seed(){
   return {v:1,sample:true,goals:[g0],dismissed:[],labels:L,events:E,days,hidden:[],settings:{goal:1200,tax:10,target:12,block:50,from:'08:00',to:'22:00',pcal:false},pomo:{log:[]},saved:Date.now()};
 }
 
+/* What a new account starts with (Jan 2 2027, owner): the usual labels, nothing on the calendar, and a few tips on today's page (settings.start, tipsHTML).
+   The sample week above is only what shows blurred behind the sign-in card. */
+function starter(){const{sample,...f}=seed();return{...f,events:[],goals:[],days:{},labels:f.labels.map(l=>l.id==='work'?{...l,name:'Work',rate:0}:l),settings:{...f.settings,goalOn:false,start:dk(new Date())}}}
+// Signed in on a device with no planner of its own yet: empty until the account answers. Kept as the merge base (start:true), so if something is added
+// before the account's planner arrives, only that gets added to it, never these usual labels and settings.
+function startEmpty(){if(!fresh)return;S=starter();setBase(JSON.stringify({...S,start:true}));render()}
+
 /* ---------- state & persistence ---------- */
 let S,ink={},db=null,dbUser=null,fresh=false; // fresh: sample data never saved on this device, so any cloud copy beats it
 try{S=JSON.parse(localStorage.getItem('rounds.v1'))}catch(e){S=null}
@@ -2771,19 +2788,21 @@ async function sync1(){const doc=db.collection('data/users/'+dbUser).doc('state'
   {const b=getBase(),rev=getRev();if(doc.save&&rev&&b&&!fresh&&!S.sample&&(S.saved||0)>(b.saved||0)){got=await put(rev);if(!got)return}}
   for(let n=0;n<8;n++){
     if(got===undefined){const s=await doc.get();got=s&&(s.data?s.data():s)}
-    if(!got||!got.v){got=await put(0);if(!got)return;continue}
+    if(!got||!got.v){const nw=fresh&&!!S.settings.start;if(nw){fresh=false;keepLocal()} // nothing in the account: someone new
+      got=await put(0);if(!got){if(nw){if(view==='planner'&&mode!=='day')go('day');else render()}return}continue}
     const r=JSON.parse(got.v);
     if(fresh||S.sample&&!r.sample)return useCloud(r,got.v,got.rev); // sample data on this device: the account's planner wins
-    if(r.sample&&!S.sample){got=await put(got.rev);if(!got)return;continue}
+    const first=!!(getBase()||{}).start; // this device only had the empty start: add what was made on it to the account's planner
+    if(r.sample&&!S.sample&&!first){got=await put(got.rev);if(!got)return;continue}
     tdKeep();
     let base=getBase();if(base&&(S.saved||0)<(base.saved||0))base=null; // this device's own copy is older than the last agreed one (a write failed): add both together
     const mine=!base||S.saved!==base.saved,theirs=!base||r.saved!==base.saved;
     if(theirs){
       const same=sj({...S,saved:0})===sj({...r,saved:0}),m=!mine||same?null:m3(base||undefined,S,r,(S.saved||0)>=(r.saved||0));
       // About to lose several things this device still has? Put its copy in Backups first. (Then look again: something may have changed meanwhile.)
-      if(!kept&&doc.keep&&!same){const has=idsOf(m||r);let gone=0;for(const x of idsOf(S))if(!has.has(x))gone++;if(gone>=3){await doc.keep(JSON.stringify(S));kept=true;n--;continue}}
+      if(!kept&&doc.keep&&!same&&!first){const has=idsOf(m||r);let gone=0;for(const x of idsOf(S))if(!has.has(x))gone++;if(gone>=3){await doc.keep(JSON.stringify(S));kept=true;n--;continue}}
       if(!m)return useCloud(r,got.v,got.rev); // only the account changed
-      m.saved=Math.max(stamp(),(r.saved||0)+1);lastStamp=m.saved;m.v=1;delete m.sample; // both changed: merge
+      m.saved=Math.max(stamp(),(r.saved||0)+1);lastStamp=m.saved;m.v=1;if(!(first&&r.sample))delete m.sample; // both changed: merge
       S=graft(S,m);fresh=false;keepLocal();applyTheme();render()}
     else if(!mine){setBase(got.v,got.rev);return}
     got=await put(got.rev);if(!got)return}
@@ -3161,6 +3180,22 @@ function renderPlanner(){tdKeep();
   if(mode==='day')dayView(pg);else if(mode==='week')weekView(pg);else monthView(pg);
   loadInk(inkKey());lockPen();noteFit();sizeInk();requestAnimationFrame(()=>{if(mode!=='month')fitNotes();if(view==='planner'&&!PH&&!stroke)drawInk()})
 }
+/* Tips for new people (Jan 2 2027): a short list on today's page that ticks itself off. Gone when all are done, after a week, or with its ×.
+   Only planners that started empty have settings.start, so nobody else ever sees it. */
+function tipsOn(){const a=S.settings.start;if(!a||fresh||S.sample||PLV()||(new Date()-pd(a))/864e5>=7)return null;
+  const own=S.events.filter(e=>!e.pl),f={cal:(S.cals||[]).length>0||own.some(e=>e.src==='ics'||e.src==='canvas'),snap:own.some(e=>e.src==='shot'),ev:own.some(e=>!e.src&&!e.cal&&!e.sub)};
+  return f.cal&&f.snap&&f.ev?null:f}
+const TIPS=[['ev','#2443c9','Add a class, shift or anything else',()=>PH?'Tap +, then Event.':'Tap an empty time on the left, or + Event.','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'],
+  ['cal','#12a08a','Bring in your calendar',()=>'From Canvas, Google, Apple or Outlook.','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>'],
+  ['snap','#ff5a3c','Snap your work schedule',()=>'Maxi reads a screenshot and adds your shifts.','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>']];
+function tipsHTML(k){const f=k===dk(new Date())&&tipsOn();if(!f)return'';const x='<button type="button" class="tipx" data-tip="x" aria-label="Hide these tips" title="Hide these tips">×</button>';
+  return(PH?`<div class="phd tiph"><h3>Start here</h3>${x}</div>`:`<div class="tiph"><h3>Start here</h3>${x}</div>`)+`<div class="tips">${TIPS.map(([id,c,t,s,i])=>`<button type="button" class="stip${f[id]?' done':''}" data-tip="${id}" style="--c:${c}"><i>${f[id]?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':i}</i><span><b>${t}</b><small>${f[id]?'Done':s()}</small></span></button>`).join('')}<button type="button" class="tiph2" data-tip="help">See what each page does</button></div>`}
+$('#pages').addEventListener('click',e=>{const b=e.target.closest('[data-tip]');if(!b)return;const a=b.dataset.tip;trk('start_tip',{k:a});
+  if(a==='x'){delete S.settings.start;save();render()}
+  else if(a==='ev')openEv(null,newAt(cur));
+  else if(a==='snap')$('#snap').click();
+  else if(a==='cal'){go('import');setTimeout(()=>$('#calCard').scrollIntoView({block:'start'}),60)}
+  else openGuide(PH?'iphone':'planner')});
 function dayView(pg){
   const d=cur,k=dk(d),ds=sod(d),de=addD(ds,1);
   $('#title').textContent=DOWL[d.getDay()].slice(0,3)+', '+MON[d.getMonth()].slice(0,3)+' '+d.getDate();
@@ -3172,7 +3207,7 @@ function dayView(pg){
   pg.className='daygrid'+(NB?' nbig':'');
   pg.innerHTML=`<section class="pg left"><header class="ph"><div class="dnum">${d.getDate()}</div><div><div class="dname">${DOWL[d.getDay()]}</div><div class="dmeta">${MON[d.getMonth()]} ${d.getFullYear()} · week ${weekNo(d)}</div>${hs.length||ads.length?`<div class="dhol">${ads.map(o=>adChip(o,ds)).join('')}${hs.map(holChip).join('')}</div>`:''}</div><div class="dsum">${sum||(ads.length?'':'Open day')}</div></header>${habRow(k)}
   <div class="tl" id="tl">${hrs}${nl}${tm.map(o=>evHTML(o,d)).join('')}</div></section><div class="ring"></div>
-  <section class="pg right"><h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="dgo" data-ev="${o.ev.id}" data-os="${iso(o.s)}"><time>${dk(o.s)===k?tD(o):DOW[o.s.getDay()]+' '+tD(o)}</time><span>${esc(o.ev.title)}${subAmt(o.ev)}</span></button>${dxBtn(o)}</div>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
+  <section class="pg right">${tipsHTML(k)}<h3>Due soon</h3><div class="due">${dueSoon.length?dueSoon.map(o=>`<div class="drow${isX(o)?' x':''}" style="--c:${esc(o.c)}"><button class="dgo" data-ev="${o.ev.id}" data-os="${iso(o.s)}"><time>${dk(o.s)===k?tD(o):DOW[o.s.getDay()]+' '+tD(o)}</time><span>${esc(o.ev.title)}${subAmt(o.ev)}</span></button>${dxBtn(o)}</div>`).join(''):'<p class="empty">Nothing due this week. Import Canvas to fill this in.</p>'}</div>
   ${(x=>x?`<h3>Shift tasks</h3><div class="shbox">${x}</div>`:'')(shiftBox(ds))}<h3>To-do</h3><div class="todo">${todoHTML(k)}<label><input type="checkbox" disabled style="opacity:.3"><input class="line-in" id="tdNew" data-k="${k}" data-pl="${PLV()}" placeholder="Add a to-do…"></label></div>
   <h3 class="nh">Notes<button class="nexp" data-nbig aria-label="${NB?'Back to the day page':'Make Notes a full page'}" title="${NB?'Back to the day page':'Full page'}">${NB?NEXPI[1]:NEXPI[0]}</button></h3><div class="notes"><textarea class="ntxt" id="nTxt" data-k="${k}" data-pl="${PLV()}" placeholder="Tap to type, or write with a Pencil" readonly aria-label="Notes for this day">${esc((DAYS()[k]||{}).note||'')}</textarea><button class="nmore" data-nbig hidden aria-label="More of this note: open the full page">more…</button></div></section>`;
 }
@@ -4816,8 +4851,8 @@ function pDay(pg){
   for(const o of tm){if(end&&o.s-end>=45*6e4){const at=end;rows+=`<button class="prow2 free" data-pnew="${iso(at)}"><time></time><i></i><span><span>Free · ${dur((o.s-at)/6e4)}</span></span></button>`}
     rows+=pRow(o,d,isT&&o.e<=now);end=end&&end>o.e?end:o.e}
   const dueSoon=dueList(de,addD(ds,8));
-  const hr=habRow(k),sb=shiftBox(ds);
-  pg.innerHTML=`${pSeg()}<div class="pstrip">${strip}</div>${card}${hr?`<div class="phd"><h3>Habits</h3></div>${hr}`:''}${sb?`<div class="phd"><h3>Shift tasks</h3></div><div class="shbox">${sb}</div>`:''}
+  const hr=habRow(k),sb=shiftBox(ds),tips=tipsHTML(k);if(tips&&!os.length)card='';
+  pg.innerHTML=`${pSeg()}<div class="pstrip">${strip}</div>${card}${tips}${hr?`<div class="phd"><h3>Habits</h3></div>${hr}`:''}${sb?`<div class="phd"><h3>Shift tasks</h3></div><div class="shbox">${sb}</div>`:''}
   <div class="phd"><h3>Schedule</h3><small>${tm.length?fH(tm.reduce((n,o)=>n+(Math.min(o.e,de)-Math.max(o.s,ds))/36e5,0))+' booked':''}</small></div>
   <div class="plist">${hd.map(holRow).join('')}${dues.map(o=>pRow(o,d)).join('')}${rows||(dues.length||hd.length?'':'<p class="pempty">Nothing scheduled. Tap + to add a class, shift or anything else.</p>')}</div>
   <div class="phd"><h3>Due soon</h3><small>next 7 days</small></div>
@@ -5124,7 +5159,7 @@ function renderA2hs(){const on=a2hsOn(),el=$('#a2hs');let seen='1';try{seen=loca
 $('#a2hsGo').onclick=async()=>{if(bip){bip.prompt();bip=null;renderA2hs()}};
 $('#a2hsX').onclick=()=>{try{localStorage.setItem('maxi.a2hsHide','1')}catch(e){}renderA2hs()};
 /* ---------- feedback (website, signed in): api/feedback.js saves it in Supabase and emails the owner ---------- */
-const APP_V='2027.01.02';
+const APP_V='2027.01.02b';
 const API=/(\.vercel\.app|maxicalendar\.com)$/.test(location.hostname)?'':'https://www.maxicalendar.com';
 function deviceInfo(){const u=navigator.userAgent;let d=DUO?'iPhone Duo':/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Unknown device';
   const os=(u.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join('.'),b=/EdgA?\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';
@@ -6138,6 +6173,7 @@ async function startCloud(u){
   let owner=null;try{owner=localStorage.getItem('maxi.owner')}catch(e){}
   if(owner&&owner!==u.id){S=seed();fresh=true;ink={};inkT={};inkDirty={};inkR={};['rounds.ink','rounds.inkT','rounds.inkDirty','rounds.inkR','rounds.base','rounds.rev'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});spClear();render()} // someone else used this device: never mix planners
   try{localStorage.setItem('maxi.owner',u.id)}catch(e){}
+  startEmpty();
   db=sbDb(u.id);dbUser=u.id;tosCheck(u);profLoad(u);ciBoot(u.id);rtStart(u.id);
   $('#acctRow').hidden=$('#outRow').hidden=$('#delRow').hidden=false;cloudEmail=u.email||'';$('#fbRow').hidden=false;$('#bkRow').hidden=false;$('#pFb').hidden=false;$('#acctNote').textContent='Signed in as '+(u.email||'you')+'';
   syncMsg='Saved to your Maxi account. Changes from your other devices show up right away.';$('#syncNote').textContent=syncMsg;
@@ -6407,7 +6443,7 @@ if(NATIVE){
 const C=window.claude;
 if(C&&C.use){splashDone();
   C.use('sample').then(async s=>{if(!s)return;sampleFn=s;try{const l=s.limits?await s.limits():{images:true};imgOK=!!(l&&l.images)}catch(e){imgOK=true}}).catch(()=>{});
-  Promise.all([C.use('db'),C.use('user')]).then(async([d,u])=>{if(!d||!u)return;try{dbUser=await u.id()}catch(e){return}if(!dbUser)return;db=d;
+  Promise.all([C.use('db'),C.use('user')]).then(async([d,u])=>{if(!d||!u)return;try{dbUser=await u.id()}catch(e){return}if(!dbUser)return;db=d;startEmpty();
     syncMsg='Synced to your Claude account.';$('#syncNote').textContent=syncMsg;
     await syncDown();
   }).catch(()=>{});

@@ -47,7 +47,7 @@ Notes: the reminder is built in the app (Dec 24 2026, Settings > Notifications, 
 
 Profiles (name, @username, bio, picture) are built and live. Circles is the one page for everything social. Circles (friends, sharing as bubbles, separate and live shared planners) opened to everyone on Dec 16 2026. Still to come: focus together, groups with streaks, group sharing.
 
-**Built Dec 28 2026:** group invites you accept or ignore, and suggesting dates in groups (accept, deny, suggest another date, who's coming).
+**Built Dec 28 2026:** group invites you accept or ignore, and suggesting dates in groups (accept, deny, suggest another date, who's coming). Maybe added Jan 1 2027.
 
 **Next up (Dec 28 2026, owner):** these two were promised in the "Coming to Circles" box on the Circles page, which the owner asked to take out of the app until they're built:
 - **Focus together:** start a timer with friends and see who's studying.

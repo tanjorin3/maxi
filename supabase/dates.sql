@@ -1,5 +1,5 @@
 -- Suggest a date (Circles groups, Dec 28 2026). A suggestion is a group_shares row of kind 'date':
---   payload = {ev:{title,start,end,tz,loc?}, ans:{<uid>:'yes'|'no'|'wait'}, alts:[{id,by,start,end,tz,ok:[uid…]}], v:<changes to the date>}
+--   payload = {ev:{title,start,end,tz,loc?}, ans:{<uid>:'yes'|'maybe'|'no'|'wait'}, alts:[{id,by,start,end,tz,ok:[uid…]}], v:<changes to the date>}
 -- The sender is the host. Only the date_* functions write these rows; start/end are clock times in tz. Only invited people see one.
 alter table public.group_shares drop constraint if exists group_shares_kind_check;
 alter table public.group_shares add constraint group_shares_kind_check check (kind in ('event','days','planner','date'));
@@ -69,13 +69,13 @@ end $$;
 create or replace function public.date_answer(sid uuid, a text) returns void language plpgsql security definer set search_path to '' as $$
 declare me uuid := auth.uid(); r public.group_shares := public.date_row(sid);
 begin
-  if a not in ('yes','no') then raise exception 'bad answer'; end if;
+  if a is null or a not in ('yes','maybe','no') then raise exception 'bad answer'; end if;
   if r.payload->'ans'->>me::text = a then return; end if;
   update public.group_shares s set payload=jsonb_set(s.payload,array['ans',me::text],to_jsonb(a)) where s.id=sid;
   perform public.group_ping(r.gid,'gshare',jsonb_build_object('g',r.gid));
-  perform public.date_push(r,me,r.sender,'da:'||sid||me||a,case a when 'yes' then ' accepted ' else ' can''t make ' end,null,'');
+  perform public.date_push(r,me,r.sender,'da:'||sid||me||a,case a when 'yes' then ' accepted ' when 'maybe' then ' said maybe to ' else ' can''t make ' end,null,'');
 end $$;
--- another date: counts as "can't make the first one" unless they had already accepted it
+-- another date: counts as "can't make the first one" unless they had already accepted it or said maybe
 create or replace function public.date_alt(sid uuid, ev jsonb) returns void language plpgsql security definer set search_path to '' as $$
 declare me uuid := auth.uid(); r public.group_shares := public.date_row(sid); e jsonb := public.date_time(ev); al jsonb := r.payload->'alts'; u uuid; p jsonb;
 begin
@@ -124,7 +124,7 @@ begin
 end $$;
 -- What the calendar should hold: everything I've accepted from 60 days back on, plus how the ones already on my calendar (have) stand.
 -- p is the whole suggestion, so an event on the calendar can show who's coming.
--- st: yes / no / wait, 'gone' = cancelled, 'left' = I'm no longer in that group (the event stays mine)
+-- st: yes / maybe / no / wait, 'gone' = cancelled, 'left' = I'm no longer in that group (the event stays mine)
 create or replace function public.date_mine(have uuid[]) returns jsonb language plpgsql stable security definer set search_path to '' as $$
 declare me uuid := auth.uid();
 begin

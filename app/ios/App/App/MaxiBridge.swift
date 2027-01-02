@@ -20,6 +20,7 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "MaxiWidget"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "set", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clock", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "taps", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "tapsDone", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "timer", returnType: CAPPluginReturnPromise),
@@ -64,8 +65,17 @@ public class MaxiWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
         store.set(data, forKey: "widget")
+        for key in ["h24", "dm"] { if let on = call.getBool(key) { store.set(on, forKey: key) } } // how times and dates are written (MaxiFormat)
         WidgetCenter.shared.reloadAllTimelines()
         call.resolve()
+    }
+
+    /// How this iPhone or iPad writes times and dates. Web pages can't see the 24-hour switch in iOS Settings, so the page asks here.
+    @objc func clock(_ call: CAPPluginCall) {
+        let hour = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current) ?? "h a"
+        let day = DateFormatter.dateFormat(fromTemplate: "MMMd", options: 0, locale: .current) ?? "MMM d"
+        let dayFirst = (day.firstIndex(of: "d") ?? day.endIndex) < (day.firstIndex(of: "M") ?? day.endIndex)
+        call.resolve(["h24": !hour.contains("a"), "dm": dayFirst])
     }
 
     /// To-dos and habits checked off on a widget since Maxi was last open (WidgetTap in MaxiWidget.swift), as JSON.

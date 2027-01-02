@@ -40,11 +40,11 @@ const SCHEMA = {
   additionalProperties: false,
 };
 
-function prompt(kind, name, today) {
+function prompt(kind, name, today, dm) {
   const [what, things, example] = KINDS[kind];
   const d = new Date(today + 'T12:00:00');
   return `You are reading a screenshot of ${what}. Today is ${DAYS[d.getDay()]} ${today}. Extract every ${things} shown.${name ? ` The schedule may list several people: only include rows for "${name}" (match loosely on first name or initials).` : ''}
-Rules: infer the year from today's date (dates within about 6 months of today). Use 24-hour HH:MM. If an end time is earlier than the start, the shift runs past midnight; keep the times as shown. ${kind === 'canvas' ? 'For assignments, quizzes and anything that is due, set "due" to true and make end equal to start; if no time is shown use 23:59. For exams with a time, set "due" to true too.' : 'Ignore days off, "OFF", "PTO" and blank cells. Set "due" to false.'}
+Rules: infer the year from today's date (dates within about 6 months of today).${dm ? ' Dates written in numbers are day first (08/12 is 8 December), unless the screenshot itself clearly shows otherwise.' : ''} Use 24-hour HH:MM. If an end time is earlier than the start, the shift runs past midnight; keep the times as shown. ${kind === 'canvas' ? 'For assignments, quizzes and anything that is due, set "due" to true and make end equal to start; if no time is shown use 23:59. For exams with a time, set "due" to true too.' : 'Ignore days off, "OFF", "PTO" and blank cells. Set "due" to false.'}
 Title: short, e.g. "${example}"; include the role or unit or course code if shown. Put the store, unit or room in "location" (empty string if none).
 If nothing is readable, return an empty items list.`;
 }
@@ -105,7 +105,7 @@ module.exports = async (req, res) => {
 
   const content = [
     { type: 'image', source: { type: 'base64', media_type: b.media_type, data: img } },
-    { type: 'text', text: prompt(kind, name, today) },
+    { type: 'text', text: prompt(kind, name, today, b.dm === true) },
   ];
   const client = new AnthropicClient({ maxRetries: 1, timeout: 90 * 1000 });
   const ask = (plain) => plain

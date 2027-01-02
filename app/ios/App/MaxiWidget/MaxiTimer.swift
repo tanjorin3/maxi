@@ -185,3 +185,35 @@ struct TimerTapIntent: LiveActivityIntent {
             .flatMap { try? JSONDecoder().decode(Saved.self, from: $0) }?.th ?? [:]
     }
 }
+
+/// How this person writes times and dates: Settings > Clock and Dates in Maxi, saved by the app with the widgets' copy.
+/// Until Maxi has been opened once with this version, it's the phone's own way.
+enum MaxiFormat {
+    private static func flag(_ key: String) -> Bool? { UserDefaults(suiteName: MaxiPomo.group)?.object(forKey: key) as? Bool }
+    private static func text(_ d: Date, _ format: String, fixed: Bool = false) -> String {
+        let f = DateFormatter()
+        f.locale = fixed ? Locale(identifier: "en_US_POSIX") : .current // fixed: the phone's own 24-hour switch doesn't change it
+        f.dateFormat = format
+        return f.string(from: d)
+    }
+    /// "5:00 PM" or "17:00"
+    static func time(_ d: Date) -> String {
+        guard let h24 = flag("h24") else { return d.formatted(date: .omitted, time: .shortened) }
+        return text(d, h24 ? "HH:mm" : "h:mm a", fixed: true)
+    }
+    /// "5 PM" or "17:00"
+    static func hour(_ d: Date) -> String {
+        guard let h24 = flag("h24") else { return d.formatted(.dateTime.hour()) }
+        return text(d, h24 ? "HH:mm" : "h a", fixed: true)
+    }
+    /// "Dec 8" or "8 Dec"
+    static func day(_ d: Date) -> String {
+        guard let first = flag("dm") else { return d.formatted(.dateTime.month(.abbreviated).day()) }
+        return text(d, first ? "d MMM" : "MMM d")
+    }
+    /// "Tuesday, Dec 8" or "Tuesday, 8 Dec"
+    static func longDay(_ d: Date) -> String {
+        guard let first = flag("dm") else { return d.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()) }
+        return text(d, first ? "EEEE, d MMM" : "EEEE, MMM d")
+    }
+}

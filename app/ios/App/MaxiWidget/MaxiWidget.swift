@@ -348,7 +348,7 @@ struct Palette {
     }
 }
 
-private func clock(_ d: Date) -> String { d.formatted(date: .omitted, time: .shortened) }
+private func clock(_ d: Date) -> String { MaxiFormat.time(d) }
 
 private func timeText(_ ev: WEvent, now: Date? = nil) -> String {
     if ev.allDay { return "All day" }
@@ -407,7 +407,7 @@ struct DateHeader: View {
     var body: some View {
         HStack(spacing: 5) {
             Text(entry.date.formatted(.dateTime.weekday(.wide))).foregroundStyle(pal.acc).widgetAccentable()
-            Text(entry.date.formatted(.dateTime.month(.abbreviated).day())).foregroundStyle(pal.ink)
+            Text(MaxiFormat.day(entry.date)).foregroundStyle(pal.ink)
             Spacer(minLength: 0)
             if more > 0 { Text("+\(more)").font(.system(size: 11, weight: .semibold)).foregroundStyle(pal.soft) }
         }
@@ -880,7 +880,7 @@ struct WeekHuge: View {
     }
 
     private func hourName(_ h: Int) -> String {
-        (Calendar.current.date(bySettingHour: h % 24, minute: 0, second: 0, of: entry.date) ?? entry.date).formatted(.dateTime.hour())
+        MaxiFormat.hour(Calendar.current.date(bySettingHour: h % 24, minute: 0, second: 0, of: entry.date) ?? entry.date)
     }
 
     private func column(_ d: Day, _ height: CGFloat, top: CGFloat, lo: Double, hour: CGFloat, marks: [Int]) -> some View {
@@ -1014,7 +1014,7 @@ struct LockExam: View {
                         Text(x.t).font(.headline).lineLimit(1)
                         Text(daysAway(n).prefix(1).uppercased() + daysAway(n).dropFirst()).font(.caption)
                         if n > 1 {
-                            Text(Date(timeIntervalSince1970: x.s / 1000).formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
+                            Text(MaxiFormat.longDay(Date(timeIntervalSince1970: x.s / 1000)))
                                 .font(.caption2).lineLimit(1).foregroundStyle(.secondary)
                         }
                     } else { Text("Nothing to count down to").font(.caption) }

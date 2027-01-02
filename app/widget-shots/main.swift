@@ -28,6 +28,9 @@ import WidgetKit
         let now = (cal.date(byAdding: .minute, value: 14 * 60 + 40, to: f.date(from: p.days[0].k)!))!
         let entry = MaxiEntry(date: now, payload: p, sample: false)
         let name = URL(fileURLWithPath: file).deletingPathExtension().lastPathComponent
+        // "h24" and "dm" in the file, like the app saves them (MaxiFormat)
+        let raw = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any], store = UserDefaults(suiteName: MaxiPomo.group)
+        for key in ["h24", "dm"] { if let on = raw?[key] as? Bool { store?.set(on, forKey: key) } else { store?.removeObject(forKey: key) } }
         for (id, kind, family, size) in shots {
             let lock = id.hasPrefix("lock")
             for scheme in lock ? [ColorScheme.dark] : [.light, .dark] {

@@ -92,7 +92,7 @@ struct TimerCard: View {
                 Text(done ? state.doneText() : state.subject.isEmpty ? (state.isFocus ? "Focus time" : "Rest up") : state.subject)
                     .font(.system(size: 17, weight: .semibold)).foregroundStyle(state.color("ink", scheme)).lineLimit(done ? 2 : 1)
                 if !done {
-                    Text(state.end.map { "Until " + $0.formatted(date: .omitted, time: .shortened) } ?? "Paused")
+                    Text(state.end.map { "Until " + MaxiFormat.time($0) } ?? "Paused")
                         .font(.system(size: 13)).foregroundStyle(state.color("soft", scheme))
                 }
             }
@@ -201,7 +201,7 @@ struct PomoView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(title).font(.system(size: 12, weight: .bold)).foregroundStyle(tint).frame(height: 16)
                     Text(what).font(.system(size: 17, weight: .bold)).foregroundStyle(pal.ink).lineLimit(1).frame(height: 21)
-                    Text(phase == .running ? "Until " + p.endDate.formatted(date: .omitted, time: .shortened)
+                    Text(phase == .running ? "Until " + MaxiFormat.time(p.endDate)
                          : phase == .paused ? (focus ? "Pick up where you left off" : "Break on hold") : phase == .done ? "Ready when you are" : "\(mins) minute\(mins == 1 ? "" : "s")")
                         .font(.system(size: 12)).foregroundStyle(pal.soft).lineLimit(1).frame(height: 17)
                     Spacer(minLength: 2)

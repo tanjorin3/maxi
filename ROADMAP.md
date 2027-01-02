@@ -41,7 +41,7 @@ Steps, one screen each, with Skip on every step:
 5. **Place your focus time:** open the time picker for exams, assignments or projects due soon.
 6. **Done:** a small summary card that can be shared as a picture ("My week: 3 shifts, 2 exams, 14 free hours").
 
-Notes: the reminder is built in the app (Dec 24 2026, Settings > Notifications, opens the week view; Monday Reset if the week starts Monday). The guided steps aren't built yet. Keep a history of past resets so people can see their weeks over time.
+Notes: the reminder is built in the app (Dec 24 2026, Settings > Notifications, opens the week view; Monday Reset if the week starts Monday). **The guided steps are built (Jan 2 2027)**, in the calm look the owner approved, and the notification's line now shuffles between five. Still to do: habits in the reset, dragging events from inside it. Keep a history of past resets so people can see their weeks over time.
 
 ## 3. Circles (friends and groups)
 
